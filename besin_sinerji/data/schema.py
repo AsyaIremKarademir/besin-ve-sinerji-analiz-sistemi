@@ -29,6 +29,7 @@ FOOD_CATEGORIES = (
     "yag",
     "icecek",
     "baharat",
+    "tatli",
     "diger",
 )
 

@@ -12,7 +12,20 @@ from besin_sinerji.data.seed import SeedError, load_json, seed_foods, seed_nutri
 FOODS = load_json(SEED_DIR / "foods.json")
 NUTRIENT_CODES = {n["code"] for n in load_json(SEED_DIR / "nutrients.json")}
 SOURCE_IDS = {s["source_id"] for s in load_json(SEED_DIR / "sources.json")}
-INTENDED_AMBIGUOUS_ALIASES = {"pilav", "peynir"}
+INTENDED_AMBIGUOUS_ALIASES = {
+    "biber",
+    "ciğer",
+    "fasulye",
+    "fıstık",
+    "kabak",
+    "kahve",
+    "lahana",
+    "nane",
+    "peynir",
+    "pilav",
+    "tavuk",
+    "çekirdek",
+}
 
 
 @pytest.fixture
@@ -23,8 +36,15 @@ def seeded(db):
     return db
 
 
-def test_catalog_size_matches_report_scope():
-    assert 30 <= len(FOODS) <= 50
+def test_catalog_is_large_and_has_unique_names():
+    names = [f["name"] for f in FOODS]
+
+    assert len(FOODS) >= 300
+    assert len(names) == len(set(names))
+
+
+def test_every_category_is_represented():
+    assert {f["category"] for f in FOODS} == set(FOOD_CATEGORIES)
 
 
 @pytest.mark.parametrize("food", FOODS, ids=[f["name"] for f in FOODS])
@@ -70,6 +90,27 @@ def test_lentil_values_come_from_usda(seeded):
     assert "SR Legacy" in values["iron"].source_note
 
 
+def test_heme_and_nonheme_iron_are_separated(seeded):
+    heme = {f.name for f in repo.find_foods_by_tag(seeded, "heme_iron")}
+    nonheme = {f.name for f in repo.find_foods_by_tag(seeded, "nonheme_iron")}
+
+    assert {"dana kıyma", "somon", "tavuk göğsü"} <= heme
+    assert {"mercimek", "ıspanak", "yumurta"} <= nonheme
+    assert not heme & nonheme
+
+
+def test_missing_usda_values_stay_missing(seeded):
+    missing = seeded.execute(
+        "SELECT COUNT(*) FROM FoodNutrient WHERE status = 'missing'"
+    ).fetchone()[0]
+    zero_as_missing = seeded.execute(
+        "SELECT COUNT(*) FROM FoodNutrient WHERE status = 'missing' AND amount_per_100g IS NOT NULL"
+    ).fetchone()[0]
+
+    assert missing > 0
+    assert zero_as_missing == 0
+
+
 def test_every_food_has_all_nutrients_with_missing_marked(seeded):
     for food in repo.list_foods(seeded):
         values = repo.get_food_nutrients(seeded, food.food_id)
@@ -93,12 +134,24 @@ def test_derived_food_is_estimated(seeded):
 def test_ambiguous_aliases_return_candidates(seeded):
     assert {f.name for f in repo.find_foods(seeded, "pilav")} == {"bulgur", "pirinç pilavı"}
     assert {f.name for f in repo.find_foods(seeded, "peynir")} == {"beyaz peynir", "kaşar peyniri"}
+    assert {f.name for f in repo.find_foods(seeded, "fıstık")} == {"yer fıstığı", "antep fıstığı"}
     assert [f.name for f in repo.find_foods(seeded, "ekmek")] == ["beyaz ekmek"]
 
 
 def test_rule_components_are_tagged(seeded):
-    assert {f.name for f in repo.find_foods_by_tag(seeded, "polyphenol")} == {"çay", "filtre kahve"}
-    assert {f.name for f in repo.find_foods_by_tag(seeded, "oxalate")} == {"ıspanak"}
+    assert {f.name for f in repo.find_foods_by_tag(seeded, "polyphenol")} == {
+        "çay",
+        "yeşil çay",
+        "filtre kahve",
+        "espresso",
+        "hazır kahve",
+    }
+    assert {f.name for f in repo.find_foods_by_tag(seeded, "oxalate")} == {
+        "ıspanak",
+        "haşlanmış ıspanak",
+        "kara lahana",
+        "tatlı patates",
+    }
     assert {f.name for f in repo.find_foods_by_tag(seeded, "piperine")} == {"karabiber"}
     phytate = {f.name for f in repo.find_foods_by_tag(seeded, "phytate")}
     assert {"mercimek", "nohut", "bulgur"} <= phytate

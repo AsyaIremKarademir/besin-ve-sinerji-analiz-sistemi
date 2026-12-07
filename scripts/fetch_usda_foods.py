@@ -11,34 +11,12 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from besin_sinerji.config import SEED_DIR, load_settings
+from besin_sinerji.data.usda import NUTRIENT_NUMBERS, apply_derived, apply_usda_values
 
 SEARCH_URL = "https://api.nal.usda.gov/fdc/v1/foods/search"
 DATA_TYPE = "SR Legacy"
-SOURCE_VERSION = "USDA FoodData Central, SR Legacy (2018-04)"
 BATCH_SIZE = 6
 TIMEOUT_SECONDS = 240
-
-USDA_NUTRIENT_NUMBERS = {
-    "energy": "208",
-    "protein": "203",
-    "carbohydrate": "205",
-    "fat": "204",
-    "fiber": "291",
-    "iron": "303",
-    "calcium": "301",
-    "zinc": "309",
-    "magnesium": "304",
-    "potassium": "306",
-    "sodium": "307",
-    "copper": "312",
-    "vitamin_c": "401",
-    "vitamin_a": "320",
-    "vitamin_d": "328",
-    "vitamin_e": "323",
-    "vitamin_k": "430",
-    "vitamin_b12": "418",
-    "folate": "435",
-}
 
 
 def search_exact(descriptions: list[str], api_key: str) -> dict[str, dict]:
@@ -56,30 +34,11 @@ def search_exact(descriptions: list[str], api_key: str) -> dict[str, dict]:
 
 def extract_nutrients(usda_food: dict) -> dict[str, float | None]:
     values = {n.get("nutrientNumber"): n.get("value") for n in usda_food.get("foodNutrients", [])}
-    return {code: values.get(number) for code, number in USDA_NUTRIENT_NUMBERS.items()}
-
-
-def apply_derived(foods: list[dict]) -> None:
-    by_name = {f["name"]: f for f in foods}
-    for food in foods:
-        derived = food.get("derived_from")
-        if not derived:
-            continue
-        base = by_name[derived["food"]]
-        factor = derived["factor"]
-        food["nutrients"] = {
-            code: None if value is None else round(value * factor, 3)
-            for code, value in base["nutrients"].items()
-        }
-        food["status"] = "estimated"
-        food["source_version"] = f"{derived['food']} × {factor}"
+    return {code: values.get(number) for code, number in NUTRIENT_NUMBERS.items()}
 
 
 def apply_usda_food(food: dict, usda_food: dict) -> None:
-    food["fdc_id"] = str(usda_food["fdcId"])
-    food["source_version"] = SOURCE_VERSION
-    food["status"] = "measured"
-    food["nutrients"] = extract_nutrients(usda_food)
+    apply_usda_values(food, usda_food["fdcId"], extract_nutrients(usda_food))
 
 
 def save(path: Path, foods: list[dict]) -> None:
