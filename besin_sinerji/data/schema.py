@@ -75,6 +75,9 @@ RULE_SCOPES = ("meal", "diet", "supplement")
 EVIDENCE_LEVELS = ("well_supported", "conditional", "limited")
 RULE_STATUSES = ("review", "active", "retired")
 
+FOOD_TAGS = ("nonheme_iron", "heme_iron", "polyphenol", "phytate", "oxalate", "curcumin", "piperine")
+ALLERGEN_CERTAINTIES = ("contains", "may_contain")
+
 
 def _sql_list(values: tuple[str, ...]) -> str:
     """Sabit değer listesini CHECK kısıtı için SQL biçimine çevirir."""
@@ -289,8 +292,41 @@ BEGIN
 END;
 """
 
+FOOD_DETAIL_TABLES = f"""
+CREATE TABLE IF NOT EXISTS FoodPortion (
+    food_id         INTEGER NOT NULL REFERENCES Food(food_id) ON DELETE CASCADE,
+    unit            TEXT    NOT NULL CHECK (length(trim(unit)) > 0),
+    grams           REAL    NOT NULL CHECK (grams > 0),
+    PRIMARY KEY (food_id, unit)
+) STRICT;
+
+CREATE TABLE IF NOT EXISTS FoodTag (
+    food_id         INTEGER NOT NULL REFERENCES Food(food_id) ON DELETE CASCADE,
+    tag             TEXT    NOT NULL CHECK (tag IN ({_sql_list(FOOD_TAGS)})),
+    source_id       INTEGER NOT NULL REFERENCES Source(source_id) ON DELETE RESTRICT,
+    PRIMARY KEY (food_id, tag)
+) STRICT;
+
+CREATE TABLE IF NOT EXISTS FoodAllergen (
+    food_id         INTEGER NOT NULL REFERENCES Food(food_id) ON DELETE CASCADE,
+    allergen        TEXT    NOT NULL CHECK (allergen IN ({_sql_list(ALLERGENS)})),
+    certainty       TEXT    NOT NULL DEFAULT 'contains'
+                            CHECK (certainty IN ({_sql_list(ALLERGEN_CERTAINTIES)})),
+    PRIMARY KEY (food_id, allergen)
+) STRICT;
+
+CREATE INDEX IF NOT EXISTS idx_food_tag_tag ON FoodTag(tag);
+CREATE INDEX IF NOT EXISTS idx_food_allergen_allergen ON FoodAllergen(allergen);
+"""
+
 # Sonraki adımlarda eklenecek tablo grupları bu listeye sırayla eklenir.
-SCHEMA_PARTS: tuple[str, ...] = (FOOD_TABLES, PROFILE_TABLES, MEAL_TABLES, RULE_TABLES)
+SCHEMA_PARTS: tuple[str, ...] = (
+    FOOD_TABLES,
+    PROFILE_TABLES,
+    MEAL_TABLES,
+    RULE_TABLES,
+    FOOD_DETAIL_TABLES,
+)
 
 
 def create_schema(conn: sqlite3.Connection) -> None:

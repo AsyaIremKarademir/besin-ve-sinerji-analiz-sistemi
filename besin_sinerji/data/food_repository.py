@@ -64,6 +64,27 @@ def add_food(
     return cur.lastrowid
 
 
+def upsert_food(
+    conn: sqlite3.Connection,
+    name: str,
+    category: str,
+    source: str,
+    source_ref: str | None = None,
+    source_version: str | None = None,
+    note: str | None = None,
+) -> int:
+    key = clean_name(name)
+    conn.execute(
+        "INSERT INTO Food (name, category, source, source_ref, source_version, note) "
+        "VALUES (?, ?, ?, ?, ?, ?) "
+        "ON CONFLICT (name) DO UPDATE SET category = excluded.category, "
+        "source = excluded.source, source_ref = excluded.source_ref, "
+        "source_version = excluded.source_version, note = excluded.note",
+        (key, category, source, source_ref, source_version, note),
+    )
+    return get_food_by_name(conn, key).food_id
+
+
 def get_food(conn: sqlite3.Connection, food_id: int) -> Food:
     row = conn.execute("SELECT * FROM Food WHERE food_id = ?", (food_id,)).fetchone()
     if row is None:
@@ -96,6 +117,11 @@ def add_alias(conn: sqlite3.Connection, food_id: int, alias: str) -> int:
 def add_aliases(conn: sqlite3.Connection, food_id: int, aliases: Iterable[str]) -> None:
     for alias in aliases:
         add_alias(conn, food_id, alias)
+
+
+def set_aliases(conn: sqlite3.Connection, food_id: int, aliases: Iterable[str]) -> None:
+    conn.execute("DELETE FROM FoodAlias WHERE food_id = ?", (food_id,))
+    add_aliases(conn, food_id, dict.fromkeys(clean_name(a) for a in aliases))
 
 
 def get_aliases(conn: sqlite3.Connection, food_id: int) -> list[str]:
@@ -181,3 +207,72 @@ def get_nutrients_for_foods(
             source_note=row["source_note"],
         )
     return result
+
+
+def _rows_by_food(conn: sqlite3.Connection, sql: str, food_ids: Iterable[int]) -> dict[int, list]:
+    ids = sorted(set(food_ids))
+    result: dict[int, list] = {food_id: [] for food_id in ids}
+    if not ids:
+        return result
+    placeholders = ", ".join("?" for _ in ids)
+    for row in conn.execute(sql.format(placeholders=placeholders), ids):
+        result[row["food_id"]].append(row)
+    return result
+
+
+def set_portions(conn: sqlite3.Connection, food_id: int, portions: dict[str, float]) -> None:
+    conn.execute("DELETE FROM FoodPortion WHERE food_id = ?", (food_id,))
+    conn.executemany(
+        "INSERT INTO FoodPortion (food_id, unit, grams) VALUES (?, ?, ?)",
+        [(food_id, clean_name(unit), float(grams)) for unit, grams in portions.items()],
+    )
+
+
+def get_portions(conn: sqlite3.Connection, food_id: int) -> dict[str, float]:
+    rows = conn.execute(
+        "SELECT unit, grams FROM FoodPortion WHERE food_id = ? ORDER BY grams", (food_id,)
+    )
+    return {r["unit"]: r["grams"] for r in rows}
+
+
+def set_tags(conn: sqlite3.Connection, food_id: int, tags: dict[str, int]) -> None:
+    conn.execute("DELETE FROM FoodTag WHERE food_id = ?", (food_id,))
+    conn.executemany(
+        "INSERT INTO FoodTag (food_id, tag, source_id) VALUES (?, ?, ?)",
+        [(food_id, tag, source_id) for tag, source_id in tags.items()],
+    )
+
+
+def get_tags_for_foods(conn: sqlite3.Connection, food_ids: Iterable[int]) -> dict[int, set[str]]:
+    rows = _rows_by_food(
+        conn, "SELECT food_id, tag FROM FoodTag WHERE food_id IN ({placeholders})", food_ids
+    )
+    return {food_id: {r["tag"] for r in items} for food_id, items in rows.items()}
+
+
+def find_foods_by_tag(conn: sqlite3.Connection, tag: str) -> list[Food]:
+    rows = conn.execute(
+        "SELECT f.* FROM Food f JOIN FoodTag t ON t.food_id = f.food_id "
+        "WHERE t.tag = ? ORDER BY f.name",
+        (tag,),
+    )
+    return [Food.from_row(r) for r in rows]
+
+
+def set_allergens(conn: sqlite3.Connection, food_id: int, allergens: dict[str, str]) -> None:
+    conn.execute("DELETE FROM FoodAllergen WHERE food_id = ?", (food_id,))
+    conn.executemany(
+        "INSERT INTO FoodAllergen (food_id, allergen, certainty) VALUES (?, ?, ?)",
+        [(food_id, allergen, certainty) for allergen, certainty in allergens.items()],
+    )
+
+
+def get_allergens_for_foods(
+    conn: sqlite3.Connection, food_ids: Iterable[int]
+) -> dict[int, dict[str, str]]:
+    rows = _rows_by_food(
+        conn,
+        "SELECT food_id, allergen, certainty FROM FoodAllergen WHERE food_id IN ({placeholders})",
+        food_ids,
+    )
+    return {food_id: {r["allergen"]: r["certainty"] for r in items} for food_id, items in rows.items()}
