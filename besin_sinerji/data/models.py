@@ -118,3 +118,43 @@ class AnalysisRecord:
     triggered_rules: list
     response_text: str
     created_at: str
+
+
+@dataclass(frozen=True)
+class Source:
+    source_id: int
+    ref_key: str
+    title: str
+    source_type: str
+    authors: str | None = None
+    publisher: str | None = None
+    year: int | None = None
+    url: str | None = None
+    doi: str | None = None
+    accessed_at: str | None = None
+
+    @classmethod
+    def from_row(cls, row: sqlite3.Row) -> Source:
+        return cls(
+            source_id=row["source_id"],
+            ref_key=row["ref_key"],
+            title=row["title"],
+            source_type=row["source_type"],
+            authors=row["authors"],
+            publisher=row["publisher"],
+            year=row["year"],
+            url=row["url"],
+            doi=row["doi"],
+            accessed_at=row["accessed_at"],
+        )
+
+    @property
+    def citation(self) -> str:
+        head = self.authors or self.publisher
+        if self.year:
+            head = f"{head} ({self.year})"
+        parts = [head, self.title]
+        if self.authors and self.publisher:
+            parts.append(self.publisher)
+        link = f"https://doi.org/{self.doi}" if self.doi else self.url
+        return f"[{self.source_id}] " + ". ".join(p for p in parts if p) + f". {link}"

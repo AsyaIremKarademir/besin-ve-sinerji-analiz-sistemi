@@ -1,0 +1,147 @@
+[
+  {
+    "source_id": 1,
+    "ref_key": "nih_iron",
+    "title": "Iron: Fact Sheet for Health Professionals",
+    "publisher": "National Institutes of Health, Office of Dietary Supplements",
+    "url": "https://ods.od.nih.gov/factsheets/Iron-HealthProfessional/",
+    "source_type": "fact_sheet",
+    "accessed_at": "2026-10-04"
+  },
+  {
+    "source_id": 2,
+    "ref_key": "health_canada_iron",
+    "title": "Iron – Nutrient Information",
+    "publisher": "Health Canada",
+    "url": "https://www.canada.ca/en/health-canada/services/nutrients/iron.html",
+    "source_type": "guideline",
+    "accessed_at": "2026-10-04"
+  },
+  {
+    "source_id": 3,
+    "ref_key": "mifflin_1990",
+    "title": "A new predictive equation for resting energy expenditure in healthy individuals",
+    "authors": "Mifflin, M. D.; St Jeor, S. T.; Hill, L. A.; Scott, B. J.; Daugherty, S. A.; Koh, Y. O.",
+    "publisher": "The American Journal of Clinical Nutrition, 51(2), 241–247",
+    "year": 1990,
+    "url": "https://doi.org/10.1093/ajcn/51.2.241",
+    "doi": "10.1093/ajcn/51.2.241",
+    "source_type": "journal_article"
+  },
+  {
+    "source_id": 4,
+    "ref_key": "antwi_2023",
+    "title": "Precision Nutrition to Improve Risk Factors of Obesity and Type 2 Diabetes",
+    "authors": "Antwi, J.",
+    "publisher": "Current Nutrition Reports, 12, 679–694",
+    "year": 2023,
+    "url": "https://doi.org/10.1007/s13668-023-00491-y",
+    "doi": "10.1007/s13668-023-00491-y",
+    "source_type": "journal_article"
+  },
+  {
+    "source_id": 5,
+    "ref_key": "allman_farinelli_2023",
+    "title": "Nutrition-Related N-of-1 Studies Warrant Further Research to Provide Evidence for Dietitians to Practice (Precision) Medical Nutrition Therapy: A Systematic Review",
+    "authors": "Allman-Farinelli, M., et al.",
+    "publisher": "Nutrients, 15(7), 1756",
+    "year": 2023,
+    "url": "https://doi.org/10.3390/nu15071756",
+    "doi": "10.3390/nu15071756",
+    "source_type": "journal_article"
+  },
+  {
+    "source_id": 6,
+    "ref_key": "nih_zinc",
+    "title": "Zinc: Fact Sheet for Health Professionals",
+    "publisher": "National Institutes of Health, Office of Dietary Supplements",
+    "url": "https://ods.od.nih.gov/factsheets/Zinc-HealthProfessional/",
+    "source_type": "fact_sheet",
+    "accessed_at": "2026-10-04"
+  },
+  {
+    "source_id": 7,
+    "ref_key": "shoba_1998",
+    "title": "Influence of piperine on the pharmacokinetics of curcumin in animals and human volunteers",
+    "authors": "Shoba, G.; Joy, D.; Joseph, T.; Majeed, M.; Rajendran, R.; Srinivas, P. S.",
+    "publisher": "Planta Medica, 64(4), 353–356",
+    "year": 1998,
+    "url": "https://doi.org/10.1055/s-2006-957450",
+    "doi": "10.1055/s-2006-957450",
+    "source_type": "journal_article"
+  },
+  {
+    "source_id": 8,
+    "ref_key": "usda_fdc",
+    "title": "FoodData Central: API Guide",
+    "publisher": "U.S. Department of Agriculture, Agricultural Research Service",
+    "url": "https://fdc.nal.usda.gov/api-guide/",
+    "source_type": "database",
+    "accessed_at": "2026-10-11"
+  },
+  {
+    "source_id": 9,
+    "ref_key": "nih_calcium",
+    "title": "Calcium: Fact Sheet for Health Professionals",
+    "publisher": "National Institutes of Health, Office of Dietary Supplements",
+    "url": "https://ods.od.nih.gov/factsheets/Calcium-HealthProfessional/",
+    "source_type": "fact_sheet",
+    "accessed_at": "2026-10-04"
+  },
+  {
+    "source_id": 10,
+    "ref_key": "nih_vitamin_d",
+    "title": "Vitamin D: Fact Sheet for Health Professionals",
+    "publisher": "National Institutes of Health, Office of Dietary Supplements",
+    "url": "https://ods.od.nih.gov/factsheets/VitaminD-HealthProfessional/",
+    "source_type": "fact_sheet",
+    "accessed_at": "2026-10-04"
+  },
+  {
+    "source_id": 11,
+    "ref_key": "nih_vitamin_k",
+    "title": "Vitamin K: Fact Sheet for Health Professionals",
+    "publisher": "National Institutes of Health, Office of Dietary Supplements",
+    "url": "https://ods.od.nih.gov/factsheets/VitaminK-HealthProfessional/",
+    "source_type": "fact_sheet",
+    "accessed_at": "2026-10-04"
+  },
+  {
+    "source_id": 12,
+    "ref_key": "turkomp",
+    "title": "TürKomp – Ulusal Gıda Kompozisyon Veri Tabanı; veri kullanımı koşulları",
+    "publisher": "T.C. Tarım ve Orman Bakanlığı",
+    "url": "https://turkomp.tarimorman.gov.tr/main",
+    "source_type": "database",
+    "accessed_at": "2026-10-11"
+  },
+  {
+    "source_id": 13,
+    "ref_key": "israr_2013",
+    "title": "Effects of phytate and minerals on the bioavailability of oxalate from food",
+    "authors": "Israr, B.; Frazier, R. A.; Gordon, M. H.",
+    "publisher": "Food Chemistry, 141(3), 1690–1693",
+    "year": 2013,
+    "url": "https://doi.org/10.1016/j.foodchem.2013.04.130",
+    "doi": "10.1016/j.foodchem.2013.04.130",
+    "source_type": "journal_article"
+  },
+  {
+    "source_id": 14,
+    "ref_key": "myfitnesspal",
+    "title": "MyFitnessPal: Food and Nutrition Tracking",
+    "publisher": "MyFitnessPal",
+    "url": "https://www.myfitnesspal.com/",
+    "source_type": "product",
+    "accessed_at": "2026-10-11"
+  },
+  {
+    "source_id": 15,
+    "ref_key": "cronometer",
+    "title": "Cronometer: Nutrition Tracker",
+    "publisher": "Cronometer",
+    "url": "https://cronometer.com/",
+    "source_type": "product",
+    "accessed_at": "2026-10-11"
+  }
+]

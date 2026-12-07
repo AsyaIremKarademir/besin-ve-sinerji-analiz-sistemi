@@ -20,6 +20,16 @@ def add_nutrient(conn: sqlite3.Connection, code: str, name: str, unit: str, cate
     return cur.lastrowid
 
 
+def upsert_nutrient(conn: sqlite3.Connection, code: str, name: str, unit: str, category: str) -> int:
+    conn.execute(
+        "INSERT INTO Nutrient (code, name, unit, category) VALUES (?, ?, ?, ?) "
+        "ON CONFLICT (code) DO UPDATE SET "
+        "name = excluded.name, unit = excluded.unit, category = excluded.category",
+        (code.strip(), name.strip(), unit, category),
+    )
+    return get_nutrient(conn, code.strip()).nutrient_id
+
+
 def get_nutrient(conn: sqlite3.Connection, code: str) -> Nutrient:
     row = conn.execute("SELECT * FROM Nutrient WHERE code = ?", (code,)).fetchone()
     if row is None:

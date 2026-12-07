@@ -1,0 +1,21 @@
+[
+  {"code": "energy", "name": "Enerji", "unit": "kcal", "category": "enerji"},
+  {"code": "protein", "name": "Protein", "unit": "g", "category": "makro"},
+  {"code": "carbohydrate", "name": "Karbonhidrat", "unit": "g", "category": "makro"},
+  {"code": "fat", "name": "Yağ", "unit": "g", "category": "makro"},
+  {"code": "fiber", "name": "Lif", "unit": "g", "category": "makro"},
+  {"code": "iron", "name": "Demir", "unit": "mg", "category": "mineral"},
+  {"code": "calcium", "name": "Kalsiyum", "unit": "mg", "category": "mineral"},
+  {"code": "zinc", "name": "Çinko", "unit": "mg", "category": "mineral"},
+  {"code": "magnesium", "name": "Magnezyum", "unit": "mg", "category": "mineral"},
+  {"code": "potassium", "name": "Potasyum", "unit": "mg", "category": "mineral"},
+  {"code": "sodium", "name": "Sodyum", "unit": "mg", "category": "mineral"},
+  {"code": "copper", "name": "Bakır", "unit": "mg", "category": "mineral"},
+  {"code": "vitamin_c", "name": "C vitamini", "unit": "mg", "category": "vitamin"},
+  {"code": "vitamin_a", "name": "A vitamini (RAE)", "unit": "µg", "category": "vitamin"},
+  {"code": "vitamin_d", "name": "D vitamini", "unit": "µg", "category": "vitamin"},
+  {"code": "vitamin_e", "name": "E vitamini", "unit": "mg", "category": "vitamin"},
+  {"code": "vitamin_k", "name": "K vitamini", "unit": "µg", "category": "vitamin"},
+  {"code": "vitamin_b12", "name": "B12 vitamini", "unit": "µg", "category": "vitamin"},
+  {"code": "folate", "name": "Folat (DFE)", "unit": "µg", "category": "vitamin"}
+]
