@@ -1,0 +1,1325 @@
+[
+  {
+    "name": "mercimek çorbası",
+    "category": "yemek",
+    "aliases": [
+      "kırmızı mercimek çorbası",
+      "süzme mercimek çorbası"
+    ],
+    "portions": {
+      "kase": 250,
+      "porsiyon": 250,
+      "çorba kasesi": 250
+    },
+    "ingredients": {
+      "mercimek": 400,
+      "su": 900,
+      "soğan": 80,
+      "havuç": 60,
+      "tereyağı": 20,
+      "domates salçası": 15,
+      "beyaz un": 10,
+      "tuz": 8
+    },
+    "note": "Malzemeler katalogdaki hâlleriyle (baklagil, tahıl ve etler pişmiş) tartılmıştır."
+  },
+  {
+    "name": "ezogelin çorbası",
+    "category": "yemek",
+    "aliases": [
+      "ezogelin"
+    ],
+    "portions": {
+      "kase": 250,
+      "porsiyon": 250,
+      "çorba kasesi": 250
+    },
+    "ingredients": {
+      "mercimek": 300,
+      "su": 900,
+      "soğan": 80,
+      "pirinç pilavı": 60,
+      "bulgur (çiğ)": 30,
+      "domates salçası": 20,
+      "tereyağı": 20,
+      "tuz": 8,
+      "kuru nane": 3,
+      "pul biber": 3
+    },
+    "note": "Malzemeler katalogdaki hâlleriyle (baklagil, tahıl ve etler pişmiş) tartılmıştır."
+  },
+  {
+    "name": "yayla çorbası",
+    "category": "yemek",
+    "aliases": [
+      "yoğurt çorbası"
+    ],
+    "portions": {
+      "kase": 250,
+      "porsiyon": 250,
+      "çorba kasesi": 250
+    },
+    "ingredients": {
+      "su": 800,
+      "yoğurt": 400,
+      "pirinç pilavı": 150,
+      "çiğ yumurta": 50,
+      "beyaz un": 15,
+      "tereyağı": 15,
+      "tuz": 6,
+      "kuru nane": 3
+    },
+    "note": "Malzemeler katalogdaki hâlleriyle (baklagil, tahıl ve etler pişmiş) tartılmıştır."
+  },
+  {
+    "name": "domates çorbası",
+    "category": "yemek",
+    "aliases": [],
+    "portions": {
+      "kase": 250,
+      "porsiyon": 250,
+      "çorba kasesi": 250
+    },
+    "ingredients": {
+      "domates": 600,
+      "su": 500,
+      "süt": 200,
+      "beyaz un": 20,
+      "tereyağı": 20,
+      "domates salçası": 15,
+      "tuz": 6
+    }
+  },
+  {
+    "name": "tarhana çorbası",
+    "category": "yemek",
+    "aliases": [],
+    "portions": {
+      "kase": 250,
+      "porsiyon": 250,
+      "çorba kasesi": 250
+    },
+    "ingredients": {
+      "su": 1000,
+      "tarhana": 80,
+      "tereyağı": 20,
+      "domates salçası": 15,
+      "tuz": 3
+    },
+    "note": "Tarhana TürKomp'tan (kuru, Uşak); tuzlu olduğu için ek tuz azdır."
+  },
+  {
+    "name": "şehriyeli tavuk çorbası",
+    "category": "yemek",
+    "aliases": [
+      "tavuk çorbası",
+      "tavuk suyu çorbası"
+    ],
+    "portions": {
+      "kase": 250,
+      "porsiyon": 250,
+      "çorba kasesi": 250
+    },
+    "ingredients": {
+      "su": 900,
+      "haşlanmış tavuk": 150,
+      "makarna": 100,
+      "havuç": 50,
+      "limon suyu": 15,
+      "tereyağı": 10,
+      "tuz": 6
+    },
+    "note": "Malzemeler katalogdaki hâlleriyle (baklagil, tahıl ve etler pişmiş) tartılmıştır."
+  },
+  {
+    "name": "sebze çorbası",
+    "category": "yemek",
+    "aliases": [],
+    "portions": {
+      "kase": 250,
+      "porsiyon": 250,
+      "çorba kasesi": 250
+    },
+    "ingredients": {
+      "su": 800,
+      "patates": 200,
+      "havuç": 100,
+      "sakız kabağı": 100,
+      "soğan": 60,
+      "bezelye": 60,
+      "zeytinyağı": 20,
+      "tuz": 6
+    },
+    "note": "Malzemeler katalogdaki hâlleriyle (baklagil, tahıl ve etler pişmiş) tartılmıştır."
+  },
+  {
+    "name": "mantar çorbası",
+    "category": "yemek",
+    "aliases": [
+      "kremalı mantar çorbası"
+    ],
+    "portions": {
+      "kase": 250,
+      "porsiyon": 250,
+      "çorba kasesi": 250
+    },
+    "ingredients": {
+      "su": 600,
+      "kültür mantarı": 300,
+      "süt": 200,
+      "beyaz un": 25,
+      "tereyağı": 25,
+      "tuz": 5
+    }
+  },
+  {
+    "name": "zeytinyağlı taze fasulye",
+    "category": "yemek",
+    "aliases": [
+      "taze fasulye yemeği"
+    ],
+    "portions": {
+      "porsiyon": 200,
+      "tabak": 200
+    },
+    "ingredients": {
+      "taze fasulye": 500,
+      "domates": 200,
+      "su": 150,
+      "soğan": 100,
+      "zeytinyağı": 50,
+      "tuz": 7,
+      "toz şeker": 5
+    }
+  },
+  {
+    "name": "ıspanak yemeği",
+    "category": "yemek",
+    "aliases": [
+      "zeytinyağlı ıspanak",
+      "pirinçli ıspanak"
+    ],
+    "portions": {
+      "porsiyon": 200,
+      "tabak": 200
+    },
+    "ingredients": {
+      "ıspanak": 500,
+      "su": 150,
+      "soğan": 80,
+      "pirinç pilavı": 60,
+      "zeytinyağı": 30,
+      "domates salçası": 15,
+      "tuz": 6
+    },
+    "note": "Malzemeler katalogdaki hâlleriyle (baklagil, tahıl ve etler pişmiş) tartılmıştır."
+  },
+  {
+    "name": "imam bayıldı",
+    "category": "yemek",
+    "aliases": [],
+    "portions": {
+      "porsiyon": 250,
+      "adet": 180
+    },
+    "ingredients": {
+      "patlıcan": 600,
+      "domates": 250,
+      "soğan": 200,
+      "zeytinyağı": 100,
+      "yeşil biber": 60,
+      "sarımsak": 15,
+      "maydanoz": 15,
+      "tuz": 8,
+      "toz şeker": 5
+    }
+  },
+  {
+    "name": "zeytinyağlı pırasa",
+    "category": "yemek",
+    "aliases": [
+      "pırasa yemeği"
+    ],
+    "portions": {
+      "porsiyon": 200,
+      "tabak": 200
+    },
+    "ingredients": {
+      "pırasa": 600,
+      "su": 150,
+      "havuç": 100,
+      "pirinç pilavı": 50,
+      "zeytinyağı": 50,
+      "limon suyu": 20,
+      "tuz": 6,
+      "toz şeker": 5
+    },
+    "note": "Malzemeler katalogdaki hâlleriyle (baklagil, tahıl ve etler pişmiş) tartılmıştır."
+  },
+  {
+    "name": "zeytinyağlı enginar",
+    "category": "yemek",
+    "aliases": [
+      "enginar yemeği"
+    ],
+    "portions": {
+      "porsiyon": 200,
+      "tabak": 200
+    },
+    "ingredients": {
+      "enginar": 500,
+      "su": 150,
+      "havuç": 100,
+      "bezelye": 100,
+      "patates": 100,
+      "zeytinyağı": 60,
+      "limon suyu": 30,
+      "dereotu": 15,
+      "tuz": 6,
+      "toz şeker": 5
+    },
+    "note": "Malzemeler katalogdaki hâlleriyle (baklagil, tahıl ve etler pişmiş) tartılmıştır."
+  },
+  {
+    "name": "zeytinyağlı barbunya",
+    "category": "yemek",
+    "aliases": [
+      "barbunya pilaki",
+      "barbunya yemeği"
+    ],
+    "portions": {
+      "porsiyon": 200,
+      "tabak": 200
+    },
+    "ingredients": {
+      "barbunya": 500,
+      "domates": 150,
+      "su": 150,
+      "soğan": 100,
+      "havuç": 80,
+      "zeytinyağı": 60,
+      "tuz": 6,
+      "toz şeker": 5
+    },
+    "note": "Malzemeler katalogdaki hâlleriyle (baklagil, tahıl ve etler pişmiş) tartılmıştır."
+  },
+  {
+    "name": "türlü",
+    "category": "yemek",
+    "aliases": [
+      "sebze türlüsü"
+    ],
+    "portions": {
+      "porsiyon": 250,
+      "tabak": 250
+    },
+    "ingredients": {
+      "patlıcan": 200,
+      "sakız kabağı": 200,
+      "patates": 200,
+      "domates": 200,
+      "su": 200,
+      "taze fasulye": 150,
+      "yeşil biber": 100,
+      "soğan": 100,
+      "ayçiçek yağı": 40,
+      "domates salçası": 20,
+      "tuz": 8
+    },
+    "note": "Malzemeler katalogdaki hâlleriyle (baklagil, tahıl ve etler pişmiş) tartılmıştır."
+  },
+  {
+    "name": "bamya yemeği",
+    "category": "yemek",
+    "aliases": [
+      "zeytinyağlı bamya"
+    ],
+    "portions": {
+      "porsiyon": 200,
+      "tabak": 200
+    },
+    "ingredients": {
+      "bamya": 500,
+      "domates": 200,
+      "su": 150,
+      "soğan": 100,
+      "zeytinyağı": 40,
+      "limon suyu": 20,
+      "tuz": 6
+    }
+  },
+  {
+    "name": "kabak yemeği",
+    "category": "yemek",
+    "aliases": [
+      "zeytinyağlı kabak"
+    ],
+    "portions": {
+      "porsiyon": 200,
+      "tabak": 200
+    },
+    "ingredients": {
+      "sakız kabağı": 600,
+      "domates": 150,
+      "soğan": 100,
+      "su": 100,
+      "pirinç pilavı": 50,
+      "zeytinyağı": 40,
+      "dereotu": 15,
+      "tuz": 6
+    },
+    "note": "Malzemeler katalogdaki hâlleriyle (baklagil, tahıl ve etler pişmiş) tartılmıştır."
+  },
+  {
+    "name": "bezelye yemeği",
+    "category": "yemek",
+    "aliases": [
+      "zeytinyağlı bezelye"
+    ],
+    "portions": {
+      "porsiyon": 200,
+      "tabak": 200
+    },
+    "ingredients": {
+      "bezelye": 500,
+      "su": 200,
+      "patates": 150,
+      "havuç": 100,
+      "soğan": 100,
+      "zeytinyağı": 40,
+      "domates salçası": 20,
+      "tuz": 6
+    },
+    "note": "Malzemeler katalogdaki hâlleriyle (baklagil, tahıl ve etler pişmiş) tartılmıştır."
+  },
+  {
+    "name": "patates yemeği",
+    "category": "yemek",
+    "aliases": [
+      "etsiz patates yemeği"
+    ],
+    "portions": {
+      "porsiyon": 250,
+      "tabak": 250
+    },
+    "ingredients": {
+      "patates": 500,
+      "su": 200,
+      "soğan": 100,
+      "ayçiçek yağı": 30,
+      "domates salçası": 20,
+      "tuz": 6
+    },
+    "note": "Malzemeler katalogdaki hâlleriyle (baklagil, tahıl ve etler pişmiş) tartılmıştır."
+  },
+  {
+    "name": "kapuska",
+    "category": "yemek",
+    "aliases": [
+      "lahana yemeği"
+    ],
+    "portions": {
+      "porsiyon": 250,
+      "tabak": 250
+    },
+    "ingredients": {
+      "beyaz lahana": 700,
+      "su": 200,
+      "soğan": 100,
+      "pirinç pilavı": 50,
+      "ayçiçek yağı": 40,
+      "domates salçası": 25,
+      "tuz": 7,
+      "pul biber": 3
+    },
+    "note": "Malzemeler katalogdaki hâlleriyle (baklagil, tahıl ve etler pişmiş) tartılmıştır."
+  },
+  {
+    "name": "şakşuka",
+    "category": "yemek",
+    "aliases": [],
+    "portions": {
+      "porsiyon": 150,
+      "kase": 200
+    },
+    "ingredients": {
+      "patlıcan": 400,
+      "sakız kabağı": 200,
+      "domates": 200,
+      "yeşil biber": 100,
+      "ayçiçek yağı": 100,
+      "sarımsak": 10,
+      "tuz": 5
+    },
+    "note": "Kızartmada çekilen yağ yaklaşık değerdir."
+  },
+  {
+    "name": "mücver",
+    "category": "yemek",
+    "aliases": [
+      "kabak mücveri"
+    ],
+    "portions": {
+      "porsiyon": 150,
+      "adet": 50
+    },
+    "ingredients": {
+      "sakız kabağı": 500,
+      "çiğ yumurta": 100,
+      "beyaz peynir": 80,
+      "beyaz un": 60,
+      "ayçiçek yağı": 60,
+      "taze soğan": 40,
+      "dereotu": 15,
+      "tuz": 4
+    },
+    "note": "Kızartmada çekilen yağ yaklaşık değerdir."
+  },
+  {
+    "name": "etli kuru fasulye",
+    "category": "yemek",
+    "aliases": [
+      "kuru fasulye yemeği",
+      "etli fasulye"
+    ],
+    "portions": {
+      "porsiyon": 250,
+      "tabak": 250
+    },
+    "ingredients": {
+      "kuru fasulye": 600,
+      "su": 300,
+      "haşlanmış dana eti": 150,
+      "soğan": 100,
+      "domates salçası": 30,
+      "ayçiçek yağı": 30,
+      "tuz": 8,
+      "pul biber": 2
+    },
+    "note": "Malzemeler katalogdaki hâlleriyle (baklagil, tahıl ve etler pişmiş) tartılmıştır."
+  },
+  {
+    "name": "nohut yemeği",
+    "category": "yemek",
+    "aliases": [
+      "zeytinyağlı nohut"
+    ],
+    "portions": {
+      "porsiyon": 250,
+      "tabak": 250
+    },
+    "ingredients": {
+      "nohut": 600,
+      "su": 250,
+      "domates": 150,
+      "soğan": 100,
+      "zeytinyağı": 30,
+      "domates salçası": 25,
+      "tuz": 7
+    },
+    "note": "Malzemeler katalogdaki hâlleriyle (baklagil, tahıl ve etler pişmiş) tartılmıştır."
+  },
+  {
+    "name": "piyaz",
+    "category": "yemek",
+    "aliases": [
+      "fasulye piyazı"
+    ],
+    "portions": {
+      "porsiyon": 200,
+      "kase": 200
+    },
+    "ingredients": {
+      "kuru fasulye": 400,
+      "soğan": 100,
+      "domates": 100,
+      "zeytinyağı": 40,
+      "maydanoz": 30,
+      "sirke": 20,
+      "limon suyu": 15,
+      "tuz": 5
+    },
+    "note": "Malzemeler katalogdaki hâlleriyle (baklagil, tahıl ve etler pişmiş) tartılmıştır."
+  },
+  {
+    "name": "mercimek köftesi",
+    "category": "yemek",
+    "aliases": [
+      "mercimekli köfte"
+    ],
+    "portions": {
+      "porsiyon": 150,
+      "adet": 30
+    },
+    "ingredients": {
+      "mercimek": 450,
+      "su": 250,
+      "bulgur (çiğ)": 150,
+      "soğan": 100,
+      "zeytinyağı": 50,
+      "taze soğan": 50,
+      "maydanoz": 40,
+      "domates salçası": 30,
+      "biber salçası": 20,
+      "limon suyu": 20,
+      "tuz": 6,
+      "kimyon": 3,
+      "pul biber": 3
+    },
+    "note": "Malzemeler katalogdaki hâlleriyle (baklagil, tahıl ve etler pişmiş) tartılmıştır."
+  },
+  {
+    "name": "karnıyarık",
+    "category": "yemek",
+    "aliases": [],
+    "portions": {
+      "porsiyon": 250,
+      "adet": 180
+    },
+    "ingredients": {
+      "patlıcan": 600,
+      "dana kıyma": 200,
+      "domates": 200,
+      "soğan": 100,
+      "ayçiçek yağı": 80,
+      "yeşil biber": 60,
+      "domates salçası": 20,
+      "sarımsak": 10,
+      "tuz": 7
+    },
+    "note": "Kızartmada çekilen yağ yaklaşık değerdir. Malzemeler katalogdaki hâlleriyle (baklagil, tahıl ve etler pişmiş) tartılmıştır."
+  },
+  {
+    "name": "musakka",
+    "category": "yemek",
+    "aliases": [
+      "patlıcan musakka"
+    ],
+    "portions": {
+      "porsiyon": 250,
+      "tabak": 250
+    },
+    "ingredients": {
+      "patlıcan": 600,
+      "dana kıyma": 200,
+      "domates": 200,
+      "soğan": 100,
+      "ayçiçek yağı": 80,
+      "domates salçası": 20,
+      "tuz": 7
+    },
+    "note": "Kızartmada çekilen yağ yaklaşık değerdir. Malzemeler katalogdaki hâlleriyle (baklagil, tahıl ve etler pişmiş) tartılmıştır."
+  },
+  {
+    "name": "ızgara köfte",
+    "category": "yemek",
+    "aliases": [
+      "köfte",
+      "kasap köfte"
+    ],
+    "portions": {
+      "porsiyon": 150,
+      "adet": 30
+    },
+    "ingredients": {
+      "dana kıyma": 400,
+      "soğan": 60,
+      "galeta unu": 30,
+      "maydanoz": 10,
+      "tuz": 6,
+      "kimyon": 2,
+      "karabiber": 1
+    },
+    "note": "Malzemeler katalogdaki hâlleriyle (baklagil, tahıl ve etler pişmiş) tartılmıştır."
+  },
+  {
+    "name": "izmir köfte",
+    "category": "yemek",
+    "aliases": [
+      "fırında köfte patates"
+    ],
+    "portions": {
+      "porsiyon": 250,
+      "tabak": 250
+    },
+    "ingredients": {
+      "dana kıyma": 300,
+      "patates": 300,
+      "domates": 200,
+      "su": 200,
+      "yeşil biber": 100,
+      "soğan": 50,
+      "ayçiçek yağı": 40,
+      "galeta unu": 25,
+      "domates salçası": 20,
+      "tuz": 7
+    },
+    "note": "Malzemeler katalogdaki hâlleriyle (baklagil, tahıl ve etler pişmiş) tartılmıştır."
+  },
+  {
+    "name": "tavuk sote",
+    "category": "yemek",
+    "aliases": [
+      "tavuk sote yemeği"
+    ],
+    "portions": {
+      "porsiyon": 250,
+      "tabak": 250
+    },
+    "ingredients": {
+      "tavuk göğsü": 400,
+      "domates": 200,
+      "yeşil biber": 100,
+      "kırmızı biber": 100,
+      "soğan": 100,
+      "ayçiçek yağı": 30,
+      "tuz": 6
+    },
+    "note": "Malzemeler katalogdaki hâlleriyle (baklagil, tahıl ve etler pişmiş) tartılmıştır."
+  },
+  {
+    "name": "et sote",
+    "category": "yemek",
+    "aliases": [
+      "kuşbaşı sote"
+    ],
+    "portions": {
+      "porsiyon": 250,
+      "tabak": 250
+    },
+    "ingredients": {
+      "haşlanmış dana eti": 400,
+      "domates": 200,
+      "yeşil biber": 100,
+      "soğan": 100,
+      "tereyağı": 20,
+      "tuz": 6
+    },
+    "note": "Malzemeler katalogdaki hâlleriyle (baklagil, tahıl ve etler pişmiş) tartılmıştır."
+  },
+  {
+    "name": "tas kebabı",
+    "category": "yemek",
+    "aliases": [],
+    "portions": {
+      "porsiyon": 250,
+      "tabak": 250
+    },
+    "ingredients": {
+      "haşlanmış dana eti": 400,
+      "su": 300,
+      "patates": 200,
+      "soğan": 150,
+      "tereyağı": 30,
+      "domates salçası": 30,
+      "tuz": 7
+    },
+    "note": "Malzemeler katalogdaki hâlleriyle (baklagil, tahıl ve etler pişmiş) tartılmıştır."
+  },
+  {
+    "name": "hünkar beğendi",
+    "category": "yemek",
+    "aliases": [
+      "hünkâr beğendi"
+    ],
+    "portions": {
+      "porsiyon": 300
+    },
+    "ingredients": {
+      "haşlanmış patlıcan": 500,
+      "haşlanmış dana eti": 300,
+      "süt": 300,
+      "domates": 150,
+      "soğan": 100,
+      "tereyağı": 50,
+      "kaşar peyniri": 50,
+      "beyaz un": 40,
+      "tuz": 7
+    },
+    "note": "Malzemeler katalogdaki hâlleriyle (baklagil, tahıl ve etler pişmiş) tartılmıştır."
+  },
+  {
+    "name": "tavuk şiş",
+    "category": "yemek",
+    "aliases": [
+      "tavuk şiş kebap"
+    ],
+    "portions": {
+      "porsiyon": 200,
+      "şiş": 100
+    },
+    "ingredients": {
+      "tavuk göğsü": 500,
+      "yoğurt": 50,
+      "zeytinyağı": 20,
+      "domates salçası": 10,
+      "tuz": 4,
+      "pul biber": 2,
+      "karabiber": 1
+    },
+    "note": "Malzemeler katalogdaki hâlleriyle (baklagil, tahıl ve etler pişmiş) tartılmıştır."
+  },
+  {
+    "name": "fırın tavuk",
+    "category": "yemek",
+    "aliases": [
+      "fırında tavuk patates"
+    ],
+    "portions": {
+      "porsiyon": 300
+    },
+    "ingredients": {
+      "tavuk but": 600,
+      "patates": 400,
+      "zeytinyağı": 30,
+      "domates salçası": 15,
+      "tuz": 6,
+      "kekik": 2
+    },
+    "note": "Malzemeler katalogdaki hâlleriyle (baklagil, tahıl ve etler pişmiş) tartılmıştır."
+  },
+  {
+    "name": "hamsi tava",
+    "category": "yemek",
+    "aliases": [
+      "hamsi kızartması"
+    ],
+    "portions": {
+      "porsiyon": 200
+    },
+    "ingredients": {
+      "hamsi": 500,
+      "mısır unu": 60,
+      "ayçiçek yağı": 60,
+      "tuz": 5
+    },
+    "note": "Kızartmada çekilen yağ yaklaşık değerdir."
+  },
+  {
+    "name": "domatesli bulgur pilavı",
+    "category": "yemek",
+    "aliases": [
+      "domatesli bulgur"
+    ],
+    "portions": {
+      "porsiyon": 200,
+      "tabak": 200
+    },
+    "ingredients": {
+      "su": 500,
+      "bulgur (çiğ)": 250,
+      "domates": 200,
+      "yeşil biber": 60,
+      "soğan": 60,
+      "tereyağı": 30,
+      "tuz": 6
+    },
+    "note": "Bulgur kuru hâliyle tartılmıştır; pişirme suyu verime dahildir."
+  },
+  {
+    "name": "nohutlu pilav",
+    "category": "yemek",
+    "aliases": [
+      "nohutlu pirinç pilavı"
+    ],
+    "portions": {
+      "porsiyon": 200,
+      "tabak": 200
+    },
+    "ingredients": {
+      "pirinç pilavı": 500,
+      "nohut": 150,
+      "tereyağı": 30,
+      "tuz": 4
+    },
+    "note": "Malzemeler katalogdaki hâlleriyle (baklagil, tahıl ve etler pişmiş) tartılmıştır."
+  },
+  {
+    "name": "mantı",
+    "category": "yemek",
+    "aliases": [
+      "yoğurtlu mantı"
+    ],
+    "portions": {
+      "porsiyon": 300,
+      "tabak": 300
+    },
+    "ingredients": {
+      "çiğ mantı": 300,
+      "yoğurt": 250,
+      "tereyağı": 25,
+      "sarımsak": 5,
+      "pul biber": 3,
+      "tuz": 3
+    },
+    "note": "Mantı TürKomp'tan (çiğ, Kayseri); haşlamada çekilen su hesaba katılmamıştır."
+  },
+  {
+    "name": "lahmacun",
+    "category": "yemek",
+    "aliases": [],
+    "portions": {
+      "adet": 150,
+      "porsiyon": 300
+    },
+    "ingredients": {
+      "beyaz un": 300,
+      "dana kıyma": 200,
+      "su": 180,
+      "domates": 150,
+      "soğan": 100,
+      "yeşil biber": 60,
+      "maydanoz": 30,
+      "domates salçası": 20,
+      "ayçiçek yağı": 15,
+      "tuz": 7,
+      "pul biber": 3
+    },
+    "note": "Pişirmede hamurdan buharlaşan su hesaba katılmamıştır; kıyma pişmiş hâliyle tartılmıştır."
+  },
+  {
+    "name": "kıymalı pide",
+    "category": "yemek",
+    "aliases": [
+      "etli pide"
+    ],
+    "portions": {
+      "adet": 300,
+      "dilim": 75
+    },
+    "ingredients": {
+      "beyaz un": 300,
+      "dana kıyma": 200,
+      "su": 180,
+      "domates": 100,
+      "soğan": 80,
+      "yeşil biber": 50,
+      "tereyağı": 20,
+      "tuz": 6
+    },
+    "note": "Pişirmede hamurdan buharlaşan su hesaba katılmamıştır."
+  },
+  {
+    "name": "kaşarlı pide",
+    "category": "yemek",
+    "aliases": [
+      "peynirli pide"
+    ],
+    "portions": {
+      "adet": 300,
+      "dilim": 75
+    },
+    "ingredients": {
+      "beyaz un": 300,
+      "kaşar peyniri": 200,
+      "su": 180,
+      "çiğ yumurta": 50,
+      "tereyağı": 20,
+      "tuz": 5
+    },
+    "note": "Pişirmede hamurdan buharlaşan su hesaba katılmamıştır."
+  },
+  {
+    "name": "su böreği",
+    "category": "yemek",
+    "aliases": [
+      "peynirli su böreği"
+    ],
+    "portions": {
+      "dilim": 150,
+      "porsiyon": 150
+    },
+    "ingredients": {
+      "böreklik yufka": 400,
+      "beyaz peynir": 250,
+      "süt": 150,
+      "tereyağı": 100,
+      "çiğ yumurta": 100,
+      "maydanoz": 20
+    },
+    "note": "Yufka TürKomp'tan (böreklik, çiğ); haşlamada çekilen su hesaba katılmamıştır."
+  },
+  {
+    "name": "sigara böreği",
+    "category": "yemek",
+    "aliases": [
+      "peynirli sigara böreği"
+    ],
+    "portions": {
+      "porsiyon": 120,
+      "adet": 30
+    },
+    "ingredients": {
+      "böreklik yufka": 200,
+      "beyaz peynir": 200,
+      "ayçiçek yağı": 80,
+      "maydanoz": 20
+    },
+    "note": "Kızartmada çekilen yağ yaklaşık değerdir."
+  },
+  {
+    "name": "ıspanaklı gözleme",
+    "category": "yemek",
+    "aliases": [
+      "gözleme"
+    ],
+    "portions": {
+      "adet": 200
+    },
+    "ingredients": {
+      "böreklik yufka": 300,
+      "ıspanak": 200,
+      "beyaz peynir": 100,
+      "soğan": 50,
+      "tereyağı": 30
+    }
+  },
+  {
+    "name": "domates soslu makarna",
+    "category": "yemek",
+    "aliases": [
+      "domatesli makarna",
+      "salçalı makarna"
+    ],
+    "portions": {
+      "porsiyon": 250,
+      "tabak": 250
+    },
+    "ingredients": {
+      "makarna": 500,
+      "domates": 300,
+      "zeytinyağı": 30,
+      "sarımsak": 6,
+      "tuz": 5
+    },
+    "note": "Malzemeler katalogdaki hâlleriyle (baklagil, tahıl ve etler pişmiş) tartılmıştır."
+  },
+  {
+    "name": "çoban salatası",
+    "category": "yemek",
+    "aliases": [
+      "çoban salata"
+    ],
+    "portions": {
+      "porsiyon": 150,
+      "kase": 200
+    },
+    "ingredients": {
+      "domates": 300,
+      "salatalık": 200,
+      "yeşil biber": 80,
+      "soğan": 60,
+      "zeytinyağı": 30,
+      "maydanoz": 20,
+      "limon suyu": 20,
+      "tuz": 4
+    }
+  },
+  {
+    "name": "cacık",
+    "category": "yemek",
+    "aliases": [],
+    "portions": {
+      "kase": 200,
+      "porsiyon": 150
+    },
+    "ingredients": {
+      "yoğurt": 400,
+      "salatalık": 200,
+      "su": 150,
+      "zeytinyağı": 10,
+      "sarımsak": 6,
+      "tuz": 4,
+      "kuru nane": 2
+    }
+  },
+  {
+    "name": "kısır",
+    "category": "yemek",
+    "aliases": [],
+    "portions": {
+      "porsiyon": 150,
+      "kase": 200
+    },
+    "ingredients": {
+      "bulgur (çiğ)": 200,
+      "su": 200,
+      "domates": 150,
+      "zeytinyağı": 60,
+      "maydanoz": 50,
+      "taze soğan": 50,
+      "domates salçası": 20,
+      "biber salçası": 20,
+      "nar ekşisi": 20,
+      "limon suyu": 15,
+      "taze nane": 10,
+      "tuz": 6,
+      "pul biber": 3
+    },
+    "note": "Bulgur kuru hâliyle tartılmıştır."
+  },
+  {
+    "name": "haydari",
+    "category": "yemek",
+    "aliases": [],
+    "portions": {
+      "porsiyon": 100,
+      "yemek kaşığı": 20
+    },
+    "ingredients": {
+      "süzme yoğurt": 400,
+      "beyaz peynir": 50,
+      "zeytinyağı": 15,
+      "dereotu": 10,
+      "sarımsak": 6,
+      "taze nane": 5,
+      "tuz": 2
+    }
+  },
+  {
+    "name": "acılı ezme",
+    "category": "yemek",
+    "aliases": [
+      "ezme",
+      "domates ezmesi"
+    ],
+    "portions": {
+      "porsiyon": 100,
+      "yemek kaşığı": 20
+    },
+    "ingredients": {
+      "domates": 300,
+      "yeşil biber": 100,
+      "soğan": 80,
+      "maydanoz": 30,
+      "biber salçası": 30,
+      "zeytinyağı": 30,
+      "nar ekşisi": 20,
+      "pul biber": 5,
+      "tuz": 4
+    }
+  },
+  {
+    "name": "patlıcan salatası",
+    "category": "yemek",
+    "aliases": [
+      "köz patlıcan salatası"
+    ],
+    "portions": {
+      "porsiyon": 150
+    },
+    "ingredients": {
+      "haşlanmış patlıcan": 500,
+      "domates": 100,
+      "yeşil biber": 50,
+      "zeytinyağı": 30,
+      "limon suyu": 20,
+      "maydanoz": 15,
+      "sarımsak": 6,
+      "tuz": 4
+    },
+    "note": "Közlenmiş patlıcan yerine katalogdaki haşlanmış patlıcan kullanılmıştır."
+  },
+  {
+    "name": "gavurdağı salatası",
+    "category": "yemek",
+    "aliases": [
+      "gavurdağı"
+    ],
+    "portions": {
+      "porsiyon": 150
+    },
+    "ingredients": {
+      "domates": 300,
+      "yeşil biber": 80,
+      "soğan": 80,
+      "ceviz": 60,
+      "maydanoz": 30,
+      "zeytinyağı": 30,
+      "nar ekşisi": 25,
+      "tuz": 4
+    }
+  },
+  {
+    "name": "yoğurtlu semizotu",
+    "category": "yemek",
+    "aliases": [
+      "semizotu salatası"
+    ],
+    "portions": {
+      "porsiyon": 150,
+      "kase": 200
+    },
+    "ingredients": {
+      "semizotu": 300,
+      "yoğurt": 300,
+      "sarımsak": 5,
+      "tuz": 3
+    }
+  },
+  {
+    "name": "menemen",
+    "category": "yemek",
+    "aliases": [],
+    "portions": {
+      "porsiyon": 200,
+      "tava": 400
+    },
+    "ingredients": {
+      "domates": 300,
+      "çiğ yumurta": 200,
+      "yeşil biber": 150,
+      "zeytinyağı": 20,
+      "tuz": 3
+    }
+  },
+  {
+    "name": "sucuklu yumurta",
+    "category": "yemek",
+    "aliases": [],
+    "portions": {
+      "porsiyon": 150,
+      "tava": 260
+    },
+    "ingredients": {
+      "çiğ yumurta": 150,
+      "sucuk": 100,
+      "tereyağı": 10
+    },
+    "note": "Sucuk TürKomp'tan (Kayseri sucuğu)."
+  },
+  {
+    "name": "peynirli omlet",
+    "category": "yemek",
+    "aliases": [],
+    "portions": {
+      "porsiyon": 200
+    },
+    "ingredients": {
+      "çiğ yumurta": 150,
+      "beyaz peynir": 40,
+      "tereyağı": 10,
+      "tuz": 1
+    }
+  },
+  {
+    "name": "çılbır",
+    "category": "yemek",
+    "aliases": [],
+    "portions": {
+      "porsiyon": 320
+    },
+    "ingredients": {
+      "yoğurt": 200,
+      "çiğ yumurta": 100,
+      "tereyağı": 15,
+      "sarımsak": 4,
+      "pul biber": 2,
+      "tuz": 2
+    }
+  },
+  {
+    "name": "ıspanaklı yumurta",
+    "category": "yemek",
+    "aliases": [
+      "yumurtalı ıspanak"
+    ],
+    "portions": {
+      "porsiyon": 200
+    },
+    "ingredients": {
+      "ıspanak": 300,
+      "çiğ yumurta": 100,
+      "soğan": 50,
+      "zeytinyağı": 15,
+      "tuz": 3
+    }
+  },
+  {
+    "name": "irmik helvası",
+    "category": "tatli",
+    "aliases": [
+      "irmik tatlısı"
+    ],
+    "portions": {
+      "porsiyon": 100,
+      "kase": 150
+    },
+    "ingredients": {
+      "süt": 500,
+      "irmik": 250,
+      "toz şeker": 200,
+      "tereyağı": 100,
+      "çam fıstığı": 20
+    },
+    "note": "Kavurma ve demlenmede buharlaşan su hesaba katılmamıştır."
+  },
+  {
+    "name": "un helvası",
+    "category": "tatli",
+    "aliases": [],
+    "portions": {
+      "porsiyon": 100
+    },
+    "ingredients": {
+      "su": 400,
+      "toz şeker": 250,
+      "beyaz un": 250,
+      "tereyağı": 150
+    },
+    "note": "Kavurma ve demlenmede buharlaşan su hesaba katılmamıştır."
+  },
+  {
+    "name": "revani",
+    "category": "tatli",
+    "aliases": [],
+    "portions": {
+      "dilim": 100,
+      "porsiyon": 100
+    },
+    "ingredients": {
+      "su": 600,
+      "toz şeker": 450,
+      "irmik": 200,
+      "çiğ yumurta": 200,
+      "yoğurt": 120,
+      "ayçiçek yağı": 60,
+      "beyaz un": 60,
+      "limon suyu": 10
+    },
+    "note": "Şerbet suyunun tamamının emildiği varsayılmıştır; buharlaşma hesaba katılmamıştır."
+  },
+  {
+    "name": "kabak tatlısı",
+    "category": "tatli",
+    "aliases": [
+      "balkabağı tatlısı"
+    ],
+    "portions": {
+      "porsiyon": 150,
+      "dilim": 150
+    },
+    "ingredients": {
+      "bal kabağı": 1000,
+      "toz şeker": 250,
+      "ceviz": 50
+    },
+    "note": "Pişirmede buharlaşan su hesaba katılmamıştır."
+  },
+  {
+    "name": "ayva tatlısı",
+    "category": "tatli",
+    "aliases": [],
+    "portions": {
+      "porsiyon": 200,
+      "adet": 200
+    },
+    "ingredients": {
+      "ayva": 800,
+      "su": 300,
+      "toz şeker": 250,
+      "karanfil": 1
+    },
+    "note": "Pişirmede buharlaşan su hesaba katılmamıştır."
+  }
+]

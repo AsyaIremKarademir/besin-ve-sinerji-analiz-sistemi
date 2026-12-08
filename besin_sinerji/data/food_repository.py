@@ -276,3 +276,16 @@ def get_allergens_for_foods(
         food_ids,
     )
     return {food_id: {r["allergen"]: r["certainty"] for r in items} for food_id, items in rows.items()}
+
+
+def get_tag_sources(conn: sqlite3.Connection, food_ids: Iterable[int]) -> dict[str, int]:
+    ids = sorted(set(food_ids))
+    if not ids:
+        return {}
+    placeholders = ", ".join("?" for _ in ids)
+    rows = conn.execute(
+        "SELECT tag, MIN(source_id) AS source_id FROM FoodTag "
+        f"WHERE food_id IN ({placeholders}) GROUP BY tag ORDER BY tag",
+        ids,
+    )
+    return {r["tag"]: r["source_id"] for r in rows}

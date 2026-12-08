@@ -5,8 +5,10 @@ import sqlite3
 from pathlib import Path
 
 from besin_sinerji.config import SEED_DIR
-from besin_sinerji.data import food_repository, rule_repository
+from besin_sinerji.data import food_repository, recipe_repository, rule_repository
+from besin_sinerji.data.errors import NotFoundError
 from besin_sinerji.data.models import Source
+from besin_sinerji.data.turkomp import SOURCE_NAME as TURKOMP_SOURCE
 
 NUTRIENT_KEYS = {"code", "name", "unit", "category"}
 SOURCE_REQUIRED_KEYS = {"source_id", "ref_key", "title", "source_type"}
@@ -17,6 +19,11 @@ FOOD_REQUIRED_KEYS = {"name", "category", "usda_description", "aliases", "portio
 FOOD_OPTIONAL_KEYS = {"derived_from", "note", "fdc_id", "source_version", "status", "nutrients"}
 USDA_SOURCE = "USDA FoodData Central"
 DERIVED_SOURCE = "Türetilmiş tahmin"
+TURKOMP_REQUIRED_KEYS = {"name", "category", "turkomp_name", "aliases", "portions", "tags", "allergens"}
+TURKOMP_OPTIONAL_KEYS = {"note", "turkomp_code", "source_version", "status", "nutrients"}
+RECIPE_SOURCE = "Tarif hesaplaması"
+RECIPE_REQUIRED_KEYS = {"name", "category", "aliases", "portions", "ingredients"}
+RECIPE_OPTIONAL_KEYS = {"yield_g", "note"}
 
 
 class SeedError(ValueError):
@@ -62,12 +69,18 @@ def seed_sources(conn: sqlite3.Connection, path: Path | None = None) -> int:
     return len(records)
 
 
-def _seed_food(conn: sqlite3.Connection, record: dict, nutrient_codes: set[str], where: str) -> None:
+def _seed_food(
+    conn: sqlite3.Connection,
+    record: dict,
+    nutrient_codes: set[str],
+    where: str,
+    source: str,
+    source_ref: str | None,
+    fetch_hint: str,
+) -> None:
     nutrients = record.get("nutrients")
     if not nutrients:
-        raise SeedError(
-            f"{where} ({record['name']}): besin değerleri yok; önce scripts/fetch_usda_foods.py çalıştırın"
-        )
+        raise SeedError(f"{where} ({record['name']}): besin değerleri yok; önce {fetch_hint} çalıştırın")
     unknown = set(nutrients) - nutrient_codes
     if unknown:
         raise SeedError(f"{where} ({record['name']}): tanınmayan besin ögeleri {sorted(unknown)}")
@@ -76,8 +89,8 @@ def _seed_food(conn: sqlite3.Connection, record: dict, nutrient_codes: set[str],
         conn,
         name=record["name"],
         category=record["category"],
-        source=USDA_SOURCE if record["usda_description"] else DERIVED_SOURCE,
-        source_ref=record.get("fdc_id"),
+        source=source,
+        source_ref=source_ref,
         source_version=record.get("source_version"),
         note=record.get("note"),
     )
@@ -98,14 +111,120 @@ def _seed_food(conn: sqlite3.Connection, record: dict, nutrient_codes: set[str],
     food_repository.set_allergens(conn, food_id, record["allergens"])
 
 
+def _nutrient_codes(conn: sqlite3.Connection) -> set[str]:
+    codes = {n.code for n in food_repository.list_nutrients(conn)}
+    if not codes:
+        raise SeedError("Önce besin ögesi sözlüğü yüklenmeli (seed_nutrients)")
+    return codes
+
+
 def seed_foods(conn: sqlite3.Connection, path: Path | None = None) -> int:
     path = path or SEED_DIR / "foods.json"
     records = load_json(path)
-    nutrient_codes = {n.code for n in food_repository.list_nutrients(conn)}
-    if not nutrient_codes:
-        raise SeedError("Önce besin ögesi sözlüğü yüklenmeli (seed_nutrients)")
+    nutrient_codes = _nutrient_codes(conn)
     for i, record in enumerate(records, start=1):
         where = f"{path.name} kayıt {i}"
         _check_keys(record, FOOD_REQUIRED_KEYS, FOOD_OPTIONAL_KEYS, where)
-        _seed_food(conn, record, nutrient_codes, where)
+        source = USDA_SOURCE if record["usda_description"] else DERIVED_SOURCE
+        _seed_food(
+            conn, record, nutrient_codes, where, source, record.get("fdc_id"), "scripts/fetch_usda_foods.py"
+        )
+    return len(records)
+
+
+def seed_turkomp_foods(conn: sqlite3.Connection, path: Path | None = None) -> int:
+    path = path or SEED_DIR / "turkomp_foods.json"
+    records = load_json(path)
+    nutrient_codes = _nutrient_codes(conn)
+    for i, record in enumerate(records, start=1):
+        where = f"{path.name} kayıt {i}"
+        _check_keys(record, TURKOMP_REQUIRED_KEYS, TURKOMP_OPTIONAL_KEYS, where)
+        existing = food_repository.find_foods(conn, record["name"])
+        if any(f.name == food_repository.clean_name(record["name"]) and f.source != TURKOMP_SOURCE for f in existing):
+            raise SeedError(f"{where} ({record['name']}): bu ad katalogda başka kaynaklı bir gıdaya ait")
+        _seed_food(
+            conn,
+            record,
+            nutrient_codes,
+            where,
+            TURKOMP_SOURCE,
+            record.get("turkomp_code"),
+            "scripts/fetch_turkomp_foods.py",
+        )
+    return len(records)
+
+
+def _resolve_ingredients(conn: sqlite3.Connection, record: dict, where: str) -> dict[int, float]:
+    ingredients = record["ingredients"]
+    if not ingredients:
+        raise SeedError(f"{where} ({record['name']}): malzeme listesi boş")
+    resolved: dict[int, float] = {}
+    for name, grams in ingredients.items():
+        try:
+            food = food_repository.get_food_by_name(conn, name)
+        except NotFoundError as exc:
+            raise SeedError(f"{where} ({record['name']}): katalogda olmayan malzeme {name!r}") from exc
+        if recipe_repository.is_recipe(conn, food.food_id):
+            raise SeedError(f"{where} ({record['name']}): malzeme başka bir tarif olamaz ({name!r})")
+        if grams <= 0:
+            raise SeedError(f"{where} ({record['name']}): {name!r} miktarı pozitif olmalı")
+        resolved[food.food_id] = float(grams)
+    return resolved
+
+
+def _seed_recipe(conn: sqlite3.Connection, record: dict, nutrient_codes: list[str], where: str) -> None:
+    ingredients = _resolve_ingredients(conn, record, where)
+    total_g = sum(ingredients.values())
+    yield_g = float(record.get("yield_g") or total_g)
+    values = food_repository.get_nutrients_for_foods(conn, ingredients)
+    names = {food_id: food_repository.get_food(conn, food_id).name for food_id in ingredients}
+    amounts = recipe_repository.combine_nutrients(
+        ((names[food_id], grams, values[food_id]) for food_id, grams in ingredients.items()),
+        yield_g,
+        nutrient_codes,
+    )
+    calc_note = f"{len(ingredients)} malzeme, {total_g:g} g malzeme / {yield_g:g} g verim"
+    existing = food_repository.find_foods(conn, record["name"])
+    if any(f.name == food_repository.clean_name(record["name"]) and f.source != RECIPE_SOURCE for f in existing):
+        raise SeedError(f"{where} ({record['name']}): bu ad katalogda tarif olmayan bir gıdaya ait")
+
+    food_id = food_repository.upsert_food(
+        conn,
+        name=record["name"],
+        category=record["category"],
+        source=RECIPE_SOURCE,
+        source_version=calc_note,
+        note=record.get("note"),
+    )
+    for code in nutrient_codes:
+        value = amounts[code]
+        note = f"Tarif malzemelerinden hesaplandı, pişirme kayıpları hariç ({calc_note})"
+        if value.is_partial:
+            note += f"; değeri olmayan malzemeler hesaba katılmadı: {', '.join(value.excluded)}"
+        food_repository.set_food_nutrient(
+            conn,
+            food_id,
+            code,
+            value.amount,
+            status="missing" if value.amount is None else "estimated",
+            source_note=None if value.amount is None else note,
+        )
+    food_repository.set_aliases(conn, food_id, record["aliases"])
+    food_repository.set_portions(conn, food_id, record["portions"])
+    food_repository.set_tags(conn, food_id, food_repository.get_tag_sources(conn, ingredients))
+    allergens = food_repository.get_allergens_for_foods(conn, ingredients)
+    food_repository.set_allergens(conn, food_id, recipe_repository.combine_allergens(allergens.values()))
+    recipe_repository.set_recipe(conn, food_id, ingredients, yield_g, record.get("note"))
+
+
+def seed_recipes(conn: sqlite3.Connection, path: Path | None = None) -> int:
+    path = path or SEED_DIR / "recipes.json"
+    records = load_json(path)
+    nutrient_codes = [n.code for n in food_repository.list_nutrients(conn)]
+    if not food_repository.list_foods(conn):
+        raise SeedError("Önce gıda kataloğu yüklenmeli (seed_foods)")
+    for i, record in enumerate(records, start=1):
+        where = f"{path.name} kayıt {i}"
+        _check_keys(record, RECIPE_REQUIRED_KEYS, RECIPE_OPTIONAL_KEYS, where)
+        _seed_recipe(conn, record, nutrient_codes, where)
     return len(records)

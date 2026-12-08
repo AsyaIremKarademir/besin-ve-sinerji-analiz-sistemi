@@ -55,6 +55,26 @@ class NutrientValue:
 
 
 @dataclass(frozen=True)
+class RecipeIngredient:
+    food_id: int
+    name: str
+    grams: float
+
+
+@dataclass(frozen=True)
+class Recipe:
+    food_id: int
+    name: str
+    yield_g: float
+    ingredients: tuple[RecipeIngredient, ...]
+    note: str | None = None
+
+    @property
+    def total_ingredient_g(self) -> float:
+        return sum(i.grams for i in self.ingredients)
+
+
+@dataclass(frozen=True)
 class Allergy:
     allergen: str
     kind: str = "allergy"

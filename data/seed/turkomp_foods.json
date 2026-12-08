@@ -1,0 +1,1863 @@
+[
+  {
+    "name": "kırmızı mercimek (kuru)",
+    "category": "baklagil",
+    "turkomp_name": "Mercimek, kırmızı, kuru",
+    "aliases": [
+      "kuru kırmızı mercimek",
+      "çorbalık mercimek"
+    ],
+    "portions": {
+      "su bardağı": 180,
+      "yemek kaşığı": 15
+    },
+    "tags": {
+      "nonheme_iron": 1,
+      "phytate": 6
+    },
+    "allergens": {},
+    "turkomp_code": "07.02.0001",
+    "source_version": "TürKomp, Ulusal Gıda Kompozisyon Veri Tabanı, versiyon 1.0",
+    "status": "measured",
+    "nutrients": {
+      "copper": null,
+      "vitamin_a": null,
+      "energy": 322.0,
+      "protein": 25.81,
+      "carbohydrate": 41.94,
+      "fat": 1.57,
+      "fiber": 18.67,
+      "iron": 5.87,
+      "calcium": 26.0,
+      "zinc": 3.6,
+      "magnesium": 85.0,
+      "potassium": 1004.0,
+      "sodium": 14.0,
+      "vitamin_c": null,
+      "vitamin_d": null,
+      "vitamin_e": 0.52,
+      "vitamin_k": null,
+      "vitamin_b12": null,
+      "folate": 328.0
+    }
+  },
+  {
+    "name": "yeşil mercimek (kuru)",
+    "category": "baklagil",
+    "turkomp_name": "Mercimek, yeşil, kuru",
+    "aliases": [
+      "kuru yeşil mercimek"
+    ],
+    "portions": {
+      "su bardağı": 180,
+      "yemek kaşığı": 15
+    },
+    "tags": {
+      "nonheme_iron": 1,
+      "phytate": 6
+    },
+    "allergens": {},
+    "turkomp_code": "07.02.0002",
+    "source_version": "TürKomp, Ulusal Gıda Kompozisyon Veri Tabanı, versiyon 1.0",
+    "status": "measured",
+    "nutrients": {
+      "copper": null,
+      "vitamin_a": null,
+      "energy": 299.0,
+      "protein": 23.0,
+      "carbohydrate": 36.62,
+      "fat": 0.92,
+      "fiber": 25.99,
+      "iron": 7.77,
+      "calcium": 64.0,
+      "zinc": 2.69,
+      "magnesium": 118.0,
+      "potassium": 967.0,
+      "sodium": 13.0,
+      "vitamin_c": null,
+      "vitamin_d": null,
+      "vitamin_e": 0.54,
+      "vitamin_k": null,
+      "vitamin_b12": null,
+      "folate": 286.0
+    }
+  },
+  {
+    "name": "nohut (kuru)",
+    "category": "baklagil",
+    "turkomp_name": "Nohut, Koçbaşı, kuru",
+    "aliases": [
+      "kuru nohut"
+    ],
+    "portions": {
+      "su bardağı": 170,
+      "yemek kaşığı": 14
+    },
+    "tags": {
+      "nonheme_iron": 1,
+      "phytate": 6
+    },
+    "allergens": {},
+    "turkomp_code": "07.02.0003",
+    "source_version": "TürKomp, Ulusal Gıda Kompozisyon Veri Tabanı, versiyon 1.0",
+    "status": "measured",
+    "nutrients": {
+      "copper": null,
+      "vitamin_a": null,
+      "energy": 334.0,
+      "protein": 18.56,
+      "carbohydrate": 41.35,
+      "fat": 5.33,
+      "fiber": 23.03,
+      "iron": 5.92,
+      "calcium": 99.0,
+      "zinc": 3.16,
+      "magnesium": 139.0,
+      "potassium": 1171.0,
+      "sodium": 19.0,
+      "vitamin_c": null,
+      "vitamin_d": null,
+      "vitamin_e": 2.92,
+      "vitamin_k": null,
+      "vitamin_b12": null,
+      "folate": 46.0
+    }
+  },
+  {
+    "name": "kuru fasulye (kuru)",
+    "category": "baklagil",
+    "turkomp_name": "Fasulye, dermason, kuru",
+    "aliases": [
+      "dermason fasulye",
+      "kuru dermason"
+    ],
+    "portions": {
+      "su bardağı": 170,
+      "yemek kaşığı": 14
+    },
+    "tags": {
+      "nonheme_iron": 1,
+      "phytate": 6
+    },
+    "allergens": {},
+    "turkomp_code": "08.02.0026",
+    "source_version": "TürKomp, Ulusal Gıda Kompozisyon Veri Tabanı, versiyon 1.0",
+    "status": "measured",
+    "nutrients": {
+      "copper": null,
+      "vitamin_a": null,
+      "energy": 281.0,
+      "protein": 21.75,
+      "carbohydrate": 29.42,
+      "fat": 1.35,
+      "fiber": 32.17,
+      "iron": 4.71,
+      "calcium": 141.0,
+      "zinc": 2.51,
+      "magnesium": 150.0,
+      "potassium": 927.0,
+      "sodium": 16.0,
+      "vitamin_c": null,
+      "vitamin_d": null,
+      "vitamin_e": 0.38,
+      "vitamin_k": null,
+      "vitamin_b12": null,
+      "folate": null
+    }
+  },
+  {
+    "name": "leblebi",
+    "category": "baklagil",
+    "turkomp_name": "Çorum leblebisi",
+    "aliases": [
+      "sarı leblebi",
+      "çorum leblebisi"
+    ],
+    "portions": {
+      "avuç": 30,
+      "çay bardağı": 60
+    },
+    "tags": {
+      "nonheme_iron": 1,
+      "phytate": 6
+    },
+    "allergens": {},
+    "turkomp_code": "12.02.0069",
+    "source_version": "TürKomp, Ulusal Gıda Kompozisyon Veri Tabanı, versiyon 1.0",
+    "status": "measured",
+    "nutrients": {
+      "copper": null,
+      "vitamin_a": null,
+      "energy": 395.0,
+      "protein": 21.56,
+      "carbohydrate": 54.43,
+      "fat": 7.53,
+      "fiber": 11.7,
+      "iron": 2.75,
+      "calcium": 36.0,
+      "zinc": 1.9,
+      "magnesium": 71.0,
+      "potassium": 554.0,
+      "sodium": 7.0,
+      "vitamin_c": null,
+      "vitamin_d": null,
+      "vitamin_e": null,
+      "vitamin_k": null,
+      "vitamin_b12": null,
+      "folate": null
+    }
+  },
+  {
+    "name": "antep bulguru",
+    "category": "tahil",
+    "turkomp_name": "Bulgur, pilavlık, Gaziantep",
+    "aliases": [
+      "gaziantep bulguru"
+    ],
+    "portions": {
+      "su bardağı": 170,
+      "yemek kaşığı": 14
+    },
+    "tags": {
+      "nonheme_iron": 1,
+      "phytate": 6
+    },
+    "allergens": {
+      "gluten": "contains"
+    },
+    "note": "Kuru, pişmemiş bulgur.",
+    "turkomp_code": "12.02.0058",
+    "source_version": "TürKomp, Ulusal Gıda Kompozisyon Veri Tabanı, versiyon 1.0",
+    "status": "measured",
+    "nutrients": {
+      "copper": null,
+      "vitamin_a": null,
+      "energy": 357.0,
+      "protein": 12.08,
+      "carbohydrate": 64.97,
+      "fat": 3.95,
+      "fiber": 6.79,
+      "iron": 0.98,
+      "calcium": 19.0,
+      "zinc": 1.05,
+      "magnesium": 59.0,
+      "potassium": 273.0,
+      "sodium": 3.0,
+      "vitamin_c": null,
+      "vitamin_d": null,
+      "vitamin_e": 0.19,
+      "vitamin_k": null,
+      "vitamin_b12": null,
+      "folate": null
+    }
+  },
+  {
+    "name": "osmancık pirinç",
+    "category": "tahil",
+    "turkomp_name": "Pirinç, Osmancık",
+    "aliases": [
+      "çiğ pirinç",
+      "pilavlık pirinç"
+    ],
+    "portions": {
+      "su bardağı": 180,
+      "yemek kaşığı": 15
+    },
+    "tags": {
+      "nonheme_iron": 1
+    },
+    "allergens": {},
+    "note": "Kuru, pişmemiş pirinç.",
+    "turkomp_code": "06.02.0003",
+    "source_version": "TürKomp, Ulusal Gıda Kompozisyon Veri Tabanı, versiyon 1.0",
+    "status": "measured",
+    "nutrients": {
+      "copper": null,
+      "vitamin_a": null,
+      "energy": 341.0,
+      "protein": 6.84,
+      "carbohydrate": 75.67,
+      "fat": 0.44,
+      "fiber": 3.46,
+      "iron": 0.46,
+      "calcium": 5.0,
+      "zinc": 0.65,
+      "magnesium": 29.0,
+      "potassium": 97.0,
+      "sodium": 15.0,
+      "vitamin_c": null,
+      "vitamin_d": null,
+      "vitamin_e": null,
+      "vitamin_k": null,
+      "vitamin_b12": null,
+      "folate": null
+    }
+  },
+  {
+    "name": "tarhana",
+    "category": "tahil",
+    "turkomp_name": "Tarhana, kuru, Uşak",
+    "aliases": [
+      "kuru tarhana",
+      "tarhana unu"
+    ],
+    "portions": {
+      "yemek kaşığı": 15,
+      "su bardağı": 120
+    },
+    "tags": {
+      "nonheme_iron": 1
+    },
+    "allergens": {
+      "gluten": "contains",
+      "milk": "contains",
+      "lactose": "contains"
+    },
+    "note": "Kuru tarhana; çorba değildir.",
+    "turkomp_code": "12.02.0070",
+    "source_version": "TürKomp, Ulusal Gıda Kompozisyon Veri Tabanı, versiyon 1.0",
+    "status": "measured",
+    "nutrients": {
+      "copper": null,
+      "vitamin_a": null,
+      "energy": 336.0,
+      "protein": 12.11,
+      "carbohydrate": 65.33,
+      "fat": 2.11,
+      "fiber": 3.84,
+      "iron": 2.02,
+      "calcium": 61.0,
+      "zinc": 0.51,
+      "magnesium": 70.0,
+      "potassium": 427.0,
+      "sodium": 1395.0,
+      "vitamin_c": null,
+      "vitamin_d": null,
+      "vitamin_e": 7.08,
+      "vitamin_k": null,
+      "vitamin_b12": null,
+      "folate": null
+    }
+  },
+  {
+    "name": "ekmeklik un",
+    "category": "tahil",
+    "turkomp_name": "Buğday, un, ekmeklik, tip 550 (kül, kuru maddede ≤ % 0.55)",
+    "aliases": [
+      "tip 550 un"
+    ],
+    "portions": {
+      "su bardağı": 110,
+      "yemek kaşığı": 10
+    },
+    "tags": {
+      "nonheme_iron": 1
+    },
+    "allergens": {
+      "gluten": "contains"
+    },
+    "turkomp_code": "06.02.0010",
+    "source_version": "TürKomp, Ulusal Gıda Kompozisyon Veri Tabanı, versiyon 1.0",
+    "status": "measured",
+    "nutrients": {
+      "copper": null,
+      "vitamin_a": null,
+      "energy": 350.0,
+      "protein": 10.66,
+      "carbohydrate": 71.76,
+      "fat": 1.44,
+      "fiber": 3.76,
+      "iron": 1.49,
+      "calcium": 69.0,
+      "zinc": 5.93,
+      "magnesium": 28.0,
+      "potassium": 159.0,
+      "sodium": 0.0,
+      "vitamin_c": null,
+      "vitamin_d": null,
+      "vitamin_e": null,
+      "vitamin_k": null,
+      "vitamin_b12": null,
+      "folate": 36.0
+    }
+  },
+  {
+    "name": "böreklik yufka",
+    "category": "tahil",
+    "turkomp_name": "Yufka, böreklik, çiğ",
+    "aliases": [
+      "çiğ yufka",
+      "börek yufkası"
+    ],
+    "portions": {
+      "adet": 180,
+      "yaprak": 180
+    },
+    "tags": {
+      "nonheme_iron": 1
+    },
+    "allergens": {
+      "gluten": "contains"
+    },
+    "note": "Çiğ yufka.",
+    "turkomp_code": "06.02.0038",
+    "source_version": "TürKomp, Ulusal Gıda Kompozisyon Veri Tabanı, versiyon 1.0",
+    "status": "measured",
+    "nutrients": {
+      "copper": null,
+      "vitamin_a": null,
+      "energy": 242.0,
+      "protein": 6.84,
+      "carbohydrate": 50.11,
+      "fat": 0.88,
+      "fiber": 3.1,
+      "iron": 0.73,
+      "calcium": 9.0,
+      "zinc": 0.44,
+      "magnesium": 12.0,
+      "potassium": 54.0,
+      "sodium": 253.0,
+      "vitamin_c": null,
+      "vitamin_d": null,
+      "vitamin_e": null,
+      "vitamin_k": null,
+      "vitamin_b12": null,
+      "folate": null
+    }
+  },
+  {
+    "name": "simit",
+    "category": "tahil",
+    "turkomp_name": "Simit, İzmir",
+    "aliases": [
+      "gevrek",
+      "susamlı simit"
+    ],
+    "portions": {
+      "adet": 110,
+      "yarım": 55
+    },
+    "tags": {
+      "nonheme_iron": 1
+    },
+    "allergens": {
+      "gluten": "contains",
+      "sesame": "contains"
+    },
+    "turkomp_code": "12.02.0021",
+    "source_version": "TürKomp, Ulusal Gıda Kompozisyon Veri Tabanı, versiyon 1.0",
+    "status": "measured",
+    "nutrients": {
+      "copper": null,
+      "vitamin_a": null,
+      "energy": 368.0,
+      "protein": 12.14,
+      "carbohydrate": 38.42,
+      "fat": 16.46,
+      "fiber": 8.94,
+      "iron": null,
+      "calcium": 32.0,
+      "zinc": 0.92,
+      "magnesium": 64.0,
+      "potassium": 161.0,
+      "sodium": 166.0,
+      "vitamin_c": null,
+      "vitamin_d": null,
+      "vitamin_e": null,
+      "vitamin_k": null,
+      "vitamin_b12": null,
+      "folate": null
+    }
+  },
+  {
+    "name": "bazlama",
+    "category": "tahil",
+    "turkomp_name": "Bazlama",
+    "aliases": [],
+    "portions": {
+      "adet": 200,
+      "dilim": 50
+    },
+    "tags": {
+      "nonheme_iron": 1
+    },
+    "allergens": {
+      "gluten": "contains"
+    },
+    "turkomp_code": "06.02.0030",
+    "source_version": "TürKomp, Ulusal Gıda Kompozisyon Veri Tabanı, versiyon 1.0",
+    "status": "measured",
+    "nutrients": {
+      "copper": null,
+      "vitamin_a": null,
+      "energy": 224.0,
+      "protein": 5.76,
+      "carbohydrate": 48.26,
+      "fat": 0.14,
+      "fiber": 3.12,
+      "iron": 0.69,
+      "calcium": 16.0,
+      "zinc": 0.36,
+      "magnesium": 23.0,
+      "potassium": 111.0,
+      "sodium": 351.0,
+      "vitamin_c": null,
+      "vitamin_d": null,
+      "vitamin_e": null,
+      "vitamin_k": null,
+      "vitamin_b12": null,
+      "folate": null
+    }
+  },
+  {
+    "name": "ramazan pidesi",
+    "category": "tahil",
+    "turkomp_name": "Ramazan pidesi",
+    "aliases": [],
+    "portions": {
+      "adet": 350,
+      "dilim": 50
+    },
+    "tags": {
+      "nonheme_iron": 1
+    },
+    "allergens": {
+      "gluten": "contains",
+      "sesame": "may_contain"
+    },
+    "turkomp_code": "06.02.0034",
+    "source_version": "TürKomp, Ulusal Gıda Kompozisyon Veri Tabanı, versiyon 1.0",
+    "status": "measured",
+    "nutrients": {
+      "copper": null,
+      "vitamin_a": null,
+      "energy": 258.0,
+      "protein": 7.58,
+      "carbohydrate": 51.39,
+      "fat": 1.5,
+      "fiber": 4.08,
+      "iron": 0.78,
+      "calcium": 23.0,
+      "zinc": 0.59,
+      "magnesium": 31.0,
+      "potassium": 137.0,
+      "sodium": 431.0,
+      "vitamin_c": null,
+      "vitamin_d": null,
+      "vitamin_e": null,
+      "vitamin_k": null,
+      "vitamin_b12": null,
+      "folate": null
+    }
+  },
+  {
+    "name": "katmer",
+    "category": "tahil",
+    "turkomp_name": "Katmer, sade",
+    "aliases": [
+      "sade katmer"
+    ],
+    "portions": {
+      "adet": 120
+    },
+    "tags": {
+      "nonheme_iron": 1
+    },
+    "allergens": {
+      "gluten": "contains",
+      "milk": "may_contain",
+      "lactose": "may_contain"
+    },
+    "turkomp_code": "06.02.0036",
+    "source_version": "TürKomp, Ulusal Gıda Kompozisyon Veri Tabanı, versiyon 1.0",
+    "status": "measured",
+    "nutrients": {
+      "copper": null,
+      "vitamin_a": null,
+      "energy": 373.0,
+      "protein": 5.66,
+      "carbohydrate": 50.33,
+      "fat": 15.59,
+      "fiber": 4.21,
+      "iron": 2.03,
+      "calcium": 18.0,
+      "zinc": 0.36,
+      "magnesium": 22.0,
+      "potassium": 111.0,
+      "sodium": 604.0,
+      "vitamin_c": null,
+      "vitamin_d": null,
+      "vitamin_e": null,
+      "vitamin_k": null,
+      "vitamin_b12": null,
+      "folate": null
+    }
+  },
+  {
+    "name": "çiğ mantı",
+    "category": "tahil",
+    "turkomp_name": "Mantı, çiğ, Kayseri",
+    "aliases": [
+      "kayseri mantısı (çiğ)",
+      "kuru mantı"
+    ],
+    "portions": {
+      "porsiyon": 125,
+      "su bardağı": 90
+    },
+    "tags": {
+      "nonheme_iron": 1,
+      "heme_iron": 1
+    },
+    "allergens": {
+      "gluten": "contains",
+      "egg": "contains"
+    },
+    "note": "Pişmemiş, yoğurtsuz mantı.",
+    "turkomp_code": "12.02.0063",
+    "source_version": "TürKomp, Ulusal Gıda Kompozisyon Veri Tabanı, versiyon 1.0",
+    "status": "measured",
+    "nutrients": {
+      "copper": null,
+      "vitamin_a": null,
+      "energy": 292.0,
+      "protein": 12.63,
+      "carbohydrate": 45.52,
+      "fat": 5.71,
+      "fiber": 4.01,
+      "iron": 1.52,
+      "calcium": 21.0,
+      "zinc": 1.98,
+      "magnesium": 26.0,
+      "potassium": 240.0,
+      "sodium": 563.0,
+      "vitamin_c": null,
+      "vitamin_d": null,
+      "vitamin_e": null,
+      "vitamin_k": null,
+      "vitamin_b12": null,
+      "folate": null
+    }
+  },
+  {
+    "name": "biber salçası",
+    "category": "sebze",
+    "turkomp_name": "Biber salçası",
+    "aliases": [
+      "acı biber salçası",
+      "tatlı biber salçası"
+    ],
+    "portions": {
+      "yemek kaşığı": 20,
+      "tatlı kaşığı": 10
+    },
+    "tags": {
+      "nonheme_iron": 1
+    },
+    "allergens": {},
+    "turkomp_code": "08.02.0043",
+    "source_version": "TürKomp, Ulusal Gıda Kompozisyon Veri Tabanı, versiyon 1.0",
+    "status": "measured",
+    "nutrients": {
+      "copper": null,
+      "vitamin_a": null,
+      "energy": 112.0,
+      "protein": 2.44,
+      "carbohydrate": 23.43,
+      "fat": 0.44,
+      "fiber": 2.49,
+      "iron": 1.12,
+      "calcium": 27.0,
+      "zinc": 0.01,
+      "magnesium": 38.0,
+      "potassium": 702.0,
+      "sodium": 413.0,
+      "vitamin_c": null,
+      "vitamin_d": null,
+      "vitamin_e": null,
+      "vitamin_k": null,
+      "vitamin_b12": null,
+      "folate": null
+    }
+  },
+  {
+    "name": "nar ekşisi",
+    "category": "diger",
+    "turkomp_name": "Nar ekşisi, Gaziantep",
+    "aliases": [
+      "nar ekşi"
+    ],
+    "portions": {
+      "yemek kaşığı": 15,
+      "tatlı kaşığı": 8
+    },
+    "tags": {},
+    "allergens": {},
+    "turkomp_code": "12.02.0085",
+    "source_version": "TürKomp, Ulusal Gıda Kompozisyon Veri Tabanı, versiyon 1.0",
+    "status": "measured",
+    "nutrients": {
+      "copper": null,
+      "vitamin_a": null,
+      "energy": 310.0,
+      "protein": 0.0,
+      "carbohydrate": 77.55,
+      "fat": 0.0,
+      "fiber": 0.05,
+      "iron": 0.63,
+      "calcium": 46.0,
+      "zinc": 0.35,
+      "magnesium": 30.0,
+      "potassium": 1083.0,
+      "sodium": 1.0,
+      "vitamin_c": null,
+      "vitamin_d": null,
+      "vitamin_e": null,
+      "vitamin_k": null,
+      "vitamin_b12": null,
+      "folate": null
+    }
+  },
+  {
+    "name": "yeşil zeytin",
+    "category": "diger",
+    "turkomp_name": "Zeytin, yeşil, salamura",
+    "aliases": [
+      "salamura yeşil zeytin"
+    ],
+    "portions": {
+      "adet": 4,
+      "yemek kaşığı": 15
+    },
+    "tags": {},
+    "allergens": {},
+    "turkomp_code": "09.02.0054",
+    "source_version": "TürKomp, Ulusal Gıda Kompozisyon Veri Tabanı, versiyon 1.0",
+    "status": "measured",
+    "nutrients": {
+      "copper": null,
+      "vitamin_a": null,
+      "energy": 143.0,
+      "protein": 1.94,
+      "carbohydrate": 1.73,
+      "fat": 13.55,
+      "fiber": 3.15,
+      "iron": 0.0,
+      "calcium": 294.0,
+      "zinc": 0.32,
+      "magnesium": 7.0,
+      "potassium": 18.0,
+      "sodium": 1010.0,
+      "vitamin_c": null,
+      "vitamin_d": null,
+      "vitamin_e": 2.91,
+      "vitamin_k": null,
+      "vitamin_b12": null,
+      "folate": null
+    }
+  },
+  {
+    "name": "tulum peyniri",
+    "category": "sut_urunu",
+    "turkomp_name": "Peynir, tulum, İzmir",
+    "aliases": [
+      "tulum"
+    ],
+    "portions": {
+      "dilim": 30,
+      "yemek kaşığı": 15
+    },
+    "tags": {},
+    "allergens": {
+      "milk": "contains",
+      "lactose": "contains"
+    },
+    "turkomp_code": "12.02.0103",
+    "source_version": "TürKomp, Ulusal Gıda Kompozisyon Veri Tabanı, versiyon 1.0",
+    "status": "measured",
+    "nutrients": {
+      "copper": null,
+      "vitamin_a": null,
+      "energy": 329.0,
+      "protein": 19.14,
+      "carbohydrate": 8.61,
+      "fat": 24.22,
+      "fiber": null,
+      "iron": 0.43,
+      "calcium": 664.0,
+      "zinc": 4.32,
+      "magnesium": 26.0,
+      "potassium": 74.0,
+      "sodium": 1533.0,
+      "vitamin_c": null,
+      "vitamin_d": 1.0,
+      "vitamin_e": 0.69,
+      "vitamin_k": null,
+      "vitamin_b12": 0.98,
+      "folate": null
+    }
+  },
+  {
+    "name": "ezine peyniri",
+    "category": "sut_urunu",
+    "turkomp_name": "Ezine peyniri",
+    "aliases": [
+      "ezine"
+    ],
+    "portions": {
+      "dilim": 30,
+      "kibrit kutusu": 30
+    },
+    "tags": {},
+    "allergens": {
+      "milk": "contains",
+      "lactose": "contains"
+    },
+    "turkomp_code": "12.02.0120",
+    "source_version": "TürKomp, Ulusal Gıda Kompozisyon Veri Tabanı, versiyon 1.0",
+    "status": "measured",
+    "nutrients": {
+      "copper": null,
+      "vitamin_a": null,
+      "energy": 309.0,
+      "protein": 18.22,
+      "carbohydrate": 3.05,
+      "fat": 24.88,
+      "fiber": null,
+      "iron": 0.67,
+      "calcium": 481.0,
+      "zinc": 2.19,
+      "magnesium": 19.0,
+      "potassium": 76.0,
+      "sodium": 1216.0,
+      "vitamin_c": null,
+      "vitamin_d": 0.0,
+      "vitamin_e": 0.58,
+      "vitamin_k": null,
+      "vitamin_b12": 1.13,
+      "folate": null
+    }
+  },
+  {
+    "name": "otlu peynir",
+    "category": "sut_urunu",
+    "turkomp_name": "Peynir, otlu, Van",
+    "aliases": [
+      "van otlu peyniri"
+    ],
+    "portions": {
+      "dilim": 30
+    },
+    "tags": {},
+    "allergens": {
+      "milk": "contains",
+      "lactose": "contains"
+    },
+    "turkomp_code": "12.02.0049",
+    "source_version": "TürKomp, Ulusal Gıda Kompozisyon Veri Tabanı, versiyon 1.0",
+    "status": "measured",
+    "nutrients": {
+      "copper": null,
+      "vitamin_a": null,
+      "energy": 291.0,
+      "protein": 19.52,
+      "carbohydrate": 3.28,
+      "fat": 22.19,
+      "fiber": null,
+      "iron": 0.55,
+      "calcium": 388.0,
+      "zinc": 1.68,
+      "magnesium": 19.0,
+      "potassium": 78.0,
+      "sodium": 2003.0,
+      "vitamin_c": null,
+      "vitamin_d": 0.7,
+      "vitamin_e": 0.65,
+      "vitamin_k": null,
+      "vitamin_b12": 1.02,
+      "folate": null
+    }
+  },
+  {
+    "name": "eski kaşar",
+    "category": "sut_urunu",
+    "turkomp_name": "Peynir, kaşar, olgunlaştırılmış (eski)",
+    "aliases": [
+      "olgun kaşar"
+    ],
+    "portions": {
+      "dilim": 20
+    },
+    "tags": {},
+    "allergens": {
+      "milk": "contains",
+      "lactose": "contains"
+    },
+    "turkomp_code": "01.02.0021",
+    "source_version": "TürKomp, Ulusal Gıda Kompozisyon Veri Tabanı, versiyon 1.0",
+    "status": "measured",
+    "nutrients": {
+      "copper": null,
+      "vitamin_a": null,
+      "energy": 381.0,
+      "protein": 26.03,
+      "carbohydrate": 3.14,
+      "fat": 29.4,
+      "fiber": 0.0,
+      "iron": 0.26,
+      "calcium": 715.0,
+      "zinc": 3.84,
+      "magnesium": 27.0,
+      "potassium": 75.0,
+      "sodium": 968.0,
+      "vitamin_c": null,
+      "vitamin_d": 0.8,
+      "vitamin_e": 1.69,
+      "vitamin_k": null,
+      "vitamin_b12": 1.22,
+      "folate": 8.0
+    }
+  },
+  {
+    "name": "sucuk",
+    "category": "et_balik_yumurta",
+    "turkomp_name": "Kayseri sucuğu",
+    "aliases": [
+      "kayseri sucuğu",
+      "kangal sucuk"
+    ],
+    "portions": {
+      "dilim": 10,
+      "porsiyon": 50
+    },
+    "tags": {
+      "heme_iron": 1
+    },
+    "allergens": {},
+    "turkomp_code": "12.02.0075",
+    "source_version": "TürKomp, Ulusal Gıda Kompozisyon Veri Tabanı, versiyon 1.0",
+    "status": "measured",
+    "nutrients": {
+      "copper": null,
+      "vitamin_a": null,
+      "energy": 431.0,
+      "protein": 20.38,
+      "carbohydrate": 9.53,
+      "fat": 34.36,
+      "fiber": 1.01,
+      "iron": 2.45,
+      "calcium": 26.0,
+      "zinc": 4.68,
+      "magnesium": 21.0,
+      "potassium": 285.0,
+      "sodium": 1019.0,
+      "vitamin_c": null,
+      "vitamin_d": null,
+      "vitamin_e": 1.53,
+      "vitamin_k": null,
+      "vitamin_b12": 1.97,
+      "folate": null
+    }
+  },
+  {
+    "name": "pastırma",
+    "category": "et_balik_yumurta",
+    "turkomp_name": "Kayseri pastırması",
+    "aliases": [
+      "kayseri pastırması"
+    ],
+    "portions": {
+      "dilim": 10,
+      "porsiyon": 50
+    },
+    "tags": {
+      "heme_iron": 1
+    },
+    "allergens": {},
+    "turkomp_code": "12.02.0065",
+    "source_version": "TürKomp, Ulusal Gıda Kompozisyon Veri Tabanı, versiyon 1.0",
+    "status": "measured",
+    "nutrients": {
+      "copper": null,
+      "vitamin_a": null,
+      "energy": 252.0,
+      "protein": 28.56,
+      "carbohydrate": 6.55,
+      "fat": 11.97,
+      "fiber": 2.05,
+      "iron": 5.71,
+      "calcium": 43.0,
+      "zinc": 5.41,
+      "magnesium": 48.0,
+      "potassium": 629.0,
+      "sodium": 2480.0,
+      "vitamin_c": null,
+      "vitamin_d": null,
+      "vitamin_e": 0.54,
+      "vitamin_k": null,
+      "vitamin_b12": 1.57,
+      "folate": null
+    }
+  },
+  {
+    "name": "et döner",
+    "category": "et_balik_yumurta",
+    "turkomp_name": "Döner, et, pişmiş, Bursa",
+    "aliases": [
+      "döner",
+      "döner kebap",
+      "et döner kebap"
+    ],
+    "portions": {
+      "porsiyon": 120,
+      "dürüm içi": 80
+    },
+    "tags": {
+      "heme_iron": 1
+    },
+    "allergens": {},
+    "note": "Pişmiş döner eti; ekmek ve garnitür hariç.",
+    "turkomp_code": "12.02.0135",
+    "source_version": "TürKomp, Ulusal Gıda Kompozisyon Veri Tabanı, versiyon 1.0",
+    "status": "measured",
+    "nutrients": {
+      "copper": null,
+      "vitamin_a": null,
+      "energy": 333.0,
+      "protein": 22.33,
+      "carbohydrate": 0.0,
+      "fat": 27.12,
+      "fiber": null,
+      "iron": 2.45,
+      "calcium": 11.0,
+      "zinc": 4.04,
+      "magnesium": 23.0,
+      "potassium": 342.0,
+      "sodium": 675.0,
+      "vitamin_c": null,
+      "vitamin_d": 0.0,
+      "vitamin_e": null,
+      "vitamin_k": null,
+      "vitamin_b12": 2.56,
+      "folate": null
+    }
+  },
+  {
+    "name": "kavurma",
+    "category": "et_balik_yumurta",
+    "turkomp_name": "Kavurma, et, Konya",
+    "aliases": [
+      "et kavurma"
+    ],
+    "portions": {
+      "porsiyon": 100,
+      "yemek kaşığı": 20
+    },
+    "tags": {
+      "heme_iron": 1
+    },
+    "allergens": {},
+    "turkomp_code": "12.02.0011",
+    "source_version": "TürKomp, Ulusal Gıda Kompozisyon Veri Tabanı, versiyon 1.0",
+    "status": "measured",
+    "nutrients": {
+      "copper": null,
+      "vitamin_a": null,
+      "energy": 447.0,
+      "protein": 31.71,
+      "carbohydrate": 0.0,
+      "fat": 35.6,
+      "fiber": null,
+      "iron": 2.87,
+      "calcium": 15.0,
+      "zinc": 4.75,
+      "magnesium": 22.0,
+      "potassium": 378.0,
+      "sodium": 2661.0,
+      "vitamin_c": null,
+      "vitamin_d": 0.0,
+      "vitamin_e": null,
+      "vitamin_k": null,
+      "vitamin_b12": 1.55,
+      "folate": null
+    }
+  },
+  {
+    "name": "zeytinyağlı yaprak sarma",
+    "category": "yemek",
+    "turkomp_name": "Yaprak sarma, zeytinyağlı, İzmir",
+    "aliases": [
+      "yaprak sarma",
+      "sarma",
+      "zeytinyağlı sarma",
+      "yalancı dolma"
+    ],
+    "portions": {
+      "adet": 20,
+      "porsiyon": 150
+    },
+    "tags": {
+      "nonheme_iron": 1
+    },
+    "allergens": {},
+    "turkomp_code": "12.02.0107",
+    "source_version": "TürKomp, Ulusal Gıda Kompozisyon Veri Tabanı, versiyon 1.0",
+    "status": "measured",
+    "nutrients": {
+      "copper": null,
+      "vitamin_a": null,
+      "energy": 184.0,
+      "protein": 3.19,
+      "carbohydrate": 23.18,
+      "fat": 7.76,
+      "fiber": 4.22,
+      "iron": 2.98,
+      "calcium": 92.0,
+      "zinc": 0.62,
+      "magnesium": 26.0,
+      "potassium": 158.0,
+      "sodium": 356.0,
+      "vitamin_c": null,
+      "vitamin_d": null,
+      "vitamin_e": null,
+      "vitamin_k": 32.8,
+      "vitamin_b12": null,
+      "folate": null
+    }
+  },
+  {
+    "name": "etli yaprak sarma",
+    "category": "yemek",
+    "turkomp_name": "Yaprak sarma, etli, Safranbolu",
+    "aliases": [
+      "etli sarma",
+      "etli dolma"
+    ],
+    "portions": {
+      "adet": 25,
+      "porsiyon": 200
+    },
+    "tags": {
+      "nonheme_iron": 1,
+      "heme_iron": 1
+    },
+    "allergens": {},
+    "turkomp_code": "12.02.0151",
+    "source_version": "TürKomp, Ulusal Gıda Kompozisyon Veri Tabanı, versiyon 1.0",
+    "status": "measured",
+    "nutrients": {
+      "copper": null,
+      "vitamin_a": null,
+      "energy": 182.0,
+      "protein": 5.88,
+      "carbohydrate": 20.4,
+      "fat": 7.47,
+      "fiber": 4.87,
+      "iron": 2.57,
+      "calcium": 65.0,
+      "zinc": 0.86,
+      "magnesium": 23.0,
+      "potassium": 141.0,
+      "sodium": 451.0,
+      "vitamin_c": null,
+      "vitamin_d": null,
+      "vitamin_e": null,
+      "vitamin_k": 50.1,
+      "vitamin_b12": null,
+      "folate": null
+    }
+  },
+  {
+    "name": "sütlaç",
+    "category": "tatli",
+    "turkomp_name": "Sütlaç, İstanbul",
+    "aliases": [
+      "sütlü pirinç tatlısı",
+      "fırın sütlaç"
+    ],
+    "portions": {
+      "kase": 180,
+      "porsiyon": 180
+    },
+    "tags": {},
+    "allergens": {
+      "milk": "contains",
+      "lactose": "contains"
+    },
+    "turkomp_code": "12.02.0147",
+    "source_version": "TürKomp, Ulusal Gıda Kompozisyon Veri Tabanı, versiyon 1.0",
+    "status": "measured",
+    "nutrients": {
+      "copper": null,
+      "vitamin_a": null,
+      "energy": 136.0,
+      "protein": 2.74,
+      "carbohydrate": 16.22,
+      "fat": 6.14,
+      "fiber": 2.38,
+      "iron": 0.14,
+      "calcium": 33.0,
+      "zinc": 0.15,
+      "magnesium": 5.0,
+      "potassium": 42.0,
+      "sodium": 24.0,
+      "vitamin_c": null,
+      "vitamin_d": null,
+      "vitamin_e": null,
+      "vitamin_k": null,
+      "vitamin_b12": null,
+      "folate": null
+    }
+  },
+  {
+    "name": "aşure",
+    "category": "tatli",
+    "turkomp_name": "Aşure, Ankara",
+    "aliases": [],
+    "portions": {
+      "kase": 200,
+      "porsiyon": 200
+    },
+    "tags": {
+      "nonheme_iron": 1,
+      "phytate": 6
+    },
+    "allergens": {
+      "gluten": "contains",
+      "tree_nut": "may_contain"
+    },
+    "turkomp_code": "12.02.0040",
+    "source_version": "TürKomp, Ulusal Gıda Kompozisyon Veri Tabanı, versiyon 1.0",
+    "status": "measured",
+    "nutrients": {
+      "copper": null,
+      "vitamin_a": null,
+      "energy": 104.0,
+      "protein": 1.01,
+      "carbohydrate": 22.77,
+      "fat": 0.3,
+      "fiber": 3.19,
+      "iron": null,
+      "calcium": null,
+      "zinc": null,
+      "magnesium": null,
+      "potassium": null,
+      "sodium": null,
+      "vitamin_c": null,
+      "vitamin_d": null,
+      "vitamin_e": 0.64,
+      "vitamin_k": null,
+      "vitamin_b12": null,
+      "folate": null
+    }
+  },
+  {
+    "name": "kazandibi",
+    "category": "tatli",
+    "turkomp_name": "Kazandibi, İstanbul",
+    "aliases": [],
+    "portions": {
+      "porsiyon": 150,
+      "dilim": 150
+    },
+    "tags": {},
+    "allergens": {
+      "milk": "contains",
+      "lactose": "contains"
+    },
+    "turkomp_code": "12.02.0138",
+    "source_version": "TürKomp, Ulusal Gıda Kompozisyon Veri Tabanı, versiyon 1.0",
+    "status": "measured",
+    "nutrients": {
+      "copper": null,
+      "vitamin_a": null,
+      "energy": 165.0,
+      "protein": 4.74,
+      "carbohydrate": 24.11,
+      "fat": 5.33,
+      "fiber": 0.63,
+      "iron": 0.09,
+      "calcium": 78.0,
+      "zinc": 0.35,
+      "magnesium": 9.0,
+      "potassium": 56.0,
+      "sodium": 41.0,
+      "vitamin_c": null,
+      "vitamin_d": null,
+      "vitamin_e": null,
+      "vitamin_k": null,
+      "vitamin_b12": null,
+      "folate": null
+    }
+  },
+  {
+    "name": "keşkül",
+    "category": "tatli",
+    "turkomp_name": "Keşkül, İstanbul",
+    "aliases": [
+      "keşkülü fukara"
+    ],
+    "portions": {
+      "kase": 180,
+      "porsiyon": 180
+    },
+    "tags": {},
+    "allergens": {
+      "milk": "contains",
+      "lactose": "contains",
+      "tree_nut": "contains"
+    },
+    "turkomp_code": "12.02.0141",
+    "source_version": "TürKomp, Ulusal Gıda Kompozisyon Veri Tabanı, versiyon 1.0",
+    "status": "measured",
+    "nutrients": {
+      "copper": null,
+      "vitamin_a": null,
+      "energy": 141.0,
+      "protein": 2.49,
+      "carbohydrate": 19.5,
+      "fat": 5.66,
+      "fiber": 1.04,
+      "iron": 1.73,
+      "calcium": 46.0,
+      "zinc": 0.19,
+      "magnesium": 6.0,
+      "potassium": 63.0,
+      "sodium": 26.0,
+      "vitamin_c": null,
+      "vitamin_d": null,
+      "vitamin_e": null,
+      "vitamin_k": null,
+      "vitamin_b12": null,
+      "folate": null
+    }
+  },
+  {
+    "name": "muhallebi",
+    "category": "tatli",
+    "turkomp_name": "Muhallebi, İstanbul",
+    "aliases": [
+      "sütlü muhallebi"
+    ],
+    "portions": {
+      "kase": 180,
+      "porsiyon": 180
+    },
+    "tags": {},
+    "allergens": {
+      "milk": "contains",
+      "lactose": "contains",
+      "gluten": "may_contain"
+    },
+    "turkomp_code": "12.02.0145",
+    "source_version": "TürKomp, Ulusal Gıda Kompozisyon Veri Tabanı, versiyon 1.0",
+    "status": "measured",
+    "nutrients": {
+      "copper": null,
+      "vitamin_a": null,
+      "energy": 143.0,
+      "protein": 3.51,
+      "carbohydrate": 18.48,
+      "fat": 5.64,
+      "fiber": 2.09,
+      "iron": 0.67,
+      "calcium": 45.0,
+      "zinc": 0.5,
+      "magnesium": 8.0,
+      "potassium": 39.0,
+      "sodium": 13.0,
+      "vitamin_c": null,
+      "vitamin_d": null,
+      "vitamin_e": null,
+      "vitamin_k": null,
+      "vitamin_b12": null,
+      "folate": null
+    }
+  },
+  {
+    "name": "baklava",
+    "category": "tatli",
+    "turkomp_name": "Baklava, fıstıklı, İstanbul",
+    "aliases": [
+      "fıstıklı baklava",
+      "antep fıstıklı baklava"
+    ],
+    "portions": {
+      "dilim": 40,
+      "porsiyon": 120
+    },
+    "tags": {
+      "nonheme_iron": 1
+    },
+    "allergens": {
+      "gluten": "contains",
+      "milk": "contains",
+      "lactose": "contains",
+      "tree_nut": "contains"
+    },
+    "turkomp_code": "12.02.0042",
+    "source_version": "TürKomp, Ulusal Gıda Kompozisyon Veri Tabanı, versiyon 1.0",
+    "status": "measured",
+    "nutrients": {
+      "copper": null,
+      "vitamin_a": null,
+      "energy": 422.0,
+      "protein": 5.13,
+      "carbohydrate": 44.47,
+      "fat": 22.51,
+      "fiber": 10.59,
+      "iron": 0.56,
+      "calcium": 80.0,
+      "zinc": 0.0,
+      "magnesium": 23.0,
+      "potassium": 156.0,
+      "sodium": 102.0,
+      "vitamin_c": null,
+      "vitamin_d": null,
+      "vitamin_e": 0.66,
+      "vitamin_k": null,
+      "vitamin_b12": null,
+      "folate": null
+    }
+  },
+  {
+    "name": "tahin helvası",
+    "category": "tatli",
+    "turkomp_name": "Tahin helvası, İstanbul",
+    "aliases": [
+      "helva",
+      "sade helva"
+    ],
+    "portions": {
+      "dilim": 40,
+      "yemek kaşığı": 20
+    },
+    "tags": {
+      "nonheme_iron": 1
+    },
+    "allergens": {
+      "sesame": "contains"
+    },
+    "turkomp_code": "12.02.0124",
+    "source_version": "TürKomp, Ulusal Gıda Kompozisyon Veri Tabanı, versiyon 1.0",
+    "status": "measured",
+    "nutrients": {
+      "copper": null,
+      "vitamin_a": null,
+      "energy": 533.0,
+      "protein": 11.55,
+      "carbohydrate": 45.42,
+      "fat": 32.2,
+      "fiber": 7.44,
+      "iron": 2.17,
+      "calcium": 42.0,
+      "zinc": 1.52,
+      "magnesium": 94.0,
+      "potassium": 63.0,
+      "sodium": 60.0,
+      "vitamin_c": null,
+      "vitamin_d": null,
+      "vitamin_e": 0.41,
+      "vitamin_k": null,
+      "vitamin_b12": null,
+      "folate": null
+    }
+  },
+  {
+    "name": "lokum",
+    "category": "tatli",
+    "turkomp_name": "Lokum, sade, İstanbul",
+    "aliases": [
+      "sade lokum",
+      "türk lokumu"
+    ],
+    "portions": {
+      "adet": 12
+    },
+    "tags": {},
+    "allergens": {},
+    "turkomp_code": "12.02.0143",
+    "source_version": "TürKomp, Ulusal Gıda Kompozisyon Veri Tabanı, versiyon 1.0",
+    "status": "measured",
+    "nutrients": {
+      "copper": null,
+      "vitamin_a": null,
+      "energy": 359.0,
+      "protein": 0.13,
+      "carbohydrate": 89.28,
+      "fat": 0.19,
+      "fiber": 0.0,
+      "iron": 0.1,
+      "calcium": 5.0,
+      "zinc": 0.0,
+      "magnesium": 2.0,
+      "potassium": 19.0,
+      "sodium": 0.0,
+      "vitamin_c": null,
+      "vitamin_d": null,
+      "vitamin_e": null,
+      "vitamin_k": null,
+      "vitamin_b12": null,
+      "folate": null
+    }
+  },
+  {
+    "name": "pişmaniye",
+    "category": "tatli",
+    "turkomp_name": "İzmit pişmaniyesi",
+    "aliases": [],
+    "portions": {
+      "adet": 10,
+      "kutu": 200
+    },
+    "tags": {},
+    "allergens": {
+      "gluten": "contains"
+    },
+    "turkomp_code": "12.02.0053",
+    "source_version": "TürKomp, Ulusal Gıda Kompozisyon Veri Tabanı, versiyon 1.0",
+    "status": "measured",
+    "nutrients": {
+      "copper": null,
+      "vitamin_a": null,
+      "energy": 454.0,
+      "protein": 3.53,
+      "carbohydrate": 82.43,
+      "fat": 12.29,
+      "fiber": null,
+      "iron": 0.47,
+      "calcium": 14.0,
+      "zinc": 0.0,
+      "magnesium": 14.0,
+      "potassium": 68.0,
+      "sodium": 0.0,
+      "vitamin_c": null,
+      "vitamin_d": null,
+      "vitamin_e": null,
+      "vitamin_k": null,
+      "vitamin_b12": null,
+      "folate": null
+    }
+  },
+  {
+    "name": "dut pestili",
+    "category": "tatli",
+    "turkomp_name": "Pestil, dut, Erzurum",
+    "aliases": [
+      "pestil"
+    ],
+    "portions": {
+      "dilim": 25
+    },
+    "tags": {
+      "nonheme_iron": 1
+    },
+    "allergens": {
+      "gluten": "may_contain"
+    },
+    "turkomp_code": "12.02.0101",
+    "source_version": "TürKomp, Ulusal Gıda Kompozisyon Veri Tabanı, versiyon 1.0",
+    "status": "measured",
+    "nutrients": {
+      "copper": null,
+      "vitamin_a": null,
+      "energy": 385.0,
+      "protein": 5.75,
+      "carbohydrate": 71.52,
+      "fat": 7.64,
+      "fiber": 3.52,
+      "iron": 2.45,
+      "calcium": 79.0,
+      "zinc": 1.1,
+      "magnesium": 82.0,
+      "potassium": 954.0,
+      "sodium": 6.0,
+      "vitamin_c": null,
+      "vitamin_d": null,
+      "vitamin_e": null,
+      "vitamin_k": null,
+      "vitamin_b12": null,
+      "folate": null
+    }
+  },
+  {
+    "name": "dut pekmezi",
+    "category": "tatli",
+    "turkomp_name": "Pekmez, dut, Gümüşhane",
+    "aliases": [
+      "pekmez"
+    ],
+    "portions": {
+      "yemek kaşığı": 20,
+      "tatlı kaşığı": 10
+    },
+    "tags": {
+      "nonheme_iron": 1
+    },
+    "allergens": {},
+    "turkomp_code": "12.02.0104",
+    "source_version": "TürKomp, Ulusal Gıda Kompozisyon Veri Tabanı, versiyon 1.0",
+    "status": "measured",
+    "nutrients": {
+      "copper": null,
+      "vitamin_a": null,
+      "energy": 272.0,
+      "protein": 1.13,
+      "carbohydrate": 64.87,
+      "fat": 0.2,
+      "fiber": 3.04,
+      "iron": 1.53,
+      "calcium": 108.0,
+      "zinc": 0.62,
+      "magnesium": 61.0,
+      "potassium": 975.0,
+      "sodium": 49.0,
+      "vitamin_c": null,
+      "vitamin_d": null,
+      "vitamin_e": null,
+      "vitamin_k": null,
+      "vitamin_b12": null,
+      "folate": null
+    }
+  },
+  {
+    "name": "üzüm pekmezi",
+    "category": "tatli",
+    "turkomp_name": "Pekmez, üzüm, Ürgüp",
+    "aliases": [
+      "pekmez"
+    ],
+    "portions": {
+      "yemek kaşığı": 20,
+      "tatlı kaşığı": 10
+    },
+    "tags": {
+      "nonheme_iron": 1
+    },
+    "allergens": {},
+    "turkomp_code": "12.02.0078",
+    "source_version": "TürKomp, Ulusal Gıda Kompozisyon Veri Tabanı, versiyon 1.0",
+    "status": "measured",
+    "nutrients": {
+      "copper": null,
+      "vitamin_a": null,
+      "energy": 240.0,
+      "protein": 1.0,
+      "carbohydrate": 58.7,
+      "fat": 0.0,
+      "fiber": 0.47,
+      "iron": 0.43,
+      "calcium": 32.0,
+      "zinc": 0.04,
+      "magnesium": 39.0,
+      "potassium": 779.0,
+      "sodium": 9.0,
+      "vitamin_c": null,
+      "vitamin_d": null,
+      "vitamin_e": null,
+      "vitamin_k": null,
+      "vitamin_b12": null,
+      "folate": null
+    }
+  },
+  {
+    "name": "keçiboynuzu pekmezi",
+    "category": "tatli",
+    "turkomp_name": "Pekmez, harnup (keçiboynuzu), Antalya",
+    "aliases": [
+      "harnup pekmezi"
+    ],
+    "portions": {
+      "yemek kaşığı": 20,
+      "tatlı kaşığı": 10
+    },
+    "tags": {
+      "nonheme_iron": 1
+    },
+    "allergens": {},
+    "turkomp_code": "12.02.0051",
+    "source_version": "TürKomp, Ulusal Gıda Kompozisyon Veri Tabanı, versiyon 1.0",
+    "status": "measured",
+    "nutrients": {
+      "copper": null,
+      "vitamin_a": null,
+      "energy": 270.0,
+      "protein": 1.25,
+      "carbohydrate": 65.67,
+      "fat": 0.0,
+      "fiber": 0.98,
+      "iron": 0.08,
+      "calcium": 62.0,
+      "zinc": 0.44,
+      "magnesium": 54.0,
+      "potassium": 1262.0,
+      "sodium": 6.0,
+      "vitamin_c": null,
+      "vitamin_d": null,
+      "vitamin_e": null,
+      "vitamin_k": null,
+      "vitamin_b12": null,
+      "folate": null
+    }
+  },
+  {
+    "name": "türk kahvesi",
+    "category": "icecek",
+    "turkomp_name": "Türk kahvesi, İstanbul",
+    "aliases": [
+      "türk kahvesi tozu",
+      "telveli kahve"
+    ],
+    "portions": {
+      "fincan": 7,
+      "tatlı kaşığı": 7
+    },
+    "tags": {
+      "polyphenol": 1
+    },
+    "allergens": {},
+    "note": "TürKomp değeri öğütülmüş kahve tozuna aittir; 1 fincan için ≈7 g toz varsayılmıştır.",
+    "turkomp_code": "12.02.0057",
+    "source_version": "TürKomp, Ulusal Gıda Kompozisyon Veri Tabanı, versiyon 1.0",
+    "status": "measured",
+    "nutrients": {
+      "copper": null,
+      "vitamin_a": null,
+      "energy": 278.0,
+      "protein": 13.89,
+      "carbohydrate": 28.81,
+      "fat": 0.34,
+      "fiber": 51.88,
+      "iron": 3.99,
+      "calcium": 88.0,
+      "zinc": 0.34,
+      "magnesium": 208.0,
+      "potassium": 1715.0,
+      "sodium": 12.0,
+      "vitamin_c": null,
+      "vitamin_d": null,
+      "vitamin_e": null,
+      "vitamin_k": null,
+      "vitamin_b12": null,
+      "folate": null
+    }
+  },
+  {
+    "name": "boza",
+    "category": "icecek",
+    "turkomp_name": "Boza, İstanbul",
+    "aliases": [],
+    "portions": {
+      "su bardağı": 200
+    },
+    "tags": {},
+    "allergens": {
+      "gluten": "may_contain"
+    },
+    "turkomp_code": "12.02.0061",
+    "source_version": "TürKomp, Ulusal Gıda Kompozisyon Veri Tabanı, versiyon 1.0",
+    "status": "measured",
+    "nutrients": {
+      "copper": null,
+      "vitamin_a": null,
+      "energy": 74.0,
+      "protein": 0.64,
+      "carbohydrate": 15.57,
+      "fat": 0.6,
+      "fiber": 1.73,
+      "iron": 0.0,
+      "calcium": 2.0,
+      "zinc": 0.01,
+      "magnesium": 3.0,
+      "potassium": 23.0,
+      "sodium": 1.0,
+      "vitamin_c": null,
+      "vitamin_d": null,
+      "vitamin_e": null,
+      "vitamin_k": null,
+      "vitamin_b12": null,
+      "folate": null
+    }
+  },
+  {
+    "name": "şalgam suyu",
+    "category": "icecek",
+    "turkomp_name": "Tarsus şalgamı, Mersin",
+    "aliases": [
+      "tarsus şalgamı"
+    ],
+    "portions": {
+      "su bardağı": 200
+    },
+    "tags": {},
+    "allergens": {
+      "gluten": "may_contain"
+    },
+    "turkomp_code": "12.02.0055",
+    "source_version": "TürKomp, Ulusal Gıda Kompozisyon Veri Tabanı, versiyon 1.0",
+    "status": "measured",
+    "nutrients": {
+      "copper": null,
+      "vitamin_a": null,
+      "energy": 5.0,
+      "protein": 0.0,
+      "carbohydrate": 1.06,
+      "fat": 0.0,
+      "fiber": 0.16,
+      "iron": null,
+      "calcium": null,
+      "zinc": null,
+      "magnesium": null,
+      "potassium": null,
+      "sodium": null,
+      "vitamin_c": null,
+      "vitamin_d": null,
+      "vitamin_e": null,
+      "vitamin_k": null,
+      "vitamin_b12": null,
+      "folate": null
+    }
+  },
+  {
+    "name": "maraş dondurması",
+    "category": "tatli",
+    "turkomp_name": "Maraş dondurması",
+    "aliases": [
+      "dövme dondurma",
+      "keçi sütlü dondurma"
+    ],
+    "portions": {
+      "top": 60,
+      "porsiyon": 120
+    },
+    "tags": {},
+    "allergens": {
+      "milk": "contains",
+      "lactose": "contains"
+    },
+    "turkomp_code": "12.02.0118",
+    "source_version": "TürKomp, Ulusal Gıda Kompozisyon Veri Tabanı, versiyon 1.0",
+    "status": "measured",
+    "nutrients": {
+      "copper": null,
+      "vitamin_a": null,
+      "energy": 176.0,
+      "protein": 4.85,
+      "carbohydrate": 31.79,
+      "fat": 3.26,
+      "fiber": null,
+      "iron": null,
+      "calcium": null,
+      "zinc": null,
+      "magnesium": null,
+      "potassium": null,
+      "sodium": null,
+      "vitamin_c": null,
+      "vitamin_d": null,
+      "vitamin_e": null,
+      "vitamin_k": null,
+      "vitamin_b12": 0.93,
+      "folate": null
+    }
+  }
+]

@@ -30,6 +30,7 @@ FOOD_CATEGORIES = (
     "icecek",
     "baharat",
     "tatli",
+    "yemek",
     "diger",
 )
 
@@ -320,6 +321,24 @@ CREATE INDEX IF NOT EXISTS idx_food_tag_tag ON FoodTag(tag);
 CREATE INDEX IF NOT EXISTS idx_food_allergen_allergen ON FoodAllergen(allergen);
 """
 
+RECIPE_TABLES = """
+CREATE TABLE IF NOT EXISTS Recipe (
+    food_id         INTEGER PRIMARY KEY REFERENCES Food(food_id) ON DELETE CASCADE,
+    yield_g         REAL    NOT NULL CHECK (yield_g > 0),
+    note            TEXT
+) STRICT;
+
+CREATE TABLE IF NOT EXISTS RecipeIngredient (
+    recipe_id       INTEGER NOT NULL REFERENCES Recipe(food_id) ON DELETE CASCADE,
+    ingredient_id   INTEGER NOT NULL REFERENCES Food(food_id) ON DELETE RESTRICT,
+    grams           REAL    NOT NULL CHECK (grams > 0),
+    PRIMARY KEY (recipe_id, ingredient_id),
+    CHECK (recipe_id <> ingredient_id)
+) STRICT;
+
+CREATE INDEX IF NOT EXISTS idx_recipe_ingredient_ingredient ON RecipeIngredient(ingredient_id);
+"""
+
 # Sonraki adımlarda eklenecek tablo grupları bu listeye sırayla eklenir.
 SCHEMA_PARTS: tuple[str, ...] = (
     FOOD_TABLES,
@@ -327,6 +346,7 @@ SCHEMA_PARTS: tuple[str, ...] = (
     MEAL_TABLES,
     RULE_TABLES,
     FOOD_DETAIL_TABLES,
+    RECIPE_TABLES,
 )
 
 

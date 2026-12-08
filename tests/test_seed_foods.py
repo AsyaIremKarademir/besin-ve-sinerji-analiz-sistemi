@@ -43,8 +43,8 @@ def test_catalog_is_large_and_has_unique_names():
     assert len(names) == len(set(names))
 
 
-def test_every_category_is_represented():
-    assert {f["category"] for f in FOODS} == set(FOOD_CATEGORIES)
+def test_every_category_except_dishes_is_represented():
+    assert {f["category"] for f in FOODS} == set(FOOD_CATEGORIES) - {"yemek"}
 
 
 @pytest.mark.parametrize("food", FOODS, ids=[f["name"] for f in FOODS])
