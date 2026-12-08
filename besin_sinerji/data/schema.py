@@ -77,6 +77,10 @@ RULE_SCOPES = ("meal", "diet", "supplement")
 EVIDENCE_LEVELS = ("well_supported", "conditional", "limited")
 RULE_STATUSES = ("review", "active", "retired")
 
+REFERENCE_TYPES = ("RDA", "AI", "UL", "CDRR", "RDA_PER_KG", "AMDR_MIN", "AMDR_MAX")
+REFERENCE_UNITS = NUTRIENT_UNITS + ("g/kg", "%E")
+REFERENCE_SCOPES = ("total_intake", "supplement_only", "preformed_only")
+
 FOOD_TAGS = ("nonheme_iron", "heme_iron", "polyphenol", "phytate", "oxalate", "curcumin", "piperine")
 ALLERGEN_CERTAINTIES = ("contains", "may_contain")
 
@@ -339,6 +343,30 @@ CREATE TABLE IF NOT EXISTS RecipeIngredient (
 CREATE INDEX IF NOT EXISTS idx_recipe_ingredient_ingredient ON RecipeIngredient(ingredient_id);
 """
 
+REFERENCE_TABLES = f"""
+CREATE TABLE IF NOT EXISTS NutrientReference (
+    reference_id    INTEGER PRIMARY KEY,
+    nutrient_id     INTEGER NOT NULL REFERENCES Nutrient(nutrient_id) ON DELETE CASCADE,
+    sex             TEXT    NOT NULL CHECK (sex IN ({_sql_list(SEXES)})),
+    life_stage      TEXT    NOT NULL DEFAULT 'none'
+                            CHECK (life_stage IN ({_sql_list(LIFE_STAGES)})),
+    age_min         INTEGER NOT NULL CHECK (age_min >= {AGE_RANGE[0]}),
+    age_max         INTEGER CHECK (age_max IS NULL OR age_max >= age_min),
+    ref_type        TEXT    NOT NULL CHECK (ref_type IN ({_sql_list(REFERENCE_TYPES)})),
+    amount          REAL    NOT NULL CHECK (amount >= 0),
+    unit            TEXT    NOT NULL CHECK (unit IN ({_sql_list(REFERENCE_UNITS)})),
+    applies_to      TEXT    NOT NULL DEFAULT 'total_intake'
+                            CHECK (applies_to IN ({_sql_list(REFERENCE_SCOPES)})),
+    source_id       INTEGER NOT NULL REFERENCES Source(source_id) ON DELETE RESTRICT,
+    note            TEXT,
+    UNIQUE (nutrient_id, sex, life_stage, age_min, ref_type),
+    CHECK (life_stage = 'none' OR sex = 'female')
+) STRICT;
+
+CREATE INDEX IF NOT EXISTS idx_nutrient_reference_group
+    ON NutrientReference(sex, life_stage, age_min, age_max);
+"""
+
 # Sonraki adımlarda eklenecek tablo grupları bu listeye sırayla eklenir.
 SCHEMA_PARTS: tuple[str, ...] = (
     FOOD_TABLES,
@@ -347,6 +375,7 @@ SCHEMA_PARTS: tuple[str, ...] = (
     RULE_TABLES,
     FOOD_DETAIL_TABLES,
     RECIPE_TABLES,
+    REFERENCE_TABLES,
 )
 
 

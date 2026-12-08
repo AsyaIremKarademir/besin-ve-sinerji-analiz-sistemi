@@ -143,5 +143,23 @@
     "url": "https://cronometer.com/",
     "source_type": "product",
     "accessed_at": "2026-10-11"
+  },
+  {
+    "source_id": 16,
+    "ref_key": "health_canada_dri",
+    "title": "Dietary reference intakes tables (reference values for vitamins, elements and macronutrients)",
+    "publisher": "Health Canada",
+    "url": "https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables.html",
+    "source_type": "guideline",
+    "accessed_at": "2026-12-08"
+  },
+  {
+    "source_id": 17,
+    "ref_key": "nih_vitamin_b12",
+    "title": "Vitamin B12: Fact Sheet for Health Professionals",
+    "publisher": "National Institutes of Health, Office of Dietary Supplements",
+    "url": "https://ods.od.nih.gov/factsheets/VitaminB12-HealthProfessional/",
+    "source_type": "fact_sheet",
+    "accessed_at": "2026-12-08"
   }
 ]

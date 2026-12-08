@@ -5,9 +5,9 @@ import sqlite3
 from pathlib import Path
 
 from besin_sinerji.config import SEED_DIR
-from besin_sinerji.data import food_repository, recipe_repository, rule_repository
+from besin_sinerji.data import food_repository, recipe_repository, reference_repository, rule_repository
 from besin_sinerji.data.errors import NotFoundError
-from besin_sinerji.data.models import Source
+from besin_sinerji.data.models import InteractionRule, Source
 from besin_sinerji.data.turkomp import SOURCE_NAME as TURKOMP_SOURCE
 
 NUTRIENT_KEYS = {"code", "name", "unit", "category"}
@@ -22,6 +22,31 @@ DERIVED_SOURCE = "Türetilmiş tahmin"
 TURKOMP_REQUIRED_KEYS = {"name", "category", "turkomp_name", "aliases", "portions", "tags", "allergens"}
 TURKOMP_OPTIONAL_KEYS = {"note", "turkomp_code", "source_version", "status", "nutrients"}
 RECIPE_SOURCE = "Tarif hesaplaması"
+REFERENCE_REQUIRED_KEYS = {"nutrient", "ref_type", "unit", "source_id", "values"}
+REFERENCE_OPTIONAL_KEYS = {"applies_to", "note"}
+REFERENCE_AGE_GROUPS = {
+    "male": ((18, 18), (19, 30), (31, 50), (51, 70), (71, None)),
+    "female": ((18, 18), (19, 30), (31, 50), (51, 70), (71, None)),
+    "pregnant": ((18, 18), (19, 30), (31, 50)),
+    "lactating": ((18, 18), (19, 30), (31, 50)),
+}
+RULE_REQUIRED_KEYS = {
+    "rule_id",
+    "component_a",
+    "component_b",
+    "direction",
+    "type_label",
+    "scope",
+    "trigger_condition",
+    "condition_text",
+    "effect_text",
+    "limitation_text",
+    "suggestion_text",
+    "evidence_level",
+    "status",
+    "reviewed_at",
+    "sources",
+}
 RECIPE_REQUIRED_KEYS = {"name", "category", "aliases", "portions", "ingredients"}
 RECIPE_OPTIONAL_KEYS = {"yield_g", "note"}
 
@@ -228,3 +253,66 @@ def seed_recipes(conn: sqlite3.Connection, path: Path | None = None) -> int:
         _check_keys(record, RECIPE_REQUIRED_KEYS, RECIPE_OPTIONAL_KEYS, where)
         _seed_recipe(conn, record, nutrient_codes, where)
     return len(records)
+
+
+def seed_references(conn: sqlite3.Connection, path: Path | None = None) -> int:
+    path = path or SEED_DIR / "dri.json"
+    records = load_json(path)
+    count = 0
+    for i, record in enumerate(records, start=1):
+        where = f"{path.name} kayıt {i}"
+        _check_keys(record, REFERENCE_REQUIRED_KEYS, REFERENCE_OPTIONAL_KEYS, where)
+        for group, amounts in record["values"].items():
+            ages = REFERENCE_AGE_GROUPS.get(group)
+            if ages is None:
+                raise SeedError(f"{where}: bilinmeyen grup {group!r}")
+            if len(amounts) != len(ages):
+                raise SeedError(f"{where} ({group}): {len(ages)} yaş grubu için değer bekleniyor")
+            sex, life_stage = ("female", group) if group in ("pregnant", "lactating") else (group, "none")
+            for (age_min, age_max), amount in zip(ages, amounts):
+                reference_repository.set_reference(
+                    conn,
+                    record["nutrient"],
+                    record["ref_type"],
+                    amount,
+                    record["unit"],
+                    sex,
+                    life_stage,
+                    age_min,
+                    age_max,
+                    record["source_id"],
+                    record.get("applies_to", "total_intake"),
+                    record.get("note"),
+                )
+                count += 1
+    return count
+
+
+def seed_rules(conn: sqlite3.Connection, path: Path | None = None) -> int:
+    path = path or SEED_DIR / "rules.json"
+    records = load_json(path)
+    nutrient_codes = _nutrient_codes(conn)
+    for i, record in enumerate(records, start=1):
+        where = f"{path.name} kayıt {i}"
+        _check_keys(record, RULE_REQUIRED_KEYS, set(), where)
+        try:
+            rule_repository.validate_condition(record["trigger_condition"], nutrient_codes)
+        except ValueError as exc:
+            raise SeedError(f"{where} ({record['rule_id']}): {exc}") from exc
+        if not record["sources"]:
+            raise SeedError(f"{where} ({record['rule_id']}): en az bir kaynak gerekli")
+        fields = {k: v for k, v in record.items() if k != "sources"}
+        rule_repository.upsert_rule(conn, InteractionRule(**fields, source_ids=tuple(record["sources"])))
+    return len(records)
+
+
+def seed_all(conn: sqlite3.Connection) -> dict[str, int]:
+    return {
+        "besin ögesi": seed_nutrients(conn),
+        "kaynak": seed_sources(conn),
+        "USDA gıdası": seed_foods(conn),
+        "TürKomp gıdası": seed_turkomp_foods(conn),
+        "tarif": seed_recipes(conn),
+        "referans değeri": seed_references(conn),
+        "etkileşim kuralı": seed_rules(conn),
+    }

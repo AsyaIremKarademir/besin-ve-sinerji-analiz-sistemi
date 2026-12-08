@@ -1,0 +1,571 @@
+[
+  {
+    "rule_id": "R01",
+    "component_a": "nonheme_iron",
+    "component_b": "vitamin_c",
+    "direction": "supportive",
+    "type_label": "Destekleyici",
+    "scope": "meal",
+    "trigger_condition": {
+      "all": [
+        {
+          "tag": "nonheme_iron"
+        },
+        {
+          "nutrient": "vitamin_c"
+        }
+      ]
+    },
+    "condition_text": "Öğünde bitkisel (non-hem) demir kaynağı ile C vitamini kaynağı birlikte bulunuyor.",
+    "effect_text": "C vitamini, aynı öğündeki bitkisel kaynaklı demirin emilimini artırabilir.",
+    "limitation_text": "Etki aynı öğünde alındığında geçerlidir; toplam demir durumuna uzun vadeli etkisi bireye göre değişir.",
+    "suggestion_text": "Baklagil ve tahıllı öğünlere domates, biber, maydanoz veya limon gibi C vitamini kaynakları eklenebilir.",
+    "evidence_level": "well_supported",
+    "sources": [
+      1,
+      2
+    ],
+    "status": "active",
+    "reviewed_at": "2026-12-08"
+  },
+  {
+    "rule_id": "R02",
+    "component_a": "nonheme_iron",
+    "component_b": "heme_iron",
+    "direction": "supportive",
+    "type_label": "Destekleyici",
+    "scope": "meal",
+    "trigger_condition": {
+      "all": [
+        {
+          "tag": "nonheme_iron"
+        },
+        {
+          "tag": "heme_iron"
+        }
+      ]
+    },
+    "condition_text": "Öğünde bitkisel demir kaynağı ile et, tavuk veya balık birlikte bulunuyor.",
+    "effect_text": "Et, tavuk ve deniz ürünleri aynı öğündeki bitkisel kaynaklı demirin emilimini artırabilir.",
+    "limitation_text": null,
+    "suggestion_text": "Etli kuru fasulye veya etli nohut gibi kombinasyonlar bu etkiden yararlanır.",
+    "evidence_level": "well_supported",
+    "sources": [
+      1
+    ],
+    "status": "active",
+    "reviewed_at": "2026-12-08"
+  },
+  {
+    "rule_id": "R03",
+    "component_a": "nonheme_iron",
+    "component_b": "polyphenol",
+    "direction": "reducing",
+    "type_label": "Azaltıcı",
+    "scope": "meal",
+    "trigger_condition": {
+      "all": [
+        {
+          "tag": "nonheme_iron"
+        },
+        {
+          "tag": "polyphenol"
+        }
+      ]
+    },
+    "condition_text": "Öğünde bitkisel demir kaynağı ile çay veya kahve birlikte bulunuyor.",
+    "effect_text": "Çay ve kahvedeki polifenoller bitkisel kaynaklı demirin emilimini azaltabilir.",
+    "limitation_text": "Etki öğünle birlikte tüketimde belirgindir; demir durumu iyi olan kişilerde klinik önemi sınırlı olabilir.",
+    "suggestion_text": "Çay ve kahve öğünle birlikte yerine öğün aralarında içilebilir.",
+    "evidence_level": "well_supported",
+    "sources": [
+      1,
+      2
+    ],
+    "status": "active",
+    "reviewed_at": "2026-12-08"
+  },
+  {
+    "rule_id": "R04",
+    "component_a": "nonheme_iron",
+    "component_b": "phytate",
+    "direction": "reducing",
+    "type_label": "Azaltıcı",
+    "scope": "meal",
+    "trigger_condition": {
+      "all": [
+        {
+          "tag": "nonheme_iron"
+        },
+        {
+          "tag": "phytate"
+        }
+      ]
+    },
+    "condition_text": "Öğünde fitat içeren tam tahıl, baklagil veya kuruyemiş bulunuyor.",
+    "effect_text": "Fitatlar bitkisel kaynaklı demirin emilimini azaltabilir.",
+    "limitation_text": "Fitat miktarı veri tabanında ölçülmediği için etki yalnızca niteliksel olarak belirtilir.",
+    "suggestion_text": "Baklagilleri pişirmeden önce ıslatmak ve mayalı ekmek tercih etmek fitat miktarını azaltabilir.",
+    "evidence_level": "well_supported",
+    "sources": [
+      1,
+      6
+    ],
+    "status": "active",
+    "reviewed_at": "2026-12-08"
+  },
+  {
+    "rule_id": "R05",
+    "component_a": "nonheme_iron",
+    "component_b": "calcium",
+    "direction": "reducing",
+    "type_label": "Azaltıcı",
+    "scope": "meal",
+    "trigger_condition": {
+      "all": [
+        {
+          "tag": "nonheme_iron"
+        },
+        {
+          "nutrient": "calcium",
+          "min": 300
+        }
+      ]
+    },
+    "condition_text": "Öğünde bitkisel demir kaynağı ile yüksek miktarda kalsiyum (en az 300 mg) birlikte bulunuyor.",
+    "effect_text": "Kalsiyum aynı öğündeki demirin emilimini azaltabilir.",
+    "limitation_text": "Etki tek öğün çalışmalarında gösterilmiştir; uzun vadede demir durumunu belirgin biçimde etkilediği gösterilmemiştir.",
+    "suggestion_text": "Demir açısından önemli öğünlerde yüksek kalsiyumlu süt ürünleri farklı öğüne kaydırılabilir.",
+    "evidence_level": "conditional",
+    "sources": [
+      1,
+      9
+    ],
+    "status": "active",
+    "reviewed_at": "2026-12-08"
+  },
+  {
+    "rule_id": "R06",
+    "component_a": "zinc",
+    "component_b": "phytate",
+    "direction": "reducing",
+    "type_label": "Azaltıcı",
+    "scope": "meal",
+    "trigger_condition": {
+      "all": [
+        {
+          "tag": "phytate"
+        },
+        {
+          "nutrient": "zinc"
+        }
+      ]
+    },
+    "condition_text": "Öğünde fitat içeren tam tahıl veya baklagil bulunuyor.",
+    "effect_text": "Fitatlar çinkoya bağlanarak emilimini azaltabilir.",
+    "limitation_text": "Fitat miktarı veri tabanında ölçülmediği için etki yalnızca niteliksel olarak belirtilir.",
+    "suggestion_text": "Baklagilleri ıslatmak ve mayalı hamur ürünlerini tercih etmek çinko emilimini destekleyebilir.",
+    "evidence_level": "well_supported",
+    "sources": [
+      6
+    ],
+    "status": "active",
+    "reviewed_at": "2026-12-08"
+  },
+  {
+    "rule_id": "R07",
+    "component_a": "calcium",
+    "component_b": "oxalate",
+    "direction": "reducing",
+    "type_label": "Azaltıcı",
+    "scope": "meal",
+    "trigger_condition": {
+      "all": [
+        {
+          "tag": "oxalate"
+        },
+        {
+          "nutrient": "calcium"
+        }
+      ]
+    },
+    "condition_text": "Öğünde ıspanak gibi oksalat içeren sebzeler bulunuyor.",
+    "effect_text": "Oksalat kalsiyuma bağlanarak aynı besindeki kalsiyumun emilimini azaltır.",
+    "limitation_text": "Etki en çok oksalatlı besinin kendi kalsiyumu için geçerlidir; öğündeki diğer kaynaklar daha az etkilenir.",
+    "suggestion_text": "Kalsiyum gereksinimini karşılarken ıspanak yerine süt ürünleri veya düşük oksalatlı yeşillikler de değerlendirilebilir.",
+    "evidence_level": "well_supported",
+    "sources": [
+      9,
+      13
+    ],
+    "status": "active",
+    "reviewed_at": "2026-12-08"
+  },
+  {
+    "rule_id": "R08",
+    "component_a": "calcium",
+    "component_b": "vitamin_d",
+    "direction": "supportive",
+    "type_label": "Destekleyici",
+    "scope": "diet",
+    "trigger_condition": {
+      "all": [
+        {
+          "nutrient": "calcium"
+        },
+        {
+          "nutrient": "vitamin_d"
+        }
+      ]
+    },
+    "condition_text": "Beslenmede kalsiyum ve D vitamini birlikte yer alıyor.",
+    "effect_text": "D vitamini bağırsaktan kalsiyum emilimi için gereklidir.",
+    "limitation_text": "D vitamininin önemli bir kısmı güneş ışığıyla deride üretilir; yalnızca besinle alınan miktar tam tabloyu göstermez.",
+    "suggestion_text": null,
+    "evidence_level": "well_supported",
+    "sources": [
+      9,
+      10
+    ],
+    "status": "active",
+    "reviewed_at": "2026-12-08"
+  },
+  {
+    "rule_id": "R09",
+    "component_a": "curcumin",
+    "component_b": "piperine",
+    "direction": "supportive",
+    "type_label": "Destekleyici",
+    "scope": "meal",
+    "trigger_condition": {
+      "all": [
+        {
+          "tag": "curcumin"
+        },
+        {
+          "tag": "piperine"
+        }
+      ]
+    },
+    "condition_text": "Öğünde zerdeçal ile karabiber birlikte bulunuyor.",
+    "effect_text": "Karabiberdeki piperin, zerdeçaldaki kurkuminin kana geçişini artırabilir.",
+    "limitation_text": "Gösterilen etki takviye dozlarında (2 g kurkumin + 20 mg piperin) elde edilmiştir; yemeklerde kullanılan baharat miktarlarındaki etkisi belirsizdir.",
+    "suggestion_text": null,
+    "evidence_level": "limited",
+    "sources": [
+      7
+    ],
+    "status": "active",
+    "reviewed_at": "2026-12-08"
+  },
+  {
+    "rule_id": "R10",
+    "component_a": "zinc",
+    "component_b": "copper",
+    "direction": "caution",
+    "type_label": "Dikkat",
+    "scope": "supplement",
+    "trigger_condition": {
+      "nutrient": "zinc",
+      "min": 40
+    },
+    "condition_text": "Çinko alımı yetişkinler için belirlenen üst sınıra (40 mg) ulaşıyor.",
+    "effect_text": "Uzun süre yüksek doz çinko alımı bakır emilimini azaltarak bakır eksikliğine yol açabilir.",
+    "limitation_text": "Bu düzeye genellikle yalnızca takviyelerle ulaşılır.",
+    "suggestion_text": "Yüksek doz çinko takviyesi kullanılıyorsa bir sağlık profesyoneline danışılmalıdır.",
+    "evidence_level": "well_supported",
+    "sources": [
+      6,
+      16
+    ],
+    "status": "active",
+    "reviewed_at": "2026-12-08"
+  },
+  {
+    "rule_id": "R11",
+    "component_a": "nonheme_iron",
+    "component_b": "vegetarian_diet",
+    "direction": "context",
+    "type_label": "Bağlam",
+    "scope": "diet",
+    "trigger_condition": {
+      "all": [
+        {
+          "profile": "diet_pattern",
+          "in": [
+            "vegetarian",
+            "vegan"
+          ]
+        },
+        {
+          "tag": "nonheme_iron"
+        }
+      ]
+    },
+    "condition_text": "Kullanıcı vejetaryen veya vegan besleniyor ve öğünde bitkisel demir kaynağı var.",
+    "effect_text": "Vejetaryen beslenmede bitkisel demirin biyoyararlılığı düşük olduğundan demir gereksinimi 1,8 kat daha yüksektir.",
+    "limitation_text": null,
+    "suggestion_text": "Bitkisel demir kaynakları C vitamini kaynaklarıyla aynı öğünde tüketilebilir.",
+    "evidence_level": "well_supported",
+    "sources": [
+      16,
+      1
+    ],
+    "status": "active",
+    "reviewed_at": "2026-12-08"
+  },
+  {
+    "rule_id": "R12",
+    "component_a": "zinc",
+    "component_b": "vegetarian_diet",
+    "direction": "context",
+    "type_label": "Bağlam",
+    "scope": "diet",
+    "trigger_condition": {
+      "all": [
+        {
+          "profile": "diet_pattern",
+          "in": [
+            "vegetarian",
+            "vegan"
+          ]
+        },
+        {
+          "tag": "phytate"
+        }
+      ]
+    },
+    "condition_text": "Kullanıcı vejetaryen veya vegan besleniyor ve öğünde fitatlı tahıl/baklagil var.",
+    "effect_text": "Tahıl ve baklagil ağırlıklı vejetaryen beslenmede çinko gereksinimi %50'ye kadar daha yüksek olabilir.",
+    "limitation_text": "Kaynak bu artışı 'olabilir' biçiminde, kesin bir oran olarak değil üst sınır olarak verir.",
+    "suggestion_text": null,
+    "evidence_level": "conditional",
+    "sources": [
+      16,
+      6
+    ],
+    "status": "active",
+    "reviewed_at": "2026-12-08"
+  },
+  {
+    "rule_id": "R13",
+    "component_a": "vitamin_b12",
+    "component_b": "vegan_diet",
+    "direction": "context",
+    "type_label": "Bağlam",
+    "scope": "diet",
+    "trigger_condition": {
+      "profile": "diet_pattern",
+      "in": [
+        "vegan"
+      ]
+    },
+    "condition_text": "Kullanıcı vegan besleniyor.",
+    "effect_text": "B12 vitamini doğal olarak hayvansal besinlerde bulunur; vegan beslenmede zenginleştirilmiş gıda veya takviye gerekir.",
+    "limitation_text": null,
+    "suggestion_text": "B12 düzeyi ve takviye ihtiyacı için bir sağlık profesyoneline danışılabilir.",
+    "evidence_level": "well_supported",
+    "sources": [
+      17
+    ],
+    "status": "active",
+    "reviewed_at": "2026-12-08"
+  },
+  {
+    "rule_id": "R14",
+    "component_a": "vitamin_b12",
+    "component_b": "age_over_50",
+    "direction": "context",
+    "type_label": "Bağlam",
+    "scope": "diet",
+    "trigger_condition": {
+      "profile": "age",
+      "min": 51
+    },
+    "condition_text": "Kullanıcı 50 yaşın üzerinde.",
+    "effect_text": "Yaşlıların %10–30'u besinlerdeki B12'yi yeterince ememeyebilir; gereksinimin çoğunlukla zenginleştirilmiş gıda veya takviyeyle karşılanması önerilir.",
+    "limitation_text": null,
+    "suggestion_text": null,
+    "evidence_level": "well_supported",
+    "sources": [
+      16,
+      17
+    ],
+    "status": "active",
+    "reviewed_at": "2026-12-08"
+  },
+  {
+    "rule_id": "R15",
+    "component_a": "iron",
+    "component_b": "pregnancy",
+    "direction": "context",
+    "type_label": "Bağlam",
+    "scope": "diet",
+    "trigger_condition": {
+      "profile": "life_stage",
+      "in": [
+        "pregnant"
+      ]
+    },
+    "condition_text": "Kullanıcı gebe.",
+    "effect_text": "Gebelikte demir için önerilen günlük alım 27 mg'a yükselir.",
+    "limitation_text": null,
+    "suggestion_text": "Demir takviyesi ihtiyacı doğum öncesi takipte hekimle değerlendirilmelidir.",
+    "evidence_level": "well_supported",
+    "sources": [
+      16,
+      1
+    ],
+    "status": "active",
+    "reviewed_at": "2026-12-08"
+  },
+  {
+    "rule_id": "R16",
+    "component_a": "folate",
+    "component_b": "pregnancy_capable",
+    "direction": "context",
+    "type_label": "Bağlam",
+    "scope": "diet",
+    "trigger_condition": {
+      "all": [
+        {
+          "profile": "sex",
+          "in": [
+            "female"
+          ]
+        },
+        {
+          "profile": "age",
+          "max": 50
+        },
+        {
+          "profile": "life_stage",
+          "in": [
+            "none",
+            "pregnant"
+          ]
+        }
+      ]
+    },
+    "condition_text": "Kullanıcı gebe kalabilecek yaşta bir kadın veya gebe.",
+    "effect_text": "Gebe kalabilecek kadınlara, nöral tüp defekti riskini azaltmak için besin folatına ek olarak günde 400 µg folik asit önerilir.",
+    "limitation_text": null,
+    "suggestion_text": "Folik asit kullanımı için bir sağlık profesyoneline danışılabilir.",
+    "evidence_level": "well_supported",
+    "sources": [
+      16
+    ],
+    "status": "active",
+    "reviewed_at": "2026-12-08"
+  },
+  {
+    "rule_id": "R17",
+    "component_a": "vitamin_k",
+    "component_b": "warfarin",
+    "direction": "caution",
+    "type_label": "Dikkat",
+    "scope": "diet",
+    "trigger_condition": {
+      "all": [
+        {
+          "health_context_any": [
+            "warfarin",
+            "kumadin",
+            "coumadin",
+            "kan sulandırıcı",
+            "antikoagülan"
+          ]
+        },
+        {
+          "nutrient": "vitamin_k"
+        }
+      ]
+    },
+    "condition_text": "Kullanıcı kan sulandırıcı (warfarin) kullandığını belirtmiş ve öğünde K vitamini var.",
+    "effect_text": "K vitamini warfarinin etkisini değiştirebilir; warfarin kullananlarda K vitamini alımının günden güne tutarlı olması önemlidir.",
+    "limitation_text": "Sistem ilaç dozu veya tedavi konusunda öneri vermez.",
+    "suggestion_text": "K vitamininden zengin yeşil yaprakların miktarında büyük değişiklikler için hekime danışılmalıdır.",
+    "evidence_level": "well_supported",
+    "sources": [
+      11
+    ],
+    "status": "active",
+    "reviewed_at": "2026-12-08"
+  },
+  {
+    "rule_id": "R18",
+    "component_a": "sodium",
+    "component_b": "sodium_cdrr",
+    "direction": "caution",
+    "type_label": "Dikkat",
+    "scope": "meal",
+    "trigger_condition": {
+      "nutrient": "sodium",
+      "min": 1150
+    },
+    "condition_text": "Öğündeki sodyum, günlük kronik hastalık riski azaltma düzeyinin (2300 mg) yarısına ulaşıyor.",
+    "effect_text": "Günlük 2300 mg'ın üzerindeki sodyum alımını azaltmanın kronik hastalık riskini düşürmesi beklenir.",
+    "limitation_text": "Eşik, günlük CDRR değerinin yarısı olarak sistem tarafından belirlenmiştir; tek öğün için resmî bir sınır yoktur.",
+    "suggestion_text": "Tuz, salamura ve işlenmiş et ürünlerinin miktarı azaltılabilir.",
+    "evidence_level": "well_supported",
+    "sources": [
+      16
+    ],
+    "status": "active",
+    "reviewed_at": "2026-12-08"
+  },
+  {
+    "rule_id": "R19",
+    "component_a": "vitamin_c",
+    "component_b": "smoking",
+    "direction": "context",
+    "type_label": "Bağlam",
+    "scope": "diet",
+    "trigger_condition": {
+      "health_context_any": [
+        "sigara",
+        "tütün",
+        "smoker"
+      ]
+    },
+    "condition_text": "Kullanıcı sigara içtiğini belirtmiş.",
+    "effect_text": "Sigara oksidatif stresi artırdığından C vitamini gereksinimi günde 35 mg artar.",
+    "limitation_text": null,
+    "suggestion_text": "Taze sebze ve meyve tüketimi artırılabilir.",
+    "evidence_level": "well_supported",
+    "sources": [
+      16
+    ],
+    "status": "active",
+    "reviewed_at": "2026-12-08"
+  },
+  {
+    "rule_id": "R20",
+    "component_a": "vitamin_d",
+    "component_b": "fat",
+    "direction": "supportive",
+    "type_label": "Destekleyici",
+    "scope": "meal",
+    "trigger_condition": {
+      "all": [
+        {
+          "nutrient": "vitamin_d"
+        },
+        {
+          "nutrient": "fat",
+          "min": 5
+        }
+      ]
+    },
+    "condition_text": "Öğünde D vitamini kaynağı ile yağ birlikte bulunuyor.",
+    "effect_text": "D vitamini yağda çözünen bir vitamindir; yağ içeren öğünle alındığında emilimi daha iyi olabilir.",
+    "limitation_text": "Kaynaktaki ifade bu oturumda yeniden doğrulanamadı; kural etkinleştirilmeden önce gözden geçirilmelidir.",
+    "suggestion_text": null,
+    "evidence_level": "conditional",
+    "sources": [
+      10
+    ],
+    "status": "review",
+    "reviewed_at": null
+  }
+]

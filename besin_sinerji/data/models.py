@@ -141,6 +141,57 @@ class AnalysisRecord:
 
 
 @dataclass(frozen=True)
+class NutrientReference:
+    nutrient_code: str
+    ref_type: str
+    amount: float
+    unit: str
+    sex: str
+    life_stage: str
+    age_min: int
+    age_max: int | None
+    applies_to: str
+    source_id: int
+    note: str | None = None
+
+    @classmethod
+    def from_row(cls, row: sqlite3.Row) -> NutrientReference:
+        return cls(
+            nutrient_code=row["code"],
+            ref_type=row["ref_type"],
+            amount=row["amount"],
+            unit=row["unit"],
+            sex=row["sex"],
+            life_stage=row["life_stage"],
+            age_min=row["age_min"],
+            age_max=row["age_max"],
+            applies_to=row["applies_to"],
+            source_id=row["source_id"],
+            note=row["note"],
+        )
+
+
+@dataclass(frozen=True)
+class InteractionRule:
+    rule_id: str
+    component_a: str
+    component_b: str
+    direction: str
+    type_label: str
+    scope: str
+    trigger_condition: dict
+    condition_text: str
+    effect_text: str
+    evidence_level: str
+    status: str
+    version: int = 1
+    limitation_text: str | None = None
+    suggestion_text: str | None = None
+    reviewed_at: str | None = None
+    source_ids: tuple[int, ...] = ()
+
+
+@dataclass(frozen=True)
 class Source:
     source_id: int
     ref_key: str

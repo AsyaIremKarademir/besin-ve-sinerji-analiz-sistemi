@@ -1,0 +1,1137 @@
+[
+  {
+    "nutrient": "protein",
+    "ref_type": "RDA",
+    "unit": "g",
+    "source_id": 16,
+    "values": {
+      "male": [
+        52,
+        56,
+        56,
+        56,
+        56
+      ],
+      "female": [
+        46,
+        46,
+        46,
+        46,
+        46
+      ],
+      "pregnant": [
+        71,
+        71,
+        71
+      ],
+      "lactating": [
+        71,
+        71,
+        71
+      ]
+    }
+  },
+  {
+    "nutrient": "protein",
+    "ref_type": "RDA_PER_KG",
+    "unit": "g/kg",
+    "source_id": 16,
+    "values": {
+      "male": [
+        0.85,
+        0.8,
+        0.8,
+        0.8,
+        0.8
+      ],
+      "female": [
+        0.85,
+        0.8,
+        0.8,
+        0.8,
+        0.8
+      ],
+      "pregnant": [
+        1.1,
+        1.1,
+        1.1
+      ],
+      "lactating": [
+        1.3,
+        1.3,
+        1.3
+      ]
+    }
+  },
+  {
+    "nutrient": "protein",
+    "ref_type": "AMDR_MIN",
+    "unit": "%E",
+    "source_id": 16,
+    "values": {
+      "male": [
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "female": [
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "pregnant": [
+        10,
+        10,
+        10
+      ],
+      "lactating": [
+        10,
+        10,
+        10
+      ]
+    }
+  },
+  {
+    "nutrient": "protein",
+    "ref_type": "AMDR_MAX",
+    "unit": "%E",
+    "source_id": 16,
+    "values": {
+      "male": [
+        30,
+        35,
+        35,
+        35,
+        35
+      ],
+      "female": [
+        30,
+        35,
+        35,
+        35,
+        35
+      ],
+      "pregnant": [
+        30,
+        35,
+        35
+      ],
+      "lactating": [
+        30,
+        35,
+        35
+      ]
+    }
+  },
+  {
+    "nutrient": "carbohydrate",
+    "ref_type": "RDA",
+    "unit": "g",
+    "source_id": 16,
+    "values": {
+      "male": [
+        130,
+        130,
+        130,
+        130,
+        130
+      ],
+      "female": [
+        130,
+        130,
+        130,
+        130,
+        130
+      ],
+      "pregnant": [
+        175,
+        175,
+        175
+      ],
+      "lactating": [
+        210,
+        210,
+        210
+      ]
+    }
+  },
+  {
+    "nutrient": "carbohydrate",
+    "ref_type": "AMDR_MIN",
+    "unit": "%E",
+    "source_id": 16,
+    "values": {
+      "male": [
+        45,
+        45,
+        45,
+        45,
+        45
+      ],
+      "female": [
+        45,
+        45,
+        45,
+        45,
+        45
+      ],
+      "pregnant": [
+        45,
+        45,
+        45
+      ],
+      "lactating": [
+        45,
+        45,
+        45
+      ]
+    }
+  },
+  {
+    "nutrient": "carbohydrate",
+    "ref_type": "AMDR_MAX",
+    "unit": "%E",
+    "source_id": 16,
+    "values": {
+      "male": [
+        65,
+        65,
+        65,
+        65,
+        65
+      ],
+      "female": [
+        65,
+        65,
+        65,
+        65,
+        65
+      ],
+      "pregnant": [
+        65,
+        65,
+        65
+      ],
+      "lactating": [
+        65,
+        65,
+        65
+      ]
+    }
+  },
+  {
+    "nutrient": "fat",
+    "ref_type": "AMDR_MIN",
+    "unit": "%E",
+    "source_id": 16,
+    "values": {
+      "male": [
+        25,
+        20,
+        20,
+        20,
+        20
+      ],
+      "female": [
+        25,
+        20,
+        20,
+        20,
+        20
+      ],
+      "pregnant": [
+        25,
+        20,
+        20
+      ],
+      "lactating": [
+        25,
+        20,
+        20
+      ]
+    }
+  },
+  {
+    "nutrient": "fat",
+    "ref_type": "AMDR_MAX",
+    "unit": "%E",
+    "source_id": 16,
+    "values": {
+      "male": [
+        35,
+        35,
+        35,
+        35,
+        35
+      ],
+      "female": [
+        35,
+        35,
+        35,
+        35,
+        35
+      ],
+      "pregnant": [
+        35,
+        35,
+        35
+      ],
+      "lactating": [
+        35,
+        35,
+        35
+      ]
+    }
+  },
+  {
+    "nutrient": "fiber",
+    "ref_type": "AI",
+    "unit": "g",
+    "source_id": 16,
+    "values": {
+      "male": [
+        38,
+        38,
+        38,
+        30,
+        30
+      ],
+      "female": [
+        26,
+        25,
+        25,
+        21,
+        21
+      ],
+      "pregnant": [
+        28,
+        28,
+        28
+      ],
+      "lactating": [
+        29,
+        29,
+        29
+      ]
+    }
+  },
+  {
+    "nutrient": "iron",
+    "ref_type": "RDA",
+    "unit": "mg",
+    "source_id": 16,
+    "values": {
+      "male": [
+        11,
+        8,
+        8,
+        8,
+        8
+      ],
+      "female": [
+        15,
+        18,
+        18,
+        8,
+        8
+      ],
+      "pregnant": [
+        27,
+        27,
+        27
+      ],
+      "lactating": [
+        10,
+        9,
+        9
+      ]
+    },
+    "note": "Vejetaryen beslenmede gereksinim 1,8 kat daha yüksektir."
+  },
+  {
+    "nutrient": "iron",
+    "ref_type": "UL",
+    "unit": "mg",
+    "source_id": 16,
+    "values": {
+      "male": [
+        45,
+        45,
+        45,
+        45,
+        45
+      ],
+      "female": [
+        45,
+        45,
+        45,
+        45,
+        45
+      ],
+      "pregnant": [
+        45,
+        45,
+        45
+      ],
+      "lactating": [
+        45,
+        45,
+        45
+      ]
+    }
+  },
+  {
+    "nutrient": "calcium",
+    "ref_type": "RDA",
+    "unit": "mg",
+    "source_id": 16,
+    "values": {
+      "male": [
+        1300,
+        1000,
+        1000,
+        1000,
+        1200
+      ],
+      "female": [
+        1300,
+        1000,
+        1000,
+        1200,
+        1200
+      ],
+      "pregnant": [
+        1300,
+        1000,
+        1000
+      ],
+      "lactating": [
+        1300,
+        1000,
+        1000
+      ]
+    }
+  },
+  {
+    "nutrient": "calcium",
+    "ref_type": "UL",
+    "unit": "mg",
+    "source_id": 16,
+    "values": {
+      "male": [
+        3000,
+        2500,
+        2500,
+        2000,
+        2000
+      ],
+      "female": [
+        3000,
+        2500,
+        2500,
+        2000,
+        2000
+      ],
+      "pregnant": [
+        3000,
+        2500,
+        2500
+      ],
+      "lactating": [
+        3000,
+        2500,
+        2500
+      ]
+    }
+  },
+  {
+    "nutrient": "zinc",
+    "ref_type": "RDA",
+    "unit": "mg",
+    "source_id": 16,
+    "values": {
+      "male": [
+        11,
+        11,
+        11,
+        11,
+        11
+      ],
+      "female": [
+        9,
+        8,
+        8,
+        8,
+        8
+      ],
+      "pregnant": [
+        12,
+        11,
+        11
+      ],
+      "lactating": [
+        13,
+        12,
+        12
+      ]
+    },
+    "note": "Vejetaryen beslenmede gereksinim %50'ye kadar daha yüksek olabilir."
+  },
+  {
+    "nutrient": "zinc",
+    "ref_type": "UL",
+    "unit": "mg",
+    "source_id": 16,
+    "values": {
+      "male": [
+        34,
+        40,
+        40,
+        40,
+        40
+      ],
+      "female": [
+        34,
+        40,
+        40,
+        40,
+        40
+      ],
+      "pregnant": [
+        34,
+        40,
+        40
+      ],
+      "lactating": [
+        34,
+        40,
+        40
+      ]
+    }
+  },
+  {
+    "nutrient": "magnesium",
+    "ref_type": "RDA",
+    "unit": "mg",
+    "source_id": 16,
+    "values": {
+      "male": [
+        410,
+        400,
+        420,
+        420,
+        420
+      ],
+      "female": [
+        360,
+        310,
+        320,
+        320,
+        320
+      ],
+      "pregnant": [
+        400,
+        350,
+        360
+      ],
+      "lactating": [
+        360,
+        310,
+        320
+      ]
+    }
+  },
+  {
+    "nutrient": "magnesium",
+    "ref_type": "UL",
+    "unit": "mg",
+    "source_id": 16,
+    "values": {
+      "male": [
+        350,
+        350,
+        350,
+        350,
+        350
+      ],
+      "female": [
+        350,
+        350,
+        350,
+        350,
+        350
+      ],
+      "pregnant": [
+        350,
+        350,
+        350
+      ],
+      "lactating": [
+        350,
+        350,
+        350
+      ]
+    },
+    "applies_to": "supplement_only",
+    "note": "UL yalnızca ilaç/takviye kaynaklı magnezyum içindir; besin ve su dahil değildir."
+  },
+  {
+    "nutrient": "potassium",
+    "ref_type": "AI",
+    "unit": "mg",
+    "source_id": 16,
+    "values": {
+      "male": [
+        3000,
+        3400,
+        3400,
+        3400,
+        3400
+      ],
+      "female": [
+        2300,
+        2600,
+        2600,
+        2600,
+        2600
+      ],
+      "pregnant": [
+        2600,
+        2900,
+        2900
+      ],
+      "lactating": [
+        2500,
+        2800,
+        2800
+      ]
+    }
+  },
+  {
+    "nutrient": "sodium",
+    "ref_type": "AI",
+    "unit": "mg",
+    "source_id": 16,
+    "values": {
+      "male": [
+        1500,
+        1500,
+        1500,
+        1500,
+        1500
+      ],
+      "female": [
+        1500,
+        1500,
+        1500,
+        1500,
+        1500
+      ],
+      "pregnant": [
+        1500,
+        1500,
+        1500
+      ],
+      "lactating": [
+        1500,
+        1500,
+        1500
+      ]
+    }
+  },
+  {
+    "nutrient": "sodium",
+    "ref_type": "CDRR",
+    "unit": "mg",
+    "source_id": 16,
+    "values": {
+      "male": [
+        2300,
+        2300,
+        2300,
+        2300,
+        2300
+      ],
+      "female": [
+        2300,
+        2300,
+        2300,
+        2300,
+        2300
+      ],
+      "pregnant": [
+        2300,
+        2300,
+        2300
+      ],
+      "lactating": [
+        2300,
+        2300,
+        2300
+      ]
+    },
+    "note": "Bu düzeyin üzerindeki alımı azaltmanın kronik hastalık riskini düşürmesi beklenir."
+  },
+  {
+    "nutrient": "copper",
+    "ref_type": "RDA",
+    "unit": "mg",
+    "source_id": 16,
+    "values": {
+      "male": [
+        0.89,
+        0.9,
+        0.9,
+        0.9,
+        0.9
+      ],
+      "female": [
+        0.89,
+        0.9,
+        0.9,
+        0.9,
+        0.9
+      ],
+      "pregnant": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "lactating": [
+        1.3,
+        1.3,
+        1.3
+      ]
+    }
+  },
+  {
+    "nutrient": "copper",
+    "ref_type": "UL",
+    "unit": "mg",
+    "source_id": 16,
+    "values": {
+      "male": [
+        8,
+        10,
+        10,
+        10,
+        10
+      ],
+      "female": [
+        8,
+        10,
+        10,
+        10,
+        10
+      ],
+      "pregnant": [
+        8,
+        10,
+        10
+      ],
+      "lactating": [
+        8,
+        10,
+        10
+      ]
+    }
+  },
+  {
+    "nutrient": "vitamin_c",
+    "ref_type": "RDA",
+    "unit": "mg",
+    "source_id": 16,
+    "values": {
+      "male": [
+        75,
+        90,
+        90,
+        90,
+        90
+      ],
+      "female": [
+        65,
+        75,
+        75,
+        75,
+        75
+      ],
+      "pregnant": [
+        80,
+        85,
+        85
+      ],
+      "lactating": [
+        115,
+        120,
+        120
+      ]
+    },
+    "note": "Sigara içenlerde gereksinim günde 35 mg artar."
+  },
+  {
+    "nutrient": "vitamin_c",
+    "ref_type": "UL",
+    "unit": "mg",
+    "source_id": 16,
+    "values": {
+      "male": [
+        1800,
+        2000,
+        2000,
+        2000,
+        2000
+      ],
+      "female": [
+        1800,
+        2000,
+        2000,
+        2000,
+        2000
+      ],
+      "pregnant": [
+        1800,
+        2000,
+        2000
+      ],
+      "lactating": [
+        1800,
+        2000,
+        2000
+      ]
+    }
+  },
+  {
+    "nutrient": "vitamin_a",
+    "ref_type": "RDA",
+    "unit": "µg",
+    "source_id": 16,
+    "values": {
+      "male": [
+        900,
+        900,
+        900,
+        900,
+        900
+      ],
+      "female": [
+        700,
+        700,
+        700,
+        700,
+        700
+      ],
+      "pregnant": [
+        750,
+        770,
+        770
+      ],
+      "lactating": [
+        1200,
+        1300,
+        1300
+      ]
+    }
+  },
+  {
+    "nutrient": "vitamin_a",
+    "ref_type": "UL",
+    "unit": "µg",
+    "source_id": 16,
+    "values": {
+      "male": [
+        2800,
+        3000,
+        3000,
+        3000,
+        3000
+      ],
+      "female": [
+        2800,
+        3000,
+        3000,
+        3000,
+        3000
+      ],
+      "pregnant": [
+        2800,
+        3000,
+        3000
+      ],
+      "lactating": [
+        2800,
+        3000,
+        3000
+      ]
+    },
+    "applies_to": "preformed_only",
+    "note": "UL yalnızca hazır (preformed) A vitamini içindir; karotenoidler dahil değildir."
+  },
+  {
+    "nutrient": "vitamin_d",
+    "ref_type": "RDA",
+    "unit": "µg",
+    "source_id": 16,
+    "values": {
+      "male": [
+        15,
+        15,
+        15,
+        15,
+        20
+      ],
+      "female": [
+        15,
+        15,
+        15,
+        15,
+        20
+      ],
+      "pregnant": [
+        15,
+        15,
+        15
+      ],
+      "lactating": [
+        15,
+        15,
+        15
+      ]
+    },
+    "note": "Değerler en az güneş maruziyeti varsayımına dayanır."
+  },
+  {
+    "nutrient": "vitamin_d",
+    "ref_type": "UL",
+    "unit": "µg",
+    "source_id": 16,
+    "values": {
+      "male": [
+        100,
+        100,
+        100,
+        100,
+        100
+      ],
+      "female": [
+        100,
+        100,
+        100,
+        100,
+        100
+      ],
+      "pregnant": [
+        100,
+        100,
+        100
+      ],
+      "lactating": [
+        100,
+        100,
+        100
+      ]
+    }
+  },
+  {
+    "nutrient": "vitamin_e",
+    "ref_type": "RDA",
+    "unit": "mg",
+    "source_id": 16,
+    "values": {
+      "male": [
+        15,
+        15,
+        15,
+        15,
+        15
+      ],
+      "female": [
+        15,
+        15,
+        15,
+        15,
+        15
+      ],
+      "pregnant": [
+        15,
+        15,
+        15
+      ],
+      "lactating": [
+        19,
+        19,
+        19
+      ]
+    }
+  },
+  {
+    "nutrient": "vitamin_e",
+    "ref_type": "UL",
+    "unit": "mg",
+    "source_id": 16,
+    "values": {
+      "male": [
+        800,
+        1000,
+        1000,
+        1000,
+        1000
+      ],
+      "female": [
+        800,
+        1000,
+        1000,
+        1000,
+        1000
+      ],
+      "pregnant": [
+        800,
+        1000,
+        1000
+      ],
+      "lactating": [
+        800,
+        1000,
+        1000
+      ]
+    },
+    "applies_to": "supplement_only",
+    "note": "UL yalnızca takviye ve zenginleştirilmiş gıdalardaki sentetik E vitamini içindir."
+  },
+  {
+    "nutrient": "vitamin_k",
+    "ref_type": "AI",
+    "unit": "µg",
+    "source_id": 16,
+    "values": {
+      "male": [
+        75,
+        120,
+        120,
+        120,
+        120
+      ],
+      "female": [
+        75,
+        90,
+        90,
+        90,
+        90
+      ],
+      "pregnant": [
+        75,
+        90,
+        90
+      ],
+      "lactating": [
+        75,
+        90,
+        90
+      ]
+    }
+  },
+  {
+    "nutrient": "vitamin_b12",
+    "ref_type": "RDA",
+    "unit": "µg",
+    "source_id": 16,
+    "values": {
+      "male": [
+        2.4,
+        2.4,
+        2.4,
+        2.4,
+        2.4
+      ],
+      "female": [
+        2.4,
+        2.4,
+        2.4,
+        2.4,
+        2.4
+      ],
+      "pregnant": [
+        2.6,
+        2.6,
+        2.6
+      ],
+      "lactating": [
+        2.8,
+        2.8,
+        2.8
+      ]
+    },
+    "note": "50 yaş üstünde gereksinimin çoğunlukla zenginleştirilmiş gıda veya takviyeyle karşılanması önerilir."
+  },
+  {
+    "nutrient": "folate",
+    "ref_type": "RDA",
+    "unit": "µg",
+    "source_id": 16,
+    "values": {
+      "male": [
+        400,
+        400,
+        400,
+        400,
+        400
+      ],
+      "female": [
+        400,
+        400,
+        400,
+        400,
+        400
+      ],
+      "pregnant": [
+        600,
+        600,
+        600
+      ],
+      "lactating": [
+        500,
+        500,
+        500
+      ]
+    },
+    "note": "Gebe kalabilecek kadınlara besin folatına ek olarak günde 400 µg folik asit önerilir."
+  },
+  {
+    "nutrient": "folate",
+    "ref_type": "UL",
+    "unit": "µg",
+    "source_id": 16,
+    "values": {
+      "male": [
+        800,
+        1000,
+        1000,
+        1000,
+        1000
+      ],
+      "female": [
+        800,
+        1000,
+        1000,
+        1000,
+        1000
+      ],
+      "pregnant": [
+        800,
+        1000,
+        1000
+      ],
+      "lactating": [
+        800,
+        1000,
+        1000
+      ]
+    },
+    "applies_to": "supplement_only",
+    "note": "UL yalnızca sentetik folik asit içindir (µg folik asit, DFE değil)."
+  }
+]

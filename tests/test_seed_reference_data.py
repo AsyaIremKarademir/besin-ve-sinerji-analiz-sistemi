@@ -50,8 +50,9 @@ def test_nutrient_file_covers_macros_and_rule_components(nutrient_records):
 
 
 def test_source_file_matches_report_numbering(source_records):
-    assert [r["source_id"] for r in source_records] == list(range(1, 16))
-    assert len({r["ref_key"] for r in source_records}) == 15
+    assert [r["source_id"] for r in source_records] == list(range(1, len(source_records) + 1))
+    assert [r["ref_key"] for r in source_records][:3] == ["nih_iron", "health_canada_iron", "mifflin_1990"]
+    assert len({r["ref_key"] for r in source_records}) == len(source_records)
     assert all(r["source_type"] in SOURCE_TYPES for r in source_records)
     assert all(r.get("url") or r.get("doi") for r in source_records)
 
@@ -81,7 +82,7 @@ def test_seed_nutrients(db):
 
 
 def test_seed_sources(db):
-    assert seed_sources(db) == 15
+    assert seed_sources(db) == len(load_json(SEED_DIR / "sources.json"))
 
     mifflin = rule_repository.get_source(db, 3)
     assert mifflin.ref_key == "mifflin_1990"
@@ -99,7 +100,9 @@ def test_seeding_twice_does_not_duplicate(db):
     assert db.execute("SELECT COUNT(*) FROM Nutrient").fetchone()[0] == len(
         load_json(SEED_DIR / "nutrients.json")
     )
-    assert db.execute("SELECT COUNT(*) FROM Source").fetchone()[0] == 15
+    assert db.execute("SELECT COUNT(*) FROM Source").fetchone()[0] == len(
+        load_json(SEED_DIR / "sources.json")
+    )
 
 
 def test_reseeding_updates_changed_values(db, tmp_path):
@@ -137,7 +140,9 @@ def test_source_citation_format(db):
 def test_list_sources_and_missing_source(db):
     seed_sources(db)
 
-    assert [s.source_id for s in rule_repository.list_sources(db)] == list(range(1, 16))
+    assert [s.source_id for s in rule_repository.list_sources(db)] == list(
+        range(1, len(load_json(SEED_DIR / "sources.json")) + 1)
+    )
     with pytest.raises(NotFoundError, match="Kaynak"):
         rule_repository.get_source(db, 99)
 
