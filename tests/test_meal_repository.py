@@ -16,7 +16,7 @@ USDA = "USDA FoodData Central"
 @pytest.fixture
 def setup(db):
     user_id = profiles.create_profile(
-        db, UserProfile(age=23, sex="female", height_cm=165, weight_kg=58, activity_level="light")
+        db, UserProfile(age=23, sex="female", height_cm=165, weight_kg=58, activity_level="low_active")
     )
     mercimek = foods.add_food(db, "mercimek", "baklagil", USDA)
     cay = foods.add_food(db, "çay", "icecek", USDA)

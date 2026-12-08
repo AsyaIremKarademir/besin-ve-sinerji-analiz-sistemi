@@ -13,7 +13,7 @@ VALID_PROFILE = {
     "sex": "female",
     "height_cm": 165.0,
     "weight_kg": 58.0,
-    "activity_level": "moderate",
+    "activity_level": "active",
 }
 
 

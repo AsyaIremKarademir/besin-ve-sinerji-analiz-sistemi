@@ -40,7 +40,7 @@ VALUE_STATUSES = ("measured", "estimated", "missing")
 
 SEXES = ("female", "male")
 LIFE_STAGES = ("none", "pregnant", "lactating")
-ACTIVITY_LEVELS = ("sedentary", "light", "moderate", "active", "very_active")
+ACTIVITY_LEVELS = ("sedentary", "low_active", "active", "very_active")
 DIET_PATTERNS = ("omnivore", "vegetarian", "vegan", "pescatarian")
 GOALS = ("general", "maintain", "lose", "gain")
 ALLERGY_KINDS = ("allergy", "intolerance")

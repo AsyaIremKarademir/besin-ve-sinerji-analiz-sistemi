@@ -15,7 +15,7 @@ def _profile(**overrides) -> UserProfile:
         "sex": "female",
         "height_cm": 165,
         "weight_kg": 58,
-        "activity_level": "moderate",
+        "activity_level": "active",
         "diet_pattern": "vegetarian",
     }
     data.update(overrides)

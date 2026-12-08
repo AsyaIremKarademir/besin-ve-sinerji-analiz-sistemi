@@ -16,7 +16,7 @@ def ids(db):
     user_id = db.execute(
         "INSERT INTO UserProfile (age, sex, height_cm, weight_kg, activity_level) "
         "VALUES (?, ?, ?, ?, ?)",
-        (23, "female", 165.0, 58.0, "moderate"),
+        (23, "female", 165.0, 58.0, "active"),
     ).lastrowid
     food_id = db.execute(
         "INSERT INTO Food (name, category, source) VALUES (?, ?, ?)",
