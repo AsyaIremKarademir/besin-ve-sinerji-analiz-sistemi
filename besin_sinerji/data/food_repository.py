@@ -235,6 +235,14 @@ def get_portions(conn: sqlite3.Connection, food_id: int) -> dict[str, float]:
     return {r["unit"]: r["grams"] for r in rows}
 
 
+def all_portions(conn: sqlite3.Connection) -> dict[int, dict[str, float]]:
+    rows = conn.execute("SELECT food_id, unit, grams FROM FoodPortion ORDER BY food_id, grams")
+    result: dict[int, dict[str, float]] = {}
+    for row in rows:
+        result.setdefault(row["food_id"], {})[row["unit"]] = row["grams"]
+    return result
+
+
 def set_tags(conn: sqlite3.Connection, food_id: int, tags: dict[str, int]) -> None:
     conn.execute("DELETE FROM FoodTag WHERE food_id = ?", (food_id,))
     conn.executemany(
