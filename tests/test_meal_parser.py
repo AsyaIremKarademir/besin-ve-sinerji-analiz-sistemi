@@ -158,3 +158,36 @@ def test_parsed_items_can_be_saved(conn, index):
 
     assert [i.food_name for i in meal.items] == ["mercimek çorbası", "çay"]
     assert meal.needs_clarification
+
+
+def test_missing_amount_warns_user_with_example(index):
+    warnings = parse_meal(index, "1 kase mercimek çorbası ve çay").warnings
+
+    assert len(warnings) == 1
+    assert warnings[0].startswith("Çay için miktar yazmadın")
+    assert "hesaba katılmadı" in warnings[0]
+    assert "1 çay bardağı çay" in warnings[0]
+
+
+def test_warning_capitalizes_turkish_letters(index):
+    assert parse_meal(index, "ıspanak yemeği").warnings[0].startswith("Ispanak yemeği için")
+
+
+@pytest.mark.parametrize(
+    "text, expected",
+    [
+        ("biraz beyaz peynir", "belirsiz"),
+        ("1 tabak kuru fasulye", "'tabak' ölçüsünü grama çeviremedim"),
+        ("1 porsiyon pilav", "Hangisini kastettin"),
+        ("1 kase mercimekk çorbası", "olarak anladım"),
+        ("2 elma ve xyzzy", "'xyzzy' ifadesini tanıyamadım"),
+    ],
+)
+def test_each_problem_has_a_user_warning(index, text, expected):
+    warnings = parse_meal(index, text).warnings
+
+    assert any(expected in w for w in warnings)
+
+
+def test_clear_meal_has_no_warnings(index):
+    assert parse_meal(index, "200 g tavuk göğsü ve 1 kase mercimek çorbası").warnings == ()

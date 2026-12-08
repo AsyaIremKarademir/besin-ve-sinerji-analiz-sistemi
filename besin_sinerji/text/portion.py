@@ -57,6 +57,7 @@ class Portion:
     amount_g: float | None
     status: str
     note: str | None = None
+    reason: str | None = None
 
 
 def parse_number_token(token: str) -> float | None:
@@ -95,20 +96,20 @@ def resolve_portion(
     vague: str | None = None,
 ) -> Portion:
     if vague is not None and quantity is None:
-        return Portion(None, "unknown", f"'{vague}' belirsiz bir miktar; gram tahmini yapılmadı.")
+        return Portion(None, "unknown", f"'{vague}' belirsiz bir miktar; gram tahmini yapılmadı.", "vague")
     if quantity is None and unit is None:
-        return Portion(None, "unknown", "Miktar belirtilmedi.")
+        return Portion(None, "unknown", "Miktar belirtilmedi.", "no_amount")
     if unit is not None and fold(unit) in GRAM_UNITS:
         if quantity is None:
-            return Portion(None, "unknown", "Gram miktarı belirtilmedi.")
+            return Portion(None, "unknown", "Gram miktarı belirtilmedi.", "no_amount")
         return Portion(round(quantity * GRAM_UNITS[fold(unit)][1], 1), "given")
     if unit is not None and fold(unit) in VOLUME_UNITS:
         if quantity is None:
-            return Portion(None, "unknown", "Hacim miktarı belirtilmedi.")
+            return Portion(None, "unknown", "Hacim miktarı belirtilmedi.", "no_amount")
         ml = quantity * VOLUME_UNITS[fold(unit)][1]
         return Portion(round(ml, 1), "estimated", f"{_fmt(ml)} ml, 1 ml ≈ 1 g varsayımıyla grama çevrildi.")
     if portions is None:
-        return Portion(None, "unknown", "Gıda netleşmeden ölçü grama çevrilemez.")
+        return Portion(None, "unknown", "Gıda netleşmeden ölçü grama çevrilemez.", "food_unclear")
     quantity = 1.0 if quantity is None else quantity
     if unit is None:
         for fallback in COUNT_FALLBACKS:
@@ -119,7 +120,7 @@ def resolve_portion(
                     "estimated",
                     f"{_fmt(quantity)} {fallback} olarak alındı; 1 {fallback} ≈ {_fmt(grams)} g varsayımı.",
                 )
-        return Portion(None, "unknown", _unknown_unit_note(None, portions))
+        return Portion(None, "unknown", _unknown_unit_note(None, portions), "no_count_unit")
     for candidate in (unit, *UNIT_ALIASES.get(unit, ())):
         if candidate in portions:
             grams = portions[candidate]
@@ -127,7 +128,7 @@ def resolve_portion(
             if candidate != unit:
                 note = f"'{unit}' ölçüsü '{candidate}' olarak alındı; {note}"
             return Portion(round(quantity * grams, 1), "estimated", note)
-    return Portion(None, "unknown", _unknown_unit_note(unit, portions))
+    return Portion(None, "unknown", _unknown_unit_note(unit, portions), "unknown_unit")
 
 
 def _unknown_unit_note(unit: str | None, portions: Mapping[str, float]) -> str:

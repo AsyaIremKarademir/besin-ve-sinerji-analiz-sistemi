@@ -10,6 +10,7 @@ from besin_sinerji.text.normalize import fold, normalize, split_segments
 from besin_sinerji.text.portion import VAGUE_WORDS, Portion, parse_quantity, resolve_portion
 
 CLARIFY_BELOW = 0.9
+EXAMPLE_UNITS = ("porsiyon", "kase", "çay bardağı", "su bardağı", "dilim", "adet")
 MEAL_TIME_PREFIXES = (
     ("kahvalti", "breakfast"),
     ("sabah", "breakfast"),
@@ -39,10 +40,27 @@ class ParsedItem:
     amount_g: float | None
     portion_status: str
     portion_note: str | None
+    portion_reason: str | None = None
+    written: str = ""
+    known_units: tuple[str, ...] = ()
 
     @property
     def needs_clarification(self) -> bool:
         return self.food_id is None or self.portion_status == "unknown" or self.match_confidence < CLARIFY_BELOW
+
+    @property
+    def warnings(self) -> tuple[str, ...]:
+        messages: list[str] = []
+        if self.food_id is None:
+            names = ", ".join(n for _, n in self.candidates)
+            messages.append(f"'{self.written}' birden fazla gıdaya uyuyor: {names}. Hangisini kastettin? Netleşene kadar hesaba katılmadı.")
+            return tuple(messages)
+        if self.match_method == "fuzzy":
+            messages.append(f"'{self.written}' yazdın, '{self.food_name}' olarak anladım. Doğru mu?")
+        message = _portion_warning(self)
+        if message:
+            messages.append(message)
+        return tuple(messages)
 
     def to_meal_item(self) -> MealItem:
         if self.food_id is None:
@@ -68,6 +86,12 @@ class MealParse:
     @property
     def needs_clarification(self) -> bool:
         return bool(self.unrecognized) or any(i.needs_clarification for i in self.items)
+
+    @property
+    def warnings(self) -> tuple[str, ...]:
+        messages = [w for item in self.items for w in item.warnings]
+        messages.extend(f"'{word}' ifadesini tanıyamadım; hesaba katılmadı." for word in self.unrecognized)
+        return tuple(messages)
 
 
 @dataclass
@@ -202,4 +226,35 @@ def _build(index: FoodIndex, draft: _Draft) -> ParsedItem:
         amount_g=portion.amount_g,
         portion_status=portion.status,
         portion_note=portion.note,
+        portion_reason=portion.reason,
+        written=" ".join(draft.words),
+        known_units=tuple(sorted(portions or {})),
     )
+
+
+def _capitalize(text: str) -> str:
+    if not text:
+        return text
+    head = "İ" if text[0] == "i" else "I" if text[0] == "ı" else text[0].upper()
+    return head + text[1:]
+
+
+def _units_hint(item: ParsedItem) -> str:
+    if not item.known_units:
+        return "gram olarak yazabilirsin (ör. 100 g)"
+    return f"şu ölçülerden biriyle ya da gram olarak yazabilirsin: {', '.join(item.known_units)}"
+
+
+def _portion_warning(item: ParsedItem) -> str | None:
+    name = item.food_name
+    if item.portion_reason == "no_amount":
+        unit = next((u for u in EXAMPLE_UNITS if u in item.known_units), item.known_units[0] if item.known_units else None)
+        example = f"1 {unit} {name}" if unit else f"100 g {name}"
+        return f"{_capitalize(name)} için miktar yazmadın, bu yüzden hesaba katılmadı. Ne kadar olduğunu eklersen hesaplarım (ör. '{example}')."
+    if item.portion_reason == "vague":
+        return f"'{item.text}' ifadesindeki miktar belirsiz, bu yüzden {name} hesaba katılmadı. Yaklaşık miktarı {_units_hint(item)}."
+    if item.portion_reason == "unknown_unit":
+        return f"{_capitalize(name)} için '{item.unit}' ölçüsünü grama çeviremedim, bu yüzden hesaba katılmadı. Miktarı {_units_hint(item)}."
+    if item.portion_reason == "no_count_unit":
+        return f"{_capitalize(name)} için yalnızca sayı yazdın ama hangi ölçü olduğunu bilemedim, bu yüzden hesaba katılmadı. Miktarı {_units_hint(item)}."
+    return None
