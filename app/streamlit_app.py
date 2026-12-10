@@ -269,7 +269,7 @@ def show_message(message: dict) -> None:
 
 def chat_tab(profile: UserProfile | None) -> None:
     if profile is None:
-        st.info("Öğün analizi için önce **Profil** sekmesinden bir profil oluştur.")
+        st.info("Öğün analizi için önce **Profil** sayfasından bir profil oluştur.")
         return
 
     assistant = get_assistant()
@@ -375,14 +375,16 @@ def main() -> None:
     profiles = load_profiles()
     profile = sidebar(profiles)
 
+    page = st.navigation(
+        [
+            st.Page(lambda: chat_tab(profile), title="Öğün analizi", icon="💬", url_path="sohbet", default=True),
+            st.Page(lambda: profile_tab(profile), title="Profil", icon="👤", url_path="profil"),
+            st.Page(lambda: history_tab(profile), title="Geçmiş", icon="🗂️", url_path="gecmis"),
+        ],
+        position="top",
+    )
     st.title("Kişiselleştirilmiş Besin ve Sinerji Analizi")
-    chat, profile_page, history_page = st.tabs(["💬 Öğün analizi", "👤 Profil", "🗂️ Geçmiş"])
-    with chat:
-        chat_tab(profile)
-    with profile_page:
-        profile_tab(profile)
-    with history_page:
-        history_tab(profile)
+    page.run()
 
 
 main()
