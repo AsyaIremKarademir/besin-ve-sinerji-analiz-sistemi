@@ -19,6 +19,7 @@ PROJECT_ROOT = Path(__file__).resolve().parent.parent
 SEED_DIR = PROJECT_ROOT / "data" / "seed"
 
 _DEFAULT_DB_PATH = "data/besin_sinerji.db"
+_DEFAULT_GEMINI_MODEL = "gemini-3.6-flash,gemini-3.5-flash-lite"
 _VALID_LOG_LEVELS = {"DEBUG", "INFO", "WARNING", "ERROR"}
 _TRUE_VALUES = {"1", "true", "evet", "yes", "on"}
 _FALSE_VALUES = {"0", "false", "hayir", "hayır", "no", "off", ""}
@@ -41,17 +42,25 @@ class Settings:
     usda_api_key: str | None
     save_history: bool
     log_level: str
+    gemini_api_key: str | None = None
+    gemini_model: str = _DEFAULT_GEMINI_MODEL
 
     @property
     def has_usda_key(self) -> bool:
         return bool(self.usda_api_key)
 
+    @property
+    def has_gemini_key(self) -> bool:
+        return bool(self.gemini_api_key)
+
     def __repr__(self) -> str:
         # API anahtarının loglara veya hata mesajlarına sızmasını önler.
         key_state = "<ayarlı>" if self.has_usda_key else None
+        gemini_state = "<ayarlı>" if self.has_gemini_key else None
         return (
             f"Settings(db_path={str(self.db_path)!r}, usda_api_key={key_state!r}, "
-            f"save_history={self.save_history}, log_level={self.log_level!r})"
+            f"save_history={self.save_history}, log_level={self.log_level!r}, "
+            f"gemini_api_key={gemini_state!r}, gemini_model={self.gemini_model!r})"
         )
 
 
@@ -81,4 +90,6 @@ def load_settings(env_file: Path | None = None) -> Settings:
         usda_api_key=os.getenv("USDA_API_KEY", "").strip() or None,
         save_history=_parse_bool("SAVE_HISTORY", os.getenv("SAVE_HISTORY", "false")),
         log_level=log_level,
+        gemini_api_key=os.getenv("GEMINI_API_KEY", "").strip() or None,
+        gemini_model=os.getenv("GEMINI_MODEL", "").strip() or _DEFAULT_GEMINI_MODEL,
     )

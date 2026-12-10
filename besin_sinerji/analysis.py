@@ -51,7 +51,10 @@ class MealAnalysis:
 
 
 def analyze_text(conn: sqlite3.Connection, text: str, profile: UserProfile) -> MealAnalysis:
-    parse = parse_meal(conn, text)
+    return analyze_parse(conn, parse_meal(conn, text), profile)
+
+
+def analyze_parse(conn: sqlite3.Connection, parse: MealParse, profile: UserProfile) -> MealAnalysis:
     items = [i.to_meal_item() for i in parse.items if i.food_id is not None]
     meal = calculate_meal(conn, items)
     energy = estimate_energy(profile)

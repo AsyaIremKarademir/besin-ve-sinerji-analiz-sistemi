@@ -6,7 +6,7 @@ import pytest
 
 # Testlerin geliştiricinin kendi ortamından veya .env dosyasından etkilenmemesi için
 # her testten önce temizlenen ortam değişkenleri.
-_APP_ENV_VARS = ("BESIN_DB_PATH", "USDA_API_KEY", "SAVE_HISTORY", "LOG_LEVEL")
+_APP_ENV_VARS = ("BESIN_DB_PATH", "USDA_API_KEY", "SAVE_HISTORY", "LOG_LEVEL", "GEMINI_API_KEY", "GEMINI_MODEL")
 
 
 @pytest.fixture

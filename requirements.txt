@@ -4,3 +4,4 @@
 
 streamlit>=1.40,<2.0      # Sunum katmanı: profil formu, sohbet arayüzü
 python-dotenv>=1.0,<2.0   # .env dosyasından gizli ayarları okuma (NFR-3)
+google-genai>=3.9,<4.0

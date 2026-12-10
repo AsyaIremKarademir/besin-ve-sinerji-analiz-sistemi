@@ -52,7 +52,7 @@ class Response:
         for section in self.sections:
             parts.append(f"**{section.title}**\n" + "\n".join(f"- {line}" for line in section.lines))
         if self.sources:
-            parts.append("**Kaynaklar**\n" + "\n".join(s.citation for s in self.sources))
+            parts.append("**Kaynaklar**\n" + "\n".join(f"- {s.citation}" for s in self.sources))
         return "\n\n".join(parts)
 
 
@@ -115,19 +115,30 @@ def macro_lines(comparison: MealComparison) -> list[str]:
     return lines
 
 
-def nutrient_line(c: NutrientComparison) -> str:
+def contributions(meal: MealNutrients | None, code: str) -> list[tuple[str, float]]:
+    if meal is None:
+        return []
+    found = [(i.label, i.values.get(code)) for i in meal.items]
+    found = [(label, value) for label, value in found if value is not None and round(value, 2) > 0]
+    return sorted(found, key=lambda pair: -pair[1])
+
+
+def nutrient_line(c: NutrientComparison, meal: MealNutrients | None = None) -> str:
     line = f"{c.name}: {amount(c.amount, c.unit)}"
     if c.percent_of_target is not None:
         line += f" (günlük hedefe göre {pct(c.percent_of_target)})"
+    sources = contributions(meal, c.code)
+    if sources:
+        line += " — kaynakları: " + ", ".join(f"{label} {amount(value, c.unit)}" for label, value in sources)
     if c.is_partial:
         line += f"; {join(c.missing_items)} için veri yok, gerçek değer daha yüksek olabilir"
     return line
 
 
-def nutrient_lines(comparison: MealComparison) -> tuple[list[str], list[str]]:
+def nutrient_lines(comparison: MealComparison, meal: MealNutrients | None = None) -> tuple[list[str], list[str]]:
     known = [c for c in comparison.nutrients.values() if c.amount is not None]
     known.sort(key=lambda c: (c.percent_of_target is None, -(c.percent_of_target or 0)))
-    lines = [nutrient_line(c) for c in known]
+    lines = [nutrient_line(c, meal) for c in known]
     missing = [c.name for c in comparison.nutrients.values() if c.amount is None]
     return lines, missing
 
@@ -198,7 +209,7 @@ def build_response(
     if not meal.items:
         return Response(intro_text(meal, parse), tuple(sections), ())
 
-    nutrients, missing = nutrient_lines(comparison)
+    nutrients, missing = nutrient_lines(comparison, meal)
     summary = [energy_line(comparison, energy), highlight_line(comparison)] + macro_lines(comparison)
     add("summary", "Besin özeti", summary)
     if nutrients:
