@@ -1,0 +1,62 @@
+from __future__ import annotations
+
+import sqlite3
+from dataclasses import dataclass
+
+from besin_sinerji.data.models import UserProfile
+from besin_sinerji.nutrition.calculation import MealNutrients, calculate_meal
+from besin_sinerji.nutrition.comparison import MealComparison, compare_meal, summary_dict
+from besin_sinerji.profile.energy import EnergyEstimate, estimate_energy
+from besin_sinerji.response.generator import Response, build_response
+from besin_sinerji.rules.checks import CheckResult, run_checks
+from besin_sinerji.rules.engine import RuleEvaluation, evaluate_rules
+from besin_sinerji.text.parser import MealParse, parse_meal
+
+
+@dataclass(frozen=True)
+class MealAnalysis:
+    parse: MealParse
+    meal: MealNutrients
+    comparison: MealComparison
+    energy: EnergyEstimate
+    rules: RuleEvaluation
+    checks: CheckResult
+    response: Response
+
+    @property
+    def text(self) -> str:
+        return self.response.to_text()
+
+    def triggered_rules(self) -> list[dict]:
+        return [
+            {
+                "rule_id": m.rule_id,
+                "direction": m.rule.direction,
+                "foods": list(m.foods),
+                "nutrients": {n.code: n.amount for n in m.nutrients},
+                "profile_fields": list(m.profile_fields),
+            }
+            for m in self.rules.matches
+        ]
+
+    def summary(self) -> dict:
+        data = summary_dict(self.meal, self.comparison)
+        data["meal_time"] = self.parse.meal_time
+        data["warnings"] = [
+            {"kind": w.kind, "severity": w.severity, "code": w.code, "message": w.message}
+            for w in self.checks.warnings
+        ]
+        data["clarifications"] = list(self.parse.warnings)
+        return data
+
+
+def analyze_text(conn: sqlite3.Connection, text: str, profile: UserProfile) -> MealAnalysis:
+    parse = parse_meal(conn, text)
+    items = [i.to_meal_item() for i in parse.items if i.food_id is not None]
+    meal = calculate_meal(conn, items)
+    energy = estimate_energy(profile)
+    comparison = compare_meal(conn, meal, profile, energy)
+    rules = evaluate_rules(conn, meal, comparison, profile)
+    checks = run_checks(conn, meal.items, profile, comparison)
+    response = build_response(conn, meal, comparison, rules, checks, energy, parse)
+    return MealAnalysis(parse, meal, comparison, energy, rules, checks, response)
