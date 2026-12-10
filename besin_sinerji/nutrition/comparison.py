@@ -64,9 +64,6 @@ class MealComparison:
     excluded_items: tuple[str, ...]
     notes: tuple[str, ...]
 
-    def flagged(self, flag: str) -> list[NutrientComparison]:
-        return [c for c in self.nutrients.values() if flag in c.flags]
-
 
 def percent(amount: float | None, reference: float | None) -> float | None:
     if amount is None or not reference:

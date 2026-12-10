@@ -227,7 +227,7 @@ def test_from_settings_requires_key(clean_env, monkeypatch):
     monkeypatch.setenv("GEMINI_MODEL", "deneme-model")
     settings = load_settings(env_file=clean_env)
     assistant = NutritionAssistant.from_settings(settings)
-    assert assistant is not None and assistant.model == "deneme-model"
+    assert assistant is not None and assistant.models == ("deneme-model",)
     assert "gizli-gemini-anahtari" not in repr(settings)
 
 

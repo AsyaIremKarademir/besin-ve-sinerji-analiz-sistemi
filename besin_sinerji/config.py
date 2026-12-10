@@ -1,9 +1,3 @@
-"""Uygulama ayarları.
-
-Ayarlar ortam değişkenlerinden ve (varsa) proje kökündeki ``.env`` dosyasından okunur.
-API anahtarı gibi gizli değerler koda veya Git deposuna yazılmaz (NFR-3).
-"""
-
 from __future__ import annotations
 
 import os
@@ -12,7 +6,7 @@ from pathlib import Path
 
 try:
     from dotenv import load_dotenv
-except ImportError:  # python-dotenv kurulu değilse yalnızca ortam değişkenleri kullanılır
+except ImportError:
     load_dotenv = None
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
@@ -36,8 +30,6 @@ def _parse_bool(name: str, value: str) -> bool:
 
 @dataclass(frozen=True)
 class Settings:
-    """Uygulama genelinde kullanılan, değiştirilemez ayarlar."""
-
     db_path: Path
     usda_api_key: str | None
     save_history: bool
@@ -54,7 +46,6 @@ class Settings:
         return bool(self.gemini_api_key)
 
     def __repr__(self) -> str:
-        # API anahtarının loglara veya hata mesajlarına sızmasını önler.
         key_state = "<ayarlı>" if self.has_usda_key else None
         gemini_state = "<ayarlı>" if self.has_gemini_key else None
         return (
@@ -65,12 +56,6 @@ class Settings:
 
 
 def load_settings(env_file: Path | None = None) -> Settings:
-    """Ayarları ortam değişkenlerinden okuyup doğrular.
-
-    Args:
-        env_file: Okunacak ``.env`` dosyası. Verilmezse proje kökündeki ``.env`` kullanılır.
-            Ortamda zaten tanımlı değişkenler ``.env`` tarafından ezilmez.
-    """
     if load_dotenv is not None:
         load_dotenv(env_file or PROJECT_ROOT / ".env", override=False)
 

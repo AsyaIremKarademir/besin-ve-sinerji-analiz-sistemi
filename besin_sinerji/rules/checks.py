@@ -42,9 +42,6 @@ class HealthWarning:
 class CheckResult:
     warnings: tuple[HealthWarning, ...]
 
-    def of_kind(self, kind: str) -> list[HealthWarning]:
-        return [w for w in self.warnings if w.kind == kind]
-
     @property
     def has_high(self) -> bool:
         return any(w.severity == "high" for w in self.warnings)

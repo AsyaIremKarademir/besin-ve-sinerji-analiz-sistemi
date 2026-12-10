@@ -1,19 +1,3 @@
-"""SQLite veri modeli (rapor bölüm 5.4–5.5).
-
-Tablolar ``STRICT`` modunda oluşturulur; SQLite böylece sütun türlerini zorunlu kılar.
-Bütün ``CREATE`` ifadeleri ``IF NOT EXISTS`` içerdiği için :func:`create_schema`
-birden çok kez güvenle çağrılabilir.
-
-Normalizasyon notları:
-
-* Besin ögesi adı ve birimi yalnızca ``Nutrient`` tablosunda tutulur; ``FoodNutrient``
-  yalnızca miktarı saklar. Böylece birim her gıda kaydında tekrar edilmez (3NF).
-* Alternatif gıda adları ``Food`` içinde virgüllü liste olarak değil, ayrı ``FoodAlias``
-  tablosunda tutulur (1NF: her hücrede tek değer).
-* Değeri bilinmeyen besin ögesi ``0`` olarak değil, ``amount_per_100g = NULL`` ve
-  ``status = 'missing'`` olarak saklanır. "0" ile "veri yok" birbirinden ayrılır (rapor 4.3).
-"""
-
 from __future__ import annotations
 
 import sqlite3
@@ -50,7 +34,7 @@ ALLERGENS = (
     "lactose",
     "egg",
     "peanut",
-    "tree_nut",  # fındık, ceviz, badem, antep fıstığı vb.
+    "tree_nut",
     "soy",
     "fish",
     "shellfish",
@@ -60,8 +44,6 @@ ALLERGENS = (
     "sulfite",
 )
 
-# Profil alanlarının veri tabanı düzeyindeki makul sınırları. Mifflin–St Jeor denklemi
-# sağlıklı yetişkinlerde geliştirildiği için sistem yetişkin kullanıcılar için tasarlanmıştır.
 AGE_RANGE = (18, 120)
 HEIGHT_CM_RANGE = (100.0, 250.0)
 WEIGHT_KG_RANGE = (30.0, 300.0)
@@ -86,7 +68,6 @@ ALLERGEN_CERTAINTIES = ("contains", "may_contain")
 
 
 def _sql_list(values: tuple[str, ...]) -> str:
-    """Sabit değer listesini CHECK kısıtı için SQL biçimine çevirir."""
     return ", ".join(f"'{v}'" for v in values)
 
 
@@ -367,7 +348,6 @@ CREATE INDEX IF NOT EXISTS idx_nutrient_reference_group
     ON NutrientReference(sex, life_stage, age_min, age_max);
 """
 
-# Sonraki adımlarda eklenecek tablo grupları bu listeye sırayla eklenir.
 SCHEMA_PARTS: tuple[str, ...] = (
     FOOD_TABLES,
     PROFILE_TABLES,
@@ -380,13 +360,11 @@ SCHEMA_PARTS: tuple[str, ...] = (
 
 
 def create_schema(conn: sqlite3.Connection) -> None:
-    """Bütün tabloları ve indeksleri oluşturur (zaten varsa dokunmaz)."""
     for part in SCHEMA_PARTS:
         conn.executescript(part)
 
 
 def table_names(conn: sqlite3.Connection) -> set[str]:
-    """Veri tabanındaki kullanıcı tablolarının adlarını döndürür."""
     rows = conn.execute(
         "SELECT name FROM sqlite_master WHERE type = 'table' AND name NOT LIKE 'sqlite_%'"
     )

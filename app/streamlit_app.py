@@ -248,6 +248,7 @@ def delete_profile_section(profile: UserProfile) -> None:
         with connection() as conn:
             service.delete_user(conn, profile.user_id)
         st.session_state.get("messages", {}).pop(profile.user_id, None)
+        st.session_state.get("llm_history", {}).pop(profile.user_id, None)
         st.session_state["user_id"] = None
         st.toast("Profil ve geçmiş silindi.", icon="🗑️")
         st.rerun()

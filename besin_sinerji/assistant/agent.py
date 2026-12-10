@@ -124,10 +124,6 @@ class NutritionAssistant:
         models = [m.strip() for m in settings.gemini_model.split(",") if m.strip()]
         return cls(genai.Client(api_key=settings.gemini_api_key), models)
 
-    @property
-    def model(self) -> str:
-        return self.models[0]
-
     def _generate(self, contents: list[types.Content]) -> types.GenerateContentResponse:
         last_error: errors.APIError | None = None
         for model in self.models:
