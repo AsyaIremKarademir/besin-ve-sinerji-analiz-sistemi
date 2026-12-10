@@ -1321,5 +1321,200 @@
       "karanfil": 1
     },
     "note": "Pişirmede buharlaşan su hesaba katılmamıştır."
+  },
+  {
+    "name": "peynirli poğaça",
+    "category": "yemek",
+    "aliases": [
+      "poğaça",
+      "pastane poğaçası"
+    ],
+    "portions": {
+      "adet": 70
+    },
+    "ingredients": {
+      "beyaz un": 550,
+      "beyaz peynir": 200,
+      "margarin": 125,
+      "yoğurt": 125,
+      "ayçiçek yağı": 100,
+      "çiğ yumurta": 50,
+      "maydanoz": 20,
+      "kabartma tozu": 10,
+      "tuz": 8
+    },
+    "note": "Fırında pişirmede buharlaşan su hesaba katılmamıştır."
+  },
+  {
+    "name": "açma",
+    "category": "yemek",
+    "aliases": [
+      "sade açma",
+      "pastane açması"
+    ],
+    "portions": {
+      "adet": 90
+    },
+    "ingredients": {
+      "beyaz un": 500,
+      "süt": 150,
+      "margarin": 125,
+      "su": 100,
+      "ayçiçek yağı": 60,
+      "çiğ yumurta": 50,
+      "toz şeker": 20,
+      "kuru maya": 10,
+      "tuz": 8
+    },
+    "note": "Fırında pişirmede buharlaşan su hesaba katılmamıştır."
+  },
+  {
+    "name": "boyoz",
+    "category": "yemek",
+    "aliases": [
+      "izmir boyozu"
+    ],
+    "portions": {
+      "adet": 70
+    },
+    "ingredients": {
+      "beyaz un": 500,
+      "su": 280,
+      "ayçiçek yağı": 150,
+      "tahin": 20,
+      "tuz": 8
+    },
+    "note": "Fırında pişirmede buharlaşan su hesaba katılmamıştır."
+  },
+  {
+    "name": "kaşarlı tost",
+    "category": "yemek",
+    "aliases": [
+      "tost",
+      "peynirli tost"
+    ],
+    "portions": {
+      "adet": 105
+    },
+    "ingredients": {
+      "beyaz ekmek": 60,
+      "kaşar peyniri": 40,
+      "tereyağı": 5
+    },
+    "note": "İki dilim beyaz ekmek; kaşar karşılığı katalogdaki kaşar peyniri kaydıdır."
+  },
+  {
+    "name": "karışık tost",
+    "category": "yemek",
+    "aliases": [
+      "sucuklu tost",
+      "sucuklu kaşarlı tost"
+    ],
+    "portions": {
+      "adet": 125
+    },
+    "ingredients": {
+      "beyaz ekmek": 60,
+      "kaşar peyniri": 35,
+      "sucuk": 25,
+      "tereyağı": 5
+    },
+    "note": "İki dilim beyaz ekmek; kaşar karşılığı katalogdaki kaşar peyniri kaydıdır."
+  },
+  {
+    "name": "kumpir",
+    "category": "yemek",
+    "aliases": [
+      "karışık kumpir"
+    ],
+    "portions": {
+      "adet": 550,
+      "porsiyon": 550
+    },
+    "ingredients": {
+      "fırın patates": 350,
+      "kaşar peyniri": 50,
+      "haşlanmış mısır": 30,
+      "salatalık turşusu": 30,
+      "piliç sosis": 30,
+      "tereyağı": 15,
+      "siyah zeytin": 15,
+      "mayonez": 15,
+      "ketçap": 15,
+      "tuz": 2
+    },
+    "note": "Garnitürler yaygın bir karışık kumpir örneğidir; içerik tercihe göre değişir."
+  },
+  {
+    "name": "tavuk dürüm",
+    "category": "yemek",
+    "aliases": [
+      "dürüm",
+      "tavuk dürümü"
+    ],
+    "portions": {
+      "adet": 280
+    },
+    "ingredients": {
+      "tavuk göğsü": 100,
+      "lavaş": 80,
+      "patates kızartması": 30,
+      "domates": 30,
+      "marul": 15,
+      "soğan": 15,
+      "mayonez": 10,
+      "tuz": 1
+    },
+    "note": "Tavuk pişmiş hâliyle tartılmıştır."
+  },
+  {
+    "name": "çiğ köfte",
+    "category": "yemek",
+    "aliases": [
+      "etsiz çiğ köfte"
+    ],
+    "portions": {
+      "adet": 30,
+      "porsiyon": 150
+    },
+    "ingredients": {
+      "bulgur (çiğ)": 500,
+      "su": 150,
+      "soğan": 100,
+      "biber salçası": 80,
+      "zeytinyağı": 60,
+      "maydanoz": 40,
+      "domates salçası": 30,
+      "nar ekşisi": 30,
+      "pul biber": 20,
+      "sarımsak": 10,
+      "tuz": 10,
+      "kimyon": 5
+    },
+    "note": "Günümüzde satılan etsiz çiğ köfte; bulgur yoğrulurken suyu çeker."
+  },
+  {
+    "name": "acuka",
+    "category": "yemek",
+    "aliases": [
+      "muhammara"
+    ],
+    "portions": {
+      "yemek kaşığı": 20,
+      "porsiyon": 50
+    },
+    "ingredients": {
+      "biber salçası": 100,
+      "ceviz": 80,
+      "galeta unu": 40,
+      "zeytinyağı": 40,
+      "domates salçası": 30,
+      "nar ekşisi": 15,
+      "sarımsak": 10,
+      "pul biber": 3,
+      "tuz": 3,
+      "kimyon": 2
+    },
+    "note": "Acuka ve muhammara benzer malzemelerle yapıldığı için aynı tarifle temsil edilmiştir."
   }
 ]

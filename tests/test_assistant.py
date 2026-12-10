@@ -20,7 +20,7 @@ PROFILE = UserProfile(
     activity_level="low_active",
     allergies=(Allergy("milk"),),
 )
-TEXT = "bu sabah bir yumurta, 3 4 tane zeytin, yarım poğaça, bir bardak çay içtim"
+TEXT = "bu sabah bir yumurta, 3 4 tane zeytin, yarım kokoreç, bir bardak çay içtim"
 
 
 @pytest.fixture(scope="module")
@@ -93,7 +93,7 @@ def test_search_handles_turkish_characters_and_suffix(index):
 
 
 def test_search_returns_empty_for_unknown_food(index):
-    assert search_foods(index, "poğaça") == []
+    assert search_foods(index, "kokoreç") == []
     assert search_foods(index, "   ") == []
 
 
@@ -107,14 +107,14 @@ def test_build_parse_resolves_half_and_range_quantities(index):
             {"food_id": food_id(index, "siyah zeytin"), "yazilan": "3 4 tane zeytin", "miktar": 3.5, "olcu": "tane"},
             {"food_id": food_id(index, "çay"), "yazilan": "bir bardak çay", "miktar": 1, "olcu": "bardak"},
         ],
-        ["yarım poğaça"],
+        ["yarım kokoreç"],
     )
     olive = parse.items[1]
     assert parse.meal_time == "breakfast"
     assert olive.unit == "adet"
     assert olive.amount_g == pytest.approx(3.5 * index.portions[olive.food_id]["adet"])
     assert all(i.amount_g for i in parse.items)
-    assert parse.unrecognized == ("yarım poğaça",)
+    assert parse.unrecognized == ("yarım kokoreç",)
 
 
 def test_build_parse_prefers_grams(index):
@@ -136,7 +136,7 @@ def test_assistant_runs_tools_and_returns_model_text(conn, index):
     egg, olive, tea = food_id(index, "yumurta"), food_id(index, "siyah zeytin"), food_id(index, "çay")
     client = FakeClient(
         [
-            call_response(("gida_ara", {"sorgu": "yumurta"}), ("gida_ara", {"sorgu": "zeytin"}), ("gida_ara", {"sorgu": "poğaça"})),
+            call_response(("gida_ara", {"sorgu": "yumurta"}), ("gida_ara", {"sorgu": "zeytin"}), ("gida_ara", {"sorgu": "kokoreç"})),
             call_response(
                 (
                     "ogun_analiz_et",
@@ -147,11 +147,11 @@ def test_assistant_runs_tools_and_returns_model_text(conn, index):
                             {"food_id": olive, "yazilan": "3 4 tane zeytin", "miktar": 3.5, "olcu": "adet"},
                             {"food_id": tea, "yazilan": "bir bardak çay", "miktar": 1, "olcu": "su bardağı"},
                         ],
-                        "bilinmeyenler": ["yarım poğaça"],
+                        "bilinmeyenler": ["yarım kokoreç"],
                     },
                 )
             ),
-            text_response("Güzel bir kahvaltı! Poğaça veri tabanımda olmadığı için hesaba katılmadı."),
+            text_response("Güzel bir kahvaltı! Kokoreç veri tabanımda olmadığı için hesaba katılmadı."),
         ]
     )
     reply = NutritionAssistant(client, "test-model").reply(conn, PROFILE, TEXT)
@@ -164,7 +164,7 @@ def test_assistant_runs_tools_and_returns_model_text(conn, index):
     assert search_results[2]["sonuclar"] == []
     payload = tool_results(client.models.requests[2])[-1]
     assert "rapor" in payload and "kcal" in payload["rapor"]
-    assert any("poğaça" in w for w in payload["netlestirilecekler"])
+    assert any("kokoreç" in w for w in payload["netlestirilecekler"])
     assert reply.history[0].role == "user"
     assert reply.history[-1].parts[0].text == reply.text
 
@@ -271,16 +271,16 @@ def test_resolve_items_matches_names_and_reports_unknown(index):
         index,
         [
             {"gida": "Yumurta", "yazilan": "bir yumurta", "miktar": 1},
-            {"gida": "poğaça", "yazilan": "yarım poğaça", "miktar": 0.5},
+            {"gida": "kokoreç", "yazilan": "yarım kokoreç", "miktar": 0.5},
             {"food_id": food_id(index, "çay"), "gida": "çay", "yazilan": "çay"},
         ],
     )
     assert [i["food_id"] for i in items] == [food_id(index, "yumurta"), food_id(index, "çay")]
-    assert unresolved == [{"yazilan": "yarım poğaça", "gida": "poğaça", "adaylar": []}]
+    assert unresolved == [{"yazilan": "yarım kokoreç", "gida": "kokoreç", "adaylar": []}]
 
 
 def test_resolve_items_offers_candidates_for_inexact_names(index):
-    items, unresolved = resolve_items(index, [{"gida": "peynirli tost", "yazilan": "peynirli tost"}])
+    items, unresolved = resolve_items(index, [{"gida": "peynirli krep", "yazilan": "peynirli krep"}])
     assert items == []
     assert "beyaz peynir" in [c["ad"] for c in unresolved[0]["adaylar"]]
 
@@ -297,7 +297,7 @@ def test_assistant_analyzes_by_name_in_one_call_and_saves_once(conn, index):
                         "kalemler": [
                             {"gida": "yumurta", "yazilan": "bir yumurta", "miktar": 1, "olcu": "adet"},
                             {"gida": "siyah zeytin", "yazilan": "3 4 tane zeytin", "miktar": 3.5, "olcu": "tane"},
-                            {"gida": "poğaça", "yazilan": "yarım poğaça", "miktar": 0.5},
+                            {"gida": "kokoreç", "yazilan": "yarım kokoreç", "miktar": 0.5},
                         ],
                     },
                 )
@@ -311,7 +311,7 @@ def test_assistant_analyzes_by_name_in_one_call_and_saves_once(conn, index):
                             {"gida": "yumurta", "yazilan": "bir yumurta", "miktar": 1, "olcu": "adet"},
                             {"gida": "siyah zeytin", "yazilan": "3 4 tane zeytin", "miktar": 3.5, "olcu": "tane"},
                         ],
-                        "bilinmeyenler": ["yarım poğaça"],
+                        "bilinmeyenler": ["yarım kokoreç"],
                     },
                 )
             ),
@@ -320,8 +320,8 @@ def test_assistant_analyzes_by_name_in_one_call_and_saves_once(conn, index):
     )
     reply = NutritionAssistant(client, "test-model").reply(conn, saved_profile, TEXT, save=True)
     first = tool_results(client.models.requests[1])[-1]
-    assert first["eslesmeyenler"][0]["gida"] == "poğaça"
-    assert any("poğaça" in w for w in first["netlestirilecekler"])
+    assert first["eslesmeyenler"][0]["gida"] == "kokoreç"
+    assert any("kokoreç" in w for w in first["netlestirilecekler"])
     assert len(reply.analyses) == 2 and reply.latest.saved and not reply.analyses[0].saved
     assert len(service.history(conn, saved_profile.user_id)) == 1
 

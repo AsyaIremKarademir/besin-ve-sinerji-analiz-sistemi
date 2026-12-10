@@ -1951,8 +1951,7 @@
     "fdc_id": "174915",
     "aliases": [
       "pide",
-      "pita",
-      "lavaş"
+      "pita"
     ],
     "portions": {
       "adet": 60,
@@ -2076,10 +2075,7 @@
     "category": "tahil",
     "usda_description": "Crackers, saltines (includes oyster, soda, soup)",
     "fdc_id": "172746",
-    "aliases": [
-      "kraker",
-      "tuzlu kraker"
-    ],
+    "aliases": [],
     "portions": {
       "adet": 3,
       "avuç": 30
@@ -7010,8 +7006,7 @@
     "usda_description": "Cream, fluid, heavy whipping",
     "fdc_id": "170859",
     "aliases": [
-      "sıvı krema",
-      "kaymak"
+      "sıvı krema"
     ],
     "portions": {
       "yemek kaşığı": 15
@@ -7021,7 +7016,6 @@
       "milk": "contains",
       "lactose": "contains"
     },
-    "note": "Kaymak USDA'da yok; yakın karşılık olarak yağlı krema kullanıldı.",
     "source_version": "USDA FoodData Central, SR Legacy (2018-04)",
     "status": "measured",
     "nutrients": {
@@ -11869,9 +11863,7 @@
     "category": "tatli",
     "usda_description": "Chocolate, dark, 45- 59% cacao solids",
     "fdc_id": "170271",
-    "aliases": [
-      "çikolata"
-    ],
+    "aliases": [],
     "portions": {
       "kare": 5
     },
@@ -12189,6 +12181,134 @@
       "vitamin_k": null,
       "vitamin_b12": 0.0,
       "folate": 38.0
+    }
+  },
+  {
+    "name": "patates kızartması",
+    "category": "sebze",
+    "usda_description": "Fast foods, potato, french fried in vegetable oil",
+    "aliases": [
+      "kızarmış patates",
+      "parmak patates"
+    ],
+    "portions": {
+      "porsiyon": 117,
+      "küçük porsiyon": 71,
+      "büyük porsiyon": 154
+    },
+    "tags": {},
+    "allergens": {},
+    "fdc_id": "170698",
+    "source_version": "USDA FoodData Central, SR Legacy (2018-04)",
+    "status": "measured",
+    "nutrients": {
+      "energy": 312.0,
+      "protein": 3.43,
+      "carbohydrate": 41.44,
+      "fat": 14.73,
+      "fiber": 3.8,
+      "iron": 0.81,
+      "calcium": 18.0,
+      "zinc": 0.5,
+      "magnesium": 35.0,
+      "potassium": 579.0,
+      "sodium": 210.0,
+      "copper": 0.124,
+      "vitamin_c": 4.7,
+      "vitamin_a": 0.0,
+      "vitamin_d": 0.0,
+      "vitamin_e": 1.67,
+      "vitamin_k": 11.2,
+      "vitamin_b12": 0.0,
+      "folate": 30.0
+    }
+  },
+  {
+    "name": "hamburger",
+    "category": "yemek",
+    "usda_description": "Fast foods, hamburger; single, regular patty; with condiments",
+    "aliases": [
+      "burger"
+    ],
+    "portions": {
+      "adet": 97
+    },
+    "tags": {
+      "heme_iron": 1
+    },
+    "allergens": {
+      "gluten": "contains",
+      "sesame": "may_contain",
+      "mustard": "may_contain"
+    },
+    "note": "Tek köfteli, soslu standart fast food hamburgeri.",
+    "fdc_id": "170694",
+    "source_version": "USDA FoodData Central, SR Legacy (2018-04)",
+    "status": "measured",
+    "nutrients": {
+      "energy": 263.0,
+      "protein": 13.3,
+      "carbohydrate": 29.57,
+      "fat": 10.18,
+      "fiber": 1.8,
+      "iron": 2.87,
+      "calcium": 116.0,
+      "zinc": 2.03,
+      "magnesium": 22.0,
+      "potassium": 197.0,
+      "sodium": 487.0,
+      "copper": 0.101,
+      "vitamin_c": 0.3,
+      "vitamin_a": 3.0,
+      "vitamin_d": 0.1,
+      "vitamin_e": 0.07,
+      "vitamin_k": 4.9,
+      "vitamin_b12": 1.2,
+      "folate": 66.0
+    }
+  },
+  {
+    "name": "pizza",
+    "category": "yemek",
+    "usda_description": "Pizza, cheese topping, regular crust, frozen, cooked",
+    "aliases": [
+      "peynirli pizza",
+      "margarita pizza"
+    ],
+    "portions": {
+      "dilim": 81,
+      "adet": 727
+    },
+    "tags": {},
+    "allergens": {
+      "gluten": "contains",
+      "milk": "contains",
+      "lactose": "contains"
+    },
+    "note": "Peynirli, normal hamurlu pizza (dondurulmuş, pişmiş); malzemeli pizzalar için yaklaşık değerdir.",
+    "fdc_id": "170317",
+    "source_version": "USDA FoodData Central, SR Legacy (2018-04)",
+    "status": "measured",
+    "nutrients": {
+      "energy": 268.0,
+      "protein": 10.36,
+      "carbohydrate": 29.02,
+      "fat": 12.28,
+      "fiber": 2.2,
+      "iron": 2.27,
+      "calcium": 179.0,
+      "zinc": 1.32,
+      "magnesium": 23.0,
+      "potassium": 152.0,
+      "sodium": 447.0,
+      "copper": 0.227,
+      "vitamin_c": 1.2,
+      "vitamin_a": 66.0,
+      "vitamin_d": 0.0,
+      "vitamin_e": 1.01,
+      "vitamin_k": 6.6,
+      "vitamin_b12": 0.78,
+      "folate": 65.0
     }
   }
 ]
