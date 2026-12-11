@@ -2,16 +2,18 @@ from __future__ import annotations
 
 import json
 import sqlite3
+from collections.abc import Iterable
 from dataclasses import asdict, dataclass
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 
 from besin_sinerji import __version__
 from besin_sinerji.analysis import MealAnalysis, analyze_parse, analyze_text
 from besin_sinerji.data import meal_repository, profile_repository
 from besin_sinerji.data.errors import NotFoundError
-from besin_sinerji.data.models import AnalysisRecord, Meal, UserProfile
+from besin_sinerji.data.models import AnalysisRecord, Meal, MealItem, UserProfile
 from besin_sinerji.data.schema import create_schema
 from besin_sinerji.data.seed import seed_all
+from besin_sinerji.nutrition.advice import DailyAdvice, daily_advice
 from besin_sinerji.text.parser import MealParse
 
 STATUS_LABELS = {"measured": "ölçülmüş", "estimated": "tahmini", "missing": "eksik"}
@@ -74,8 +76,7 @@ def store_analysis(
     if profile.user_id is None:
         raise ValueError("Geçmişe kaydetmek için önce profil kaydedilmelidir")
     meal_id = meal_repository.create_meal(conn, text, profile.user_id, analysis.parse.meal_time)
-    items = [i.to_meal_item() for i in analysis.parse.items if i.food_id is not None]
-    meal_repository.add_meal_items(conn, meal_id, items)
+    meal_repository.add_meal_items(conn, meal_id, meal_items(analysis))
     meal_repository.save_analysis(conn, meal_id, analysis.summary(), analysis.triggered_rules(), analysis.text)
     return SavedAnalysis(analysis, meal_id)
 
@@ -111,6 +112,50 @@ def breakdown_rows(analysis: MealAnalysis) -> list[dict]:
         row["Hedefe göre %"] = None if c.percent_of_target is None else round(c.percent_of_target)
         rows.append(row)
     rows.sort(key=lambda r: (r["Hedefe göre %"] is None, -(r["Hedefe göre %"] or 0)))
+    return rows
+
+
+def today() -> str:
+    return date.today().isoformat()
+
+
+def meal_items(analysis: MealAnalysis) -> list[MealItem]:
+    return [i.to_meal_item() for i in analysis.parse.items if i.food_id is not None]
+
+
+def saved_items_on(conn: sqlite3.Connection, user_id: int, day: str | None = None) -> tuple[list[MealItem], int]:
+    meals = meal_repository.list_meals_on(conn, user_id, day or today())
+    return [i for m in meals for i in m.items], len(meals)
+
+
+def day_advice(
+    conn: sqlite3.Connection,
+    profile: UserProfile,
+    extra_items: Iterable[MealItem] = (),
+    extra_meals: int = 0,
+) -> DailyAdvice:
+    items: list[MealItem] = []
+    count = 0
+    if profile.user_id is not None:
+        items, count = saved_items_on(conn, profile.user_id)
+    return daily_advice(conn, profile, items + list(extra_items), count + extra_meals)
+
+
+def advice_rows(advice: DailyAdvice) -> list[dict]:
+    rows = []
+    for c in advice.comparison.nutrients.values():
+        if not c.target_amount or c.code == "sodium":
+            continue
+        rows.append(
+            {
+                "Besin ögesi": c.name,
+                "Bugün": None if c.amount is None else round(c.amount, 2),
+                "Birim": c.unit,
+                "Günlük hedef": round(c.target_amount, 2),
+                "Hedefe göre %": None if c.percent_of_target is None else round(c.percent_of_target),
+            }
+        )
+    rows.sort(key=lambda r: (r["Hedefe göre %"] is None, r["Hedefe göre %"] or 0))
     return rows
 
 

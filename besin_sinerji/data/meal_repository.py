@@ -110,6 +110,15 @@ def list_meals(conn: sqlite3.Connection, user_id: int, limit: int = 20) -> list[
     return [get_meal(conn, r["meal_id"]) for r in rows]
 
 
+def list_meals_on(conn: sqlite3.Connection, user_id: int, day: str) -> list[Meal]:
+    rows = conn.execute(
+        "SELECT meal_id FROM Meal WHERE user_id = ? AND date(created_at, 'localtime') = ? "
+        "ORDER BY created_at, meal_id",
+        (user_id, day),
+    )
+    return [get_meal(conn, r["meal_id"]) for r in rows]
+
+
 def delete_meal(conn: sqlite3.Connection, meal_id: int) -> None:
     cur = conn.execute("DELETE FROM Meal WHERE meal_id = ?", (meal_id,))
     if cur.rowcount == 0:

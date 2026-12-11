@@ -77,27 +77,38 @@ def check_allergies(
     return warnings
 
 
+def diet_conflicts(conn: sqlite3.Connection, food_ids: Iterable[int], diet_pattern: str) -> set[int]:
+    ids = sorted(set(food_ids))
+    if diet_pattern == "omnivore" or not ids:
+        return set()
+    tags = food_repository.get_tags_for_foods(conn, ids)
+    allergens = food_repository.get_allergens_for_foods(conn, ids)
+    found: set[int] = set()
+    for food_id in ids:
+        food_allergens = {a for a, c in allergens.get(food_id, {}).items() if c == "contains"}
+        is_seafood = bool(food_allergens & set(SEAFOOD))
+        has_meat = "heme_iron" in tags.get(food_id, set()) and not is_seafood
+        if diet_pattern == "pescatarian":
+            conflict = has_meat
+        elif diet_pattern == "vegetarian":
+            conflict = has_meat or is_seafood
+        else:
+            conflict = has_meat or is_seafood or bool(food_allergens & set(ANIMAL_PRODUCTS))
+        if conflict:
+            found.add(food_id)
+    return found
+
+
 def check_diet_pattern(
     conn: sqlite3.Connection, items: Iterable[ItemNutrients], profile: UserProfile
 ) -> list[HealthWarning]:
     items = list(items)
     if profile.diet_pattern == "omnivore" or not items:
         return []
-    ids = [i.food_id for i in items]
-    tags = food_repository.get_tags_for_foods(conn, ids)
-    allergens = food_repository.get_allergens_for_foods(conn, ids)
+    blocked = diet_conflicts(conn, [i.food_id for i in items], profile.diet_pattern)
     conflicts: list[str] = []
     for item in items:
-        food_allergens = {a for a, c in allergens.get(item.food_id, {}).items() if c == "contains"}
-        is_seafood = bool(food_allergens & set(SEAFOOD))
-        has_meat = "heme_iron" in tags.get(item.food_id, set()) and not is_seafood
-        if profile.diet_pattern == "pescatarian":
-            conflict = has_meat
-        elif profile.diet_pattern == "vegetarian":
-            conflict = has_meat or is_seafood
-        else:
-            conflict = has_meat or is_seafood or bool(food_allergens & set(ANIMAL_PRODUCTS))
-        if conflict and item.label not in conflicts:
+        if item.food_id in blocked and item.label not in conflicts:
             conflicts.append(item.label)
     if not conflicts:
         return []

@@ -13,7 +13,8 @@ from besin_sinerji import service
 from besin_sinerji.analysis import analyze_parse
 from besin_sinerji.assistant.tools import MEAL_TIMES, analysis_payload, build_parse, resolve_items, search_foods
 from besin_sinerji.config import Settings
-from besin_sinerji.data.models import UserProfile
+from besin_sinerji.data.models import MealItem, UserProfile
+from besin_sinerji.response.advice import advice_text
 from besin_sinerji.service import SavedAnalysis
 from besin_sinerji.text.matching import FoodIndex
 
@@ -40,10 +41,12 @@ Uyman gereken kurallar:
    - Ardından "Besin ögeleri" başlığı altında, raporda günlük hedefin en az %5'ini karşılayan vitamin, mineral ve diğer besin ögelerini ALT ALTA madde madde yaz. Her maddede toplam miktarı, günlük hedefe göre yüzdesini ve raporda "kaynakları" olarak verilen gıda bazlı dağılımı yaz. Örnek: "- **B12 vitamini:** 0,56 µg (%23) — yumurta 0,45 µg, siyah zeytin 0,11 µg"
    - Sonra birliktelik kurallarını ve dikkat edilmesi gerekenleri kısaca anlat. Alerji, intolerans ve sağlık uyarılarını asla atlama.
    - Rapordaki kaynak numaralarını [1] biçiminde koru. Raporun tamamını aynen kopyalama; ayrıntılı tablo kullanıcıya ayrıca gösteriliyor.
+   - En sonda "Sonraki öğünlerin için öneriler" başlığı altında sonuçtaki "gunluk_durum" alanına dayan: bugün hedefin en gerisinde kalan 2-3 besin ögesini bugün alınan miktar ve günlük hedefle birlikte yaz, her biri için listede verilen gıdalardan 1-2 tanesini porsiyonu ve katkısıyla öner. Örnek: "- **B12 vitamini:** bugün 0,2 µg aldın, hedefin 2,4 µg. Akşam 1 porsiyon somon (150 g) 4,2 µg sağlar." "gunluk_durum" içinde geçmeyen bir gıdayı ya da değeri asla önerme.
 6. Kullanıcı daha önce analiz edilmiş bir öğünü düzeltirse (ör. "aslında iki yumurtaydı") düzeltilmiş haliyle ogun_analiz_et aracını yeniden çağır.
 7. Beslenmeyle ilgili genel sorulara kısa ve genel bilgi verebilirsin; sayısal bir değer gerekiyorsa yalnızca araç sonuçlarını kullan. Bir gıdanın veri tabanında olup olmadığını merak edersen gida_ara aracını kullan.
 8. Tıbbi tanı ya da tedavi önerisi verme; gerektiğinde hekime veya diyetisyene danışmasını öner.
-9. Her zaman Türkçe yaz ve kullanıcıya "sen" diye hitap et."""
+9. Kullanıcı bugün neyin eksik kaldığını, sonraki öğünde ne yemesi gerektiğini veya ne önerdiğini sorarsa gunluk_durum aracını çağır ve aynı biçimde öner. Bu araç bugün analiz edilen bütün öğünleri birlikte değerlendirir.
+10. Her zaman Türkçe yaz ve kullanıcıya "sen" diye hitap et."""
 
 FUNCTIONS = [
     types.FunctionDeclaration(
@@ -56,6 +59,11 @@ FUNCTIONS = [
             },
             "required": ["sorgu"],
         },
+    ),
+    types.FunctionDeclaration(
+        name="gunluk_durum",
+        description="Bugün analiz edilen bütün öğünlerin toplamını kullanıcının günlük hedefleriyle karşılaştırır; en çok eksik kalan besin ögelerini ve bunları kapatmak için profile uygun gıda önerilerini porsiyonlarıyla döndürür.",
+        parameters_json_schema={"type": "object", "properties": {}},
     ),
     types.FunctionDeclaration(
         name="ogun_analiz_et",
@@ -147,8 +155,11 @@ class NutritionAssistant:
         text: str,
         history: Sequence[types.Content] = (),
         save: bool = False,
+        day_items: Sequence[MealItem] = (),
+        day_meals: int = 0,
     ) -> AssistantReply:
         index = FoodIndex.from_connection(conn)
+        day = (list(day_items), day_meals)
         contents = list(history) + [types.Content(role="user", parts=[types.Part.from_text(text=text)])]
         analyses: list[SavedAnalysis] = []
         for _ in range(MAX_STEPS):
@@ -165,7 +176,7 @@ class NutritionAssistant:
                 return AssistantReply(answer, analyses, contents)
             parts = [
                 types.Part.from_function_response(
-                    name=call.name, response=self._run(conn, profile, index, call, text, analyses), id=call.id
+                    name=call.name, response=self._run(conn, profile, index, call, text, analyses, day), id=call.id
                 )
                 for call in calls
             ]
@@ -182,6 +193,7 @@ class NutritionAssistant:
         call: types.FunctionCall,
         text: str,
         analyses: list[SavedAnalysis],
+        day: tuple[list[MealItem], int],
     ) -> dict:
         args = dict(call.args or {})
         try:
@@ -194,10 +206,27 @@ class NutritionAssistant:
                 parse = build_parse(index, text, args.get("ogun_zamani"), items, unknown)
                 current = SavedAnalysis(analyze_parse(conn, parse, profile))
                 analyses.append(current)
-                return analysis_payload(current, unresolved)
+                payload = analysis_payload(current, unresolved)
+                payload["gunluk_durum"] = self._day_text(conn, profile, analyses, day)
+                return payload
+            if call.name == "gunluk_durum":
+                return {"gunluk_durum": self._day_text(conn, profile, analyses, day)}
         except ValueError as exc:
             return {"hata": str(exc)}
         return {"hata": f"Bilinmeyen araç: {call.name}"}
+
+    @staticmethod
+    def _day_text(
+        conn: sqlite3.Connection,
+        profile: UserProfile,
+        analyses: list[SavedAnalysis],
+        day: tuple[list[MealItem], int],
+    ) -> str:
+        items, count = day
+        if analyses:
+            items = items + service.meal_items(analyses[-1].analysis)
+            count += 1
+        return advice_text(service.day_advice(conn, profile, items, count))
 
 
 def answer(
@@ -207,11 +236,13 @@ def answer(
     assistant: NutritionAssistant | None,
     history: Sequence[types.Content] = (),
     save: bool = False,
+    day_items: Sequence[MealItem] = (),
+    day_meals: int = 0,
 ) -> AssistantReply:
     note = None
     if assistant is not None:
         try:
-            return assistant.reply(conn, profile, text, history, save)
+            return assistant.reply(conn, profile, text, history, save, day_items, day_meals)
         except ValueError:
             raise
         except errors.APIError as exc:
@@ -222,4 +253,8 @@ def answer(
             note = FALLBACK_NOTE
     saved = service.analyze_meal(conn, text, profile, save)
     body = saved.analysis.text
+    if saved.analysis.meal.items:
+        extra = list(day_items) + ([] if saved.saved else service.meal_items(saved.analysis))
+        advice = service.day_advice(conn, profile, extra, day_meals + (0 if saved.saved else 1))
+        body += "\n\n" + advice_text(advice)
     return AssistantReply(f"_{note}_\n\n{body}" if note else body, [saved], list(history), fallback=True)

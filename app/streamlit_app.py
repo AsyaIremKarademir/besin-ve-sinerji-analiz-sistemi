@@ -15,6 +15,7 @@ from besin_sinerji.data.db import MEMORY_DB, connect, get_connection
 from besin_sinerji.data.models import UserProfile
 from besin_sinerji.data.schema import ALLERGENS, HEALTH_CONTEXT_MAX_LENGTH, MEAL_TEXT_MAX_LENGTH
 from besin_sinerji.profile.energy import estimate_energy
+from besin_sinerji.response.advice import advice_lines
 from besin_sinerji.profile.validation import (
     ACTIVITY_EXAMPLES,
     ACTIVITY_LABELS,
@@ -79,6 +80,14 @@ def messages_for(user_id: int) -> list[dict]:
 
 def llm_history_for(user_id: int) -> list:
     return st.session_state.setdefault("llm_history", {}).setdefault(user_id, [])
+
+
+def unsaved_day(user_id: int) -> dict:
+    days = st.session_state.setdefault("unsaved_day", {})
+    current = days.get(user_id)
+    if current is None or current["day"] != service.today():
+        current = days[user_id] = {"day": service.today(), "items": [], "meals": 0}
+    return current
 
 
 def sidebar(profiles: list[UserProfile]) -> UserProfile | None:
@@ -250,6 +259,7 @@ def delete_profile_section(profile: UserProfile) -> None:
             service.delete_user(conn, profile.user_id)
         st.session_state.get("messages", {}).pop(profile.user_id, None)
         st.session_state.get("llm_history", {}).pop(profile.user_id, None)
+        st.session_state.get("unsaved_day", {}).pop(profile.user_id, None)
         st.session_state["user_id"] = None
         st.toast("Profil ve geçmiş silindi.", icon="🗑️")
         st.rerun()
@@ -295,6 +305,7 @@ def chat_tab(profile: UserProfile | None) -> None:
     user_message = {"role": "user", "content": text}
     messages.append(user_message)
     show_message(user_message)
+    day = unsaved_day(profile.user_id)
     try:
         with st.spinner("Düşünüyorum..." if assistant else "Öğün analiz ediliyor..."):
             with connection() as conn:
@@ -305,6 +316,8 @@ def chat_tab(profile: UserProfile | None) -> None:
                     assistant,
                     llm_history,
                     save=st.session_state.get("save_history", False),
+                    day_items=day["items"],
+                    day_meals=day["meals"],
                 )
     except ValueError as exc:
         reply = {"role": "assistant", "content": f"⚠️ {exc}"}
@@ -313,6 +326,9 @@ def chat_tab(profile: UserProfile | None) -> None:
             llm_history[:] = result.history
         latest = result.latest
         has_items = bool(latest and latest.analysis.meal.items)
+        if has_items and not latest.saved:
+            day["items"].extend(service.meal_items(latest.analysis))
+            day["meals"] += 1
         reply = {
             "role": "assistant",
             "content": result.text,
@@ -322,6 +338,40 @@ def chat_tab(profile: UserProfile | None) -> None:
         }
     messages.append(reply)
     show_message(reply)
+
+
+def today_tab(profile: UserProfile | None) -> None:
+    if profile is None:
+        st.info("Günlük durumunu görmek için bir profil seç veya oluştur.")
+        return
+
+    day = unsaved_day(profile.user_id)
+    with connection() as conn:
+        advice = service.day_advice(conn, profile, day["items"], day["meals"])
+    st.subheader("Bugünkü durumun")
+    if not advice.meal_count:
+        st.info(
+            "Bugün henüz analiz edilmiş bir öğün yok. **Öğün analizi** sayfasında yediklerini yazdıkça "
+            "günlük toplamın ve sonraki öğünler için öneriler burada güncellenir."
+        )
+    else:
+        st.caption(
+            f"Bugün analiz edilen {advice.meal_count} öğünün toplamı, günlük hedeflerinle karşılaştırıldı. "
+            "Geçmişe kaydedilmeyen öğünler yalnızca bu oturum boyunca hesaba katılır."
+        )
+        e = advice.comparison.energy
+        if e is not None and e.kcal is not None:
+            col1, col2 = st.columns(2)
+            col1.metric("Bugün alınan enerji", f"{number(e.kcal, 0)} kcal")
+            col2.metric("Tahmini günlük ihtiyaç", f"{number(e.kcal_min, 0)}–{number(e.kcal_max, 0)} kcal")
+        with st.expander("Günlük besin ögeleri tablosu"):
+            st.dataframe(service.advice_rows(advice), hide_index=True)
+
+    st.markdown("#### Sonraki öğünlerin için öneriler")
+    lines = advice_lines(advice)
+    if not advice.suggestions:
+        st.success("Takip edilen bütün besin ögelerinde günlük hedefine ulaştın.")
+    st.markdown("\n".join(f"- {line}" for line in lines))
 
 
 def history_tab(profile: UserProfile | None) -> None:
@@ -482,13 +532,14 @@ def main() -> None:
     page = st.navigation(
         [
             st.Page(lambda: chat_tab(profile), title="Öğün analizi", icon="💬", url_path="sohbet", default=True),
+            st.Page(lambda: today_tab(profile), title="Bugün", icon="📅", url_path="bugun"),
             st.Page(lambda: profile_tab(profile), title="Profil", icon="👤", url_path="profil"),
             st.Page(lambda: history_tab(profile), title="Geçmiş", icon="🗂️", url_path="gecmis"),
             st.Page(performance_tab, title="Sistem performansı", icon="📊", url_path="performans"),
         ],
         position="top",
     )
-    st.title("Kişiselleştirilmiş Besin ve Sinerji Analizi")
+    st.subheader("Kişiselleştirilmiş Besin ve Sinerji Analizi")
     page.run()
 
 
