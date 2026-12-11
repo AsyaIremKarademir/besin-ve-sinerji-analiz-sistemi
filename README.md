@@ -93,6 +93,16 @@ pip install -r requirements-dev.txt
 python -m pytest -q
 ```
 
+Uçtan uca senaryo testleri `tests/test_scenarios.py` dosyasındadır:
+
+| Senaryo | Girdi | Beklenen davranış |
+|---|---|---|
+| A. Demir ve C vitamini | Mercimek çorbası, ekmek ve portakal | Destekleyici etkileşim açıklanır |
+| B. Çay | Mercimek çorbasıyla birlikte çay | Demir emiliminin azalabileceği temkinli dille anlatılır, tanı konmaz |
+| C. Vejetaryen profil | Nohut, bulgur ve cacık | Vejetaryen beslenmeye özel notlar ve fitat bağlamı verilir, eksiklik varsayılmaz |
+| D. Belirsiz porsiyon | "Bir tabak yemek yedim" | Ek bilgi istenir, gram uydurulmaz |
+| E. Alerji | Fındık alerjisi olan profilde aşure | Sert kabuklu yemiş içerebileceği belirtilir, güvenlik notu gösterilir |
+
 Öğün ayrıştırma değerlendirmesi 55 etiketli öğün cümlesiyle yapılır:
 
 ```bash
