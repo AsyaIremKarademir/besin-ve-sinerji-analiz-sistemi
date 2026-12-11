@@ -13,7 +13,6 @@ from besin_sinerji import service
 from besin_sinerji.config import load_settings
 from besin_sinerji.data.db import MEMORY_DB, connect
 from besin_sinerji.data.models import UserProfile
-from besin_sinerji.text.matching import FoodIndex
 
 PROFILE = UserProfile(age=30, sex="female", height_cm=165.0, weight_kg=60.0, activity_level="low_active")
 
@@ -60,25 +59,14 @@ def main() -> int:
 
     conn = connect(MEMORY_DB)
     service.prepare_database(conn)
-    index = FoodIndex.from_connection(conn)
-    energy = ev.energy_table(conn, index)
     cases = ev.load_cases()
 
-    summaries = []
-    meta = {"Vaka sayısı": str(len(cases)), "Porsiyon toleransı": f"±%{ev.PORTION_TOLERANCE * 100:.0f}"}
-    if args.yontem in ("kural", "hepsi"):
-        summaries.append(ev.evaluate("Kural tabanlı", cases, index, energy, ev.rule_predictions(index, cases)))
+    data = None
     if args.yontem in ("llm", "hepsi"):
         data = collect_llm(conn, cases, args.yenile, args.bekle) if args.topla or args.yenile else ev.load_llm_predictions()
-        predictions = ev.llm_items(data, cases)
-        if predictions:
-            summaries.append(ev.evaluate("Gemini", cases, index, energy, predictions))
-            meta["Gemini modeli"] = str(data.get("model"))
-            meta["Gemini tahmin tarihi"] = str(data.get("tarih", "–"))
-            if len(predictions) < len(cases):
-                meta["Gemini kapsamı"] = f"{len(predictions)}/{len(cases)} vaka (eksikler hesaba katılmadı)"
-        else:
+        if not ev.llm_items(data, cases):
             print("Kayıtlı LLM tahmini yok; toplamak için --topla kullan.", file=sys.stderr)
+    summaries, meta = ev.run_evaluation(conn, cases, rule=args.yontem in ("kural", "hepsi"), llm_data=data)
 
     report = ev.render_markdown(summaries, meta)
     if args.cikti:

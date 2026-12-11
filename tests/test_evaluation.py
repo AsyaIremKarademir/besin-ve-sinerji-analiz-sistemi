@@ -139,6 +139,17 @@ def test_rule_based_evaluation_runs_on_full_set(index, energy, cases):
     assert summary.f1 > 0.8
 
 
+def test_run_evaluation_adds_llm_only_when_predictions_exist(seeded):
+    cases = [case([{"gida": "muz", "miktar": 1, "olcu": "adet"}], case_id="a", text="1 muz")]
+    summaries, meta = ev.run_evaluation(seeded, cases, llm_data={"tahminler": {}})
+    assert [s.method for s in summaries] == [ev.RULE_METHOD]
+    data = {"model": "m", "tarih": "2026-12-11", "tahminler": {"a": {"metin": "1 muz", "kalemler": [{"gida": "muz", "gram": 120.0}]}}}
+    summaries, meta = ev.run_evaluation(seeded, cases, rule=False, llm_data=data)
+    assert [s.method for s in summaries] == [ev.LLM_METHOD]
+    assert summaries[0].case_accuracy == 1.0
+    assert meta["Gemini modeli"] == "m"
+
+
 def test_llm_items_skip_errors_and_changed_texts():
     cases = [case(case_id="a", text="1 muz"), case(case_id="b", text="1 elma"), case(case_id="c", text="1 armut")]
     data = {

@@ -17,6 +17,8 @@ CASES_PATH = EVAL_DIR / "meals.json"
 LLM_PREDICTIONS_PATH = EVAL_DIR / "llm_predictions.json"
 PORTION_TOLERANCE = 0.10
 ENERGY_CODE = "energy"
+RULE_METHOD = "Kural tabanlı"
+LLM_METHOD = "Gemini"
 
 
 @dataclass(frozen=True)
@@ -245,6 +247,28 @@ def llm_items(data: Mapping, cases: Iterable[EvalCase]) -> dict[str, tuple[Item,
     return result
 
 
+def run_evaluation(
+    conn: sqlite3.Connection,
+    cases: Sequence[EvalCase],
+    rule: bool = True,
+    llm_data: Mapping | None = None,
+) -> tuple[list[Summary], dict[str, str]]:
+    index = FoodIndex.from_connection(conn)
+    energy = energy_table(conn, index)
+    summaries: list[Summary] = []
+    meta = {"Vaka sayısı": str(len(cases)), "Porsiyon toleransı": f"±%{PORTION_TOLERANCE * 100:.0f}"}
+    if rule:
+        summaries.append(evaluate(RULE_METHOD, cases, index, energy, rule_predictions(index, cases)))
+    predictions = llm_items(llm_data, cases) if llm_data else {}
+    if predictions:
+        summaries.append(evaluate(LLM_METHOD, cases, index, energy, predictions))
+        meta["Gemini modeli"] = str(llm_data.get("model"))
+        meta["Gemini tahmin tarihi"] = str(llm_data.get("tarih", "–"))
+        if len(predictions) < len(cases):
+            meta["Gemini kapsamı"] = f"{len(predictions)}/{len(cases)} vaka (eksikler hesaba katılmadı)"
+    return summaries, meta
+
+
 def _pct(value: float | None) -> str:
     return "–" if value is None else f"%{value * 100:.1f}".replace(".", ",")
 
@@ -253,7 +277,7 @@ def _num(value: float | None, unit: str = "") -> str:
     return "–" if value is None else f"{value:.1f}{unit}".replace(".", ",")
 
 
-def _items_text(items: Iterable[Item]) -> str:
+def items_text(items: Iterable[Item]) -> str:
     parts = [f"{i.food} ({_num(i.grams, ' g')})" for i in items]
     return ", ".join(parts) or "—"
 
@@ -293,5 +317,5 @@ def render_markdown(summaries: Sequence[Summary], meta: Mapping[str, str] | None
             continue
         lines += ["| Vaka | Metin | Beklenen | Tahmin |", "|---|---|---|---|"]
         for f in s.failures:
-            lines.append(f"| {f.case.case_id} | {f.case.text} | {_items_text(f.gold)} | {_items_text(f.predicted)} |")
+            lines.append(f"| {f.case.case_id} | {f.case.text} | {items_text(f.gold)} | {items_text(f.predicted)} |")
     return "\n".join(lines) + "\n"

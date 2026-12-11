@@ -7,11 +7,11 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 import streamlit as st
 
-from besin_sinerji import service
+from besin_sinerji import evaluation, service
 from besin_sinerji.assistant.agent import NutritionAssistant, answer
 from besin_sinerji.config import load_settings
 from besin_sinerji.data import profile_repository
-from besin_sinerji.data.db import get_connection
+from besin_sinerji.data.db import MEMORY_DB, connect, get_connection
 from besin_sinerji.data.models import UserProfile
 from besin_sinerji.data.schema import ALLERGENS, HEALTH_CONTEXT_MAX_LENGTH, MEAL_TEXT_MAX_LENGTH
 from besin_sinerji.profile.energy import estimate_energy
@@ -26,6 +26,7 @@ from besin_sinerji.profile.validation import (
 )
 from besin_sinerji.response.format import MEAL_TIME_LABELS, number
 from besin_sinerji.rules.checks import ALLERGEN_LABELS
+from besin_sinerji.text.matching import FoodIndex
 
 DISCLAIMER = (
     "Bu uygulama genel beslenme bilgisi verir; tanı veya tedavi önerisi değildir. "
@@ -370,6 +371,109 @@ def history_tab(profile: UserProfile | None) -> None:
                 st.rerun()
 
 
+def _eval_files_version() -> tuple[float, ...]:
+    paths = (evaluation.CASES_PATH, evaluation.LLM_PREDICTIONS_PATH)
+    return tuple(p.stat().st_mtime if p.exists() else 0.0 for p in paths)
+
+
+@st.cache_data(show_spinner="Değerlendirme seti çalıştırılıyor...")
+def evaluation_results(version: tuple[float, ...]) -> tuple[list[evaluation.Summary], dict[str, str], list[dict]]:
+    cases = evaluation.load_cases()
+    conn = connect(MEMORY_DB)
+    try:
+        service.prepare_database(conn)
+        summaries, meta = evaluation.run_evaluation(conn, cases, llm_data=evaluation.load_llm_predictions())
+        index = FoodIndex.from_connection(conn)
+        rows = [
+            {
+                "Vaka": c.case_id,
+                "Kategori": c.category,
+                "Metin": c.text,
+                "Beklenen": evaluation.items_text(evaluation.gold_items(index, c)),
+            }
+            for c in cases
+        ]
+    finally:
+        conn.close()
+    return summaries, meta, rows
+
+
+def percent(value: float | None) -> str:
+    return "–" if value is None else f"%{number(value * 100, 1)}"
+
+
+def performance_tab() -> None:
+    summaries, meta, rows = evaluation_results(_eval_files_version())
+    st.subheader("Sistem performansı")
+    st.caption(
+        f"Sistem, doğru gıdası ve miktarı elle etiketlenmiş {meta['Vaka sayısı']} öğün cümlesiyle test edildi. "
+        f"Porsiyon, beklenen gramın {meta['Porsiyon toleransı']} içindeyse doğru sayıldı."
+    )
+
+    for summary in summaries:
+        st.markdown(f"**{summary.method}**")
+        cols = st.columns(4)
+        cols[0].metric("Gıda tanıma", percent(summary.f1), help="F1: kesinlik ve duyarlılığın harmonik ortalaması")
+        cols[1].metric("Porsiyon", percent(summary.portion_accuracy), help="Gramı tolerans içinde bulunan kalemlerin oranı")
+        cols[2].metric("Enerji hatası", percent(summary.energy_mape), help="Öğün kalorisindeki ortalama yüzde sapma (MAPE)")
+        cols[3].metric("Tam doğru", percent(summary.case_accuracy), help="Bütün gıdaları ve miktarları doğru bulunan öğün cümlelerinin oranı")
+
+    if not any(s.method == evaluation.LLM_METHOD for s in summaries):
+        st.info(
+            "Gemini sonuçları henüz toplanmadı. Karşılaştırmayı görmek için terminalde "
+            "`python scripts/evaluate.py --topla` komutunu çalıştır."
+        )
+    else:
+        st.caption(" · ".join(f"{k}: {v}" for k, v in meta.items() if k.startswith("Gemini")))
+
+    st.markdown("#### Ayrıntılı metrikler")
+    st.dataframe(
+        [
+            {
+                "Yöntem": s.method,
+                "Vaka": s.cases,
+                "Kesinlik": percent(s.precision),
+                "Duyarlılık": percent(s.recall),
+                "F1": percent(s.f1),
+                "Porsiyon doğruluğu": percent(s.portion_accuracy),
+                "Porsiyon MAE": "–" if s.portion_mae is None else f"{number(s.portion_mae, 1)} g",
+                "Enerji MAPE": percent(s.energy_mape),
+                "Tam doğru öğün": percent(s.case_accuracy),
+            }
+            for s in summaries
+        ],
+        hide_index=True,
+    )
+
+    st.markdown("#### Kategoriye göre tam doğru öğün oranı")
+    categories = list(dict.fromkeys(c for s in summaries for c in s.by_category))
+    chart = {"Kategori": categories}
+    for s in summaries:
+        chart[s.method] = [round(s.by_category.get(c, (0, 0.0, 0.0))[2] * 100, 1) for c in categories]
+    st.bar_chart(chart, x="Kategori", y=[s.method for s in summaries], x_label="", y_label="Tam doğru öğün (%)", stack=False, horizontal=True, sort=False)
+
+    for s in summaries:
+        with st.expander(f"{s.method}: hatalı öğünler ({len(s.failures)})"):
+            if not s.failures:
+                st.write("Hatalı öğün yok.")
+                continue
+            st.dataframe(
+                [
+                    {
+                        "Vaka": f.case.case_id,
+                        "Metin": f.case.text,
+                        "Beklenen": evaluation.items_text(f.gold),
+                        "Tahmin": evaluation.items_text(f.predicted),
+                    }
+                    for f in s.failures
+                ],
+                hide_index=True,
+            )
+
+    with st.expander(f"Değerlendirme seti ({len(rows)} öğün)"):
+        st.dataframe(rows, hide_index=True)
+
+
 def main() -> None:
     init_database()
     profiles = load_profiles()
@@ -380,6 +484,7 @@ def main() -> None:
             st.Page(lambda: chat_tab(profile), title="Öğün analizi", icon="💬", url_path="sohbet", default=True),
             st.Page(lambda: profile_tab(profile), title="Profil", icon="👤", url_path="profil"),
             st.Page(lambda: history_tab(profile), title="Geçmiş", icon="🗂️", url_path="gecmis"),
+            st.Page(performance_tab, title="Sistem performansı", icon="📊", url_path="performans"),
         ],
         position="top",
     )
