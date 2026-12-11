@@ -1,0 +1,8 @@
+[theme]
+baseFontSize = 18
+
+[theme.light]
+backgroundColor = "#ffffff"
+
+[theme.dark]
+backgroundColor = "#0e1117"
