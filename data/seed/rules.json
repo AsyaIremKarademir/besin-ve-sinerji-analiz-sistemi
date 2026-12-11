@@ -422,33 +422,18 @@
   {
     "rule_id": "R16",
     "component_a": "folate",
-    "component_b": "pregnancy_capable",
+    "component_b": "pregnancy",
     "direction": "context",
     "type_label": "Bağlam",
     "scope": "diet",
     "trigger_condition": {
-      "all": [
-        {
-          "profile": "sex",
-          "in": [
-            "female"
-          ]
-        },
-        {
-          "profile": "age",
-          "max": 50
-        },
-        {
-          "profile": "life_stage",
-          "in": [
-            "none",
-            "pregnant"
-          ]
-        }
+      "profile": "life_stage",
+      "in": [
+        "pregnant"
       ]
     },
-    "condition_text": "Kullanıcı gebe kalabilecek yaşta bir kadın veya gebe.",
-    "effect_text": "Gebe kalabilecek kadınlara, nöral tüp defekti riskini azaltmak için besin folatına ek olarak günde 400 µg folik asit önerilir.",
+    "condition_text": "Kullanıcı gebe.",
+    "effect_text": "Gebelikte nöral tüp defekti riskini azaltmak için besin folatına ek olarak günde 400 µg folik asit önerilir.",
     "limitation_text": null,
     "suggestion_text": "Folik asit kullanımı için bir sağlık profesyoneline danışılabilir.",
     "evidence_level": "well_supported",

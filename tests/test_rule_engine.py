@@ -106,12 +106,14 @@ def test_profile_rules_follow_profile(conn):
     assert "R16" not in older.rule_ids
 
 
-def test_r16_covers_women_up_to_fifty(conn):
+def test_r16_only_for_pregnant_profiles(conn):
     rule = _rule(conn, "R16")
-    woman = UserProfile(age=50, sex="female", height_cm=160.0, weight_kg=60.0, activity_level="sedentary")
+    pregnant = UserProfile(age=30, sex="female", height_cm=160.0, weight_kg=60.0, activity_level="sedentary", life_stage="pregnant")
+    woman = UserProfile(age=30, sex="female", height_cm=160.0, weight_kg=60.0, activity_level="sedentary")
     lactating = UserProfile(age=30, sex="female", height_cm=160.0, weight_kg=60.0, activity_level="sedentary", life_stage="lactating")
 
-    assert evaluate_rule(rule, _context(woman))[0]
+    assert evaluate_rule(rule, _context(pregnant))[0]
+    assert not evaluate_rule(rule, _context(woman))[0]
     assert not evaluate_rule(rule, _context(lactating))[0]
     assert not evaluate_rule(rule, _context(PROFILE))[0]
 
