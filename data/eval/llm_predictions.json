@@ -1,0 +1,638 @@
+{
+  "model": "gemini-3.5-flash-lite,gemini-3.6-flash",
+  "tahminler": {
+    "basit-01": {
+      "metin": "2 yumurta yedim",
+      "kalemler": [
+        {
+          "gida": "yumurta",
+          "gram": 100.0
+        }
+      ],
+      "hata": null
+    },
+    "basit-02": {
+      "metin": "1 kase mercimek çorbası",
+      "kalemler": [
+        {
+          "gida": "mercimek çorbası",
+          "gram": 250.0
+        }
+      ],
+      "hata": null
+    },
+    "basit-03": {
+      "metin": "bir dilim beyaz ekmek",
+      "kalemler": [
+        {
+          "gida": "beyaz ekmek",
+          "gram": 25.0
+        }
+      ],
+      "hata": null
+    },
+    "basit-04": {
+      "metin": "1 su bardağı ayran",
+      "kalemler": [
+        {
+          "gida": "ayran",
+          "gram": 200.0
+        }
+      ],
+      "hata": null
+    },
+    "basit-05": {
+      "metin": "1 adet elma",
+      "kalemler": [
+        {
+          "gida": "elma",
+          "gram": 180.0
+        }
+      ],
+      "hata": null
+    },
+    "basit-06": {
+      "metin": "1 porsiyon karnıyarık",
+      "kalemler": [
+        {
+          "gida": "karnıyarık",
+          "gram": 250.0
+        }
+      ],
+      "hata": null
+    },
+    "basit-07": {
+      "metin": "1 simit",
+      "kalemler": [
+        {
+          "gida": "simit",
+          "gram": 110.0
+        }
+      ],
+      "hata": null
+    },
+    "basit-08": {
+      "metin": "1 adet lahmacun",
+      "kalemler": [
+        {
+          "gida": "lahmacun",
+          "gram": 150.0
+        }
+      ],
+      "hata": null
+    },
+    "basit-09": {
+      "metin": "1 muz",
+      "kalemler": [
+        {
+          "gida": "muz",
+          "gram": 120.0
+        }
+      ],
+      "hata": null
+    },
+    "basit-10": {
+      "metin": "1 porsiyon mantı",
+      "kalemler": [
+        {
+          "gida": "mantı",
+          "gram": 300.0
+        }
+      ],
+      "hata": null
+    },
+    "coklu-01": {
+      "metin": "kahvaltıda 2 dilim beyaz peynir, 5 siyah zeytin ve 1 çay bardağı çay",
+      "kalemler": [
+        {
+          "gida": "beyaz peynir",
+          "gram": 60.0
+        },
+        {
+          "gida": "siyah zeytin",
+          "gram": 20.0
+        },
+        {
+          "gida": "çay",
+          "gram": 100.0
+        }
+      ],
+      "hata": null
+    },
+    "coklu-02": {
+      "metin": "öğlen 1 porsiyon kuru fasulye, 1 tabak pirinç pilavı ve 1 kase cacık",
+      "kalemler": [
+        {
+          "gida": "kuru fasulye",
+          "gram": 200.0
+        },
+        {
+          "gida": "pirinç pilavı",
+          "gram": 200.0
+        },
+        {
+          "gida": "cacık",
+          "gram": 200.0
+        }
+      ],
+      "hata": null
+    },
+    "coklu-03": {
+      "metin": "akşam 1 porsiyon ızgara köfte, 1 adet domates ve 1 su bardağı ayran",
+      "kalemler": [
+        {
+          "gida": "ızgara köfte",
+          "gram": 150.0
+        },
+        {
+          "gida": "domates",
+          "gram": 120.0
+        },
+        {
+          "gida": "ayran",
+          "gram": 200.0
+        }
+      ],
+      "hata": null
+    },
+    "coklu-04": {
+      "metin": "2 dilim tam buğday ekmeği, 1 yemek kaşığı bal ve 1 yemek kaşığı tahin",
+      "kalemler": [
+        {
+          "gida": "tam buğday ekmeği",
+          "gram": 50.0
+        },
+        {
+          "gida": "bal",
+          "gram": 21.0
+        },
+        {
+          "gida": "tahin",
+          "gram": 15.0
+        }
+      ],
+      "hata": null
+    },
+    "coklu-05": {
+      "metin": "1 kaşarlı tost ve 1 bardak ayran",
+      "kalemler": [
+        {
+          "gida": "kaşarlı tost",
+          "gram": null
+        },
+        {
+          "gida": "ayran",
+          "gram": null
+        }
+      ],
+      "hata": null
+    },
+    "coklu-06": {
+      "metin": "ara öğünde 1 avuç badem ve 1 adet elma",
+      "kalemler": [
+        {
+          "gida": "badem",
+          "gram": 30.0
+        },
+        {
+          "gida": "elma",
+          "gram": 180.0
+        }
+      ],
+      "hata": null
+    },
+    "coklu-07": {
+      "metin": "1 kase yoğurt, 1 adet patates ve 1 porsiyon tavuk göğsü",
+      "kalemler": [
+        {
+          "gida": "yoğurt",
+          "gram": 200.0
+        },
+        {
+          "gida": "patates",
+          "gram": 150.0
+        },
+        {
+          "gida": "tavuk göğsü",
+          "gram": 120.0
+        }
+      ],
+      "hata": null
+    },
+    "coklu-08": {
+      "metin": "1 porsiyon menemen, 2 dilim beyaz ekmek ve 2 çay bardağı çay",
+      "kalemler": [
+        {
+          "gida": "menemen",
+          "gram": 200.0
+        },
+        {
+          "gida": "beyaz ekmek",
+          "gram": 50.0
+        },
+        {
+          "gida": "çay",
+          "gram": 200.0
+        }
+      ],
+      "hata": null
+    },
+    "ek-01": {
+      "metin": "2 yumurtayı haşlayıp yedim",
+      "kalemler": [
+        {
+          "gida": "yumurta",
+          "gram": 100.0
+        }
+      ],
+      "hata": null
+    },
+    "ek-02": {
+      "metin": "1 simitle 1 çay bardağı çay içtim",
+      "kalemler": [
+        {
+          "gida": "simit",
+          "gram": 110.0
+        },
+        {
+          "gida": "çay",
+          "gram": 100.0
+        }
+      ],
+      "hata": null
+    },
+    "ek-03": {
+      "metin": "1 kase mercimek çorbasından içtim",
+      "kalemler": [
+        {
+          "gida": "mercimek çorbası",
+          "gram": 250.0
+        }
+      ],
+      "hata": null
+    },
+    "ek-04": {
+      "metin": "3 mandalinayı yedim",
+      "kalemler": [
+        {
+          "gida": "mandalina",
+          "gram": 240.0
+        }
+      ],
+      "hata": null
+    },
+    "ek-05": {
+      "metin": "1 porsiyon pirinç pilavıyla 1 kase yoğurt",
+      "kalemler": [
+        {
+          "gida": "pirinç pilavı",
+          "gram": 150.0
+        },
+        {
+          "gida": "yoğurt",
+          "gram": 200.0
+        }
+      ],
+      "hata": null
+    },
+    "ek-06": {
+      "metin": "2 muzu ve 1 kiviyi yedim",
+      "kalemler": [
+        {
+          "gida": "muz",
+          "gram": 240.0
+        },
+        {
+          "gida": "kivi",
+          "gram": 75.0
+        }
+      ],
+      "hata": null
+    },
+    "yazim-01": {
+      "metin": "1 kase mercmek çorbası",
+      "kalemler": [
+        {
+          "gida": "mercimek çorbası",
+          "gram": 250.0
+        }
+      ],
+      "hata": null
+    },
+    "yazim-02": {
+      "metin": "2 yumurtta yedim",
+      "kalemler": [
+        {
+          "gida": "yumurta",
+          "gram": 100.0
+        }
+      ],
+      "hata": null
+    },
+    "yazim-03": {
+      "metin": "1 adet lamacun",
+      "kalemler": [
+        {
+          "gida": "lahmacun",
+          "gram": 150.0
+        }
+      ],
+      "hata": null
+    },
+    "yazim-04": {
+      "metin": "1 dilim baklva",
+      "kalemler": [
+        {
+          "gida": "baklava",
+          "gram": 40.0
+        }
+      ],
+      "hata": null
+    },
+    "yazim-05": {
+      "metin": "1 porsiyon karniyarik ve 1 porsiyon izgara kofte",
+      "kalemler": [
+        {
+          "gida": "karnıyarık",
+          "gram": 250.0
+        },
+        {
+          "gida": "ızgara köfte",
+          "gram": 150.0
+        }
+      ],
+      "hata": null
+    },
+    "yazim-06": {
+      "metin": "1 simid yedim",
+      "kalemler": [
+        {
+          "gida": "simit",
+          "gram": 110.0
+        }
+      ],
+      "hata": null
+    },
+    "sayi-01": {
+      "metin": "yarım simit",
+      "kalemler": [
+        {
+          "gida": "simit",
+          "gram": 55.0
+        }
+      ],
+      "hata": null
+    },
+    "sayi-02": {
+      "metin": "bir buçuk porsiyon mantı",
+      "kalemler": [
+        {
+          "gida": "mantı",
+          "gram": 450.0
+        }
+      ],
+      "hata": null
+    },
+    "sayi-03": {
+      "metin": "iki dilim karpuz",
+      "kalemler": [
+        {
+          "gida": "karpuz",
+          "gram": 560.0
+        }
+      ],
+      "hata": null
+    },
+    "sayi-04": {
+      "metin": "3-4 tane siyah zeytin",
+      "kalemler": [
+        {
+          "gida": "siyah zeytin",
+          "gram": 14.0
+        }
+      ],
+      "hata": null
+    },
+    "sayi-05": {
+      "metin": "1/2 porsiyon tavuk sote",
+      "kalemler": [
+        {
+          "gida": "tavuk sote",
+          "gram": 125.0
+        }
+      ],
+      "hata": null
+    },
+    "sayi-06": {
+      "metin": "dört adet kuru kayısı",
+      "kalemler": [
+        {
+          "gida": "kuru kayısı",
+          "gram": 32.0
+        }
+      ],
+      "hata": null
+    },
+    "sayi-07": {
+      "metin": "2,5 dilim kaşar peyniri",
+      "kalemler": [
+        {
+          "gida": "kaşar peyniri",
+          "gram": 50.0
+        }
+      ],
+      "hata": null
+    },
+    "gram-01": {
+      "metin": "200 gram tavuk göğsü",
+      "kalemler": [
+        {
+          "gida": "tavuk göğsü",
+          "gram": 200.0
+        }
+      ],
+      "hata": null
+    },
+    "gram-02": {
+      "metin": "150 g yoğurt ve 30 g ceviz",
+      "kalemler": [
+        {
+          "gida": "yoğurt",
+          "gram": 150.0
+        },
+        {
+          "gida": "ceviz",
+          "gram": 30.0
+        }
+      ],
+      "hata": null
+    },
+    "gram-03": {
+      "metin": "250 ml süt",
+      "kalemler": [
+        {
+          "gida": "süt",
+          "gram": 250.0
+        }
+      ],
+      "hata": null
+    },
+    "gram-04": {
+      "metin": "100gr lor peyniri",
+      "kalemler": [
+        {
+          "gida": "lor peyniri",
+          "gram": 100.0
+        }
+      ],
+      "hata": null
+    },
+    "gram-05": {
+      "metin": "yarım kilo karpuz",
+      "kalemler": [
+        {
+          "gida": "karpuz",
+          "gram": 500.0
+        }
+      ],
+      "hata": null
+    },
+    "gunluk-01": {
+      "metin": "sabah bir bardak çay içtim, yanına bir poğaça",
+      "kalemler": [
+        {
+          "gida": "çay",
+          "gram": 100.0
+        },
+        {
+          "gida": "peynirli poğaça",
+          "gram": 70.0
+        }
+      ],
+      "hata": null
+    },
+    "gunluk-02": {
+      "metin": "akşam yemeğinde annemin yaptığı 1 tabak mantıdan yedim",
+      "kalemler": [
+        {
+          "gida": "mantı",
+          "gram": 300.0
+        }
+      ],
+      "hata": null
+    },
+    "gunluk-03": {
+      "metin": "iş çıkışı 1 dürüm tavuk yedim",
+      "kalemler": [
+        {
+          "gida": "tavuk dürüm",
+          "gram": null
+        }
+      ],
+      "hata": null
+    },
+    "gunluk-04": {
+      "metin": "maçta 1 kutu kola içtim",
+      "kalemler": [
+        {
+          "gida": "kola",
+          "gram": 330.0
+        }
+      ],
+      "hata": null
+    },
+    "gunluk-05": {
+      "metin": "kahvaltıda 1 tava sucuklu yumurta yaptım",
+      "kalemler": [
+        {
+          "gida": "sucuklu yumurta",
+          "gram": null
+        }
+      ],
+      "hata": null
+    },
+    "gunluk-06": {
+      "metin": "bir fincan türk kahvesi ve yanında 1 lokum",
+      "kalemler": [
+        {
+          "gida": "türk kahvesi",
+          "gram": 7.0
+        },
+        {
+          "gida": "lokum",
+          "gram": 12.0
+        }
+      ],
+      "hata": null
+    },
+    "gunluk-07": {
+      "metin": "1 dilim pizza ve 1 kutu kola",
+      "kalemler": [
+        {
+          "gida": "pizza",
+          "gram": 81.0
+        },
+        {
+          "gida": "kola",
+          "gram": 330.0
+        }
+      ],
+      "hata": null
+    },
+    "gunluk-08": {
+      "metin": "1 porsiyon patates kızartması ile 1 hamburger",
+      "kalemler": [
+        {
+          "gida": "patates kızartması",
+          "gram": 117.0
+        },
+        {
+          "gida": "hamburger",
+          "gram": 97.0
+        }
+      ],
+      "hata": null
+    },
+    "bilinmeyen-01": {
+      "metin": "1 porsiyon sushi yedim",
+      "kalemler": [],
+      "hata": null
+    },
+    "bilinmeyen-02": {
+      "metin": "1 tabak kokoreç ve 1 bardak ayran",
+      "kalemler": [
+        {
+          "gida": "ayran",
+          "gram": 200.0
+        }
+      ],
+      "hata": null
+    },
+    "bilinmeyen-03": {
+      "metin": "1 adet kruvasan ve 1 fincan matcha",
+      "kalemler": [
+        {
+          "gida": "kruvasan",
+          "gram": 60.0
+        }
+      ],
+      "hata": null
+    },
+    "bilinmeyen-04": {
+      "metin": "1 kase ramen",
+      "kalemler": [],
+      "hata": null
+    },
+    "bilinmeyen-05": {
+      "metin": "1 dilim cheesecake ve 1 kupa filtre kahve",
+      "kalemler": [
+        {
+          "gida": "filtre kahve",
+          "gram": 240.0
+        }
+      ],
+      "hata": null
+    }
+  },
+  "tarih": "2026-12-15"
+}
