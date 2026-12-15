@@ -1,19 +1,21 @@
 from __future__ import annotations
 
 import difflib
+import re
 from collections.abc import Iterable, Mapping
 
 from besin_sinerji.service import SavedAnalysis
 from besin_sinerji.text.matching import FoodIndex
 from besin_sinerji.text.normalize import fold, normalize_term
 from besin_sinerji.text.parser import MealParse, ParsedItem
-from besin_sinerji.text.portion import resolve_portion
+from besin_sinerji.text.portion import GRAM_UNITS, VOLUME_UNITS, resolve_portion
 
 MEAL_TIMES = ("breakfast", "lunch", "dinner", "snack", "unknown")
 SEARCH_LIMIT = 8
 CANDIDATE_LIMIT = 5
 CLOSE_CUTOFF = 0.75
 PREFIX_MIN_LENGTH = 4
+WEIGHT_PATTERN = re.compile(r"(?:^|[\d\s])(?:" + "|".join(sorted((*GRAM_UNITS, *VOLUME_UNITS), key=len, reverse=True)) + r")\b")
 
 
 def search_foods(index: FoodIndex, query: str, limit: int = SEARCH_LIMIT) -> list[dict]:
@@ -62,14 +64,14 @@ def resolve_items(index: FoodIndex, items: Iterable[Mapping]) -> tuple[list[dict
     unresolved: list[dict] = []
     for item in items:
         data = dict(item)
-        if data.get("food_id") is None:
-            name = str(data.get("gida") or data.get("yazilan") or "").strip()
-            food_id = resolve_food(index, name)
-            if food_id is None:
-                candidates = [{"food_id": r["food_id"], "ad": r["ad"]} for r in search_foods(index, name, CANDIDATE_LIMIT)]
-                unresolved.append({"yazilan": str(data.get("yazilan") or name), "gida": name, "adaylar": candidates})
-                continue
+        name = str(data.get("gida") or data.get("yazilan") or "").strip()
+        food_id = resolve_food(index, name)
+        if food_id is not None:
             data["food_id"] = food_id
+        elif data.get("food_id") is None:
+            candidates = [{"food_id": r["food_id"], "ad": r["ad"]} for r in search_foods(index, name, CANDIDATE_LIMIT)]
+            unresolved.append({"yazilan": str(data.get("yazilan") or name), "gida": name, "adaylar": candidates})
+            continue
         resolved.append(data)
     return resolved, unresolved
 
@@ -105,13 +107,13 @@ def _build_item(index: FoodIndex, item: Mapping) -> ParsedItem:
     portions = index.portions.get(food_id, {})
     written = str(item.get("yazilan") or name).strip()
     grams = _number(item.get("gram"))
-    if grams is not None:
-        quantity, unit = grams, "g"
-    else:
-        quantity = _number(item.get("miktar"))
-        raw_unit = str(item.get("olcu") or "").strip()
-        unit = index.units.get(fold(normalize_term(raw_unit)), raw_unit) if raw_unit else None
+    quantity = _number(item.get("miktar"))
+    raw_unit = str(item.get("olcu") or "").strip()
+    unit = index.units.get(fold(normalize_term(raw_unit)), raw_unit) if raw_unit else None
     portion = resolve_portion(quantity, unit, portions)
+    if grams is not None and (portion.amount_g is None or WEIGHT_PATTERN.search(fold(written.lower()))):
+        quantity, unit = grams, "g"
+        portion = resolve_portion(quantity, unit, portions)
     return ParsedItem(
         text=written,
         food_id=food_id,

@@ -259,6 +259,48 @@ def test_assistant_does_not_retry_client_errors(conn):
         NutritionAssistant(client, ["birinci", "ikinci"], retry_delays=(0,)).reply(conn, PROFILE, "merhaba")
 
 
+def test_from_settings_limits_request_time(clean_env, monkeypatch):
+    monkeypatch.setenv("GEMINI_API_KEY", "anahtar")
+    created = {}
+    monkeypatch.setattr(agent.genai, "Client", lambda **kwargs: created.update(kwargs))
+    NutritionAssistant.from_settings(load_settings(env_file=clean_env))
+    assert created["http_options"].timeout == agent.REQUEST_TIMEOUT_SECONDS * 1000
+
+
+@pytest.mark.parametrize("error", [error("zaman aşımı") for error in agent.TRANSPORT_ERRORS])
+def test_timeout_switches_model_without_retry(conn, error):
+    client = FakeClient([])
+    client.models = RecordingModels([error, call_response(("gida_ara", {"sorgu": "çay"})), text_response("Merhaba!")])
+    assistant = NutritionAssistant(client, ["birinci", "ikinci"], retry_delays=(0, 0))
+    assert assistant.reply(conn, PROFILE, "merhaba").text == "Merhaba!"
+    assert client.models.models == ["birinci", "ikinci", "ikinci"]
+
+
+def test_reply_stops_calling_models_after_deadline(conn, monkeypatch):
+    monkeypatch.setattr(agent, "REPLY_DEADLINE_SECONDS", 0)
+    client = FakeClient([])
+    client.models = RecordingModels([text_response("Geç kaldım")])
+    reply = answer(conn, PROFILE, "1 bardak çay", NutritionAssistant(client, "test-model"))
+    assert client.models.models == []
+    assert reply.fallback and reply.text.startswith(f"_{agent.FALLBACK_NOTE}_")
+
+
+def test_analysis_is_kept_when_explanation_times_out(conn):
+    saved_profile = service.save_profile(conn, PROFILE)
+    client = FakeClient(
+        [
+            call_response(("ogun_analiz_et", {"ogun_zamani": "snack", "kalemler": [{"gida": "yumurta", "yazilan": "iki yumurta", "miktar": 2, "olcu": "adet"}]})),
+            TimeoutError(),
+        ]
+    )
+    reply = answer(conn, saved_profile, "iki yumurta", NutritionAssistant(client, "test-model"), save=True)
+    assert reply.fallback
+    assert reply.text.startswith(f"_{agent.PARTIAL_NOTE}_")
+    assert reply.latest.analysis.text in reply.text
+    assert reply.latest.saved
+    assert len(service.history(conn, saved_profile.user_id)) == 1
+
+
 def test_from_settings_reads_model_list(clean_env, monkeypatch):
     monkeypatch.setenv("GEMINI_API_KEY", "anahtar")
     monkeypatch.setenv("GEMINI_MODEL", "model-a, model-b")
@@ -277,6 +319,29 @@ def test_resolve_items_matches_names_and_reports_unknown(index):
     )
     assert [i["food_id"] for i in items] == [food_id(index, "yumurta"), food_id(index, "çay")]
     assert unresolved == [{"yazilan": "yarım kokoreç", "gida": "kokoreç", "adaylar": []}]
+
+
+def test_resolve_items_prefers_name_over_wrong_food_id(index):
+    items, unresolved = resolve_items(index, [{"food_id": food_id(index, "barbunya"), "gida": "ayran", "yazilan": "1 su bardağı ayran"}])
+    assert items[0]["food_id"] == food_id(index, "ayran")
+    assert unresolved == []
+
+
+@pytest.mark.parametrize(
+    ("written", "expected"),
+    [("1 kase mercimek çorbası", 250.0), ("150 g mercimek çorbası", 150.0), ("150gr mercimek çorbası", 150.0), ("150 ml mercimek çorbası", 150.0)],
+)
+def test_grams_are_used_only_when_user_wrote_them(index, written, expected):
+    item = {"food_id": food_id(index, "mercimek çorbası"), "yazilan": written, "miktar": 1, "olcu": "kase", "gram": 150}
+    assert build_parse(index, written, "lunch", [item]).items[0].amount_g == expected
+
+
+def test_assistant_switches_model_on_deadline_exceeded(conn):
+    expired = errors.ServerError(504, {"error": {"message": "expired", "status": "DEADLINE_EXCEEDED"}})
+    client = FakeClient([])
+    client.models = RecordingModels([expired, text_response("Merhaba!")])
+    NutritionAssistant(client, ["birinci", "ikinci"], retry_delays=(0, 0)).reply(conn, PROFILE, "merhaba")
+    assert client.models.models == ["birinci", "ikinci"]
 
 
 def test_resolve_items_offers_candidates_for_inexact_names(index):

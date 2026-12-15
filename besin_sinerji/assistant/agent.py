@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import importlib
 import logging
 import sqlite3
 import time
@@ -24,10 +25,28 @@ MAX_STEPS = 6
 THINKING_LEVEL = "low"
 COMMON_UNITS = "adet, dilim, porsiyon, kase, tabak, çay bardağı, su bardağı, yemek kaşığı, tatlı kaşığı, çay kaşığı, avuç, fincan, kupa"
 RETRY_STATUSES = {429, 500, 503, 504}
+SWITCH_STATUSES = {429, 504}
 RETRY_DELAYS = (1.0, 3.0)
+REQUEST_TIMEOUT_SECONDS = 20
+REPLY_DEADLINE_SECONDS = 35
 EMPTY_REPLY = "Bunu tam anlayamadım. Ne yediğini biraz daha açık yazabilir misin?"
 STEP_LIMIT_REPLY = "Bu mesajı işlerken çok fazla adım gerekti. Öğünü biraz daha sade yazıp tekrar dener misin?"
 FALLBACK_NOTE = "Sohbet asistanına şu an ulaşılamadı; öğünü kural tabanlı ayrıştırıcıyla analiz ettim."
+
+PARTIAL_NOTE = "Sohbet asistanı açıklamayı zamanında yazamadı; hesaplanan sonuçları doğrudan gösteriyorum."
+
+
+def _transport_errors() -> tuple[type[Exception], ...]:
+    found: list[type[Exception]] = [TimeoutError, ConnectionError]
+    for name in ("httpx", "httpx2"):
+        try:
+            found.append(importlib.import_module(name).TransportError)
+        except ImportError:
+            continue
+    return tuple(found)
+
+
+TRANSPORT_ERRORS = _transport_errors()
 
 SYSTEM_PROMPT = """Sen Türkçe konuşan, samimi ve dikkatli bir beslenme asistanısın. Kullanıcı yediklerini günlük dille anlatır; sen bunları sistemin gıda veri tabanıyla eşleştirip analiz ettirir, sonucu sohbet havasında açıklarsın.
 
@@ -130,22 +149,31 @@ class NutritionAssistant:
         if not settings.has_gemini_key:
             return None
         models = [m.strip() for m in settings.gemini_model.split(",") if m.strip()]
-        return cls(genai.Client(api_key=settings.gemini_api_key), models)
+        options = types.HttpOptions(timeout=REQUEST_TIMEOUT_SECONDS * 1000)
+        return cls(genai.Client(api_key=settings.gemini_api_key, http_options=options), models)
 
-    def _generate(self, contents: list[types.Content]) -> types.GenerateContentResponse:
-        last_error: errors.APIError | None = None
-        for model in self.models:
+    def _generate(self, contents: list[types.Content], models: list[str], deadline: float) -> types.GenerateContentResponse:
+        last_error: Exception | None = None
+        for model in tuple(models):
             for delay in (*self.retry_delays, None):
+                if time.monotonic() >= deadline:
+                    raise last_error or TimeoutError("Gemini yanıt süresi aşıldı")
                 try:
                     return self.client.models.generate_content(model=model, contents=contents, config=self.config)
+                except TRANSPORT_ERRORS as exc:
+                    last_error = exc
+                    logger.warning("Gemini %s modeline ulaşılamadı: %s", model, type(exc).__name__)
+                    break
                 except errors.APIError as exc:
                     if exc.code not in RETRY_STATUSES:
                         raise
                     last_error = exc
                     logger.warning("Gemini %s modeli %s hatası verdi", model, exc.code)
-                    if exc.code == 429 or delay is None:
+                    if exc.code in SWITCH_STATUSES or delay is None:
                         break
                     time.sleep(delay)
+            if len(models) > 1:
+                models.remove(model)
         raise last_error
 
     def reply(
@@ -162,8 +190,18 @@ class NutritionAssistant:
         day = (list(day_items), day_meals)
         contents = list(history) + [types.Content(role="user", parts=[types.Part.from_text(text=text)])]
         analyses: list[SavedAnalysis] = []
+        models = list(self.models)
+        deadline = time.monotonic() + REPLY_DEADLINE_SECONDS
         for _ in range(MAX_STEPS):
-            response = self._generate(contents)
+            try:
+                response = self._generate(contents, models, deadline)
+            except (errors.APIError, *TRANSPORT_ERRORS) as exc:
+                if not analyses:
+                    raise
+                logger.warning("Gemini açıklaması alınamadı: %s", type(exc).__name__)
+                body = f"_{PARTIAL_NOTE}_\n\n{analyses[-1].analysis.text}\n\n{self._day_text(conn, profile, analyses, day)}"
+                analyses[-1] = service.store_analysis(conn, text, analyses[-1].analysis, profile, save)
+                return AssistantReply(body, analyses, list(history), fallback=True)
             if response.candidates and response.candidates[0].content is not None:
                 contents.append(response.candidates[0].content)
             calls = response.function_calls or []

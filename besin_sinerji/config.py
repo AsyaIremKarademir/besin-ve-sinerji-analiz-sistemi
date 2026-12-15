@@ -13,7 +13,7 @@ PROJECT_ROOT = Path(__file__).resolve().parent.parent
 SEED_DIR = PROJECT_ROOT / "data" / "seed"
 
 _DEFAULT_DB_PATH = "data/besin_sinerji.db"
-_DEFAULT_GEMINI_MODEL = "gemini-3.6-flash,gemini-3.5-flash-lite"
+_DEFAULT_GEMINI_MODEL = "gemini-3.5-flash-lite,gemini-3.6-flash"
 _VALID_LOG_LEVELS = {"DEBUG", "INFO", "WARNING", "ERROR"}
 _TRUE_VALUES = {"1", "true", "evet", "yes", "on"}
 _FALSE_VALUES = {"0", "false", "hayir", "hayır", "no", "off", ""}
