@@ -12,7 +12,7 @@ from besin_sinerji.data import meal_repository, profile_repository
 from besin_sinerji.data.errors import NotFoundError
 from besin_sinerji.data.models import AnalysisRecord, Meal, MealItem, UserProfile
 from besin_sinerji.data.schema import create_schema
-from besin_sinerji.data.seed import seed_all
+from besin_sinerji.data.seed import seed_all, seed_version, stored_seed_version
 from besin_sinerji.nutrition.advice import DailyAdvice, daily_advice
 from besin_sinerji.text.parser import MealParse
 
@@ -44,7 +44,7 @@ def is_seeded(conn: sqlite3.Connection) -> bool:
 
 def prepare_database(conn: sqlite3.Connection) -> bool:
     create_schema(conn)
-    if is_seeded(conn):
+    if is_seeded(conn) and stored_seed_version(conn) == seed_version():
         return False
     seed_all(conn)
     return True

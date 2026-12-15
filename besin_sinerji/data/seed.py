@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import json
 import sqlite3
+import zlib
 from pathlib import Path
 
 from besin_sinerji.config import SEED_DIR
@@ -49,6 +50,15 @@ RULE_REQUIRED_KEYS = {
 }
 RECIPE_REQUIRED_KEYS = {"name", "category", "aliases", "portions", "ingredients"}
 RECIPE_OPTIONAL_KEYS = {"yield_g", "note"}
+SEED_FILES = (
+    "nutrients.json",
+    "sources.json",
+    "foods.json",
+    "turkomp_foods.json",
+    "recipes.json",
+    "dri.json",
+    "rules.json",
+)
 
 
 class SeedError(ValueError):
@@ -307,7 +317,7 @@ def seed_rules(conn: sqlite3.Connection, path: Path | None = None) -> int:
 
 
 def seed_all(conn: sqlite3.Connection) -> dict[str, int]:
-    return {
+    counts = {
         "besin ögesi": seed_nutrients(conn),
         "kaynak": seed_sources(conn),
         "USDA gıdası": seed_foods(conn),
@@ -316,3 +326,17 @@ def seed_all(conn: sqlite3.Connection) -> dict[str, int]:
         "referans değeri": seed_references(conn),
         "etkileşim kuralı": seed_rules(conn),
     }
+    conn.execute(f"PRAGMA user_version = {seed_version()}")
+    return counts
+
+
+def seed_version() -> int:
+    checksum = 0
+    for name in SEED_FILES:
+        text = (SEED_DIR / name).read_text(encoding="utf-8")
+        checksum = zlib.crc32(text.encode("utf-8"), checksum)
+    return checksum & 0x7FFFFFFF
+
+
+def stored_seed_version(conn: sqlite3.Connection) -> int:
+    return conn.execute("PRAGMA user_version").fetchone()[0]

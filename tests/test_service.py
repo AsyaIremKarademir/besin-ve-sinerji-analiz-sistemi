@@ -45,6 +45,22 @@ def test_prepare_database_seeds_only_once(seeded):
     assert seeded.execute("SELECT COUNT(*) FROM Food").fetchone()[0] == count
 
 
+def test_catalog_refresh_keeps_profile_and_meals():
+    connection = connect(MEMORY_DB)
+    service.prepare_database(connection)
+    saved = service.save_profile(connection, PROFILE)
+    service.analyze_meal(connection, MEAL, saved, save=True)
+    before = service.history(connection, saved.user_id)
+    connection.execute("DELETE FROM Food WHERE name = 'kuymak'")
+    connection.execute("PRAGMA user_version = 0")
+
+    assert service.prepare_database(connection) is True
+    assert connection.execute("SELECT COUNT(*) FROM Food WHERE name = 'kuymak'").fetchone()[0] == 1
+    assert service.history(connection, saved.user_id) == before
+    assert service.prepare_database(connection) is False
+    connection.close()
+
+
 def test_is_seeded_false_without_schema():
     connection = connect(MEMORY_DB)
     assert service.is_seeded(connection) is False

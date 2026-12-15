@@ -57,7 +57,7 @@
   {"id": "gunluk-08", "kategori": "günlük dil", "metin": "1 porsiyon patates kızartması ile 1 hamburger", "beklenen": [{"gida": "patates kızartması", "miktar": 1, "olcu": "porsiyon"}, {"gida": "hamburger", "miktar": 1, "olcu": "adet"}]},
 
   {"id": "bilinmeyen-01", "kategori": "veri tabanında yok", "metin": "1 porsiyon sushi yedim", "beklenen": [], "bilinmeyen": ["sushi"]},
-  {"id": "bilinmeyen-02", "kategori": "veri tabanında yok", "metin": "1 tabak iskender ve 1 bardak ayran", "beklenen": [{"gida": "ayran", "miktar": 1, "olcu": "bardak"}], "bilinmeyen": ["iskender"]},
+  {"id": "bilinmeyen-02", "kategori": "veri tabanında yok", "metin": "1 tabak kokoreç ve 1 bardak ayran", "beklenen": [{"gida": "ayran", "miktar": 1, "olcu": "bardak"}], "bilinmeyen": ["kokoreç"]},
   {"id": "bilinmeyen-03", "kategori": "veri tabanında yok", "metin": "1 adet kruvasan ve 1 fincan matcha", "beklenen": [{"gida": "kruvasan", "miktar": 1, "olcu": "adet"}], "bilinmeyen": ["matcha"]},
   {"id": "bilinmeyen-04", "kategori": "veri tabanında yok", "metin": "1 kase ramen", "beklenen": [], "bilinmeyen": ["ramen"]},
   {"id": "bilinmeyen-05", "kategori": "veri tabanında yok", "metin": "1 dilim cheesecake ve 1 kupa filtre kahve", "beklenen": [{"gida": "filtre kahve", "miktar": 1, "olcu": "kupa"}], "bilinmeyen": ["cheesecake"]}
