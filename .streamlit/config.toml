@@ -1,5 +1,29 @@
+[client]
+toolbarMode = "viewer"
+
+[theme]
+font = "Archivo:https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400..900&display=swap"
+headingFont = "Archivo:https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400..900&display=swap"
+baseRadius = "4px"
+buttonRadius = "4px"
+showWidgetBorder = true
+
 [theme.light]
+primaryColor = "#1f1a14"
 backgroundColor = "#ffffff"
+secondaryBackgroundColor = "#fff7d9"
+textColor = "#1f1a14"
+linkColor = "#a8400f"
+borderColor = "#cfc8b8"
+dataframeBorderColor = "#cfc8b8"
+dataframeHeaderBackgroundColor = "#fff7d9"
 
 [theme.dark]
-backgroundColor = "#0e1117"
+primaryColor = "#c24e1a"
+backgroundColor = "#17140e"
+secondaryBackgroundColor = "#2b2618"
+textColor = "#f5eedc"
+linkColor = "#ff9a66"
+borderColor = "#4a4332"
+dataframeBorderColor = "#4a4332"
+dataframeHeaderBackgroundColor = "#2b2618"

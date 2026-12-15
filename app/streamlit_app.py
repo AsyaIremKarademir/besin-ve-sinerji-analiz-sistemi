@@ -7,15 +7,17 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 import streamlit as st
 
+import ui
 from besin_sinerji import evaluation, service
+from besin_sinerji.analysis import MealAnalysis
 from besin_sinerji.assistant.agent import NutritionAssistant, answer
 from besin_sinerji.config import load_settings
 from besin_sinerji.data import profile_repository
 from besin_sinerji.data.db import MEMORY_DB, connect, get_connection
 from besin_sinerji.data.models import UserProfile
 from besin_sinerji.data.schema import ALLERGENS, HEALTH_CONTEXT_MAX_LENGTH, MEAL_TEXT_MAX_LENGTH
+from besin_sinerji.nutrition.advice import DailyAdvice
 from besin_sinerji.profile.energy import estimate_energy
-from besin_sinerji.response.advice import advice_lines
 from besin_sinerji.profile.validation import (
     ACTIVITY_EXAMPLES,
     ACTIVITY_LABELS,
@@ -33,10 +35,15 @@ DISCLAIMER = (
     "Bu uygulama genel beslenme bilgisi verir; tanı veya tedavi önerisi değildir. "
     "Sağlık durumunla ilgili kararlar için hekimine veya diyetisyenine danış."
 )
-EXAMPLE_MEAL = "Öğlen 1 kase mercimek çorbası, 1 dilim tam buğday ekmeği ve 1 çay bardağı çay"
-EXAMPLE_CHAT = "Bu sabah bir yumurta, 3-4 zeytin ve bir bardak çay içtim"
+EXAMPLES = (
+    "Öğlen 1 kase mercimek çorbası, yarım limon ve 1 dilim tam buğday ekmeği",
+    "Sabah 1 haşlanmış yumurta, 4 zeytin, 1 dilim beyaz peynir ve 1 çay bardağı çay",
+    "Akşam 1 porsiyon kuru fasulye, 1 porsiyon pirinç pilavı ve 1 kase yoğurt",
+)
+APP_DIR = Path(__file__).resolve().parent
+LOGO = str(APP_DIR / "logo.svg")
 
-st.set_page_config(page_title="Besin ve Sinerji Analizi", page_icon="🥗", layout="wide")
+st.set_page_config(page_title="Besin ve Sinerji Analizi", page_icon=LOGO, layout="wide")
 
 settings = load_settings()
 
@@ -90,32 +97,31 @@ def unsaved_day(user_id: int) -> dict:
     return current
 
 
-def sidebar(profiles: list[UserProfile]) -> UserProfile | None:
-    st.sidebar.title("🥗 Besin ve Sinerji")
+def profile_menu(profiles: list[UserProfile], profile_page) -> UserProfile | None:
     options = [None] + [p.user_id for p in profiles]
     labels = {p.user_id: profile_label(p) for p in profiles}
     if "user_id" not in st.session_state and profiles:
         st.session_state["user_id"] = profiles[0].user_id
     current = st.session_state.get("user_id")
-    index = options.index(current) if current in options else 0
-    choice = st.sidebar.selectbox(
-        "Profil",
-        options,
-        index=index,
-        format_func=lambda uid: "➕ Yeni profil" if uid is None else labels[uid],
-    )
+    st.session_state.setdefault("save_history", settings.save_history)
+    with st.popover(labels.get(current, "Profil seç"), width="stretch"):
+        choice = st.selectbox(
+            "Profil",
+            options,
+            index=options.index(current) if current in options else 0,
+            format_func=lambda uid: "Yeni profil oluştur" if uid is None else labels[uid],
+        )
+        st.toggle(
+            "Analizleri geçmişe kaydet",
+            key="save_history",
+            help="Açık olduğunda yazdığın öğünler ve analiz sonuçları bu cihazdaki veri tabanında saklanır. "
+            "Geçmişini istediğin zaman dışa aktarabilir veya silebilirsin.",
+        )
     if choice != current:
         st.session_state["user_id"] = choice
+        if choice is None:
+            st.switch_page(profile_page)
         st.rerun()
-
-    st.session_state.setdefault("save_history", settings.save_history)
-    st.sidebar.toggle(
-        "Analizleri geçmişe kaydet",
-        key="save_history",
-        help="Açık olduğunda yazdığın öğünler ve analiz sonuçları bu cihazdaki veri tabanında saklanır. "
-        "Geçmişini istediğin zaman dışa aktarabilir veya silebilirsin.",
-    )
-    st.sidebar.caption(DISCLAIMER)
     return current_profile(profiles)
 
 
@@ -126,9 +132,6 @@ def allergy_defaults(profile: UserProfile | None, kind: str) -> list[str]:
 
 
 def profile_form(profile: UserProfile | None) -> None:
-    st.subheader("Profil bilgileri" if profile else "Yeni profil oluştur")
-    st.caption("Profil, enerji tahmini ve sana uygun referans değerlerin seçilmesi için kullanılır.")
-
     with st.form("profile_form"):
         display_name = st.text_input("Ad (isteğe bağlı)", value=profile.display_name or "" if profile else "")
         col1, col2, col3 = st.columns(3)
@@ -179,12 +182,14 @@ def profile_form(profile: UserProfile | None) -> None:
             list(ALLERGENS),
             default=allergy_defaults(profile, "allergy"),
             format_func=ALLERGEN_LABELS.get,
+            placeholder="Seç",
         )
         intolerances = col2.multiselect(
             "İntoleranslar",
             list(ALLERGENS),
             default=allergy_defaults(profile, "intolerance"),
             format_func=ALLERGEN_LABELS.get,
+            placeholder="Seç",
         )
         health_context = st.text_area(
             "Sağlık notu (isteğe bağlı)",
@@ -221,38 +226,28 @@ def profile_form(profile: UserProfile | None) -> None:
         saved = service.save_profile(conn, result.profile, profile.user_id if profile else None)
     st.session_state["user_id"] = saved.user_id
     st.session_state["profile_warnings"] = list(result.warnings)
-    st.toast("Profil kaydedildi.", icon="✅")
+    st.toast("Profil kaydedildi.")
     st.rerun()
-
-
-def energy_summary(profile: UserProfile) -> None:
-    estimate = estimate_energy(profile)
-    col1, col2 = st.columns(2)
-    col1.metric("Bazal metabolizma (tahmini)", f"{number(estimate.bmr_kcal, 0)} kcal")
-    col2.metric(
-        "Günlük enerji ihtiyacı (tahmini)",
-        f"{number(estimate.kcal_min, 0)}–{number(estimate.kcal_max, 0)} kcal",
-    )
-    with st.expander("Bu tahmin nasıl yapıldı?"):
-        for note in estimate.notes:
-            st.markdown(f"- {note}")
 
 
 def profile_tab(profile: UserProfile | None) -> None:
     for warning in st.session_state.pop("profile_warnings", []):
         st.warning(warning)
-    if profile is not None:
-        energy_summary(profile)
-        st.divider()
-    profile_form(profile)
-    if profile is not None:
-        st.divider()
+    if profile is None:
+        profile_form(None)
+        return
+    form, panel = st.columns([1.9, 1], gap="large")
+    with form:
+        profile_form(profile)
         delete_profile_section(profile)
+    with panel:
+        st.html(ui.energy_panel(estimate_energy(profile)))
 
 
 def delete_profile_section(profile: UserProfile) -> None:
-    st.subheader("Profili sil")
-    st.caption("Profil silindiğinde bu profile ait bütün öğün geçmişi ve analizler de kalıcı olarak silinir.")
+    st.html(
+        ui.heading("Profili sil", "Bu profile ait bütün öğün geçmişi ve analizler de kalıcı olarak silinir.")
+    )
     confirm = st.checkbox("Profilimi ve bütün geçmişimi silmek istediğimi onaylıyorum", key="confirm_delete_profile")
     if st.button("Profili sil", disabled=not confirm):
         with connection() as conn:
@@ -261,53 +256,51 @@ def delete_profile_section(profile: UserProfile) -> None:
         st.session_state.get("llm_history", {}).pop(profile.user_id, None)
         st.session_state.get("unsaved_day", {}).pop(profile.user_id, None)
         st.session_state["user_id"] = None
-        st.toast("Profil ve geçmiş silindi.", icon="🗑️")
+        st.toast("Profil ve geçmiş silindi.")
         st.rerun()
 
 
-def show_message(message: dict) -> None:
-    with st.chat_message(message["role"]):
+def show_message(message: dict, index: int) -> None:
+    user = message["role"] == "user"
+    with st.container(key=f"msg_{'user' if user else 'bot'}_{index}"):
         st.markdown(message["content"])
+        if message.get("card"):
+            st.html(message["card"])
         if message.get("breakdown"):
             with st.expander("Hangi besinden ne aldın?"):
                 st.dataframe(message["breakdown"], hide_index=True)
         if message.get("rows"):
-            with st.expander("Besin ögeleri tablosu"):
+            with st.expander("Bütün besin ögeleri"):
                 st.dataframe(message["rows"], hide_index=True)
+        if message.get("details"):
+            with st.expander("Notlar ve kaynaklar"):
+                st.markdown(message["details"])
         if message.get("saved"):
             st.caption("Bu analiz geçmişine kaydedildi.")
 
 
-def chat_tab(profile: UserProfile | None) -> None:
-    if profile is None:
-        st.info("Öğün analizi için önce **Profil** sayfasından bir profil oluştur.")
-        return
+def fallback_text(text: str, analysis: MealAnalysis) -> str:
+    parts = [text.split("\n\n", 1)[0]] if text.startswith("_") else []
+    clarify = analysis.response.section("clarify")
+    if clarify is not None:
+        parts += [f"**{clarify.title}**", "\n".join(f"- {line}" for line in clarify.lines)]
+    return "\n\n".join(parts) or "Yazdıklarını şöyle hesapladım:"
 
-    assistant = get_assistant()
-    if assistant is not None:
-        st.caption(f"Yediklerini günlük dille anlatabilir, sonrasında soru sorabilirsin. Örnek: _{EXAMPLE_CHAT}_")
-    else:
-        st.caption(f"Yediklerini miktarlarıyla birlikte yaz. Örnek: _{EXAMPLE_MEAL}_")
-        st.caption("Sohbet asistanı kapalı: .env dosyasına GEMINI_API_KEY eklenirse doğal dilde sohbet açılır.")
-    messages = messages_for(profile.user_id)
+
+def details_text(analysis: MealAnalysis) -> str:
+    response = analysis.response
+    notes = response.section("notes")
+    parts = ["\n".join(f"- {line}" for line in notes.lines)] if notes else []
+    if response.sources:
+        parts.append("**Kaynaklar**\n" + "\n".join(f"- {s.citation}" for s in response.sources))
+    return "\n\n".join(parts)
+
+
+def ask(profile: UserProfile, text: str, assistant: NutritionAssistant | None) -> dict:
     llm_history = llm_history_for(profile.user_id)
-    if messages and st.button("Sohbeti temizle"):
-        messages.clear()
-        llm_history.clear()
-        st.rerun()
-    for message in messages:
-        show_message(message)
-
-    text = st.chat_input("Ne yedin?", max_chars=MEAL_TEXT_MAX_LENGTH)
-    if not text:
-        return
-
-    user_message = {"role": "user", "content": text}
-    messages.append(user_message)
-    show_message(user_message)
     day = unsaved_day(profile.user_id)
     try:
-        with st.spinner("Düşünüyorum..." if assistant else "Öğün analiz ediliyor..."):
+        with st.spinner("Öğünün hesaplanıyor..."):
             with connection() as conn:
                 result = answer(
                     conn,
@@ -320,24 +313,72 @@ def chat_tab(profile: UserProfile | None) -> None:
                     day_meals=day["meals"],
                 )
     except ValueError as exc:
-        reply = {"role": "assistant", "content": f"⚠️ {exc}"}
-    else:
-        if not result.fallback:
-            llm_history[:] = result.history
-        latest = result.latest
-        has_items = bool(latest and latest.analysis.meal.items)
-        if has_items and not latest.saved:
-            day["items"].extend(service.meal_items(latest.analysis))
-            day["meals"] += 1
-        reply = {
-            "role": "assistant",
-            "content": result.text,
-            "breakdown": service.breakdown_rows(latest.analysis) if has_items else [],
-            "rows": service.nutrient_rows(latest.analysis) if has_items else [],
-            "saved": any(a.saved for a in result.analyses),
-        }
-    messages.append(reply)
-    show_message(reply)
+        return {"role": "assistant", "content": str(exc)}
+    if not result.fallback:
+        llm_history[:] = result.history
+    latest = result.latest
+    if latest is None or not latest.analysis.meal.items:
+        return {"role": "assistant", "content": result.text}
+    if not latest.saved:
+        day["items"].extend(service.meal_items(latest.analysis))
+        day["meals"] += 1
+    return {
+        "role": "assistant",
+        "content": fallback_text(result.text, latest.analysis) if result.fallback else result.text,
+        "card": ui.meal_card(latest.analysis),
+        "breakdown": service.breakdown_rows(latest.analysis),
+        "rows": service.nutrient_rows(latest.analysis),
+        "details": details_text(latest.analysis),
+        "saved": any(a.saved for a in result.analyses),
+    }
+
+
+def day_advice(profile: UserProfile) -> DailyAdvice:
+    day = unsaved_day(profile.user_id)
+    with connection() as conn:
+        return service.day_advice(conn, profile, day["items"], day["meals"])
+
+
+def chat_tab(profile: UserProfile | None) -> None:
+    if profile is None:
+        st.html(ui.welcome())
+        st.info("Öğün analizi için önce **Profil** sayfasından bir profil oluştur.")
+        return
+
+    assistant = get_assistant()
+    messages = messages_for(profile.user_id)
+    pending = st.session_state.pop("pending", None)
+    text = pending
+    if messages or pending:
+        text = st.chat_input("Başka ne yedin?", max_chars=MEAL_TEXT_MAX_LENGTH, key="next_meal") or pending
+
+    talk, side = st.columns([1.9, 1], gap="large")
+    with talk:
+        if not messages and not text:
+            st.html(ui.welcome())
+            first = st.chat_input("Örneğin: 1 kase mercimek çorbası ve 1 dilim ekmek", max_chars=MEAL_TEXT_MAX_LENGTH, key="first_meal")
+            st.html(ui.heading("Bir örnekle dene", "Miktarı yazman yeterli: kase, dilim, adet, bardak ya da gram."))
+            for index, example in enumerate(EXAMPLES):
+                if st.button(example, key=f"example_{index}"):
+                    first = example
+            if first:
+                st.session_state["pending"] = first
+                st.rerun()
+            if assistant is None:
+                st.caption("Sohbet asistanı kapalı: .env dosyasına GEMINI_API_KEY eklenirse doğal dilde sohbet açılır.")
+        for index, message in enumerate(messages):
+            show_message(message, index)
+        if text:
+            messages.append({"role": "user", "content": text})
+            show_message(messages[-1], len(messages) - 1)
+            messages.append(ask(profile, text, assistant))
+            show_message(messages[-1], len(messages) - 1)
+        if messages and st.button("Sohbeti temizle"):
+            messages.clear()
+            llm_history_for(profile.user_id).clear()
+            st.rerun()
+    with side, st.container(key="day_label"):
+        st.html(ui.day_label(day_advice(profile)))
 
 
 def today_tab(profile: UserProfile | None) -> None:
@@ -345,33 +386,28 @@ def today_tab(profile: UserProfile | None) -> None:
         st.info("Günlük durumunu görmek için bir profil seç veya oluştur.")
         return
 
-    day = unsaved_day(profile.user_id)
-    with connection() as conn:
-        advice = service.day_advice(conn, profile, day["items"], day["meals"])
-    st.subheader("Bugünkü durumun")
+    advice = day_advice(profile)
+    energy = advice.comparison.energy
     if not advice.meal_count:
         st.info(
             "Bugün henüz analiz edilmiş bir öğün yok. **Öğün analizi** sayfasında yediklerini yazdıkça "
-            "günlük toplamın ve sonraki öğünler için öneriler burada güncellenir."
+            "günlük toplamın ve önerilerin burada güncellenir."
         )
-    else:
-        st.caption(
-            f"Bugün analiz edilen {advice.meal_count} öğünün toplamı, günlük hedeflerinle karşılaştırıldı. "
-            "Geçmişe kaydedilmeyen öğünler yalnızca bu oturum boyunca hesaba katılır."
-        )
-        e = advice.comparison.energy
-        if e is not None and e.kcal is not None:
-            col1, col2 = st.columns(2)
-            col1.metric("Bugün alınan enerji", f"{number(e.kcal, 0)} kcal")
-            col2.metric("Tahmini günlük ihtiyaç", f"{number(e.kcal_min, 0)}–{number(e.kcal_max, 0)} kcal")
-        with st.expander("Günlük besin ögeleri tablosu"):
-            st.dataframe(service.advice_rows(advice), hide_index=True)
+    elif energy is not None and energy.kcal is not None:
+        st.html(ui.energy_gauge(energy, advice.energy_left, advice.comparison.macros))
 
-    st.markdown("#### Sonraki öğünlerin için öneriler")
-    lines = advice_lines(advice)
-    if not advice.suggestions:
-        st.success("Takip edilen bütün besin ögelerinde günlük hedefine ulaştın.")
-    st.markdown("\n".join(f"- {line}" for line in lines))
+    label, suggestions = st.columns([1, 1.7], gap="large")
+    with label:
+        st.html(ui.day_label(advice, full=True))
+        with st.expander("Tablo olarak göster"):
+            st.dataframe(service.advice_rows(advice), hide_index=True)
+    with suggestions:
+        if advice.suggestions:
+            st.html(ui.heading("Sonraki öğünlerinde bunlara yer aç", "En çok eksik kalan besin ögeleri ve birer porsiyonunun katkısı"))
+            st.html(ui.suggestion_blocks(advice))
+        else:
+            st.success("Takip edilen bütün besin ögelerinde günlük hedefine ulaştın.")
+        st.html(ui.day_notes(advice))
 
 
 def history_tab(profile: UserProfile | None) -> None:
@@ -383,8 +419,8 @@ def history_tab(profile: UserProfile | None) -> None:
         entries = service.history(conn, profile.user_id)
         export = service.export_json(conn, profile.user_id)
 
-    col1, col2 = st.columns([1, 1])
-    col1.download_button(
+    actions = st.container(horizontal=True)
+    actions.download_button(
         "Verilerimi dışa aktar (JSON)",
         data=export,
         file_name=f"besin_sinerji_profil_{profile.user_id}.json",
@@ -398,23 +434,29 @@ def history_tab(profile: UserProfile | None) -> None:
         )
         return
 
-    with col2.popover("Bütün geçmişi sil"):
+    with actions.popover("Bütün geçmişi sil"):
         st.write("Bu profile ait bütün öğünler ve analizler kalıcı olarak silinecek.")
         if st.button("Evet, geçmişi sil", type="primary"):
             with connection() as conn:
                 count = service.delete_history(conn, profile.user_id)
-            st.toast(f"{count} öğün silindi.", icon="🗑️")
+            st.toast(f"{count} öğün silindi.")
             st.rerun()
 
-    st.caption(f"Son {len(entries)} öğün gösteriliyor.")
+    last_day = None
     for entry in entries:
         meal = entry.meal
         when = MEAL_TIME_LABELS.get(meal.meal_time, "Öğün")
         preview = meal.raw_text if len(meal.raw_text) <= 60 else meal.raw_text[:57] + "..."
-        with st.expander(f"{service.local_time(meal.created_at)} · {when} · {preview}"):
-            st.markdown(f"> {meal.raw_text}")
+        day, clock = service.local_time(meal.created_at).split(" ")
+        if day != last_day:
+            st.html(ui.day_heading(day))
+            last_day = day
+        with st.expander(f"{clock}  **{when}**  {preview}"):
+            st.html(ui.quote(meal.raw_text))
             if entry.analysis is not None:
-                st.markdown(entry.analysis.response_text)
+                st.html(ui.saved_card(entry.analysis.nutrient_summary, meal.meal_time) or "<p>Hesaplanabilen gıda yok.</p>")
+                if st.toggle("Açıklamaları ve kaynakları göster", key=f"details_{meal.meal_id}"):
+                    st.markdown(entry.analysis.response_text)
             if st.button("Bu öğünü sil", key=f"delete_meal_{meal.meal_id}"):
                 with connection() as conn:
                     service.delete_meal(conn, profile.user_id, meal.meal_id)
@@ -448,25 +490,18 @@ def evaluation_results(version: tuple[float, ...]) -> tuple[list[evaluation.Summ
     return summaries, meta, rows
 
 
-def percent(value: float | None) -> str:
-    return "–" if value is None else f"%{number(value * 100, 1)}"
-
-
 def performance_tab() -> None:
     summaries, meta, rows = evaluation_results(_eval_files_version())
-    st.subheader("Sistem performansı")
-    st.caption(
-        f"Sistem, doğru gıdası ve miktarı elle etiketlenmiş {meta['Vaka sayısı']} öğün cümlesiyle test edildi. "
-        f"Porsiyon, beklenen gramın {meta['Porsiyon toleransı']} içindeyse doğru sayıldı."
+    st.html(
+        ui.heading(
+            "Öğün cümlelerini ne kadar doğru anlıyor?",
+            f"Doğru gıdası ve miktarı elle etiketlenmiş {meta['Vaka sayısı']} öğün cümlesiyle ölçüldü. "
+            f"Porsiyon, beklenen gramın {meta['Porsiyon toleransı']} içindeyse doğru sayıldı.",
+        )
     )
-
-    for summary in summaries:
-        st.markdown(f"**{summary.method}**")
-        cols = st.columns(4)
-        cols[0].metric("Gıda tanıma", percent(summary.f1), help="F1: kesinlik ve duyarlılığın harmonik ortalaması")
-        cols[1].metric("Porsiyon", percent(summary.portion_accuracy), help="Gramı tolerans içinde bulunan kalemlerin oranı")
-        cols[2].metric("Enerji hatası", percent(summary.energy_mape), help="Öğün kalorisindeki ortalama yüzde sapma (MAPE)")
-        cols[3].metric("Tam doğru", percent(summary.case_accuracy), help="Bütün gıdaları ve miktarları doğru bulunan öğün cümlelerinin oranı")
+    board, chart = st.columns(2, gap="large")
+    board.html(ui.heading("Genel sonuç") + ui.score_board(summaries))
+    chart.html(ui.heading("Kategoriye göre tam doğru öğün oranı") + ui.category_bars(summaries))
 
     if not any(s.method == evaluation.LLM_METHOD for s in summaries):
         st.info(
@@ -476,31 +511,24 @@ def performance_tab() -> None:
     else:
         st.caption(" · ".join(f"{k}: {v}" for k, v in meta.items() if k.startswith("Gemini")))
 
-    st.markdown("#### Ayrıntılı metrikler")
+    st.html(ui.heading("Ayrıntılı metrikler"))
     st.dataframe(
         [
             {
                 "Yöntem": s.method,
                 "Vaka": s.cases,
-                "Kesinlik": percent(s.precision),
-                "Duyarlılık": percent(s.recall),
-                "F1": percent(s.f1),
-                "Porsiyon doğruluğu": percent(s.portion_accuracy),
+                "Kesinlik": ui.percent_text(s.precision),
+                "Duyarlılık": ui.percent_text(s.recall),
+                "F1": ui.percent_text(s.f1),
+                "Porsiyon doğruluğu": ui.percent_text(s.portion_accuracy),
                 "Porsiyon MAE": "–" if s.portion_mae is None else f"{number(s.portion_mae, 1)} g",
-                "Enerji MAPE": percent(s.energy_mape),
-                "Tam doğru öğün": percent(s.case_accuracy),
+                "Enerji MAPE": ui.percent_text(s.energy_mape),
+                "Tam doğru öğün": ui.percent_text(s.case_accuracy),
             }
             for s in summaries
         ],
         hide_index=True,
     )
-
-    st.markdown("#### Kategoriye göre tam doğru öğün oranı")
-    categories = list(dict.fromkeys(c for s in summaries for c in s.by_category))
-    chart = {"Kategori": categories}
-    for s in summaries:
-        chart[s.method] = [round(s.by_category.get(c, (0, 0.0, 0.0))[2] * 100, 1) for c in categories]
-    st.bar_chart(chart, x="Kategori", y=[s.method for s in summaries], x_label="", y_label="Tam doğru öğün (%)", stack=False, horizontal=True, sort=False)
 
     for s in summaries:
         with st.expander(f"{s.method}: hatalı öğünler ({len(s.failures)})"):
@@ -524,23 +552,36 @@ def performance_tab() -> None:
         st.dataframe(rows, hide_index=True)
 
 
+def page_header(profiles: list[UserProfile], text: str, sub: str, profile_page) -> UserProfile | None:
+    left, right = st.columns([4, 1], vertical_alignment="top")
+    left.html(ui.title(text, sub))
+    with right:
+        return profile_menu(profiles, profile_page)
+
+
 def main() -> None:
     init_database()
+    st.html(APP_DIR / "style.css")
+    st.logo(LOGO, size="large")
     profiles = load_profiles()
-    profile = sidebar(profiles)
-
-    page = st.navigation(
-        [
-            st.Page(lambda: chat_tab(profile), title="Öğün analizi", icon="💬", url_path="sohbet", default=True),
-            st.Page(lambda: today_tab(profile), title="Bugün", icon="📅", url_path="bugun"),
-            st.Page(lambda: profile_tab(profile), title="Profil", icon="👤", url_path="profil"),
-            st.Page(lambda: history_tab(profile), title="Geçmiş", icon="🗂️", url_path="gecmis"),
-            st.Page(performance_tab, title="Sistem performansı", icon="📊", url_path="performans"),
-        ],
-        position="top",
-    )
-    st.subheader("Kişiselleştirilmiş Besin ve Sinerji Analizi")
+    holder: dict[str, UserProfile | None] = {}
+    chat = st.Page(lambda: chat_tab(holder["profile"]), title="Öğün analizi", url_path="sohbet", default=True)
+    today = st.Page(lambda: today_tab(holder["profile"]), title="Bugün", url_path="bugun")
+    profile = st.Page(lambda: profile_tab(holder["profile"]), title="Profil", url_path="profil")
+    history = st.Page(lambda: history_tab(holder["profile"]), title="Geçmiş", url_path="gecmis")
+    performance = st.Page(performance_tab, title="Sistem performansı", url_path="performans")
+    texts = {
+        "sohbet": ("Ne yedin?", "Öğününü günlük dille yaz, ardından soru sorabilirsin."),
+        "bugun": ("Bugün", "Analiz edilen öğünlerin toplamı. Geçmişe kaydedilmeyenler yalnızca bu oturumda hesaba katılır."),
+        "profil": ("Profil", "Enerji tahmini ve sana uygun referans değerler bu bilgilere göre seçilir."),
+        "gecmis": ("Geçmiş", "Kaydettiğin öğünler ve analizleri."),
+        "performans": ("Sistem performansı", ""),
+    }
+    page = st.navigation([chat, today, profile, history, performance], position="top")
+    text, sub = texts.get(page.url_path or "sohbet", texts["sohbet"])
+    holder["profile"] = page_header(profiles, text, sub, profile)
     page.run()
+    st.html(ui.footer(DISCLAIMER))
 
 
 main()
