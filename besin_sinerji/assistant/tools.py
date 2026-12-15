@@ -7,14 +7,17 @@ from collections.abc import Iterable, Mapping
 from besin_sinerji.service import SavedAnalysis
 from besin_sinerji.text.matching import FoodIndex
 from besin_sinerji.text.normalize import fold, normalize_term
-from besin_sinerji.text.parser import MealParse, ParsedItem
-from besin_sinerji.text.portion import GRAM_UNITS, VOLUME_UNITS, resolve_portion
+from besin_sinerji.text.parser import MealParse, ParsedItem, parse_meal
+from besin_sinerji.text.portion import GRAM_UNITS, VAGUE_WORDS, VOLUME_UNITS, Portion, resolve_portion
 
 MEAL_TIMES = ("breakfast", "lunch", "dinner", "snack", "unknown")
 SEARCH_LIMIT = 8
 CANDIDATE_LIMIT = 5
 CLOSE_CUTOFF = 0.75
 PREFIX_MIN_LENGTH = 4
+WRITTEN_MAX_LENGTH = 200
+STANDARD_UNITS = ("adet", "porsiyon", "kase", "fincan", "su bardağı", "kupa", "kutu", "şişe")
+STANDARD_UNIT_BY_FOOD = {"çay": "çay bardağı"}
 WEIGHT_PATTERN = re.compile(r"(?:^|[\d\s])(?:" + "|".join(sorted((*GRAM_UNITS, *VOLUME_UNITS), key=len, reverse=True)) + r")\b")
 
 
@@ -96,6 +99,55 @@ def _number(value: object) -> float | None:
     return number if number > 0 else None
 
 
+def _written_amount(index: FoodIndex, food_id: int, written: str) -> tuple[float | None, str | None]:
+    if not written or len(written) > WRITTEN_MAX_LENGTH:
+        return None, None
+    for item in parse_meal(index, written).items:
+        if item.food_id == food_id and item.amount_g is not None:
+            return item.quantity, item.unit
+    return None, None
+
+
+def _standard_unit(name: str, portions: Mapping[str, float]) -> str | None:
+    preferred = STANDARD_UNIT_BY_FOOD.get(name)
+    if preferred in portions:
+        return preferred
+    for unit in STANDARD_UNITS:
+        if unit == "su bardağı" and "yemek kaşığı" in portions:
+            continue
+        if unit in portions:
+            return unit
+    return None
+
+
+def _complete_portion(
+    index: FoodIndex, food_id: int, written: str, quantity: float | None, unit: str | None
+) -> tuple[float | None, str | None, Portion] | None:
+    name = index.names[food_id]
+    portions = index.portions.get(food_id, {})
+    name_words = fold(name).split()
+    if unit is not None and fold(unit) not in name_words:
+        return None
+    if any(word in VAGUE_WORDS and word not in name_words for word in fold(normalize_term(written)).split()):
+        return None
+    written_quantity, written_unit = _written_amount(index, food_id, written)
+    if written_unit == "bardak":
+        written_unit = STANDARD_UNIT_BY_FOOD.get(name, written_unit)
+    quantity = quantity or written_quantity
+    if quantity is not None:
+        portion = resolve_portion(quantity, written_unit, portions)
+        if portion.amount_g is not None:
+            return quantity, written_unit, portion
+    standard = _standard_unit(name, portions)
+    if standard is None:
+        return None
+    quantity = quantity or 1.0
+    portion = resolve_portion(quantity, standard, portions)
+    count = f"{quantity:g}".replace(".", ",")
+    note = f"Ölçü belirtilmediği için {count} {standard} varsayıldı; {portion.note}"
+    return quantity, standard, Portion(portion.amount_g, "estimated", note)
+
+
 def _build_item(index: FoodIndex, item: Mapping) -> ParsedItem:
     try:
         food_id = int(item.get("food_id"))
@@ -114,6 +166,10 @@ def _build_item(index: FoodIndex, item: Mapping) -> ParsedItem:
     if grams is not None and (portion.amount_g is None or WEIGHT_PATTERN.search(fold(written.lower()))):
         quantity, unit = grams, "g"
         portion = resolve_portion(quantity, unit, portions)
+    if portion.amount_g is None:
+        completed = _complete_portion(index, food_id, written, quantity, unit)
+        if completed is not None:
+            quantity, unit, portion = completed
     return ParsedItem(
         text=written,
         food_id=food_id,

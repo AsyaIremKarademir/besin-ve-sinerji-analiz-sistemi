@@ -408,3 +408,40 @@ def test_report_and_breakdown_show_each_food_contribution(conn, index):
     egg_column = next(k for k in protein if k.startswith("yumurta ("))
     olive_column = next(k for k in protein if k.startswith("siyah zeytin ("))
     assert protein[egg_column] + protein[olive_column] == pytest.approx(protein["Toplam"], abs=0.02)
+
+
+@pytest.mark.parametrize(
+    ("name", "item", "expected"),
+    [
+        ("kaşarlı tost", {"yazilan": "1 kaşarlı tost"}, 105.0),
+        ("kaşarlı tost", {"yazilan": "kaşarlı tost"}, 105.0),
+        ("ayran", {"yazilan": "1 bardak ayran"}, 200.0),
+        ("ayran", {"yazilan": "ayran", "miktar": 2}, 400.0),
+        ("çay", {"yazilan": "çay", "miktar": 1}, 100.0),
+        ("çay", {"yazilan": "1 bardak çay"}, 100.0),
+        ("az yağlı süt", {"yazilan": "az yağlı süt"}, 200.0),
+        ("sucuklu yumurta", {"yazilan": "1 tava sucuklu yumurta"}, 260.0),
+        ("sucuklu yumurta", {"yazilan": "1 tava sucuklu yumurta", "miktar": 1, "olcu": "tava"}, 260.0),
+        ("tavuk dürüm", {"yazilan": "1 dürüm tavuk", "miktar": 1, "olcu": "dürüm"}, 280.0),
+    ],
+)
+def test_missing_unit_falls_back_to_written_or_standard_portion(index, name, item, expected):
+    parsed = build_parse(index, "x", "lunch", [{"food_id": food_id(index, name), **item}]).items[0]
+    assert parsed.amount_g == expected
+    assert parsed.portion_status == "estimated"
+    assert parsed.portion_note
+
+
+@pytest.mark.parametrize(
+    ("name", "item"),
+    [
+        ("beyaz peynir", {"yazilan": "biraz beyaz peynir"}),
+        ("mercimek çorbası", {"yazilan": "1 tencere mercimek çorbası", "miktar": 1, "olcu": "tencere"}),
+        ("zeytinyağı", {"yazilan": "zeytinyağı"}),
+        ("beyaz ekmek", {"yazilan": "3 ekmek", "miktar": 3}),
+    ],
+)
+def test_unclear_amount_is_still_asked(index, name, item):
+    parse = build_parse(index, "x", "lunch", [{"food_id": food_id(index, name), **item}])
+    assert parse.items[0].amount_g is None
+    assert parse.needs_clarification
