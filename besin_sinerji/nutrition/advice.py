@@ -10,6 +10,7 @@ from besin_sinerji.nutrition.calculation import MealNutrients, calculate_meal
 from besin_sinerji.nutrition.comparison import MealComparison, NutrientComparison, compare_meal
 from besin_sinerji.profile.energy import estimate_energy
 from besin_sinerji.rules.checks import diet_conflicts
+from besin_sinerji.rules.conditions import active_codes, restricted_foods, unsuggested_nutrients
 
 SKIPPED_NUTRIENTS = ("energy", "sodium", "carbohydrate")
 SKIPPED_CATEGORIES = ("baharat", "yag", "tatli", "diger")
@@ -182,6 +183,7 @@ def suggest_foods(
         if f.category not in SKIPPED_CATEGORIES and servings.get(f.food_id) and not is_raw_ingredient(f.name)
     ]
     blocked = blocked_foods(conn, [f.food_id for f in foods], profile)
+    blocked |= restricted_foods(conn, {f.food_id: servings[f.food_id].grams for f in foods}, profile)
     foods = [f for f in foods if f.food_id not in blocked]
     values = food_repository.get_nutrients_for_foods(conn, [f.food_id for f in foods])
     used: set[int] = set()
@@ -245,11 +247,17 @@ def daily_advice(
     day = calculate_meal(conn, items)
     comparison = compare_meal(conn, day, profile, estimate_energy(profile), scope="day")
     gaps, met, unknown = find_gaps(comparison)
-    focus = gaps[:max_gaps]
+    withheld = unsuggested_nutrients(profile)
+    focus = [g for g in gaps if g.code not in withheld][:max_gaps]
     notes = [
         "Öneriler veri tabanındaki gıdaların bir porsiyonundaki gerçek besin değerlerine göre seçildi; "
         "alerji, intolerans ve beslenme biçimine uymayan gıdalar ile günlük üst sınırı aşacak seçenekler çıkarıldı.",
     ]
+    if active_codes(profile):
+        notes.append("Sağlık durumun için dikkat gerektiren gıdalar da önerilerden çıkarıldı.")
+    if withheld:
+        names = [comparison.nutrients[c].name for c in sorted(withheld) if c in comparison.nutrients]
+        notes.append(f"{', '.join(names)} alımını sağlık durumuna göre hekimin belirlemeli; bunlar için gıda önermiyorum.")
     if any(g.is_partial for g in focus):
         notes.append("Bazı gıdalarda veri eksik olduğu için gerçek alımın biraz daha yüksek olabilir.")
     if day.excluded_items:

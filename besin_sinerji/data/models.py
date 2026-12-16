@@ -94,6 +94,7 @@ class UserProfile:
     health_context: str | None = None
     display_name: str | None = None
     allergies: tuple[Allergy, ...] = ()
+    conditions: tuple[str, ...] = ()
     user_id: int | None = None
     created_at: str | None = None
     updated_at: str | None = None
@@ -101,6 +102,44 @@ class UserProfile:
     @property
     def allergens(self) -> set[str]:
         return {a.allergen for a in self.allergies}
+
+
+@dataclass(frozen=True)
+class ConditionRule:
+    rule_id: str
+    target_type: str
+    targets: tuple[str, ...]
+    level: str
+    message: str
+    source_id: int
+    evidence: str
+
+
+@dataclass(frozen=True)
+class Condition:
+    code: str
+    name: str
+    kind: str
+    summary: str
+    aliases: tuple[str, ...] = ()
+    rules: tuple[ConditionRule, ...] = ()
+
+
+@dataclass(frozen=True)
+class FoodLabelTag:
+    tag: str
+    certainty: str
+    share: float
+
+
+@dataclass(frozen=True)
+class LabelThreshold:
+    code: str
+    name: str
+    high_above: float
+    portion_high_above: float
+    low_max: float
+    source_id: int
 
 
 @dataclass(frozen=True)

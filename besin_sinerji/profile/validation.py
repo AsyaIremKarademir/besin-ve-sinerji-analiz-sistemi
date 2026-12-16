@@ -192,6 +192,7 @@ def validate_profile(raw: Mapping[str, object]) -> ValidationResult:
         errors["health_context"] = f"Sağlık notu en fazla {HEALTH_CONTEXT_MAX_LENGTH} karakter olabilir."
 
     allergies = _allergies(raw.get("allergies"), errors)
+    conditions = tuple(dict.fromkeys(str(c) for c in raw.get("conditions") or ()))
 
     if life_stage in ("pregnant", "lactating") and "life_stage" not in errors:
         if sex == "male":
@@ -217,7 +218,7 @@ def validate_profile(raw: Mapping[str, object]) -> ValidationResult:
         warnings.append("Emzirme döneminde enerji gereksinimi artar; enerji tahmini yalnızca yaklaşık bilgi verir.")
     if health_context:
         warnings.append(
-            "Sağlık notu yalnızca yanıtların temkinli yazılması için kullanılır; sistem tanı veya tedavi önerisi vermez."
+            "Sağlık notu tek başına uyarı üretmez; uyarı almak için sağlık durumunu listeden seç. Sistem tanı veya tedavi önerisi vermez."
         )
 
     profile = UserProfile(
@@ -232,5 +233,6 @@ def validate_profile(raw: Mapping[str, object]) -> ValidationResult:
         health_context=health_context,
         display_name=display_name,
         allergies=allergies,
+        conditions=conditions,
     )
     return ValidationResult(profile, {}, tuple(warnings))

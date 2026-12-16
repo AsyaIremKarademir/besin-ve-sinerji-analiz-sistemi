@@ -57,6 +57,7 @@ def save_profile(conn: sqlite3.Connection, profile: UserProfile, user_id: int | 
         changes = {field: getattr(profile, field) for field in profile_repository.PROFILE_FIELDS}
         profile_repository.update_profile(conn, user_id, **changes)
         profile_repository.set_allergies(conn, user_id, profile.allergies)
+        profile_repository.set_conditions(conn, user_id, profile.conditions)
     return profile_repository.get_profile(conn, user_id)
 
 

@@ -6,9 +6,9 @@ import zlib
 from pathlib import Path
 
 from besin_sinerji.config import SEED_DIR
-from besin_sinerji.data import food_repository, recipe_repository, reference_repository, rule_repository
+from besin_sinerji.data import condition_repository, food_repository, recipe_repository, reference_repository, rule_repository
 from besin_sinerji.data.errors import NotFoundError
-from besin_sinerji.data.models import InteractionRule, Source
+from besin_sinerji.data.models import Condition, ConditionRule, FoodLabelTag, InteractionRule, LabelThreshold, Source
 from besin_sinerji.data.turkomp import SOURCE_NAME as TURKOMP_SOURCE
 
 NUTRIENT_KEYS = {"code", "name", "unit", "category"}
@@ -50,6 +50,12 @@ RULE_REQUIRED_KEYS = {
 }
 RECIPE_REQUIRED_KEYS = {"name", "category", "aliases", "portions", "ingredients"}
 RECIPE_OPTIONAL_KEYS = {"yield_g", "note"}
+LABEL_TAG_KEYS = {"code", "name", "kind", "source_id"}
+THRESHOLD_KEYS = {"code", "name", "unit", "per", "high_above", "portion_high_above", "low_max", "source_id"}
+CONDITION_KEYS = {"code", "name", "kind", "aliases", "summary", "rules"}
+CONDITION_RULE_KEYS = {"rule_id", "target_type", "targets", "level", "message", "source_id", "evidence"}
+CONDITION_NUTRIENT_TARGETS = ("fat_high", "saturated_fat_high", "sugars_high", "salt_high", "fiber_source")
+FOOD_LABEL_TAG_KEYS = {"tag", "contains", "may_contain"}
 SEED_FILES = (
     "nutrients.json",
     "sources.json",
@@ -58,6 +64,10 @@ SEED_FILES = (
     "recipes.json",
     "dri.json",
     "rules.json",
+    "label_tags.json",
+    "label_thresholds.json",
+    "conditions.json",
+    "food_label_tags.json",
 )
 
 
@@ -316,6 +326,82 @@ def seed_rules(conn: sqlite3.Connection, path: Path | None = None) -> int:
     return len(records)
 
 
+def seed_label_tags(conn: sqlite3.Connection, path: Path | None = None) -> int:
+    path = path or SEED_DIR / "label_tags.json"
+    records = load_json(path)
+    for i, record in enumerate(records, start=1):
+        _check_keys(record, LABEL_TAG_KEYS, set(), f"{path.name} kayıt {i}")
+        condition_repository.upsert_label_tag(conn, **record)
+    return len(records)
+
+
+def seed_thresholds(conn: sqlite3.Connection, path: Path | None = None) -> int:
+    path = path or SEED_DIR / "label_thresholds.json"
+    records = load_json(path)
+    for i, record in enumerate(records, start=1):
+        _check_keys(record, THRESHOLD_KEYS, set(), f"{path.name} kayıt {i}")
+        fields = {k: v for k, v in record.items() if k not in ("unit", "per")}
+        condition_repository.upsert_threshold(conn, LabelThreshold(**fields))
+    return len(records)
+
+
+def seed_conditions(conn: sqlite3.Connection, path: Path | None = None) -> int:
+    path = path or SEED_DIR / "conditions.json"
+    records = load_json(path)
+    tags = condition_repository.label_tag_names(conn)
+    for i, record in enumerate(records, start=1):
+        where = f"{path.name} kayıt {i}"
+        _check_keys(record, CONDITION_KEYS, set(), where)
+        rules = []
+        for rule in record["rules"]:
+            _check_keys(rule, CONDITION_RULE_KEYS, set(), f"{where} ({record['code']})")
+            allowed = tags if rule["target_type"] == "tag" else CONDITION_NUTRIENT_TARGETS
+            unknown = set(rule["targets"]) - set(allowed)
+            if unknown or not rule["targets"]:
+                raise SeedError(f"{where} ({rule['rule_id']}): geçersiz hedefler {sorted(unknown)}")
+            rules.append(ConditionRule(**{**rule, "targets": tuple(rule["targets"])}))
+        fields = {**record, "aliases": tuple(record["aliases"]), "rules": tuple(rules)}
+        condition_repository.upsert_condition(conn, Condition(**fields))
+    return len(records)
+
+
+def _merge_label_tags(parts: list[tuple[float, dict[str, FoodLabelTag]]]) -> list[FoodLabelTag]:
+    shares: dict[str, dict[str, float]] = {}
+    for share, tags in parts:
+        for tag in tags.values():
+            found = shares.setdefault(tag.tag, {})
+            found[tag.certainty] = found.get(tag.certainty, 0.0) + share * tag.share
+    merged = []
+    for tag, found in sorted(shares.items()):
+        certainty = "contains" if "contains" in found else "may_contain"
+        merged.append(FoodLabelTag(tag, certainty, min(found[certainty], 1.0)))
+    return merged
+
+
+def seed_food_label_tags(conn: sqlite3.Connection, path: Path | None = None) -> int:
+    path = path or SEED_DIR / "food_label_tags.json"
+    recipe_ids = recipe_repository.list_recipe_ids(conn)
+    foods = {f.name: f.food_id for f in food_repository.list_foods(conn) if f.food_id not in set(recipe_ids)}
+    tags: dict[int, dict[str, FoodLabelTag]] = {food_id: {} for food_id in foods.values()}
+    for i, record in enumerate(load_json(path), start=1):
+        where = f"{path.name} kayıt {i}"
+        _check_keys(record, FOOD_LABEL_TAG_KEYS, set(), where)
+        for certainty in ("contains", "may_contain"):
+            for name in record[certainty]:
+                if name not in foods:
+                    raise SeedError(f"{where} ({record['tag']}): katalogda olmayan gıda {name!r}")
+                tags[foods[name]][record["tag"]] = FoodLabelTag(record["tag"], certainty, 1.0)
+    for food_id, allergens in food_repository.get_allergens_for_foods(conn, list(tags)).items():
+        for allergen, certainty in allergens.items():
+            tags[food_id][allergen] = FoodLabelTag(allergen, certainty, 1.0)
+    result = {food_id: list(found.values()) for food_id, found in tags.items()}
+    for recipe_id in recipe_ids:
+        recipe = recipe_repository.get_recipe(conn, recipe_id)
+        total = max(recipe.yield_g, recipe.total_ingredient_g)
+        result[recipe_id] = _merge_label_tags([(i.grams / total, tags[i.food_id]) for i in recipe.ingredients])
+    return condition_repository.replace_food_label_tags(conn, result)
+
+
 def seed_all(conn: sqlite3.Connection) -> dict[str, int]:
     counts = {
         "besin ögesi": seed_nutrients(conn),
@@ -325,6 +411,10 @@ def seed_all(conn: sqlite3.Connection) -> dict[str, int]:
         "tarif": seed_recipes(conn),
         "referans değeri": seed_references(conn),
         "etkileşim kuralı": seed_rules(conn),
+        "etiket özelliği": seed_label_tags(conn),
+        "etiket eşiği": seed_thresholds(conn),
+        "sağlık durumu": seed_conditions(conn),
+        "gıda etiket eşleşmesi": seed_food_label_tags(conn),
     }
     conn.execute(f"PRAGMA user_version = {seed_version()}")
     return counts

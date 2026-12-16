@@ -66,6 +66,11 @@ REFERENCE_SCOPES = ("total_intake", "supplement_only", "preformed_only")
 FOOD_TAGS = ("nonheme_iron", "heme_iron", "polyphenol", "phytate", "oxalate", "curcumin", "piperine")
 ALLERGEN_CERTAINTIES = ("contains", "may_contain")
 
+LABEL_TAG_KINDS = ("allergen", "possible", "component")
+CONDITION_KINDS = ("disease", "medication", "life_stage")
+CONDITION_TARGET_TYPES = ("tag", "nutrient")
+CONDITION_LEVELS = ("avoid", "limit", "caution", "info", "favor")
+
 
 def _sql_list(values: tuple[str, ...]) -> str:
     return ", ".join(f"'{v}'" for v in values)
@@ -348,6 +353,69 @@ CREATE INDEX IF NOT EXISTS idx_nutrient_reference_group
     ON NutrientReference(sex, life_stage, age_min, age_max);
 """
 
+CONDITION_TABLES = f"""
+CREATE TABLE IF NOT EXISTS LabelTag (
+    code            TEXT    PRIMARY KEY,
+    name            TEXT    NOT NULL,
+    kind            TEXT    NOT NULL CHECK (kind IN ({_sql_list(LABEL_TAG_KINDS)})),
+    source_id       INTEGER REFERENCES Source(source_id) ON DELETE RESTRICT
+) STRICT;
+
+CREATE TABLE IF NOT EXISTS LabelThreshold (
+    code                TEXT    PRIMARY KEY,
+    name                TEXT    NOT NULL,
+    high_above          REAL    NOT NULL CHECK (high_above > 0),
+    portion_high_above  REAL    NOT NULL CHECK (portion_high_above > 0),
+    low_max             REAL    NOT NULL CHECK (low_max > 0 AND low_max < high_above),
+    source_id           INTEGER NOT NULL REFERENCES Source(source_id) ON DELETE RESTRICT
+) STRICT;
+
+CREATE TABLE IF NOT EXISTS HealthCondition (
+    code            TEXT    PRIMARY KEY,
+    name            TEXT    NOT NULL UNIQUE,
+    kind            TEXT    NOT NULL CHECK (kind IN ({_sql_list(CONDITION_KINDS)})),
+    summary         TEXT    NOT NULL
+) STRICT;
+
+CREATE TABLE IF NOT EXISTS ConditionAlias (
+    alias           TEXT    PRIMARY KEY CHECK (length(trim(alias)) > 0),
+    condition_code  TEXT    NOT NULL REFERENCES HealthCondition(code) ON DELETE CASCADE
+) STRICT;
+
+CREATE TABLE IF NOT EXISTS ConditionRule (
+    rule_id         TEXT    PRIMARY KEY,
+    condition_code  TEXT    NOT NULL REFERENCES HealthCondition(code) ON DELETE CASCADE,
+    target_type     TEXT    NOT NULL CHECK (target_type IN ({_sql_list(CONDITION_TARGET_TYPES)})),
+    level           TEXT    NOT NULL CHECK (level IN ({_sql_list(CONDITION_LEVELS)})),
+    message         TEXT    NOT NULL CHECK (length(trim(message)) > 0),
+    source_id       INTEGER NOT NULL REFERENCES Source(source_id) ON DELETE RESTRICT,
+    evidence        TEXT    NOT NULL CHECK (length(trim(evidence)) > 0)
+) STRICT;
+
+CREATE TABLE IF NOT EXISTS ConditionRuleTarget (
+    rule_id         TEXT    NOT NULL REFERENCES ConditionRule(rule_id) ON DELETE CASCADE,
+    target          TEXT    NOT NULL,
+    PRIMARY KEY (rule_id, target)
+) STRICT;
+
+CREATE TABLE IF NOT EXISTS FoodLabelTag (
+    food_id         INTEGER NOT NULL REFERENCES Food(food_id) ON DELETE CASCADE,
+    tag             TEXT    NOT NULL REFERENCES LabelTag(code) ON DELETE CASCADE,
+    certainty       TEXT    NOT NULL CHECK (certainty IN ({_sql_list(ALLERGEN_CERTAINTIES)})),
+    share           REAL    NOT NULL CHECK (share > 0 AND share <= 1),
+    PRIMARY KEY (food_id, tag)
+) STRICT;
+
+CREATE TABLE IF NOT EXISTS UserCondition (
+    user_id         INTEGER NOT NULL REFERENCES UserProfile(user_id) ON DELETE CASCADE,
+    condition_code  TEXT    NOT NULL REFERENCES HealthCondition(code) ON DELETE RESTRICT,
+    PRIMARY KEY (user_id, condition_code)
+) STRICT;
+
+CREATE INDEX IF NOT EXISTS idx_condition_rule_condition ON ConditionRule(condition_code);
+CREATE INDEX IF NOT EXISTS idx_food_label_tag_tag ON FoodLabelTag(tag);
+"""
+
 SCHEMA_PARTS: tuple[str, ...] = (
     FOOD_TABLES,
     PROFILE_TABLES,
@@ -356,6 +424,7 @@ SCHEMA_PARTS: tuple[str, ...] = (
     FOOD_DETAIL_TABLES,
     RECIPE_TABLES,
     REFERENCE_TABLES,
+    CONDITION_TABLES,
 )
 
 

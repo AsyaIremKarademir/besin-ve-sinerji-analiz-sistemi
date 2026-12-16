@@ -8,6 +8,8 @@ from besin_sinerji.data import food_repository
 from besin_sinerji.data.models import UserProfile
 from besin_sinerji.nutrition.calculation import ItemNutrients
 from besin_sinerji.nutrition.comparison import MealComparison
+from besin_sinerji.rules.conditions import check_conditions
+from besin_sinerji.rules.warning import HealthWarning
 
 ALLERGEN_LABELS = {
     "gluten": "gluten",
@@ -30,17 +32,9 @@ SEVERITY_ORDER = {"high": 0, "medium": 1, "low": 2}
 
 
 @dataclass(frozen=True)
-class HealthWarning:
-    kind: str
-    severity: str
-    message: str
-    foods: tuple[str, ...] = ()
-    code: str | None = None
-
-
-@dataclass(frozen=True)
 class CheckResult:
     warnings: tuple[HealthWarning, ...]
+    favors: tuple[HealthWarning, ...] = ()
 
     @property
     def has_high(self) -> bool:
@@ -145,5 +139,7 @@ def run_checks(
     warnings = check_allergies(conn, items, profile) + check_diet_pattern(conn, items, profile)
     if comparison is not None:
         warnings += check_upper_limits(comparison)
+    found = check_conditions(conn, items, profile)
+    warnings += [w for w in found if w.severity != "good"]
     warnings.sort(key=lambda w: SEVERITY_ORDER[w.severity])
-    return CheckResult(tuple(warnings))
+    return CheckResult(tuple(warnings), tuple(w for w in found if w.severity == "good"))

@@ -94,6 +94,14 @@
 .bs-alert { background: var(--alert); color: #fff; margin: 0.2rem 0 0.9rem; padding: 0.75rem 1rem; }
 .bs-card .bs-alert h4 { margin: 0 0 0.2rem; }
 .bs-alert p { margin: 0 0 0.3rem; }
+.bs-hint { background: var(--pith); border-left: 6px solid var(--peel); margin: 0 0 0.9rem; padding: 0.7rem 1rem; }
+.bs-card .bs-hint h4 { margin: 0 0 0.2rem; }
+.bs-hint p { margin: 0 0 0.3rem; }
+.bs-conditions { margin-top: 1.5rem; }
+.bs-conditions .item { border-top: 1px solid var(--rule); padding: 0.6rem 0; }
+.bs-conditions .item p { font-size: 0.9375rem; line-height: 1.4; margin: 0.2rem 0; }
+.bs-conditions .item small { color: var(--mute); display: block; font-size: 0.8125rem; line-height: 1.4; }
+.bs-conditions .item a { color: inherit; }
 
 .bs-macros { margin-top: 0.8rem; }
 .bs-macros .bar { display: flex; gap: 2px; height: 16px; }

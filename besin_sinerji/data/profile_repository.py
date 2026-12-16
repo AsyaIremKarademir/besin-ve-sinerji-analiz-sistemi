@@ -45,6 +45,7 @@ def create_profile(conn: sqlite3.Connection, profile: UserProfile) -> int:
     )
     user_id = cur.lastrowid
     set_allergies(conn, user_id, profile.allergies)
+    set_conditions(conn, user_id, profile.conditions)
     return user_id
 
 
@@ -55,6 +56,7 @@ def get_profile(conn: sqlite3.Connection, user_id: int) -> UserProfile:
     return UserProfile(
         **{field: row[field] for field in PROFILE_FIELDS},
         allergies=tuple(get_allergies(conn, user_id)),
+        conditions=tuple(get_conditions(conn, user_id)),
         user_id=row["user_id"],
         created_at=row["created_at"],
         updated_at=row["updated_at"],
@@ -103,6 +105,21 @@ def set_allergies(
     conn.executemany(
         "INSERT INTO UserAllergy (user_id, allergen, kind, note) VALUES (?, ?, ?, ?)",
         [(user_id, a.allergen, a.kind, _blank_to_none(a.note)) for a in items],
+    )
+
+
+def get_conditions(conn: sqlite3.Connection, user_id: int) -> list[str]:
+    rows = conn.execute(
+        "SELECT condition_code FROM UserCondition WHERE user_id = ? ORDER BY condition_code", (user_id,)
+    )
+    return [r["condition_code"] for r in rows]
+
+
+def set_conditions(conn: sqlite3.Connection, user_id: int, codes: Iterable[str]) -> None:
+    conn.execute("DELETE FROM UserCondition WHERE user_id = ?", (user_id,))
+    conn.executemany(
+        "INSERT INTO UserCondition (user_id, condition_code) VALUES (?, ?)",
+        [(user_id, code) for code in dict.fromkeys(codes)],
     )
 
 

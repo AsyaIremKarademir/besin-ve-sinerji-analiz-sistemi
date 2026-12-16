@@ -2,10 +2,12 @@ from __future__ import annotations
 
 from base64 import b64encode
 from collections.abc import Iterable, Mapping, Sequence
+from dataclasses import asdict
 from html import escape
 from pathlib import Path
 
 from besin_sinerji.analysis import MealAnalysis
+from besin_sinerji.data.models import Condition, Source
 from besin_sinerji.evaluation import Summary
 from besin_sinerji.nutrition.advice import DailyAdvice, FoodSuggestion, NutrientGap
 from besin_sinerji.nutrition.calculation import MealNutrients
@@ -138,6 +140,23 @@ def _alert_block(alerts: Sequence[str]) -> str:
     return '<div class="bs-alert"><h4>Dikkat</h4>' + "".join(f"<p>{escape(capitalize(a))}</p>" for a in alerts) + "</div>"
 
 
+def _hint_block(hints: Sequence[str]) -> str:
+    if not hints:
+        return ""
+    lines = "".join(f"<p>{escape(capitalize(h))}</p>" for h in hints)
+    return f'<div class="bs-hint"><h4>Göz önünde bulundur</h4>{lines}</div>'
+
+
+def _warning_blocks(warnings: Iterable[Mapping], extra: Sequence[str] = ()) -> str:
+    alerts: list[str] = []
+    hints: list[str] = []
+    for w in warnings:
+        cites = ", ".join(str(i) for i in w.get("source_ids") or ())
+        text = w["message"] + (f" (kaynak {cites})" if cites else "")
+        (hints if w["kind"] == "condition" and w["severity"] == "low" else alerts).append(text)
+    return _alert_block([*alerts, *extra]) + _hint_block(hints)
+
+
 def _top_nutrients(nutrients: Iterable[NutrientComparison]) -> str:
     top = [
         c
@@ -189,10 +208,11 @@ def meal_card(analysis: MealAnalysis) -> str:
             f'<div class="bs-row food"><b>{escape(capitalize(item.label))}</b><span>{approx}{number(item.amount_g, 0)} g</span>'
             f'{meter(part, "food")}<em>{energy_text}</em></div>'
         )
-    alerts = [w.message for w in analysis.checks.warnings] + _rule_texts(rules.by_direction("caution"))
+    warnings = _warning_blocks(map(asdict, analysis.checks.warnings), _rule_texts(rules.by_direction("caution")))
     pairs = "".join(pair(m, meal) for d in LINK_LABELS for m in rules.by_direction(d))
-    context = "".join(f"<p>{escape(t)}</p>" for t in _rule_texts(rules.by_direction("context")))
-    body = _alert_block(alerts) + f'<div class="foods">{foods}</div>' + macro_bar(comparison.macros)
+    favors = [w.message for w in analysis.checks.favors]
+    context = "".join(f"<p>{escape(t)}</p>" for t in [*_rule_texts(rules.by_direction("context")), *favors])
+    body = warnings + f'<div class="foods">{foods}</div>' + macro_bar(comparison.macros)
     body += _top_nutrients(comparison.nutrients.values())
     body += f"<h4>Tabağındaki eşleşmeler</h4>{pairs}" if pairs else ""
     body += f"<h4>Profiline özel</h4>{context}" if context else ""
@@ -208,7 +228,7 @@ def saved_card(summary: Mapping, meal_time: str) -> str:
         f'<div class="bs-row plain"><b>{escape(capitalize(i["label"]))}</b><span>{number(i["amount_g"], 0)} g</span></div>'
         for i in items
     )
-    body = _alert_block([w["message"] for w in summary.get("warnings", [])])
+    body = _warning_blocks(summary.get("warnings", []))
     body += f'<div class="bs-cols">{foods}</div>' + macro_bar([MacroShare(**m) for m in summary.get("macros", [])])
     body += _top_nutrients(NutrientComparison(**c) for c in summary["nutrients"].values())
     return _card(meal_time, len(items), summary["total_g"], energy, body)
@@ -298,6 +318,23 @@ def energy_panel(estimate: EnergyEstimate) -> str:
         f'<div class="bs-line"><b>Bazal metabolizma</b><span>{number(estimate.bmr_kcal, 0)} kcal</span></div>'
         + "".join(f'<p class="fine">{escape(n)}</p>' for n in estimate.notes)
         + "</aside>"
+    )
+
+
+def condition_panel(conditions: Sequence[Condition], sources: Mapping[int, Source]) -> str:
+    if not conditions:
+        return ""
+    blocks = ""
+    for c in conditions:
+        used = [sources[i] for i in dict.fromkeys(r.source_id for r in c.rules) if i in sources]
+        links = ", ".join(
+            f'<a href="{escape(s.url or "", quote=True)}" target="_blank" rel="noopener">{escape(s.title)}</a>' for s in used
+        )
+        blocks += f'<div class="item"><b>{escape(c.name)}</b><p>{escape(c.summary)}</p><small>Kaynak: {links}</small></div>'
+    return (
+        f'<aside class="bs-label bs-conditions"><h3>Sağlık uyarıların</h3>{blocks}'
+        '<p class="fine">Öğünlerin bu kurallarla karşılaştırılır. Uyarı çıkmaması gıdanın senin için kesin güvenli '
+        "olduğunu göstermez; paketli ürünlerde etiketi de kontrol et.</p></aside>"
     )
 
 

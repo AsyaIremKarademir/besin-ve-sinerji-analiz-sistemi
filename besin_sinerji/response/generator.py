@@ -82,7 +82,7 @@ def intro_text(meal: MealNutrients, parse: MealParse | None) -> str:
 def alert_lines(checks: CheckResult | None, rules: RuleEvaluation | None) -> list[str]:
     lines = []
     if checks is not None:
-        lines += [f"{SEVERITY_MARKS[w.severity]}: {w.message}" for w in checks.warnings]
+        lines += [f"{SEVERITY_MARKS[w.severity]}: {w.message}{_cite(w.source_ids)}" for w in checks.warnings]
     if rules is not None:
         lines += [rule_line(m) for m in rules.by_direction("caution")]
     return lines
@@ -204,7 +204,7 @@ def build_response(
         if lines:
             sections.append(Section(key, title, tuple(lines)))
 
-    add("alerts", "Dikkat edilmesi gerekenler", alert_lines(checks, rules) if meal.items else [])
+    add("alerts", "Dikkat edilmesi gerekenler", alert_lines(checks, rules if meal.items else None))
     add("clarify", "Netleştirmem gerekenler", clarification_lines(parse))
     if not meal.items:
         return Response(intro_text(meal, parse), tuple(sections), ())
@@ -222,10 +222,14 @@ def build_response(
         if c.amount is not None:
             source_ids.update(c.source_ids)
 
+    if checks is not None:
+        source_ids.update(i for w in (*checks.warnings, *checks.favors) for i in w.source_ids)
     if rules is not None:
         reducing = [rule_line(m) for m in rules.by_direction("reducing") + rules.by_direction("conditional")]
         supportive = [rule_line(m) for m in rules.by_direction("supportive")]
         context = [rule_line(m) for m in rules.by_direction("context")]
+        if checks is not None:
+            context += [f"{w.message}{_cite(w.source_ids)}" for w in checks.favors]
         add("reducing", "Emilimi azaltabilecek birliktelikler", reducing)
         add("supportive", "Destekleyici birliktelikler", supportive)
         add("context", "Profiline özel notlar", context)

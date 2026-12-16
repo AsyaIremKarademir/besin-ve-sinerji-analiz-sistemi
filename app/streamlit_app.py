@@ -12,9 +12,9 @@ from besin_sinerji import evaluation, service
 from besin_sinerji.analysis import MealAnalysis
 from besin_sinerji.assistant.agent import NutritionAssistant, answer
 from besin_sinerji.config import load_settings
-from besin_sinerji.data import profile_repository
+from besin_sinerji.data import condition_repository, profile_repository, rule_repository
 from besin_sinerji.data.db import MEMORY_DB, connect, get_connection
-from besin_sinerji.data.models import UserProfile
+from besin_sinerji.data.models import Condition, UserProfile
 from besin_sinerji.data.schema import ALLERGENS, HEALTH_CONTEXT_MAX_LENGTH, MEAL_TEXT_MAX_LENGTH
 from besin_sinerji.nutrition.advice import DailyAdvice
 from besin_sinerji.profile.energy import estimate_energy
@@ -29,7 +29,9 @@ from besin_sinerji.profile.validation import (
 )
 from besin_sinerji.response.format import MEAL_TIME_LABELS, number
 from besin_sinerji.rules.checks import ALLERGEN_LABELS
+from besin_sinerji.rules.conditions import PREGNANCY, active_codes, conditions_in_note
 from besin_sinerji.text.matching import FoodIndex
+from besin_sinerji.text.normalize import turkish_lower
 
 DISCLAIMER = (
     "Bu uygulama genel beslenme bilgisi verir; tanı veya tedavi önerisi değildir. "
@@ -74,6 +76,21 @@ def profile_label(profile: UserProfile) -> str:
 def load_profiles() -> list[UserProfile]:
     with connection() as conn:
         return profile_repository.list_profiles(conn)
+
+
+def load_conditions() -> list[Condition]:
+    with connection() as conn:
+        return condition_repository.list_conditions(conn)
+
+
+def note_hint(profile: UserProfile) -> None:
+    found = conditions_in_note(load_conditions(), profile)
+    if found:
+        names = ", ".join(c.name for c in found)
+        st.warning(
+            f"Sağlık notunda şu durumlar geçiyor olabilir: {names}. Uyarı almak için **Profil** sayfasındaki "
+            "**Sağlık durumu** listesinden seçip kaydet."
+        )
 
 
 def current_profile(profiles: list[UserProfile]) -> UserProfile | None:
@@ -131,7 +148,12 @@ def allergy_defaults(profile: UserProfile | None, kind: str) -> list[str]:
     return [a.allergen for a in profile.allergies if a.kind == kind]
 
 
+def turkish_key(text: str) -> list[int]:
+    return ["abcçdefgğhıijklmnoöpqrsştuüvwxyz".find(ch) for ch in turkish_lower(text)]
+
+
 def profile_form(profile: UserProfile | None) -> None:
+    names = {c.code: c.name for c in load_conditions() if c.code != PREGNANCY}
     with st.form("profile_form"):
         display_name = st.text_input("Ad (isteğe bağlı)", value=profile.display_name or "" if profile else "")
         col1, col2, col3 = st.columns(3)
@@ -191,11 +213,20 @@ def profile_form(profile: UserProfile | None) -> None:
             format_func=ALLERGEN_LABELS.get,
             placeholder="Seç",
         )
+        conditions = st.multiselect(
+            "Sağlık durumu ve düzenli kullanılan ilaçlar (isteğe bağlı)",
+            sorted(names, key=lambda code: turkish_key(names[code])),
+            default=[c for c in profile.conditions if c in names] if profile else [],
+            format_func=names.get,
+            placeholder="Hastalık veya ilaç seç",
+            help="Seçtiğin durumlara göre öğünlerinde uyarı gösterilir. Gebelik uyarıları, yukarıdaki "
+            "Gebelik / emzirme alanından otomatik eklenir. Durumun listede yoksa o konuda kontrol yapılamaz.",
+        )
         health_context = st.text_area(
             "Sağlık notu (isteğe bağlı)",
             value=profile.health_context or "" if profile else "",
             max_chars=HEALTH_CONTEXT_MAX_LENGTH,
-            help="Örneğin 'demir eksikliği tanısı var'. Yalnızca yanıtların temkinli yazılması için kullanılır.",
+            help="Listede olmayan bir durumu buraya yazabilirsin. Not tek başına hastalık uyarısı üretmez.",
         )
         submitted = st.form_submit_button("Profili kaydet", type="primary")
 
@@ -213,6 +244,7 @@ def profile_form(profile: UserProfile | None) -> None:
         "diet_pattern": diet,
         "goal": goal,
         "health_context": health_context,
+        "conditions": conditions,
         "allergies": [{"allergen": a, "kind": "allergy"} for a in allergies]
         + [{"allergen": a, "kind": "intolerance"} for a in intolerances if a not in allergies],
     }
@@ -236,12 +268,18 @@ def profile_tab(profile: UserProfile | None) -> None:
     if profile is None:
         profile_form(None)
         return
+    note_hint(profile)
     form, panel = st.columns([1.9, 1], gap="large")
     with form:
         profile_form(profile)
         delete_profile_section(profile)
     with panel:
         st.html(ui.energy_panel(estimate_energy(profile)))
+        codes = active_codes(profile)
+        if codes:
+            with connection() as conn:
+                sources = {s.source_id: s for s in rule_repository.list_sources(conn)}
+            st.html(ui.condition_panel([c for c in load_conditions() if c.code in codes], sources))
 
 
 def delete_profile_section(profile: UserProfile) -> None:
@@ -345,6 +383,7 @@ def chat_tab(profile: UserProfile | None) -> None:
         st.info("Öğün analizi için önce **Profil** sayfasından bir profil oluştur.")
         return
 
+    note_hint(profile)
     assistant = get_assistant()
     messages = messages_for(profile.user_id)
     pending = st.session_state.pop("pending", None)

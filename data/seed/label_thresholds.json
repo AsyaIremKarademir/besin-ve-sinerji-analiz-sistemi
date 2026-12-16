@@ -6,7 +6,8 @@
     "per": "100 g",
     "high_above": 17.5,
     "low_max": 3,
-    "source_id": 22
+    "source_id": 53,
+    "portion_high_above": 21
   },
   {
     "code": "saturated_fat",
@@ -15,7 +16,8 @@
     "per": "100 g",
     "high_above": 5,
     "low_max": 1.5,
-    "source_id": 22
+    "source_id": 53,
+    "portion_high_above": 6
   },
   {
     "code": "sugars",
@@ -24,7 +26,8 @@
     "per": "100 g",
     "high_above": 22.5,
     "low_max": 5,
-    "source_id": 22
+    "source_id": 53,
+    "portion_high_above": 27
   },
   {
     "code": "salt",
@@ -33,6 +36,7 @@
     "per": "100 g",
     "high_above": 1.5,
     "low_max": 0.3,
-    "source_id": 22
+    "source_id": 53,
+    "portion_high_above": 1.8
   }
 ]

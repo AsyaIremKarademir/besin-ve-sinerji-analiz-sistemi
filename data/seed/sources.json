@@ -476,5 +476,15 @@
     "url": "https://www.nhs.uk/pregnancy/keeping-well/foods-to-avoid/",
     "source_type": "guideline",
     "accessed_at": "2026-12-15"
+  },
+  {
+    "source_id": 53,
+    "ref_key": "uk_fop_2016",
+    "title": "Guide to creating a front of pack (FoP) nutrition label for pre-packed products sold through retail outlets, Annex 3",
+    "publisher": "UK Department of Health",
+    "year": 2016,
+    "url": "https://assets.publishing.service.gov.uk/media/5a80cd03ed915d74e33fc7c5/FoP_Nutrition_labelling_UK_guidance.pdf",
+    "source_type": "guideline",
+    "accessed_at": "2026-12-16"
   }
 ]

@@ -8,6 +8,7 @@ from besin_sinerji.data import food_repository, rule_repository
 from besin_sinerji.data.models import InteractionRule, Source, UserProfile
 from besin_sinerji.nutrition.calculation import MealNutrients
 from besin_sinerji.nutrition.comparison import MealComparison
+from besin_sinerji.rules.conditions import active_conditions
 from besin_sinerji.text.normalize import fold, normalize
 
 PRESENCE_SHARE = 0.10
@@ -31,10 +32,11 @@ class RuleContext:
     amounts: Mapping[str, float | None]
     thresholds: Mapping[str, float]
     names: Mapping[str, tuple[str, str]]
+    condition_text: str = ""
 
     @property
     def health_text(self) -> str:
-        return fold(normalize(self.profile.health_context or ""))
+        return fold(normalize(f"{self.profile.health_context or ''} {self.condition_text}"))
 
 
 @dataclass
@@ -114,6 +116,7 @@ def build_context(
         amounts=amounts,
         thresholds=thresholds,
         names=names,
+        condition_text=" ".join(a for c in active_conditions(conn, profile) for a in (c.name, *c.aliases)),
     )
 
 

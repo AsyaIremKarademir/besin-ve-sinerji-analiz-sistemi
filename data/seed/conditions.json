@@ -297,6 +297,17 @@
         "message": "Lif kaynağı. Lifli karbonhidratlar tabakta tercih edilir.",
         "source_id": 27,
         "evidence": "Carb foods that are high in fiber"
+      },
+      {
+        "rule_id": "diabetes_6",
+        "target_type": "tag",
+        "targets": [
+          "saturated_fat"
+        ],
+        "level": "limit",
+        "message": "Doymuş yağ kaynağı içeriyor. Doymuş yağ sınırlanmalıdır.",
+        "source_id": 27,
+        "evidence": "foods high in saturated fat"
       }
     ]
   },
@@ -338,8 +349,8 @@
         "targets": [
           "saturated_fat"
         ],
-        "level": "info",
-        "message": "Doymuş yağ kaynağı içeriyor. Besin tablosundaki miktarı kontrol et.",
+        "level": "limit",
+        "message": "Doymuş yağ kaynağı içeriyor. Doymuş yağ LDL kolesterolü yükseltir, miktarını sınırla.",
         "source_id": 31,
         "evidence": "You should limit both total fat and saturated fat"
       },
@@ -404,10 +415,10 @@
         "rule_id": "gout_4",
         "target_type": "tag",
         "targets": [
-          "fructose"
+          "added_sugar"
         ],
         "level": "caution",
-        "message": "Şeker veya fruktoz kaynağı içeriyor. Özellikle şekerli içecekler sınırlanmalıdır.",
+        "message": "Eklenmiş şeker içeriyor. Özellikle şekerli içecekler sınırlanmalıdır.",
         "source_id": 34,
         "evidence": "Drinking sugar-sweetened beverages"
       }
@@ -421,7 +432,7 @@
       "fenilketonüri",
       "pku"
     ],
-    "summary": "Fenilalaninden kısıtlı, kişiye özel diyet uygulanır.",
+    "summary": "Fenilalaninden kısıtlı, kişiye özel diyet uygulanır. İşaretlenmeyen gıdalar da fenilalanin içerebilir.",
     "rules": [
       {
         "rule_id": "pku_1",
@@ -470,7 +481,7 @@
       "fruktoz intoleransı",
       "fruktozemi"
     ],
-    "summary": "Fruktoz ve sakkaroz diyetten çıkarılır. Fruktoz malabsorpsiyonundan farklı bir hastalıktır.",
+    "summary": "Fruktoz ve sakkaroz diyetten çıkarılır. Fruktoz malabsorpsiyonundan farklı bir hastalıktır. Bu sürüm sebzelerdeki doğal şekeri denetlemez.",
     "rules": [
       {
         "rule_id": "hereditary_fructose_intolerance_1",
@@ -780,6 +791,17 @@
         "message": "Alkol içeriyor. Karaciğere ek zarar verebilir.",
         "source_id": 45,
         "evidence": "you should minimize alcohol use"
+      },
+      {
+        "rule_id": "fatty_liver_5",
+        "target_type": "tag",
+        "targets": [
+          "saturated_fat"
+        ],
+        "level": "limit",
+        "message": "Doymuş yağ kaynağı içeriyor. Doymamış yağlar tercih edilmelidir.",
+        "source_id": 45,
+        "evidence": "replacing saturated fats and trans fats"
       }
     ]
   },
