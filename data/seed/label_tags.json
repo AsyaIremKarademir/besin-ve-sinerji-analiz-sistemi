@@ -1,0 +1,350 @@
+[
+  {
+    "code": "gluten",
+    "name": "Gluten",
+    "kind": "allergen",
+    "source_id": 18
+  },
+  {
+    "code": "milk",
+    "name": "Süt",
+    "kind": "allergen",
+    "source_id": 18
+  },
+  {
+    "code": "lactose",
+    "name": "Laktoz",
+    "kind": "allergen",
+    "source_id": 18
+  },
+  {
+    "code": "egg",
+    "name": "Yumurta",
+    "kind": "allergen",
+    "source_id": 18
+  },
+  {
+    "code": "soy",
+    "name": "Soya",
+    "kind": "allergen",
+    "source_id": 18
+  },
+  {
+    "code": "peanut",
+    "name": "Yer fıstığı",
+    "kind": "allergen",
+    "source_id": 18
+  },
+  {
+    "code": "tree_nut",
+    "name": "Sert kabuklu yemiş",
+    "kind": "allergen",
+    "source_id": 18
+  },
+  {
+    "code": "fish",
+    "name": "Balık",
+    "kind": "allergen",
+    "source_id": 18
+  },
+  {
+    "code": "shellfish",
+    "name": "Kabuklu deniz ürünü",
+    "kind": "allergen",
+    "source_id": 18
+  },
+  {
+    "code": "mollusc",
+    "name": "Yumuşakça",
+    "kind": "allergen",
+    "source_id": 18
+  },
+  {
+    "code": "sesame",
+    "name": "Susam",
+    "kind": "allergen",
+    "source_id": 18
+  },
+  {
+    "code": "mustard",
+    "name": "Hardal",
+    "kind": "allergen",
+    "source_id": 18
+  },
+  {
+    "code": "celery",
+    "name": "Kereviz",
+    "kind": "allergen",
+    "source_id": 18
+  },
+  {
+    "code": "lupin",
+    "name": "Acı bakla (lüpen)",
+    "kind": "allergen",
+    "source_id": 18
+  },
+  {
+    "code": "sulfite",
+    "name": "Sülfit",
+    "kind": "allergen",
+    "source_id": 18
+  },
+  {
+    "code": "gluten_possible",
+    "name": "Kaynağı belirsiz nişasta veya tahıl türevi",
+    "kind": "possible",
+    "source_id": 23
+  },
+  {
+    "code": "soy_possible",
+    "name": "Soya kaynaklı olabilir",
+    "kind": "possible",
+    "source_id": null
+  },
+  {
+    "code": "egg_possible",
+    "name": "Yumurta kaynaklı olabilir",
+    "kind": "possible",
+    "source_id": null
+  },
+  {
+    "code": "milk_possible",
+    "name": "Süt içerebilir",
+    "kind": "possible",
+    "source_id": null
+  },
+  {
+    "code": "added_sugar",
+    "name": "Eklenmiş şeker",
+    "kind": "component",
+    "source_id": null
+  },
+  {
+    "code": "fructose",
+    "name": "Fruktoz veya sakkaroz kaynağı",
+    "kind": "component",
+    "source_id": null
+  },
+  {
+    "code": "sweetener",
+    "name": "Tatlandırıcı",
+    "kind": "component",
+    "source_id": 20
+  },
+  {
+    "code": "polyol",
+    "name": "Şeker alkolü (poliol)",
+    "kind": "component",
+    "source_id": 20
+  },
+  {
+    "code": "phenylalanine",
+    "name": "Fenilalanin kaynağı",
+    "kind": "component",
+    "source_id": 35
+  },
+  {
+    "code": "phosphate",
+    "name": "Fosfat katkısı",
+    "kind": "component",
+    "source_id": 25
+  },
+  {
+    "code": "potassium_chloride",
+    "name": "Potasyum klorür",
+    "kind": "component",
+    "source_id": null
+  },
+  {
+    "code": "sodium_additive",
+    "name": "Sodyumlu katkı",
+    "kind": "component",
+    "source_id": null
+  },
+  {
+    "code": "salt",
+    "name": "Tuz",
+    "kind": "component",
+    "source_id": null
+  },
+  {
+    "code": "hydrogenated_fat",
+    "name": "Hidrojene yağ",
+    "kind": "component",
+    "source_id": null
+  },
+  {
+    "code": "saturated_fat",
+    "name": "Doymuş yağ kaynağı",
+    "kind": "component",
+    "source_id": null
+  },
+  {
+    "code": "caffeine",
+    "name": "Kafein",
+    "kind": "component",
+    "source_id": null
+  },
+  {
+    "code": "alcohol",
+    "name": "Alkol",
+    "kind": "component",
+    "source_id": null
+  },
+  {
+    "code": "liquorice",
+    "name": "Meyan kökü",
+    "kind": "component",
+    "source_id": null
+  },
+  {
+    "code": "fava",
+    "name": "Bakla",
+    "kind": "component",
+    "source_id": null
+  },
+  {
+    "code": "oxalate",
+    "name": "Yüksek oksalatlı gıda",
+    "kind": "component",
+    "source_id": 26
+  },
+  {
+    "code": "copper",
+    "name": "Bakırdan zengin gıda",
+    "kind": "component",
+    "source_id": 39
+  },
+  {
+    "code": "seaweed",
+    "name": "Deniz yosunu",
+    "kind": "component",
+    "source_id": 41
+  },
+  {
+    "code": "liver",
+    "name": "Karaciğer",
+    "kind": "component",
+    "source_id": null
+  },
+  {
+    "code": "organ_meat",
+    "name": "Sakatat",
+    "kind": "component",
+    "source_id": null
+  },
+  {
+    "code": "red_meat",
+    "name": "Kırmızı et",
+    "kind": "component",
+    "source_id": null
+  },
+  {
+    "code": "cured_meat",
+    "name": "Kürlenmiş veya işlenmiş et",
+    "kind": "component",
+    "source_id": 50
+  },
+  {
+    "code": "aged_cheese",
+    "name": "Olgunlaştırılmış peynir",
+    "kind": "component",
+    "source_id": 50
+  },
+  {
+    "code": "fermented_yeast",
+    "name": "Fermente maya ürünü",
+    "kind": "component",
+    "source_id": 50
+  },
+  {
+    "code": "beer",
+    "name": "Bira",
+    "kind": "component",
+    "source_id": null
+  },
+  {
+    "code": "acidic",
+    "name": "Asitli meyve veya domates",
+    "kind": "component",
+    "source_id": 43
+  },
+  {
+    "code": "chocolate",
+    "name": "Çikolata veya kakao",
+    "kind": "component",
+    "source_id": 43
+  },
+  {
+    "code": "mint",
+    "name": "Nane",
+    "kind": "component",
+    "source_id": 43
+  },
+  {
+    "code": "spicy",
+    "name": "Acı baharat",
+    "kind": "component",
+    "source_id": 43
+  },
+  {
+    "code": "fodmap",
+    "name": "FODMAP kaynağı",
+    "kind": "component",
+    "source_id": 44
+  },
+  {
+    "code": "grapefruit",
+    "name": "Greyfurt",
+    "kind": "component",
+    "source_id": null
+  },
+  {
+    "code": "iron_added",
+    "name": "Eklenmiş demir",
+    "kind": "component",
+    "source_id": null
+  },
+  {
+    "code": "iron_inhibitor",
+    "name": "Demir emilimini azaltan",
+    "kind": "component",
+    "source_id": 47
+  },
+  {
+    "code": "vitamin_c",
+    "name": "C vitamini kaynağı",
+    "kind": "component",
+    "source_id": null
+  },
+  {
+    "code": "protein_rich",
+    "name": "Protein kaynağı",
+    "kind": "component",
+    "source_id": null
+  },
+  {
+    "code": "walnut",
+    "name": "Ceviz",
+    "kind": "component",
+    "source_id": null
+  },
+  {
+    "code": "leafy_green",
+    "name": "K vitamininden zengin yeşil yaprak",
+    "kind": "component",
+    "source_id": 49
+  },
+  {
+    "code": "whole_grain",
+    "name": "Tam tahıl",
+    "kind": "component",
+    "source_id": null
+  },
+  {
+    "code": "plant_sterol",
+    "name": "Bitkisel sterol",
+    "kind": "component",
+    "source_id": null
+  }
+]

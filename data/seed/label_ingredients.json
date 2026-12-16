@@ -1,0 +1,2937 @@
+[
+  {
+    "name": "buğday",
+    "aliases": [
+      "buğday tanesi"
+    ],
+    "tags": [
+      "gluten",
+      "fodmap"
+    ]
+  },
+  {
+    "name": "buğday unu",
+    "aliases": [
+      "özel amaçlı buğday unu",
+      "zenginleştirilmiş buğday unu",
+      "ekmeklik buğday unu"
+    ],
+    "tags": [
+      "gluten",
+      "fodmap"
+    ]
+  },
+  {
+    "name": "buğday nişastası",
+    "aliases": [],
+    "tags": [
+      "gluten",
+      "fodmap"
+    ]
+  },
+  {
+    "name": "buğday proteini",
+    "aliases": [
+      "hidrolize buğday proteini",
+      "buğday gluteni",
+      "vital gluten",
+      "buğday glüteni",
+      "seitan"
+    ],
+    "tags": [
+      "gluten",
+      "fodmap"
+    ]
+  },
+  {
+    "name": "buğday lifi",
+    "aliases": [],
+    "tags": [
+      "gluten",
+      "fodmap"
+    ]
+  },
+  {
+    "name": "buğday ruşeymi",
+    "aliases": [],
+    "tags": [
+      "gluten",
+      "fodmap"
+    ]
+  },
+  {
+    "name": "irmik",
+    "aliases": [
+      "durum buğdayı irmiği",
+      "buğday irmiği",
+      "makarnalık buğday irmiği"
+    ],
+    "tags": [
+      "gluten",
+      "fodmap"
+    ]
+  },
+  {
+    "name": "durum buğdayı",
+    "aliases": [
+      "makarnalık buğday"
+    ],
+    "tags": [
+      "gluten",
+      "fodmap"
+    ]
+  },
+  {
+    "name": "kılçıksız buğday",
+    "aliases": [
+      "kavuzlu buğday",
+      "spelt"
+    ],
+    "tags": [
+      "gluten",
+      "fodmap"
+    ]
+  },
+  {
+    "name": "siyez",
+    "aliases": [
+      "siyez unu",
+      "siyez buğdayı"
+    ],
+    "tags": [
+      "gluten",
+      "fodmap"
+    ]
+  },
+  {
+    "name": "kavılca",
+    "aliases": [
+      "kavılca buğdayı"
+    ],
+    "tags": [
+      "gluten",
+      "fodmap"
+    ]
+  },
+  {
+    "name": "kamut",
+    "aliases": [],
+    "tags": [
+      "gluten",
+      "fodmap"
+    ]
+  },
+  {
+    "name": "bulgur",
+    "aliases": [],
+    "tags": [
+      "gluten",
+      "fodmap"
+    ]
+  },
+  {
+    "name": "firik",
+    "aliases": [],
+    "tags": [
+      "gluten",
+      "fodmap"
+    ]
+  },
+  {
+    "name": "kuskus",
+    "aliases": [],
+    "tags": [
+      "gluten",
+      "fodmap"
+    ]
+  },
+  {
+    "name": "çavdar",
+    "aliases": [],
+    "tags": [
+      "gluten",
+      "fodmap"
+    ]
+  },
+  {
+    "name": "çavdar unu",
+    "aliases": [],
+    "tags": [
+      "gluten",
+      "fodmap"
+    ]
+  },
+  {
+    "name": "tritikale",
+    "aliases": [],
+    "tags": [
+      "gluten",
+      "fodmap"
+    ]
+  },
+  {
+    "name": "makarna",
+    "aliases": [],
+    "tags": [
+      "gluten",
+      "fodmap"
+    ]
+  },
+  {
+    "name": "erişte",
+    "aliases": [],
+    "tags": [
+      "gluten",
+      "fodmap"
+    ]
+  },
+  {
+    "name": "şehriye",
+    "aliases": [],
+    "tags": [
+      "gluten",
+      "fodmap"
+    ]
+  },
+  {
+    "name": "ekmek",
+    "aliases": [],
+    "tags": [
+      "gluten",
+      "fodmap"
+    ]
+  },
+  {
+    "name": "galeta unu",
+    "aliases": [],
+    "tags": [
+      "gluten",
+      "fodmap"
+    ]
+  },
+  {
+    "name": "kruton",
+    "aliases": [],
+    "tags": [
+      "gluten",
+      "fodmap"
+    ]
+  },
+  {
+    "name": "yufka",
+    "aliases": [],
+    "tags": [
+      "gluten",
+      "fodmap"
+    ]
+  },
+  {
+    "name": "bisküvi",
+    "aliases": [],
+    "tags": [
+      "gluten",
+      "fodmap"
+    ]
+  },
+  {
+    "name": "gofret",
+    "aliases": [],
+    "tags": [
+      "gluten",
+      "fodmap"
+    ]
+  },
+  {
+    "name": "kadayıf",
+    "aliases": [],
+    "tags": [
+      "gluten",
+      "fodmap"
+    ]
+  },
+  {
+    "name": "tarhana",
+    "aliases": [],
+    "tags": [
+      "gluten",
+      "fodmap",
+      "milk",
+      "lactose"
+    ]
+  },
+  {
+    "name": "tam buğday unu",
+    "aliases": [
+      "tam buğday",
+      "tam tane buğday unu"
+    ],
+    "tags": [
+      "gluten",
+      "fodmap",
+      "whole_grain"
+    ]
+  },
+  {
+    "name": "tam çavdar unu",
+    "aliases": [],
+    "tags": [
+      "gluten",
+      "fodmap",
+      "whole_grain"
+    ]
+  },
+  {
+    "name": "buğday kepeği",
+    "aliases": [
+      "kepek"
+    ],
+    "tags": [
+      "gluten",
+      "fodmap",
+      "oxalate",
+      "whole_grain"
+    ]
+  },
+  {
+    "name": "glüten",
+    "aliases": [
+      "gluten"
+    ],
+    "tags": [
+      "gluten"
+    ]
+  },
+  {
+    "name": "arpa",
+    "aliases": [],
+    "tags": [
+      "gluten"
+    ]
+  },
+  {
+    "name": "arpa unu",
+    "aliases": [],
+    "tags": [
+      "gluten"
+    ]
+  },
+  {
+    "name": "arpa ezmesi",
+    "aliases": [],
+    "tags": [
+      "gluten"
+    ]
+  },
+  {
+    "name": "malt",
+    "aliases": [
+      "arpa maltı"
+    ],
+    "tags": [
+      "gluten"
+    ]
+  },
+  {
+    "name": "malt özütü",
+    "aliases": [
+      "malt ekstraktı",
+      "arpa maltı özütü",
+      "arpa maltı ekstraktı",
+      "malt unu",
+      "buğday maltı"
+    ],
+    "tags": [
+      "gluten"
+    ]
+  },
+  {
+    "name": "malt sirkesi",
+    "aliases": [],
+    "tags": [
+      "gluten"
+    ]
+  },
+  {
+    "name": "malt aroması",
+    "aliases": [],
+    "tags": [
+      "gluten"
+    ]
+  },
+  {
+    "name": "yulaf",
+    "aliases": [
+      "yulaf unu"
+    ],
+    "tags": [
+      "gluten"
+    ],
+    "note": "Çölyak hastalarının çoğu saf yulafı tolere edebilir, ancak çapraz bulaşma yaygındır; yalnızca glutensiz etiketli yulaf ve hekim onayıyla."
+  },
+  {
+    "name": "un",
+    "aliases": [
+      "unlu karışım"
+    ],
+    "tags": [
+      "gluten"
+    ],
+    "note": "Türü belirtilmemiş un, güvenli tarafta kalmak için buğday unu kabul edilir."
+  },
+  {
+    "name": "yulaf ezmesi",
+    "aliases": [
+      "tam tane yulaf",
+      "tam yulaf unu"
+    ],
+    "tags": [
+      "gluten",
+      "whole_grain"
+    ]
+  },
+  {
+    "name": "yulaf kepeği",
+    "aliases": [
+      "yulaf lifi"
+    ],
+    "tags": [
+      "gluten",
+      "whole_grain"
+    ]
+  },
+  {
+    "name": "bira",
+    "aliases": [],
+    "tags": [
+      "gluten",
+      "alcohol",
+      "beer"
+    ]
+  },
+  {
+    "name": "bira mayası",
+    "aliases": [],
+    "tags": [
+      "gluten",
+      "fermented_yeast"
+    ]
+  },
+  {
+    "name": "nişasta",
+    "aliases": [],
+    "tags": [
+      "gluten_possible"
+    ]
+  },
+  {
+    "name": "modifiye nişasta",
+    "aliases": [],
+    "tags": [
+      "gluten_possible"
+    ]
+  },
+  {
+    "name": "bitkisel protein",
+    "aliases": [
+      "hidrolize bitkisel protein"
+    ],
+    "tags": [
+      "gluten_possible"
+    ]
+  },
+  {
+    "name": "dekstrin",
+    "aliases": [],
+    "tags": [
+      "gluten_possible"
+    ]
+  },
+  {
+    "name": "tahıl unu",
+    "aliases": [
+      "tahıl"
+    ],
+    "tags": [
+      "gluten_possible"
+    ]
+  },
+  {
+    "name": "mısır nişastası",
+    "aliases": [
+      "modifiye mısır nişastası"
+    ],
+    "tags": []
+  },
+  {
+    "name": "patates nişastası",
+    "aliases": [
+      "modifiye patates nişastası"
+    ],
+    "tags": []
+  },
+  {
+    "name": "tapyoka nişastası",
+    "aliases": [
+      "modifiye tapyoka nişastası"
+    ],
+    "tags": []
+  },
+  {
+    "name": "pirinç nişastası",
+    "aliases": [],
+    "tags": []
+  },
+  {
+    "name": "maltodekstrin",
+    "aliases": [
+      "buğday maltodekstrini",
+      "mısır maltodekstrini"
+    ],
+    "tags": [],
+    "note": "Buğday bazlı maltodekstrin, yönetmeliğin gluten bildirim istisnaları arasındadır."
+  },
+  {
+    "name": "karabuğday",
+    "aliases": [
+      "karabuğday unu",
+      "greçka"
+    ],
+    "tags": [],
+    "note": "Adında buğday geçse de buğday türü değildir ve gluten içermez."
+  },
+  {
+    "name": "mısır unu",
+    "aliases": [
+      "mısır irmiği"
+    ],
+    "tags": []
+  },
+  {
+    "name": "mısır",
+    "aliases": [],
+    "tags": []
+  },
+  {
+    "name": "pirinç unu",
+    "aliases": [],
+    "tags": []
+  },
+  {
+    "name": "pirinç",
+    "aliases": [],
+    "tags": []
+  },
+  {
+    "name": "patates",
+    "aliases": [],
+    "tags": []
+  },
+  {
+    "name": "kinoa",
+    "aliases": [],
+    "tags": []
+  },
+  {
+    "name": "amarant",
+    "aliases": [],
+    "tags": []
+  },
+  {
+    "name": "darı",
+    "aliases": [],
+    "tags": []
+  },
+  {
+    "name": "tapyoka",
+    "aliases": [],
+    "tags": []
+  },
+  {
+    "name": "su",
+    "aliases": [
+      "içme suyu"
+    ],
+    "tags": []
+  },
+  {
+    "name": "maya",
+    "aliases": [
+      "ekmek mayası"
+    ],
+    "tags": []
+  },
+  {
+    "name": "aroma verici",
+    "aliases": [
+      "aroma vericiler",
+      "doğal aroma vericiler",
+      "aroma"
+    ],
+    "tags": []
+  },
+  {
+    "name": "bitkisel lif",
+    "aliases": [],
+    "tags": []
+  },
+  {
+    "name": "peynir mayası",
+    "aliases": [],
+    "tags": []
+  },
+  {
+    "name": "karanfil",
+    "aliases": [],
+    "tags": []
+  },
+  {
+    "name": "tarçın",
+    "aliases": [],
+    "tags": []
+  },
+  {
+    "name": "kimyon",
+    "aliases": [],
+    "tags": []
+  },
+  {
+    "name": "zerdeçal",
+    "aliases": [],
+    "tags": []
+  },
+  {
+    "name": "zencefil",
+    "aliases": [],
+    "tags": []
+  },
+  {
+    "name": "kekik",
+    "aliases": [],
+    "tags": []
+  },
+  {
+    "name": "biberiye",
+    "aliases": [],
+    "tags": []
+  },
+  {
+    "name": "sumak",
+    "aliases": [],
+    "tags": []
+  },
+  {
+    "name": "ayçiçek yağı",
+    "aliases": [
+      "ayçiçeği yağı"
+    ],
+    "tags": []
+  },
+  {
+    "name": "zeytinyağı",
+    "aliases": [],
+    "tags": []
+  },
+  {
+    "name": "kanola yağı",
+    "aliases": [],
+    "tags": []
+  },
+  {
+    "name": "mısır yağı",
+    "aliases": [
+      "mısırözü yağı"
+    ],
+    "tags": []
+  },
+  {
+    "name": "ayçiçek lesitini",
+    "aliases": [
+      "ayçiçeği lesitini"
+    ],
+    "tags": []
+  },
+  {
+    "name": "soda",
+    "aliases": [
+      "maden suyu"
+    ],
+    "tags": []
+  },
+  {
+    "name": "havuç",
+    "aliases": [],
+    "tags": []
+  },
+  {
+    "name": "kabak",
+    "aliases": [],
+    "tags": []
+  },
+  {
+    "name": "jelatin",
+    "aliases": [
+      "sığır jelatini"
+    ],
+    "tags": [
+      "protein_rich"
+    ]
+  },
+  {
+    "name": "hindistan cevizi sütü",
+    "aliases": [],
+    "tags": []
+  },
+  {
+    "name": "pirinç içeceği",
+    "aliases": [],
+    "tags": []
+  },
+  {
+    "name": "margarin",
+    "aliases": [],
+    "tags": [
+      "milk_possible"
+    ]
+  },
+  {
+    "name": "bitkisel yağ",
+    "aliases": [
+      "bitkisel yağlar"
+    ],
+    "tags": []
+  },
+  {
+    "name": "hindistan cevizi",
+    "aliases": [
+      "hindistancevizi",
+      "hindistan cevizi rendesi"
+    ],
+    "tags": [],
+    "note": "Yönetmelikteki sert kabuklu meyveler listesinde yer almaz."
+  },
+  {
+    "name": "esmer pirinç",
+    "aliases": [
+      "tam pirinç"
+    ],
+    "tags": [
+      "whole_grain"
+    ]
+  },
+  {
+    "name": "tam mısır unu",
+    "aliases": [],
+    "tags": [
+      "whole_grain"
+    ]
+  },
+  {
+    "name": "süt",
+    "aliases": [
+      "inek sütü",
+      "pastörize süt",
+      "çiğ süt",
+      "keçi sütü",
+      "koyun sütü",
+      "manda sütü"
+    ],
+    "tags": [
+      "milk",
+      "lactose",
+      "fodmap",
+      "protein_rich"
+    ]
+  },
+  {
+    "name": "yağsız süt",
+    "aliases": [],
+    "tags": [
+      "milk",
+      "lactose",
+      "fodmap",
+      "protein_rich"
+    ]
+  },
+  {
+    "name": "süt tozu",
+    "aliases": [
+      "yağlı süt tozu",
+      "tam yağlı süt tozu"
+    ],
+    "tags": [
+      "milk",
+      "lactose",
+      "fodmap",
+      "protein_rich"
+    ]
+  },
+  {
+    "name": "yağsız süt tozu",
+    "aliases": [
+      "kaymağı alınmış süt tozu"
+    ],
+    "tags": [
+      "milk",
+      "lactose",
+      "fodmap",
+      "protein_rich"
+    ]
+  },
+  {
+    "name": "peynir altı suyu",
+    "aliases": [
+      "peyniraltı suyu"
+    ],
+    "tags": [
+      "milk",
+      "lactose",
+      "fodmap",
+      "protein_rich"
+    ]
+  },
+  {
+    "name": "peynir altı suyu tozu",
+    "aliases": [
+      "peyniraltı suyu tozu",
+      "demineralize peynir altı suyu tozu"
+    ],
+    "tags": [
+      "milk",
+      "lactose",
+      "fodmap",
+      "protein_rich"
+    ]
+  },
+  {
+    "name": "yoğurt",
+    "aliases": [
+      "yoğurt tozu"
+    ],
+    "tags": [
+      "milk",
+      "lactose",
+      "fodmap",
+      "protein_rich"
+    ]
+  },
+  {
+    "name": "kefir",
+    "aliases": [],
+    "tags": [
+      "milk",
+      "lactose",
+      "fodmap",
+      "protein_rich"
+    ]
+  },
+  {
+    "name": "ayran",
+    "aliases": [],
+    "tags": [
+      "milk",
+      "lactose",
+      "fodmap",
+      "protein_rich"
+    ]
+  },
+  {
+    "name": "lor",
+    "aliases": [
+      "lor peyniri",
+      "taze peynir"
+    ],
+    "tags": [
+      "milk",
+      "lactose",
+      "fodmap",
+      "protein_rich"
+    ]
+  },
+  {
+    "name": "süt katı maddeleri",
+    "aliases": [
+      "yağsız süt kuru maddesi",
+      "süt kuru maddesi"
+    ],
+    "tags": [
+      "milk",
+      "lactose",
+      "fodmap",
+      "protein_rich"
+    ]
+  },
+  {
+    "name": "süt reçeli",
+    "aliases": [],
+    "tags": [
+      "milk",
+      "lactose",
+      "fodmap",
+      "protein_rich"
+    ]
+  },
+  {
+    "name": "dondurma",
+    "aliases": [],
+    "tags": [
+      "milk",
+      "lactose",
+      "fodmap",
+      "protein_rich"
+    ]
+  },
+  {
+    "name": "yayık altı",
+    "aliases": [
+      "yayık altı tozu"
+    ],
+    "tags": [
+      "milk",
+      "lactose",
+      "fodmap",
+      "protein_rich"
+    ]
+  },
+  {
+    "name": "laktoz",
+    "aliases": [
+      "süt şekeri"
+    ],
+    "tags": [
+      "milk",
+      "lactose",
+      "fodmap"
+    ]
+  },
+  {
+    "name": "kazein",
+    "aliases": [
+      "kazeinat",
+      "sodyum kazeinat",
+      "kalsiyum kazeinat"
+    ],
+    "tags": [
+      "milk",
+      "protein_rich"
+    ]
+  },
+  {
+    "name": "süt proteini",
+    "aliases": [
+      "süt proteini konsantresi"
+    ],
+    "tags": [
+      "milk",
+      "protein_rich"
+    ]
+  },
+  {
+    "name": "peynir altı suyu proteini",
+    "aliases": [
+      "peynir altı suyu proteini konsantresi",
+      "whey protein",
+      "peynir altı suyu proteini izolatı"
+    ],
+    "tags": [
+      "milk",
+      "protein_rich"
+    ]
+  },
+  {
+    "name": "krema",
+    "aliases": [
+      "süt kreması",
+      "krema tozu"
+    ],
+    "tags": [
+      "milk",
+      "lactose",
+      "saturated_fat"
+    ]
+  },
+  {
+    "name": "tereyağı",
+    "aliases": [],
+    "tags": [
+      "milk",
+      "lactose",
+      "saturated_fat"
+    ]
+  },
+  {
+    "name": "kaymak",
+    "aliases": [],
+    "tags": [
+      "milk",
+      "lactose",
+      "saturated_fat"
+    ]
+  },
+  {
+    "name": "sadeyağ",
+    "aliases": [
+      "susuz süt yağı",
+      "süt yağı"
+    ],
+    "tags": [
+      "milk",
+      "saturated_fat"
+    ]
+  },
+  {
+    "name": "peynir",
+    "aliases": [
+      "beyaz peynir",
+      "peynir tozu"
+    ],
+    "tags": [
+      "milk",
+      "lactose",
+      "aged_cheese",
+      "saturated_fat",
+      "protein_rich"
+    ]
+  },
+  {
+    "name": "kaşar",
+    "aliases": [
+      "kaşar peyniri"
+    ],
+    "tags": [
+      "milk",
+      "lactose",
+      "aged_cheese",
+      "saturated_fat",
+      "protein_rich"
+    ]
+  },
+  {
+    "name": "tulum peyniri",
+    "aliases": [],
+    "tags": [
+      "milk",
+      "lactose",
+      "aged_cheese",
+      "saturated_fat",
+      "protein_rich"
+    ]
+  },
+  {
+    "name": "parmesan",
+    "aliases": [
+      "parmesan peyniri"
+    ],
+    "tags": [
+      "milk",
+      "lactose",
+      "aged_cheese",
+      "saturated_fat",
+      "protein_rich"
+    ]
+  },
+  {
+    "name": "gravyer",
+    "aliases": [],
+    "tags": [
+      "milk",
+      "lactose",
+      "aged_cheese",
+      "saturated_fat",
+      "protein_rich"
+    ]
+  },
+  {
+    "name": "rokfor",
+    "aliases": [
+      "küflü peynir"
+    ],
+    "tags": [
+      "milk",
+      "lactose",
+      "aged_cheese",
+      "saturated_fat",
+      "protein_rich"
+    ]
+  },
+  {
+    "name": "eritme peyniri",
+    "aliases": [],
+    "tags": [
+      "milk",
+      "lactose",
+      "aged_cheese",
+      "saturated_fat",
+      "protein_rich"
+    ]
+  },
+  {
+    "name": "hellim",
+    "aliases": [],
+    "tags": [
+      "milk",
+      "lactose",
+      "aged_cheese",
+      "saturated_fat",
+      "protein_rich"
+    ]
+  },
+  {
+    "name": "çedar",
+    "aliases": [
+      "cheddar"
+    ],
+    "tags": [
+      "milk",
+      "lactose",
+      "aged_cheese",
+      "saturated_fat",
+      "protein_rich"
+    ]
+  },
+  {
+    "name": "bitkisel krema",
+    "aliases": [
+      "bitkisel krema tozu"
+    ],
+    "tags": [
+      "milk_possible"
+    ]
+  },
+  {
+    "name": "yumurta",
+    "aliases": [
+      "tavuk yumurtası",
+      "pastörize yumurta"
+    ],
+    "tags": [
+      "egg",
+      "protein_rich"
+    ]
+  },
+  {
+    "name": "yumurta tozu",
+    "aliases": [],
+    "tags": [
+      "egg",
+      "protein_rich"
+    ]
+  },
+  {
+    "name": "yumurta sarısı",
+    "aliases": [
+      "yumurta sarısı tozu"
+    ],
+    "tags": [
+      "egg",
+      "protein_rich"
+    ]
+  },
+  {
+    "name": "yumurta akı",
+    "aliases": [
+      "yumurta beyazı",
+      "yumurta akı tozu"
+    ],
+    "tags": [
+      "egg",
+      "protein_rich"
+    ]
+  },
+  {
+    "name": "albümin",
+    "aliases": [
+      "yumurta albümini"
+    ],
+    "tags": [
+      "egg",
+      "protein_rich"
+    ]
+  },
+  {
+    "name": "mayonez",
+    "aliases": [],
+    "tags": [
+      "egg"
+    ]
+  },
+  {
+    "name": "soya",
+    "aliases": [
+      "soya fasulyesi",
+      "soya unu"
+    ],
+    "tags": [
+      "soy",
+      "protein_rich"
+    ]
+  },
+  {
+    "name": "soya proteini",
+    "aliases": [
+      "soya proteini izolatı",
+      "soya proteini konsantresi",
+      "tekstüre soya proteini",
+      "hidrolize soya proteini"
+    ],
+    "tags": [
+      "soy",
+      "protein_rich"
+    ]
+  },
+  {
+    "name": "tofu",
+    "aliases": [],
+    "tags": [
+      "soy",
+      "protein_rich"
+    ]
+  },
+  {
+    "name": "soya sütü",
+    "aliases": [
+      "soya içeceği"
+    ],
+    "tags": [
+      "soy",
+      "protein_rich"
+    ]
+  },
+  {
+    "name": "soya lesitini",
+    "aliases": [
+      "lesitin (soya)"
+    ],
+    "tags": [
+      "soy"
+    ]
+  },
+  {
+    "name": "soya yağı",
+    "aliases": [
+      "soya fasulyesi yağı"
+    ],
+    "tags": [
+      "soy"
+    ],
+    "note": "Yönetmelikte yalnızca tam rafine soya yağı alerjen bildiriminden muaftır."
+  },
+  {
+    "name": "soya sosu",
+    "aliases": [
+      "soya sosu tozu"
+    ],
+    "tags": [
+      "soy",
+      "gluten",
+      "salt",
+      "fermented_yeast"
+    ]
+  },
+  {
+    "name": "yer fıstığı",
+    "aliases": [
+      "yerfıstığı",
+      "kavrulmuş yer fıstığı"
+    ],
+    "tags": [
+      "peanut",
+      "oxalate",
+      "protein_rich"
+    ]
+  },
+  {
+    "name": "yer fıstığı ezmesi",
+    "aliases": [
+      "fıstık ezmesi"
+    ],
+    "tags": [
+      "peanut",
+      "oxalate",
+      "protein_rich"
+    ]
+  },
+  {
+    "name": "yer fıstığı unu",
+    "aliases": [],
+    "tags": [
+      "peanut",
+      "oxalate",
+      "protein_rich"
+    ]
+  },
+  {
+    "name": "yer fıstığı yağı",
+    "aliases": [],
+    "tags": [
+      "peanut"
+    ]
+  },
+  {
+    "name": "fındık",
+    "aliases": [
+      "kavrulmuş fındık"
+    ],
+    "tags": [
+      "tree_nut",
+      "oxalate",
+      "copper",
+      "protein_rich"
+    ]
+  },
+  {
+    "name": "fındık ezmesi",
+    "aliases": [
+      "fındık püresi",
+      "fındık unu"
+    ],
+    "tags": [
+      "tree_nut",
+      "oxalate",
+      "copper",
+      "protein_rich"
+    ]
+  },
+  {
+    "name": "badem",
+    "aliases": [
+      "badem unu",
+      "badem ezmesi"
+    ],
+    "tags": [
+      "tree_nut",
+      "oxalate",
+      "copper",
+      "protein_rich"
+    ]
+  },
+  {
+    "name": "kaju",
+    "aliases": [
+      "kaju fıstığı"
+    ],
+    "tags": [
+      "tree_nut",
+      "oxalate",
+      "copper",
+      "protein_rich"
+    ]
+  },
+  {
+    "name": "antep fıstığı",
+    "aliases": [
+      "antep fıstığı ezmesi"
+    ],
+    "tags": [
+      "tree_nut",
+      "oxalate",
+      "copper",
+      "protein_rich"
+    ]
+  },
+  {
+    "name": "pikan cevizi",
+    "aliases": [],
+    "tags": [
+      "tree_nut",
+      "oxalate",
+      "copper",
+      "protein_rich"
+    ]
+  },
+  {
+    "name": "brezilya fındığı",
+    "aliases": [
+      "brezilya cevizi"
+    ],
+    "tags": [
+      "tree_nut",
+      "oxalate",
+      "copper",
+      "protein_rich"
+    ]
+  },
+  {
+    "name": "macadamia",
+    "aliases": [
+      "makademya",
+      "makadamya fındığı"
+    ],
+    "tags": [
+      "tree_nut",
+      "oxalate",
+      "copper",
+      "protein_rich"
+    ]
+  },
+  {
+    "name": "sert kabuklu yemiş",
+    "aliases": [
+      "sert kabuklu meyveler"
+    ],
+    "tags": [
+      "tree_nut",
+      "oxalate",
+      "copper",
+      "protein_rich"
+    ]
+  },
+  {
+    "name": "ceviz",
+    "aliases": [],
+    "tags": [
+      "tree_nut",
+      "oxalate",
+      "copper",
+      "protein_rich",
+      "walnut"
+    ]
+  },
+  {
+    "name": "fındık yağı",
+    "aliases": [],
+    "tags": [
+      "tree_nut"
+    ]
+  },
+  {
+    "name": "badem sütü",
+    "aliases": [
+      "badem içeceği"
+    ],
+    "tags": [
+      "tree_nut"
+    ]
+  },
+  {
+    "name": "balık",
+    "aliases": [
+      "balık eti"
+    ],
+    "tags": [
+      "fish",
+      "protein_rich"
+    ]
+  },
+  {
+    "name": "hamsi",
+    "aliases": [
+      "ançuez"
+    ],
+    "tags": [
+      "fish",
+      "protein_rich"
+    ]
+  },
+  {
+    "name": "ton balığı",
+    "aliases": [],
+    "tags": [
+      "fish",
+      "protein_rich"
+    ]
+  },
+  {
+    "name": "somon",
+    "aliases": [],
+    "tags": [
+      "fish",
+      "protein_rich"
+    ]
+  },
+  {
+    "name": "uskumru",
+    "aliases": [],
+    "tags": [
+      "fish",
+      "protein_rich"
+    ]
+  },
+  {
+    "name": "sardalya",
+    "aliases": [],
+    "tags": [
+      "fish",
+      "protein_rich"
+    ]
+  },
+  {
+    "name": "mezgit",
+    "aliases": [],
+    "tags": [
+      "fish",
+      "protein_rich"
+    ]
+  },
+  {
+    "name": "morina",
+    "aliases": [],
+    "tags": [
+      "fish",
+      "protein_rich"
+    ]
+  },
+  {
+    "name": "alabalık",
+    "aliases": [],
+    "tags": [
+      "fish",
+      "protein_rich"
+    ]
+  },
+  {
+    "name": "balık yağı",
+    "aliases": [],
+    "tags": [
+      "fish"
+    ]
+  },
+  {
+    "name": "balık jelatini",
+    "aliases": [],
+    "tags": [
+      "fish"
+    ],
+    "note": "Vitamin taşıyıcısı veya bira ve şarapta durultma amacıyla kullanıldığında alerjen bildiriminden muaftır."
+  },
+  {
+    "name": "balık sosu",
+    "aliases": [],
+    "tags": [
+      "fish"
+    ]
+  },
+  {
+    "name": "karides",
+    "aliases": [],
+    "tags": [
+      "shellfish",
+      "copper",
+      "protein_rich"
+    ]
+  },
+  {
+    "name": "yengeç",
+    "aliases": [],
+    "tags": [
+      "shellfish",
+      "copper",
+      "protein_rich"
+    ]
+  },
+  {
+    "name": "ıstakoz",
+    "aliases": [],
+    "tags": [
+      "shellfish",
+      "copper",
+      "protein_rich"
+    ]
+  },
+  {
+    "name": "kerevit",
+    "aliases": [],
+    "tags": [
+      "shellfish",
+      "copper",
+      "protein_rich"
+    ]
+  },
+  {
+    "name": "kabuklular",
+    "aliases": [
+      "kabuklu deniz ürünleri"
+    ],
+    "tags": [
+      "shellfish",
+      "copper",
+      "protein_rich"
+    ]
+  },
+  {
+    "name": "midye",
+    "aliases": [],
+    "tags": [
+      "mollusc",
+      "copper",
+      "protein_rich"
+    ]
+  },
+  {
+    "name": "istiridye",
+    "aliases": [],
+    "tags": [
+      "mollusc",
+      "copper",
+      "protein_rich"
+    ]
+  },
+  {
+    "name": "deniz tarağı",
+    "aliases": [],
+    "tags": [
+      "mollusc",
+      "copper",
+      "protein_rich"
+    ]
+  },
+  {
+    "name": "kalamar",
+    "aliases": [],
+    "tags": [
+      "mollusc",
+      "copper",
+      "protein_rich"
+    ]
+  },
+  {
+    "name": "ahtapot",
+    "aliases": [],
+    "tags": [
+      "mollusc",
+      "copper",
+      "protein_rich"
+    ]
+  },
+  {
+    "name": "mürekkep balığı",
+    "aliases": [],
+    "tags": [
+      "mollusc",
+      "copper",
+      "protein_rich"
+    ]
+  },
+  {
+    "name": "yumuşakçalar",
+    "aliases": [],
+    "tags": [
+      "mollusc",
+      "copper",
+      "protein_rich"
+    ]
+  },
+  {
+    "name": "susam",
+    "aliases": [
+      "susam tohumu"
+    ],
+    "tags": [
+      "sesame"
+    ]
+  },
+  {
+    "name": "tahin",
+    "aliases": [],
+    "tags": [
+      "sesame"
+    ]
+  },
+  {
+    "name": "susam yağı",
+    "aliases": [],
+    "tags": [
+      "sesame"
+    ]
+  },
+  {
+    "name": "helva",
+    "aliases": [
+      "tahin helvası"
+    ],
+    "tags": [
+      "sesame",
+      "added_sugar",
+      "fructose"
+    ]
+  },
+  {
+    "name": "hardal",
+    "aliases": [
+      "hardal tozu"
+    ],
+    "tags": [
+      "mustard"
+    ]
+  },
+  {
+    "name": "hardal tohumu",
+    "aliases": [],
+    "tags": [
+      "mustard"
+    ]
+  },
+  {
+    "name": "kereviz",
+    "aliases": [
+      "kereviz tozu"
+    ],
+    "tags": [
+      "celery"
+    ]
+  },
+  {
+    "name": "kereviz tohumu",
+    "aliases": [],
+    "tags": [
+      "celery"
+    ]
+  },
+  {
+    "name": "kereviz kökü",
+    "aliases": [],
+    "tags": [
+      "celery"
+    ]
+  },
+  {
+    "name": "acı bakla",
+    "aliases": [
+      "acı bakla unu",
+      "lüpen"
+    ],
+    "tags": [
+      "lupin"
+    ]
+  },
+  {
+    "name": "termiye",
+    "aliases": [],
+    "tags": [
+      "lupin"
+    ]
+  },
+  {
+    "name": "sülfit",
+    "aliases": [
+      "sülfitler"
+    ],
+    "tags": [
+      "sulfite"
+    ]
+  },
+  {
+    "name": "bakla",
+    "aliases": [
+      "bakla unu",
+      "iç bakla",
+      "kuru bakla"
+    ],
+    "tags": [
+      "fava"
+    ]
+  },
+  {
+    "name": "şeker",
+    "aliases": [
+      "toz şeker",
+      "beyaz şeker",
+      "pancar şekeri",
+      "esmer şeker",
+      "kamış şekeri",
+      "pudra şekeri",
+      "küp şeker"
+    ],
+    "tags": [
+      "added_sugar",
+      "fructose"
+    ]
+  },
+  {
+    "name": "sakkaroz",
+    "aliases": [
+      "sakaroz",
+      "sukroz"
+    ],
+    "tags": [
+      "added_sugar",
+      "fructose"
+    ]
+  },
+  {
+    "name": "invert şeker",
+    "aliases": [
+      "invert şeker şurubu"
+    ],
+    "tags": [
+      "added_sugar",
+      "fructose"
+    ]
+  },
+  {
+    "name": "şeker pancarı şurubu",
+    "aliases": [
+      "şeker şurubu"
+    ],
+    "tags": [
+      "added_sugar",
+      "fructose"
+    ]
+  },
+  {
+    "name": "pekmez",
+    "aliases": [
+      "üzüm pekmezi",
+      "dut pekmezi",
+      "keçiboynuzu pekmezi"
+    ],
+    "tags": [
+      "added_sugar",
+      "fructose"
+    ]
+  },
+  {
+    "name": "melas",
+    "aliases": [],
+    "tags": [
+      "added_sugar",
+      "fructose"
+    ]
+  },
+  {
+    "name": "karamel",
+    "aliases": [
+      "karamelize şeker"
+    ],
+    "tags": [
+      "added_sugar",
+      "fructose"
+    ]
+  },
+  {
+    "name": "agave şurubu",
+    "aliases": [
+      "agave"
+    ],
+    "tags": [
+      "added_sugar",
+      "fructose"
+    ]
+  },
+  {
+    "name": "akçaağaç şurubu",
+    "aliases": [],
+    "tags": [
+      "added_sugar",
+      "fructose"
+    ]
+  },
+  {
+    "name": "hurma şurubu",
+    "aliases": [
+      "hurma özü"
+    ],
+    "tags": [
+      "added_sugar",
+      "fructose"
+    ]
+  },
+  {
+    "name": "meyve suyu konsantresi",
+    "aliases": [
+      "konsantre meyve suyu",
+      "elma suyu konsantresi",
+      "üzüm suyu konsantresi"
+    ],
+    "tags": [
+      "added_sugar",
+      "fructose"
+    ]
+  },
+  {
+    "name": "hindistan cevizi şekeri",
+    "aliases": [],
+    "tags": [
+      "added_sugar",
+      "fructose"
+    ]
+  },
+  {
+    "name": "fruktoz",
+    "aliases": [
+      "meyve şekeri"
+    ],
+    "tags": [
+      "added_sugar",
+      "fructose",
+      "fodmap"
+    ]
+  },
+  {
+    "name": "yüksek fruktozlu mısır şurubu",
+    "aliases": [
+      "glukoz-fruktoz şurubu",
+      "glikoz-fruktoz şurubu",
+      "fruktoz şurubu",
+      "fruktoz-glukoz şurubu",
+      "nişasta bazlı şeker"
+    ],
+    "tags": [
+      "added_sugar",
+      "fructose",
+      "fodmap"
+    ]
+  },
+  {
+    "name": "bal",
+    "aliases": [
+      "çiçek balı",
+      "çam balı"
+    ],
+    "tags": [
+      "added_sugar",
+      "fructose",
+      "fodmap"
+    ]
+  },
+  {
+    "name": "glukoz şurubu",
+    "aliases": [
+      "glikoz şurubu",
+      "mısır şurubu",
+      "buğday glukoz şurubu"
+    ],
+    "tags": [
+      "added_sugar"
+    ],
+    "note": "Buğday ve arpa bazlı glukoz şurupları, yönetmeliğin gluten bildirim istisnaları arasındadır."
+  },
+  {
+    "name": "glukoz",
+    "aliases": [
+      "glikoz",
+      "dekstroz",
+      "dekstroz monohidrat"
+    ],
+    "tags": [
+      "added_sugar"
+    ]
+  },
+  {
+    "name": "maltoz",
+    "aliases": [],
+    "tags": [
+      "added_sugar"
+    ]
+  },
+  {
+    "name": "pirinç şurubu",
+    "aliases": [],
+    "tags": [
+      "added_sugar"
+    ]
+  },
+  {
+    "name": "arpa maltı şurubu",
+    "aliases": [
+      "malt şurubu"
+    ],
+    "tags": [
+      "added_sugar",
+      "gluten"
+    ]
+  },
+  {
+    "name": "tuz",
+    "aliases": [
+      "iyotlu tuz",
+      "yemek tuzu",
+      "sofra tuzu",
+      "deniz tuzu",
+      "kaya tuzu",
+      "himalaya tuzu"
+    ],
+    "tags": [
+      "salt"
+    ]
+  },
+  {
+    "name": "salamura",
+    "aliases": [],
+    "tags": [
+      "salt"
+    ]
+  },
+  {
+    "name": "hidrojene yağ",
+    "aliases": [
+      "hidrojene bitkisel yağ",
+      "hidrojene bitkisel yağlar"
+    ],
+    "tags": [
+      "hydrogenated_fat"
+    ]
+  },
+  {
+    "name": "kısmen hidrojene yağ",
+    "aliases": [
+      "kısmen hidrojene bitkisel yağ"
+    ],
+    "tags": [
+      "hydrogenated_fat"
+    ]
+  },
+  {
+    "name": "tam hidrojene yağ",
+    "aliases": [
+      "tamamen hidrojene bitkisel yağ"
+    ],
+    "tags": [
+      "hydrogenated_fat"
+    ]
+  },
+  {
+    "name": "şortening",
+    "aliases": [
+      "bitkisel şortening"
+    ],
+    "tags": [
+      "hydrogenated_fat"
+    ]
+  },
+  {
+    "name": "palm yağı",
+    "aliases": [
+      "hurma yağı",
+      "palm"
+    ],
+    "tags": [
+      "saturated_fat"
+    ]
+  },
+  {
+    "name": "palm çekirdeği yağı",
+    "aliases": [
+      "palm çekirdek yağı"
+    ],
+    "tags": [
+      "saturated_fat"
+    ]
+  },
+  {
+    "name": "palm olein",
+    "aliases": [
+      "palm stearin"
+    ],
+    "tags": [
+      "saturated_fat"
+    ]
+  },
+  {
+    "name": "hindistan cevizi yağı",
+    "aliases": [],
+    "tags": [
+      "saturated_fat"
+    ]
+  },
+  {
+    "name": "kuyruk yağı",
+    "aliases": [
+      "iç yağı",
+      "hayvansal yağ"
+    ],
+    "tags": [
+      "saturated_fat"
+    ]
+  },
+  {
+    "name": "kakao yağı",
+    "aliases": [
+      "kakao tereyağı"
+    ],
+    "tags": [
+      "saturated_fat"
+    ]
+  },
+  {
+    "name": "kakao",
+    "aliases": [
+      "kakao tozu",
+      "yağı azaltılmış kakao tozu"
+    ],
+    "tags": [
+      "chocolate",
+      "caffeine",
+      "copper"
+    ]
+  },
+  {
+    "name": "kakao kitlesi",
+    "aliases": [
+      "kakao kütlesi",
+      "kakao likörü"
+    ],
+    "tags": [
+      "chocolate",
+      "caffeine",
+      "copper"
+    ]
+  },
+  {
+    "name": "çikolata",
+    "aliases": [
+      "bitter çikolata"
+    ],
+    "tags": [
+      "chocolate",
+      "caffeine",
+      "copper",
+      "added_sugar",
+      "fructose",
+      "saturated_fat",
+      "milk_possible"
+    ]
+  },
+  {
+    "name": "sütlü çikolata",
+    "aliases": [],
+    "tags": [
+      "chocolate",
+      "caffeine",
+      "copper",
+      "added_sugar",
+      "fructose",
+      "saturated_fat",
+      "milk",
+      "lactose"
+    ]
+  },
+  {
+    "name": "beyaz çikolata",
+    "aliases": [],
+    "tags": [
+      "added_sugar",
+      "fructose",
+      "saturated_fat",
+      "milk",
+      "lactose"
+    ]
+  },
+  {
+    "name": "kafein",
+    "aliases": [],
+    "tags": [
+      "caffeine"
+    ]
+  },
+  {
+    "name": "guarana",
+    "aliases": [
+      "guarana özütü"
+    ],
+    "tags": [
+      "caffeine"
+    ]
+  },
+  {
+    "name": "mate",
+    "aliases": [
+      "mate çayı"
+    ],
+    "tags": [
+      "caffeine"
+    ]
+  },
+  {
+    "name": "kahve",
+    "aliases": [
+      "hazır kahve",
+      "kahve özütü"
+    ],
+    "tags": [
+      "caffeine",
+      "iron_inhibitor"
+    ]
+  },
+  {
+    "name": "çay",
+    "aliases": [
+      "siyah çay",
+      "çay özütü"
+    ],
+    "tags": [
+      "caffeine",
+      "iron_inhibitor"
+    ]
+  },
+  {
+    "name": "yeşil çay",
+    "aliases": [
+      "yeşil çay özütü"
+    ],
+    "tags": [
+      "caffeine",
+      "iron_inhibitor"
+    ]
+  },
+  {
+    "name": "alkol",
+    "aliases": [
+      "etil alkol",
+      "etanol"
+    ],
+    "tags": [
+      "alcohol"
+    ]
+  },
+  {
+    "name": "likör",
+    "aliases": [],
+    "tags": [
+      "alcohol"
+    ]
+  },
+  {
+    "name": "rom",
+    "aliases": [],
+    "tags": [
+      "alcohol"
+    ]
+  },
+  {
+    "name": "konyak",
+    "aliases": [
+      "brendi"
+    ],
+    "tags": [
+      "alcohol"
+    ]
+  },
+  {
+    "name": "votka",
+    "aliases": [],
+    "tags": [
+      "alcohol"
+    ]
+  },
+  {
+    "name": "şarap",
+    "aliases": [
+      "beyaz şarap",
+      "kırmızı şarap"
+    ],
+    "tags": [
+      "alcohol",
+      "sulfite"
+    ]
+  },
+  {
+    "name": "meyan",
+    "aliases": [
+      "meyan kökü",
+      "meyankökü",
+      "meyan kökü özütü"
+    ],
+    "tags": [
+      "liquorice"
+    ]
+  },
+  {
+    "name": "glisirizik asit",
+    "aliases": [
+      "glisirhizinik asit",
+      "amonyum glisirizinat"
+    ],
+    "tags": [
+      "liquorice"
+    ]
+  },
+  {
+    "name": "ıspanak",
+    "aliases": [
+      "ıspanak tozu"
+    ],
+    "tags": [
+      "oxalate",
+      "leafy_green"
+    ]
+  },
+  {
+    "name": "kara lahana",
+    "aliases": [],
+    "tags": [
+      "leafy_green"
+    ]
+  },
+  {
+    "name": "maydanoz",
+    "aliases": [],
+    "tags": [
+      "leafy_green"
+    ]
+  },
+  {
+    "name": "pazı",
+    "aliases": [],
+    "tags": [
+      "leafy_green"
+    ]
+  },
+  {
+    "name": "brokoli",
+    "aliases": [],
+    "tags": [
+      "leafy_green"
+    ]
+  },
+  {
+    "name": "roka",
+    "aliases": [],
+    "tags": [
+      "leafy_green"
+    ]
+  },
+  {
+    "name": "marul",
+    "aliases": [],
+    "tags": [
+      "leafy_green"
+    ]
+  },
+  {
+    "name": "tere",
+    "aliases": [],
+    "tags": [
+      "leafy_green"
+    ]
+  },
+  {
+    "name": "ravent",
+    "aliases": [],
+    "tags": [
+      "oxalate"
+    ]
+  },
+  {
+    "name": "mantar",
+    "aliases": [
+      "mantar tozu"
+    ],
+    "tags": [
+      "copper",
+      "fodmap"
+    ]
+  },
+  {
+    "name": "karaciğer",
+    "aliases": [
+      "dana karaciğeri",
+      "tavuk karaciğeri",
+      "ciğer"
+    ],
+    "tags": [
+      "liver",
+      "organ_meat",
+      "copper",
+      "protein_rich"
+    ]
+  },
+  {
+    "name": "sakatat",
+    "aliases": [],
+    "tags": [
+      "organ_meat",
+      "protein_rich"
+    ]
+  },
+  {
+    "name": "böbrek",
+    "aliases": [],
+    "tags": [
+      "organ_meat",
+      "protein_rich"
+    ]
+  },
+  {
+    "name": "yürek",
+    "aliases": [],
+    "tags": [
+      "organ_meat",
+      "protein_rich"
+    ]
+  },
+  {
+    "name": "işkembe",
+    "aliases": [],
+    "tags": [
+      "organ_meat",
+      "protein_rich"
+    ]
+  },
+  {
+    "name": "dana eti",
+    "aliases": [
+      "sığır eti",
+      "kırmızı et",
+      "dana kıyma"
+    ],
+    "tags": [
+      "red_meat",
+      "protein_rich"
+    ]
+  },
+  {
+    "name": "kuzu eti",
+    "aliases": [
+      "koyun eti"
+    ],
+    "tags": [
+      "red_meat",
+      "protein_rich"
+    ]
+  },
+  {
+    "name": "domuz eti",
+    "aliases": [],
+    "tags": [
+      "red_meat",
+      "protein_rich"
+    ]
+  },
+  {
+    "name": "tavuk eti",
+    "aliases": [
+      "tavuk",
+      "mekanik olarak ayrılmış tavuk eti"
+    ],
+    "tags": [
+      "protein_rich"
+    ]
+  },
+  {
+    "name": "hindi eti",
+    "aliases": [
+      "hindi"
+    ],
+    "tags": [
+      "protein_rich"
+    ]
+  },
+  {
+    "name": "bezelye proteini",
+    "aliases": [],
+    "tags": [
+      "protein_rich"
+    ]
+  },
+  {
+    "name": "nohut",
+    "aliases": [
+      "nohut unu"
+    ],
+    "tags": [
+      "protein_rich",
+      "fodmap"
+    ]
+  },
+  {
+    "name": "mercimek",
+    "aliases": [
+      "mercimek unu"
+    ],
+    "tags": [
+      "protein_rich",
+      "fodmap"
+    ]
+  },
+  {
+    "name": "kuru fasulye",
+    "aliases": [
+      "fasulye"
+    ],
+    "tags": [
+      "protein_rich",
+      "fodmap"
+    ]
+  },
+  {
+    "name": "sucuk",
+    "aliases": [],
+    "tags": [
+      "cured_meat",
+      "salt",
+      "red_meat",
+      "protein_rich"
+    ]
+  },
+  {
+    "name": "salam",
+    "aliases": [],
+    "tags": [
+      "cured_meat",
+      "salt",
+      "red_meat",
+      "protein_rich"
+    ]
+  },
+  {
+    "name": "sosis",
+    "aliases": [],
+    "tags": [
+      "cured_meat",
+      "salt",
+      "red_meat",
+      "protein_rich"
+    ]
+  },
+  {
+    "name": "pastırma",
+    "aliases": [],
+    "tags": [
+      "cured_meat",
+      "salt",
+      "red_meat",
+      "protein_rich"
+    ]
+  },
+  {
+    "name": "jambon",
+    "aliases": [],
+    "tags": [
+      "cured_meat",
+      "salt",
+      "red_meat",
+      "protein_rich"
+    ]
+  },
+  {
+    "name": "füme et",
+    "aliases": [],
+    "tags": [
+      "cured_meat",
+      "salt",
+      "red_meat",
+      "protein_rich"
+    ]
+  },
+  {
+    "name": "kavurma",
+    "aliases": [],
+    "tags": [
+      "cured_meat",
+      "salt",
+      "red_meat",
+      "protein_rich"
+    ]
+  },
+  {
+    "name": "deniz yosunu",
+    "aliases": [
+      "yosun",
+      "kelp",
+      "kahverengi yosun"
+    ],
+    "tags": [
+      "seaweed"
+    ]
+  },
+  {
+    "name": "nori",
+    "aliases": [],
+    "tags": [
+      "seaweed"
+    ]
+  },
+  {
+    "name": "wakame",
+    "aliases": [],
+    "tags": [
+      "seaweed"
+    ]
+  },
+  {
+    "name": "limon suyu",
+    "aliases": [
+      "limon",
+      "limon suyu konsantresi"
+    ],
+    "tags": [
+      "acidic",
+      "vitamin_c"
+    ]
+  },
+  {
+    "name": "portakal",
+    "aliases": [
+      "portakal suyu",
+      "portakal suyu konsantresi"
+    ],
+    "tags": [
+      "acidic",
+      "vitamin_c"
+    ]
+  },
+  {
+    "name": "mandalina",
+    "aliases": [],
+    "tags": [
+      "acidic",
+      "vitamin_c"
+    ]
+  },
+  {
+    "name": "domates",
+    "aliases": [
+      "domates tozu",
+      "domates püresi",
+      "domates suyu"
+    ],
+    "tags": [
+      "acidic",
+      "vitamin_c"
+    ]
+  },
+  {
+    "name": "salça",
+    "aliases": [
+      "domates salçası"
+    ],
+    "tags": [
+      "acidic",
+      "vitamin_c"
+    ]
+  },
+  {
+    "name": "greyfurt",
+    "aliases": [
+      "greyfurt suyu"
+    ],
+    "tags": [
+      "acidic",
+      "vitamin_c",
+      "grapefruit"
+    ]
+  },
+  {
+    "name": "sirke",
+    "aliases": [
+      "üzüm sirkesi",
+      "elma sirkesi"
+    ],
+    "tags": [
+      "acidic"
+    ]
+  },
+  {
+    "name": "kırmızı biber",
+    "aliases": [
+      "kapya biber"
+    ],
+    "tags": [
+      "vitamin_c"
+    ]
+  },
+  {
+    "name": "çilek",
+    "aliases": [],
+    "tags": [
+      "vitamin_c"
+    ]
+  },
+  {
+    "name": "kivi",
+    "aliases": [],
+    "tags": [
+      "vitamin_c"
+    ]
+  },
+  {
+    "name": "kuşburnu",
+    "aliases": [],
+    "tags": [
+      "vitamin_c"
+    ]
+  },
+  {
+    "name": "nane",
+    "aliases": [
+      "nane yağı",
+      "nane tozu"
+    ],
+    "tags": [
+      "mint"
+    ]
+  },
+  {
+    "name": "mentol",
+    "aliases": [],
+    "tags": [
+      "mint"
+    ]
+  },
+  {
+    "name": "acı biber",
+    "aliases": [
+      "pul biber",
+      "acı kırmızı biber"
+    ],
+    "tags": [
+      "spicy"
+    ]
+  },
+  {
+    "name": "karabiber",
+    "aliases": [],
+    "tags": [
+      "spicy"
+    ]
+  },
+  {
+    "name": "acı sos",
+    "aliases": [],
+    "tags": [
+      "spicy"
+    ]
+  },
+  {
+    "name": "jalapeno",
+    "aliases": [],
+    "tags": [
+      "spicy"
+    ]
+  },
+  {
+    "name": "biber özütü",
+    "aliases": [
+      "kapsaisin"
+    ],
+    "tags": [
+      "spicy"
+    ]
+  },
+  {
+    "name": "soğan",
+    "aliases": [
+      "soğan tozu"
+    ],
+    "tags": [
+      "fodmap"
+    ]
+  },
+  {
+    "name": "sarımsak",
+    "aliases": [
+      "sarımsak tozu"
+    ],
+    "tags": [
+      "fodmap"
+    ]
+  },
+  {
+    "name": "inülin",
+    "aliases": [
+      "hindiba lifi",
+      "hindiba kökü lifi"
+    ],
+    "tags": [
+      "fodmap"
+    ]
+  },
+  {
+    "name": "enginar",
+    "aliases": [],
+    "tags": [
+      "fodmap"
+    ]
+  },
+  {
+    "name": "karnabahar",
+    "aliases": [],
+    "tags": [
+      "fodmap"
+    ]
+  },
+  {
+    "name": "lahana",
+    "aliases": [],
+    "tags": [
+      "fodmap"
+    ]
+  },
+  {
+    "name": "elma",
+    "aliases": [
+      "elma püresi",
+      "elma suyu"
+    ],
+    "tags": [
+      "fodmap",
+      "fructose"
+    ]
+  },
+  {
+    "name": "armut",
+    "aliases": [
+      "armut suyu"
+    ],
+    "tags": [
+      "fodmap",
+      "fructose"
+    ]
+  },
+  {
+    "name": "kiraz",
+    "aliases": [],
+    "tags": [
+      "fodmap",
+      "fructose"
+    ]
+  },
+  {
+    "name": "karpuz",
+    "aliases": [],
+    "tags": [
+      "fodmap",
+      "fructose"
+    ]
+  },
+  {
+    "name": "mango",
+    "aliases": [],
+    "tags": [
+      "fodmap",
+      "fructose"
+    ]
+  },
+  {
+    "name": "erik",
+    "aliases": [],
+    "tags": [
+      "fodmap",
+      "fructose"
+    ]
+  },
+  {
+    "name": "kayısı",
+    "aliases": [
+      "kuru kayısı"
+    ],
+    "tags": [
+      "fodmap",
+      "fructose"
+    ]
+  },
+  {
+    "name": "böğürtlen",
+    "aliases": [],
+    "tags": [
+      "fodmap",
+      "fructose"
+    ]
+  },
+  {
+    "name": "üzüm",
+    "aliases": [
+      "kuru üzüm",
+      "üzüm suyu"
+    ],
+    "tags": [
+      "fructose"
+    ]
+  },
+  {
+    "name": "hurma",
+    "aliases": [],
+    "tags": [
+      "fructose"
+    ]
+  },
+  {
+    "name": "incir",
+    "aliases": [
+      "kuru incir"
+    ],
+    "tags": [
+      "fructose"
+    ]
+  },
+  {
+    "name": "muz",
+    "aliases": [
+      "muz püresi"
+    ],
+    "tags": [
+      "fructose"
+    ]
+  },
+  {
+    "name": "meyve püresi",
+    "aliases": [
+      "meyve"
+    ],
+    "tags": [
+      "fructose"
+    ]
+  },
+  {
+    "name": "nar",
+    "aliases": [
+      "nar suyu",
+      "nar ekşisi"
+    ],
+    "tags": [
+      "fructose"
+    ]
+  },
+  {
+    "name": "maya özütü",
+    "aliases": [
+      "maya ekstraktı"
+    ],
+    "tags": [
+      "fermented_yeast"
+    ]
+  },
+  {
+    "name": "lahana turşusu",
+    "aliases": [],
+    "tags": [
+      "fermented_yeast"
+    ]
+  },
+  {
+    "name": "miso",
+    "aliases": [],
+    "tags": [
+      "soy",
+      "fermented_yeast",
+      "salt",
+      "gluten_possible"
+    ]
+  },
+  {
+    "name": "demir",
+    "aliases": [
+      "demir sülfat",
+      "ferro sülfat",
+      "demir fumarat",
+      "ferro fumarat",
+      "demir pirofosfat",
+      "elementel demir",
+      "indirgenmiş demir"
+    ],
+    "tags": [
+      "iron_added"
+    ]
+  },
+  {
+    "name": "bitkisel sterol",
+    "aliases": [
+      "bitkisel sterol esteri",
+      "bitkisel stanol",
+      "bitkisel stanol esteri",
+      "fitosterol"
+    ],
+    "tags": [
+      "plant_sterol"
+    ]
+  },
+  {
+    "name": "kabartma tozu",
+    "aliases": [
+      "kabartıcılar"
+    ],
+    "tags": [
+      "sodium_additive"
+    ]
+  }
+]

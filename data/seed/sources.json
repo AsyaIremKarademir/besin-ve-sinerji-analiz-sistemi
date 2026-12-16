@@ -161,5 +161,320 @@
     "url": "https://ods.od.nih.gov/factsheets/VitaminB12-HealthProfessional/",
     "source_type": "fact_sheet",
     "accessed_at": "2026-12-08"
+  },
+  {
+    "source_id": 18,
+    "ref_key": "tgk_etiketleme_2017",
+    "title": "Türk Gıda Kodeksi Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği, Ek-1 ve Ek-2",
+    "publisher": "Resmî Gazete, 26.01.2017",
+    "url": "https://www.resmigazete.gov.tr/eskiler/2017/01/20170126M1-6-1.pdf",
+    "source_type": "guideline",
+    "accessed_at": "2026-12-15"
+  },
+  {
+    "source_id": 19,
+    "ref_key": "tgk_beslenme_beyan_2023",
+    "title": "Türk Gıda Kodeksi Beslenme Beyanları Yönetmeliği, Ek-1",
+    "publisher": "Resmî Gazete, 20.04.2023, 32169",
+    "url": "https://www.resmigazete.gov.tr/eskiler/2023/04/20230420-2-1.pdf",
+    "source_type": "guideline",
+    "accessed_at": "2026-12-15"
+  },
+  {
+    "source_id": 20,
+    "ref_key": "tgk_katki_2023",
+    "title": "Türk Gıda Kodeksi Gıda Katkı Maddeleri Yönetmeliği, Ek-2 Bölüm B",
+    "publisher": "Resmî Gazete, 13.10.2023, 32338 (Mükerrer)",
+    "url": "https://www.resmigazete.gov.tr/eskiler/2023/10/20231013M1-1-1.pdf",
+    "source_type": "guideline",
+    "accessed_at": "2026-12-15"
+  },
+  {
+    "source_id": 21,
+    "ref_key": "off_taxonomies",
+    "title": "Open Food Facts taxonomies (ODbL)",
+    "publisher": "Open Food Facts",
+    "url": "https://github.com/openfoodfacts/openfoodfacts-server/tree/main/taxonomies",
+    "source_type": "database",
+    "accessed_at": "2026-12-15"
+  },
+  {
+    "source_id": 22,
+    "ref_key": "nhs_food_labels",
+    "title": "How to read food labels",
+    "publisher": "NHS",
+    "url": "https://www.nhs.uk/live-well/eat-well/food-guidelines-and-food-labels/how-to-read-food-labels/",
+    "source_type": "guideline",
+    "accessed_at": "2026-12-15"
+  },
+  {
+    "source_id": 23,
+    "ref_key": "niddk_celiac",
+    "title": "Eating, Diet, & Nutrition for Celiac Disease",
+    "publisher": "National Institute of Diabetes and Digestive and Kidney Diseases (NIDDK)",
+    "url": "https://www.niddk.nih.gov/health-information/digestive-diseases/celiac-disease/eating-diet-nutrition",
+    "source_type": "fact_sheet",
+    "accessed_at": "2026-12-15"
+  },
+  {
+    "source_id": 24,
+    "ref_key": "niddk_lactose",
+    "title": "Eating, Diet, & Nutrition for Lactose Intolerance",
+    "publisher": "National Institute of Diabetes and Digestive and Kidney Diseases (NIDDK)",
+    "url": "https://www.niddk.nih.gov/health-information/digestive-diseases/lactose-intolerance/eating-diet-nutrition",
+    "source_type": "fact_sheet",
+    "accessed_at": "2026-12-15"
+  },
+  {
+    "source_id": 25,
+    "ref_key": "niddk_ckd",
+    "title": "Healthy Eating for Adults with Chronic Kidney Disease",
+    "publisher": "National Institute of Diabetes and Digestive and Kidney Diseases (NIDDK)",
+    "url": "https://www.niddk.nih.gov/health-information/kidney-disease/chronic-kidney-disease-ckd/healthy-eating-adults-chronic-kidney-disease",
+    "source_type": "fact_sheet",
+    "accessed_at": "2026-12-15"
+  },
+  {
+    "source_id": 26,
+    "ref_key": "niddk_kidney_stones",
+    "title": "Eating, Diet, & Nutrition for Kidney Stones",
+    "publisher": "National Institute of Diabetes and Digestive and Kidney Diseases (NIDDK)",
+    "url": "https://www.niddk.nih.gov/health-information/urologic-diseases/kidney-stones/eating-diet-nutrition",
+    "source_type": "fact_sheet",
+    "accessed_at": "2026-12-15"
+  },
+  {
+    "source_id": 27,
+    "ref_key": "niddk_diabetes",
+    "title": "Healthy Living with Diabetes",
+    "publisher": "National Institute of Diabetes and Digestive and Kidney Diseases (NIDDK)",
+    "url": "https://www.niddk.nih.gov/health-information/diabetes/overview/healthy-living-with-diabetes",
+    "source_type": "fact_sheet",
+    "accessed_at": "2026-12-15"
+  },
+  {
+    "source_id": 28,
+    "ref_key": "medlineplus_sodium",
+    "title": "Sodium in diet",
+    "publisher": "MedlinePlus, U.S. National Library of Medicine",
+    "url": "https://medlineplus.gov/ency/article/002415.htm",
+    "source_type": "fact_sheet",
+    "accessed_at": "2026-12-15"
+  },
+  {
+    "source_id": 29,
+    "ref_key": "nccih_licorice",
+    "title": "Licorice Root",
+    "publisher": "National Center for Complementary and Integrative Health",
+    "url": "https://www.nccih.nih.gov/health/licorice-root",
+    "source_type": "fact_sheet",
+    "accessed_at": "2026-12-15"
+  },
+  {
+    "source_id": 30,
+    "ref_key": "nhlbi_heart_failure",
+    "title": "Heart Failure: Treatment",
+    "publisher": "National Heart, Lung, and Blood Institute",
+    "url": "https://www.nhlbi.nih.gov/health/heart-failure/treatment",
+    "source_type": "fact_sheet",
+    "accessed_at": "2026-12-15"
+  },
+  {
+    "source_id": 31,
+    "ref_key": "medlineplus_cholesterol_diet",
+    "title": "How to Lower Cholesterol with Diet",
+    "publisher": "MedlinePlus, U.S. National Library of Medicine",
+    "url": "https://medlineplus.gov/howtolowercholesterolwithdiet.html",
+    "source_type": "fact_sheet",
+    "accessed_at": "2026-12-15"
+  },
+  {
+    "source_id": 32,
+    "ref_key": "who_healthy_diet",
+    "title": "Healthy diet",
+    "publisher": "World Health Organization",
+    "url": "https://www.who.int/news-room/fact-sheets/detail/healthy-diet",
+    "source_type": "fact_sheet",
+    "accessed_at": "2026-12-15"
+  },
+  {
+    "source_id": 33,
+    "ref_key": "medlineplus_gout",
+    "title": "Gout",
+    "publisher": "MedlinePlus, U.S. National Library of Medicine",
+    "url": "https://medlineplus.gov/ency/article/000422.htm",
+    "source_type": "fact_sheet",
+    "accessed_at": "2026-12-15"
+  },
+  {
+    "source_id": 34,
+    "ref_key": "niams_gout",
+    "title": "Gout",
+    "publisher": "National Institute of Arthritis and Musculoskeletal and Skin Diseases",
+    "url": "https://www.niams.nih.gov/health-topics/gout",
+    "source_type": "fact_sheet",
+    "accessed_at": "2026-12-15"
+  },
+  {
+    "source_id": 35,
+    "ref_key": "medlineplus_pku",
+    "title": "Phenylketonuria",
+    "publisher": "MedlinePlus, U.S. National Library of Medicine",
+    "url": "https://medlineplus.gov/genetics/condition/phenylketonuria/",
+    "source_type": "fact_sheet",
+    "accessed_at": "2026-12-15"
+  },
+  {
+    "source_id": 36,
+    "ref_key": "medlineplus_hfi",
+    "title": "Hereditary fructose intolerance",
+    "publisher": "MedlinePlus, U.S. National Library of Medicine",
+    "url": "https://medlineplus.gov/ency/article/000359.htm",
+    "source_type": "fact_sheet",
+    "accessed_at": "2026-12-15"
+  },
+  {
+    "source_id": 37,
+    "ref_key": "medlineplus_galactosemia",
+    "title": "Galactosemia",
+    "publisher": "MedlinePlus, U.S. National Library of Medicine",
+    "url": "https://medlineplus.gov/ency/article/000366.htm",
+    "source_type": "fact_sheet",
+    "accessed_at": "2026-12-15"
+  },
+  {
+    "source_id": 38,
+    "ref_key": "medlineplus_g6pd",
+    "title": "Glucose-6-phosphate dehydrogenase deficiency",
+    "publisher": "MedlinePlus, U.S. National Library of Medicine",
+    "url": "https://medlineplus.gov/genetics/condition/glucose-6-phosphate-dehydrogenase-deficiency/",
+    "source_type": "fact_sheet",
+    "accessed_at": "2026-12-15"
+  },
+  {
+    "source_id": 39,
+    "ref_key": "niddk_wilson",
+    "title": "Eating, Diet, & Nutrition for Wilson Disease",
+    "publisher": "National Institute of Diabetes and Digestive and Kidney Diseases (NIDDK)",
+    "url": "https://www.niddk.nih.gov/health-information/liver-disease/wilson-disease/eating-diet-nutrition",
+    "source_type": "fact_sheet",
+    "accessed_at": "2026-12-15"
+  },
+  {
+    "source_id": 40,
+    "ref_key": "niddk_hemochromatosis",
+    "title": "Eating, Diet, & Nutrition for Hemochromatosis",
+    "publisher": "National Institute of Diabetes and Digestive and Kidney Diseases (NIDDK)",
+    "url": "https://www.niddk.nih.gov/health-information/liver-disease/hemochromatosis/eating-diet-nutrition",
+    "source_type": "fact_sheet",
+    "accessed_at": "2026-12-15"
+  },
+  {
+    "source_id": 41,
+    "ref_key": "niddk_hashimoto",
+    "title": "Hashimoto's Disease",
+    "publisher": "National Institute of Diabetes and Digestive and Kidney Diseases (NIDDK)",
+    "url": "https://www.niddk.nih.gov/health-information/endocrine-diseases/hashimotos-disease",
+    "source_type": "fact_sheet",
+    "accessed_at": "2026-12-15"
+  },
+  {
+    "source_id": 42,
+    "ref_key": "niddk_graves",
+    "title": "Graves' Disease",
+    "publisher": "National Institute of Diabetes and Digestive and Kidney Diseases (NIDDK)",
+    "url": "https://www.niddk.nih.gov/health-information/endocrine-diseases/graves-disease",
+    "source_type": "fact_sheet",
+    "accessed_at": "2026-12-15"
+  },
+  {
+    "source_id": 43,
+    "ref_key": "niddk_gerd",
+    "title": "Eating, Diet, & Nutrition for GER & GERD",
+    "publisher": "National Institute of Diabetes and Digestive and Kidney Diseases (NIDDK)",
+    "url": "https://www.niddk.nih.gov/health-information/digestive-diseases/acid-reflux-ger-gerd-adults/eating-diet-nutrition",
+    "source_type": "fact_sheet",
+    "accessed_at": "2026-12-15"
+  },
+  {
+    "source_id": 44,
+    "ref_key": "niddk_ibs",
+    "title": "Eating, Diet, & Nutrition for Irritable Bowel Syndrome",
+    "publisher": "National Institute of Diabetes and Digestive and Kidney Diseases (NIDDK)",
+    "url": "https://www.niddk.nih.gov/health-information/digestive-diseases/irritable-bowel-syndrome/eating-diet-nutrition",
+    "source_type": "fact_sheet",
+    "accessed_at": "2026-12-15"
+  },
+  {
+    "source_id": 45,
+    "ref_key": "niddk_nafld",
+    "title": "Eating, Diet, & Nutrition for NAFLD & NASH",
+    "publisher": "National Institute of Diabetes and Digestive and Kidney Diseases (NIDDK)",
+    "url": "https://www.niddk.nih.gov/health-information/liver-disease/nafld-nash/eating-diet-nutrition",
+    "source_type": "fact_sheet",
+    "accessed_at": "2026-12-15"
+  },
+  {
+    "source_id": 46,
+    "ref_key": "niddk_gallstones",
+    "title": "Eating, Diet, & Nutrition for Gallstones",
+    "publisher": "National Institute of Diabetes and Digestive and Kidney Diseases (NIDDK)",
+    "url": "https://www.niddk.nih.gov/health-information/digestive-diseases/gallstones/eating-diet-nutrition",
+    "source_type": "fact_sheet",
+    "accessed_at": "2026-12-15"
+  },
+  {
+    "source_id": 47,
+    "ref_key": "nhlbi_iron_anemia",
+    "title": "Iron-Deficiency Anemia",
+    "publisher": "National Heart, Lung, and Blood Institute",
+    "url": "https://www.nhlbi.nih.gov/health/anemia/iron-deficiency-anemia",
+    "source_type": "fact_sheet",
+    "accessed_at": "2026-12-15"
+  },
+  {
+    "source_id": 48,
+    "ref_key": "fsai_sulphites",
+    "title": "Sulphur Dioxide and Sulphites",
+    "publisher": "Food Safety Authority of Ireland",
+    "url": "https://www.fsai.ie/Business-Advice/Running-a-Food-Business/Food-Safety-and-Hygiene/Additives/Sulphur-Dioxide-and-Sulphites",
+    "source_type": "guideline",
+    "accessed_at": "2026-12-15"
+  },
+  {
+    "source_id": 49,
+    "ref_key": "medlineplus_warfarin",
+    "title": "Warfarin",
+    "publisher": "MedlinePlus, U.S. National Library of Medicine",
+    "url": "https://medlineplus.gov/druginfo/meds/a682277.html",
+    "source_type": "fact_sheet",
+    "accessed_at": "2026-12-15"
+  },
+  {
+    "source_id": 50,
+    "ref_key": "medlineplus_phenelzine",
+    "title": "Phenelzine",
+    "publisher": "MedlinePlus, U.S. National Library of Medicine",
+    "url": "https://medlineplus.gov/druginfo/meds/a682089.html",
+    "source_type": "fact_sheet",
+    "accessed_at": "2026-12-15"
+  },
+  {
+    "source_id": 51,
+    "ref_key": "medlineplus_levothyroxine",
+    "title": "Levothyroxine",
+    "publisher": "MedlinePlus, U.S. National Library of Medicine",
+    "url": "https://medlineplus.gov/druginfo/meds/a682461.html",
+    "source_type": "fact_sheet",
+    "accessed_at": "2026-12-15"
+  },
+  {
+    "source_id": 52,
+    "ref_key": "nhs_pregnancy_foods",
+    "title": "Foods to avoid in pregnancy",
+    "publisher": "NHS",
+    "url": "https://www.nhs.uk/pregnancy/keeping-well/foods-to-avoid/",
+    "source_type": "guideline",
+    "accessed_at": "2026-12-15"
   }
 ]

@@ -1,0 +1,38 @@
+[
+  {
+    "code": "fat",
+    "name": "Yağ",
+    "unit": "g",
+    "per": "100 g",
+    "high_above": 17.5,
+    "low_max": 3,
+    "source_id": 22
+  },
+  {
+    "code": "saturated_fat",
+    "name": "Doymuş yağ",
+    "unit": "g",
+    "per": "100 g",
+    "high_above": 5,
+    "low_max": 1.5,
+    "source_id": 22
+  },
+  {
+    "code": "sugars",
+    "name": "Şeker",
+    "unit": "g",
+    "per": "100 g",
+    "high_above": 22.5,
+    "low_max": 5,
+    "source_id": 22
+  },
+  {
+    "code": "salt",
+    "name": "Tuz",
+    "unit": "g",
+    "per": "100 g",
+    "high_above": 1.5,
+    "low_max": 0.3,
+    "source_id": 22
+  }
+]

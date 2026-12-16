@@ -1,0 +1,1113 @@
+[
+  {
+    "code": "celiac",
+    "name": "Çölyak hastalığı",
+    "kind": "disease",
+    "aliases": [
+      "çölyak",
+      "glüten enteropatisi"
+    ],
+    "summary": "Buğday, arpa, çavdar ve bunlardan elde edilen içeriklerden ömür boyu kaçınmak gerekir.",
+    "rules": [
+      {
+        "rule_id": "celiac_1",
+        "target_type": "tag",
+        "targets": [
+          "gluten"
+        ],
+        "level": "avoid",
+        "message": "Gluten içeriyor. Çölyak hastalığında tüketilmemelidir.",
+        "source_id": 23,
+        "evidence": "need to follow a gluten-free diet for life"
+      },
+      {
+        "rule_id": "celiac_2",
+        "target_type": "tag",
+        "targets": [
+          "gluten_possible"
+        ],
+        "level": "caution",
+        "message": "Bu içeriğin hangi tahıldan elde edildiği yazmıyor. Glutensiz ibaresi yoksa üreticiye sorulmalıdır.",
+        "source_id": 23,
+        "evidence": "if you aren’t sure whether they contain gluten"
+      }
+    ]
+  },
+  {
+    "code": "lactose_intolerance",
+    "name": "Laktoz intoleransı",
+    "kind": "disease",
+    "aliases": [
+      "laktoz intoleransı",
+      "laktoz hassasiyeti",
+      "süt şekeri intoleransı"
+    ],
+    "summary": "Çoğu kişi az miktarda laktozu tolere edebilir; kişisel sınır değişir.",
+    "rules": [
+      {
+        "rule_id": "lactose_intolerance_1",
+        "target_type": "tag",
+        "targets": [
+          "lactose"
+        ],
+        "level": "limit",
+        "message": "Laktoz içeriyor. Kişisel toleransına göre miktarı sınırla veya laktozsuz seçeneği tercih et.",
+        "source_id": 24,
+        "evidence": "can have some lactose without getting symptoms"
+      }
+    ]
+  },
+  {
+    "code": "ckd",
+    "name": "Kronik böbrek hastalığı",
+    "kind": "disease",
+    "aliases": [
+      "böbrek yetmezliği",
+      "kronik böbrek",
+      "böbrek hastalığı",
+      "diyaliz"
+    ],
+    "summary": "Sodyum, fosfor ve bazı kişilerde potasyum ile protein sınırlanır; sınırlar evreye göre hekim tarafından belirlenir.",
+    "rules": [
+      {
+        "rule_id": "ckd_1",
+        "target_type": "tag",
+        "targets": [
+          "phosphate"
+        ],
+        "level": "limit",
+        "message": "Eklenmiş fosfat içeriyor. Böbrek hastalığında fosfat katkılı ürünler sınırlanmalıdır.",
+        "source_id": 25,
+        "evidence": "packaged and processed foods and drinks that have added phosphorus"
+      },
+      {
+        "rule_id": "ckd_2",
+        "target_type": "tag",
+        "targets": [
+          "potassium_chloride"
+        ],
+        "level": "limit",
+        "message": "Potasyum klorür içeriyor. Potasyum düzeyin yüksekse sınırlanmalıdır.",
+        "source_id": 25,
+        "evidence": "Limit foods with potassium chloride on the ingredient list"
+      },
+      {
+        "rule_id": "ckd_3",
+        "target_type": "nutrient",
+        "targets": [
+          "salt_high"
+        ],
+        "level": "limit",
+        "message": "Tuz oranı yüksek. Böbrek hastalığında sodyum alımı takip edilmelidir.",
+        "source_id": 25,
+        "evidence": "Too much sodium causes your blood to retain"
+      },
+      {
+        "rule_id": "ckd_4",
+        "target_type": "tag",
+        "targets": [
+          "liquorice"
+        ],
+        "level": "limit",
+        "message": "Meyan kökü içeriyor. Böbrek rahatsızlığı olanlarda ciddi yan etkilerle ilişkilendirilmiştir.",
+        "source_id": 29,
+        "evidence": "in people with heart or kidney conditions"
+      }
+    ]
+  },
+  {
+    "code": "kidney_stone_oxalate",
+    "name": "Kalsiyum oksalat böbrek taşı",
+    "kind": "disease",
+    "aliases": [
+      "böbrek taşı",
+      "oksalat taşı"
+    ],
+    "summary": "Oksalat, sodyum ve hayvansal protein sınırlanır; besinlerle yeterli kalsiyum alınır.",
+    "rules": [
+      {
+        "rule_id": "kidney_stone_oxalate_1",
+        "target_type": "tag",
+        "targets": [
+          "oxalate"
+        ],
+        "level": "limit",
+        "message": "Oksalattan zengin içerik var. Kalsiyum oksalat taşı öyküsünde sınırlanabilir.",
+        "source_id": 26,
+        "evidence": "help reduce the amount of oxalate in your urine"
+      },
+      {
+        "rule_id": "kidney_stone_oxalate_2",
+        "target_type": "nutrient",
+        "targets": [
+          "salt_high"
+        ],
+        "level": "limit",
+        "message": "Tuz oranı yüksek. Fazla sodyum böbrek taşı olasılığını artırır.",
+        "source_id": 26,
+        "evidence": "increases when you eat more sodium"
+      }
+    ]
+  },
+  {
+    "code": "hypertension",
+    "name": "Yüksek tansiyon",
+    "kind": "disease",
+    "aliases": [
+      "hipertansiyon",
+      "yüksek tansiyon",
+      "tansiyon hastası"
+    ],
+    "summary": "Sodyumun sınırlanması önerilir.",
+    "rules": [
+      {
+        "rule_id": "hypertension_1",
+        "target_type": "nutrient",
+        "targets": [
+          "salt_high"
+        ],
+        "level": "limit",
+        "message": "Tuz oranı yüksek. Yüksek tansiyonda sodyum sınırlanmalıdır.",
+        "source_id": 28,
+        "evidence": "Adults with high blood pressure should have no more than 1,500 mg"
+      },
+      {
+        "rule_id": "hypertension_2",
+        "target_type": "tag",
+        "targets": [
+          "liquorice"
+        ],
+        "level": "limit",
+        "message": "Meyan kökü içeriyor. Yüksek tansiyon hastaları aşırı tüketimden kaçınmalıdır.",
+        "source_id": 18,
+        "evidence": "Yüksek tansiyon hastaları aşırı tüketimden kaçınmalıdır"
+      },
+      {
+        "rule_id": "hypertension_3",
+        "target_type": "tag",
+        "targets": [
+          "salt",
+          "sodium_additive"
+        ],
+        "level": "info",
+        "message": "Sodyum kaynağı içeriyor. Etiketteki tuz miktarını kontrol et.",
+        "source_id": 28,
+        "evidence": "Sodium is also added to many food products"
+      }
+    ]
+  },
+  {
+    "code": "heart_failure",
+    "name": "Kalp yetmezliği",
+    "kind": "disease",
+    "aliases": [
+      "kalp yetmezliği",
+      "kalp yetersizliği"
+    ],
+    "summary": "Tuz, vücutta sıvı birikimini artırabilir.",
+    "rules": [
+      {
+        "rule_id": "heart_failure_1",
+        "target_type": "nutrient",
+        "targets": [
+          "salt_high"
+        ],
+        "level": "limit",
+        "message": "Tuz oranı yüksek. Tuz sıvı birikimini kötüleştirebilir.",
+        "source_id": 30,
+        "evidence": "Salt may make fluid buildup worse"
+      },
+      {
+        "rule_id": "heart_failure_2",
+        "target_type": "tag",
+        "targets": [
+          "liquorice"
+        ],
+        "level": "limit",
+        "message": "Meyan kökü içeriyor. Kalp rahatsızlığı olanlarda ciddi yan etkilerle ilişkilendirilmiştir.",
+        "source_id": 29,
+        "evidence": "in people with heart or kidney conditions"
+      }
+    ]
+  },
+  {
+    "code": "diabetes",
+    "name": "Diyabet",
+    "kind": "disease",
+    "aliases": [
+      "diyabet",
+      "şeker hastalığı",
+      "şeker hastası",
+      "tip 1 diyabet",
+      "tip 2 diyabet"
+    ],
+    "summary": "Şekerli yiyecek ve içecekler, doymuş yağ ve sodyum sınırlanır; karbonhidrat miktarı takip edilir.",
+    "rules": [
+      {
+        "rule_id": "diabetes_1",
+        "target_type": "tag",
+        "targets": [
+          "added_sugar"
+        ],
+        "level": "limit",
+        "message": "Eklenmiş şeker içeriyor. Karbonhidrat miktarını porsiyona göre hesaba kat.",
+        "source_id": 27,
+        "evidence": "drinks with little or no added sugar"
+      },
+      {
+        "rule_id": "diabetes_2",
+        "target_type": "nutrient",
+        "targets": [
+          "sugars_high"
+        ],
+        "level": "limit",
+        "message": "Şeker oranı yüksek.",
+        "source_id": 27,
+        "evidence": "sugary foods"
+      },
+      {
+        "rule_id": "diabetes_3",
+        "target_type": "nutrient",
+        "targets": [
+          "saturated_fat_high"
+        ],
+        "level": "limit",
+        "message": "Doymuş yağ oranı yüksek.",
+        "source_id": 27,
+        "evidence": "foods high in saturated fat"
+      },
+      {
+        "rule_id": "diabetes_4",
+        "target_type": "nutrient",
+        "targets": [
+          "salt_high"
+        ],
+        "level": "limit",
+        "message": "Tuz oranı yüksek.",
+        "source_id": 27,
+        "evidence": "foods high in sodium"
+      },
+      {
+        "rule_id": "diabetes_5",
+        "target_type": "nutrient",
+        "targets": [
+          "fiber_source"
+        ],
+        "level": "favor",
+        "message": "Lif kaynağı. Lifli karbonhidratlar tabakta tercih edilir.",
+        "source_id": 27,
+        "evidence": "Carb foods that are high in fiber"
+      }
+    ]
+  },
+  {
+    "code": "high_cholesterol",
+    "name": "Yüksek kolesterol",
+    "kind": "disease",
+    "aliases": [
+      "kolesterol",
+      "hiperlipidemi"
+    ],
+    "summary": "Doymuş ve trans yağ sınırlanır, çözünür lif artırılır.",
+    "rules": [
+      {
+        "rule_id": "high_cholesterol_1",
+        "target_type": "nutrient",
+        "targets": [
+          "saturated_fat_high"
+        ],
+        "level": "limit",
+        "message": "Doymuş yağ oranı yüksek. Doymuş yağ LDL kolesterolü yükseltir.",
+        "source_id": 31,
+        "evidence": "Saturated fat is a bad fat because it raises your LDL"
+      },
+      {
+        "rule_id": "high_cholesterol_2",
+        "target_type": "tag",
+        "targets": [
+          "hydrogenated_fat"
+        ],
+        "level": "avoid",
+        "message": "Hidrojene yağ içeriyor. Endüstriyel trans yağ kaynağı olabilir.",
+        "source_id": 32,
+        "evidence": "trans fats are not part of a healthy diet and should be avoided"
+      },
+      {
+        "rule_id": "high_cholesterol_3",
+        "target_type": "tag",
+        "targets": [
+          "saturated_fat"
+        ],
+        "level": "info",
+        "message": "Doymuş yağ kaynağı içeriyor. Besin tablosundaki miktarı kontrol et.",
+        "source_id": 31,
+        "evidence": "You should limit both total fat and saturated fat"
+      },
+      {
+        "rule_id": "high_cholesterol_4",
+        "target_type": "nutrient",
+        "targets": [
+          "fiber_source"
+        ],
+        "level": "favor",
+        "message": "Lif kaynağı. Çözünür lif kolesterol emilimini azaltmaya yardımcı olur.",
+        "source_id": 31,
+        "evidence": "Soluble fiber helps prevent your digestive tract from absorbing cholesterol"
+      }
+    ]
+  },
+  {
+    "code": "gout",
+    "name": "Gut hastalığı",
+    "kind": "disease",
+    "aliases": [
+      "gut hastalığı",
+      "gut hastası",
+      "ürik asit yüksekliği"
+    ],
+    "summary": "Alkol, kırmızı et, sakatat ve şekerli içecekler sınırlanır.",
+    "rules": [
+      {
+        "rule_id": "gout_1",
+        "target_type": "tag",
+        "targets": [
+          "alcohol"
+        ],
+        "level": "limit",
+        "message": "Alkol içeriyor. Gut ataklarını tetikleyebilir.",
+        "source_id": 33,
+        "evidence": "Decrease alcohol, especially beer"
+      },
+      {
+        "rule_id": "gout_2",
+        "target_type": "tag",
+        "targets": [
+          "red_meat"
+        ],
+        "level": "limit",
+        "message": "Kırmızı et içeriyor. Gut hastalığında sınırlanması önerilir.",
+        "source_id": 33,
+        "evidence": "Limit your intake of red meat and sugary beverages"
+      },
+      {
+        "rule_id": "gout_3",
+        "target_type": "tag",
+        "targets": [
+          "organ_meat"
+        ],
+        "level": "limit",
+        "message": "Sakatat içeriyor. Pürinden zengin hayvansal kaynaklar gut riskini artırır.",
+        "source_id": 34,
+        "evidence": "eating foods that are rich in purines"
+      },
+      {
+        "rule_id": "gout_4",
+        "target_type": "tag",
+        "targets": [
+          "fructose"
+        ],
+        "level": "caution",
+        "message": "Şeker veya fruktoz kaynağı içeriyor. Özellikle şekerli içecekler sınırlanmalıdır.",
+        "source_id": 34,
+        "evidence": "Drinking sugar-sweetened beverages"
+      }
+    ]
+  },
+  {
+    "code": "pku",
+    "name": "Fenilketonüri",
+    "kind": "disease",
+    "aliases": [
+      "fenilketonüri",
+      "pku"
+    ],
+    "summary": "Fenilalaninden kısıtlı, kişiye özel diyet uygulanır.",
+    "rules": [
+      {
+        "rule_id": "pku_1",
+        "target_type": "tag",
+        "targets": [
+          "phenylalanine"
+        ],
+        "level": "avoid",
+        "message": "Fenilalanin kaynağı (aspartam) içeriyor. Fenilketonüride tüketilmemelidir.",
+        "source_id": 35,
+        "evidence": "should be avoided as it contains high amounts of phenylalanine"
+      },
+      {
+        "rule_id": "pku_2",
+        "target_type": "tag",
+        "targets": [
+          "protein_rich"
+        ],
+        "level": "avoid",
+        "message": "Yüksek proteinli içerik var. Proteinler fenilalanin içerir; diyet planının dışında tüketilmemelidir.",
+        "source_id": 35,
+        "evidence": "phenylalanine is found in all proteins"
+      },
+      {
+        "rule_id": "pku_3",
+        "target_type": "tag",
+        "targets": [
+          "milk",
+          "egg",
+          "soy",
+          "gluten",
+          "chocolate"
+        ],
+        "level": "caution",
+        "message": "Protein, dolayısıyla fenilalanin içerebilir. Miktarı diyet planında hesaba kat.",
+        "source_id": 35,
+        "evidence": "phenylalanine is found in all proteins"
+      }
+    ]
+  },
+  {
+    "code": "hereditary_fructose_intolerance",
+    "name": "Kalıtsal fruktoz intoleransı",
+    "kind": "disease",
+    "aliases": [
+      "fruktoz intoleransı",
+      "fruktozemi"
+    ],
+    "summary": "Fruktoz ve sakkaroz diyetten çıkarılır. Fruktoz malabsorpsiyonundan farklı bir hastalıktır.",
+    "rules": [
+      {
+        "rule_id": "hereditary_fructose_intolerance_1",
+        "target_type": "tag",
+        "targets": [
+          "fructose"
+        ],
+        "level": "avoid",
+        "message": "Fruktoz veya sakkaroz kaynağı içeriyor. Kalıtsal fruktoz intoleransında tüketilmemelidir.",
+        "source_id": 36,
+        "evidence": "Removing fructose and sucrose from the diet"
+      }
+    ]
+  },
+  {
+    "code": "galactosemia",
+    "name": "Galaktozemi",
+    "kind": "disease",
+    "aliases": [
+      "galaktozemi"
+    ],
+    "summary": "Süt ve süt içeren ürünlerden ömür boyu kaçınılır.",
+    "rules": [
+      {
+        "rule_id": "galactosemia_1",
+        "target_type": "tag",
+        "targets": [
+          "milk",
+          "lactose"
+        ],
+        "level": "avoid",
+        "message": "Süt bileşeni içeriyor. Galaktozemide tüketilmemelidir.",
+        "source_id": 37,
+        "evidence": "must avoid all milk, products that contain milk"
+      },
+      {
+        "rule_id": "galactosemia_2",
+        "target_type": "tag",
+        "targets": [
+          "milk_possible"
+        ],
+        "level": "caution",
+        "message": "Süt bileşeni içerebilir. Üreticiden doğrulanmalıdır.",
+        "source_id": 37,
+        "evidence": "Read product labels"
+      }
+    ]
+  },
+  {
+    "code": "g6pd_deficiency",
+    "name": "Favizm (G6PD eksikliği)",
+    "kind": "disease",
+    "aliases": [
+      "favizm",
+      "g6pd",
+      "bakla zehirlenmesi"
+    ],
+    "summary": "Bakla tüketimi kırmızı kan hücrelerinin yıkımına yol açabilir.",
+    "rules": [
+      {
+        "rule_id": "g6pd_deficiency_1",
+        "target_type": "tag",
+        "targets": [
+          "fava"
+        ],
+        "level": "avoid",
+        "message": "Bakla içeriyor. G6PD eksikliğinde hemolitik anemiyi tetikleyebilir.",
+        "source_id": 38,
+        "evidence": "can also occur after eating fava beans"
+      }
+    ]
+  },
+  {
+    "code": "wilson",
+    "name": "Wilson hastalığı",
+    "kind": "disease",
+    "aliases": [
+      "wilson"
+    ],
+    "summary": "Tedavinin başında bakırdan zengin gıdalardan kaçınılması önerilebilir.",
+    "rules": [
+      {
+        "rule_id": "wilson_1",
+        "target_type": "tag",
+        "targets": [
+          "copper"
+        ],
+        "level": "limit",
+        "message": "Bakırdan zengin içerik var. Tedavi başlangıcında kaçınılması önerilebilir; hekimine danış.",
+        "source_id": 39,
+        "evidence": "may recommend avoiding foods that are high in copper"
+      }
+    ]
+  },
+  {
+    "code": "hemochromatosis",
+    "name": "Hemokromatoz",
+    "kind": "disease",
+    "aliases": [
+      "hemokromatoz",
+      "demir birikimi"
+    ],
+    "summary": "Çoğu kişinin besinsel demiri kısıtlaması gerekmez; takviyelerden kaçınılır.",
+    "rules": [
+      {
+        "rule_id": "hemochromatosis_1",
+        "target_type": "tag",
+        "targets": [
+          "iron_added"
+        ],
+        "level": "caution",
+        "message": "Demir eklenmiş. Takviye niteliğindeyse hekimine danışmadan kullanma.",
+        "source_id": 40,
+        "evidence": "supplements that contain iron"
+      },
+      {
+        "rule_id": "hemochromatosis_2",
+        "target_type": "tag",
+        "targets": [
+          "alcohol"
+        ],
+        "level": "limit",
+        "message": "Alkol içeriyor. Karaciğer hasarını önlemek için sınırlanmalı, siroz varsa tüketilmemelidir.",
+        "source_id": 40,
+        "evidence": "limiting the amount of alcohol you drink"
+      }
+    ]
+  },
+  {
+    "code": "hashimoto",
+    "name": "Hashimoto / hipotiroidi",
+    "kind": "disease",
+    "aliases": [
+      "hashimoto",
+      "haşimato",
+      "hipotiroidi",
+      "tiroid yetmezliği"
+    ],
+    "summary": "Yüksek iyotlu deniz yosunu hipotiroidiyi kötüleştirebilir.",
+    "rules": [
+      {
+        "rule_id": "hashimoto_1",
+        "target_type": "tag",
+        "targets": [
+          "seaweed"
+        ],
+        "level": "avoid",
+        "message": "Deniz yosunu içeriyor. Yüksek iyot hipotiroidiyi kötüleştirebilir.",
+        "source_id": 41,
+        "evidence": "Eating foods that have large amounts of iodine"
+      }
+    ]
+  },
+  {
+    "code": "graves",
+    "name": "Graves / hipertiroidi",
+    "kind": "disease",
+    "aliases": [
+      "graves",
+      "hipertiroidi",
+      "zehirli guatr"
+    ],
+    "summary": "Yüksek iyotlu deniz yosunu hipertiroidiyi kötüleştirebilir.",
+    "rules": [
+      {
+        "rule_id": "graves_1",
+        "target_type": "tag",
+        "targets": [
+          "seaweed"
+        ],
+        "level": "avoid",
+        "message": "Deniz yosunu içeriyor. Yüksek iyot hipertiroidiyi kötüleştirebilir.",
+        "source_id": 42,
+        "evidence": "Eating foods that have large amounts of iodine"
+      }
+    ]
+  },
+  {
+    "code": "gerd",
+    "name": "Reflü",
+    "kind": "disease",
+    "aliases": [
+      "reflü",
+      "gastroözofageal reflü",
+      "mide yanması"
+    ],
+    "summary": "Tetikleyiciler kişiden kişiye değişir.",
+    "rules": [
+      {
+        "rule_id": "gerd_1",
+        "target_type": "tag",
+        "targets": [
+          "acidic",
+          "chocolate",
+          "caffeine",
+          "mint",
+          "spicy",
+          "alcohol"
+        ],
+        "level": "caution",
+        "message": "Reflü belirtileriyle sık ilişkilendirilen bir içerik var. Sende şikâyet yapıyorsa kaçın.",
+        "source_id": 43,
+        "evidence": "commonly linked to GERD symptoms"
+      },
+      {
+        "rule_id": "gerd_2",
+        "target_type": "nutrient",
+        "targets": [
+          "fat_high"
+        ],
+        "level": "caution",
+        "message": "Yağ oranı yüksek. Yağlı gıdalar reflü belirtileriyle ilişkilendirilir.",
+        "source_id": 43,
+        "evidence": "high-fat foods"
+      }
+    ]
+  },
+  {
+    "code": "ibs",
+    "name": "İrritabl bağırsak sendromu",
+    "kind": "disease",
+    "aliases": [
+      "ibs",
+      "irritabl bağırsak",
+      "huzursuz bağırsak",
+      "hassas bağırsak",
+      "spastik kolon"
+    ],
+    "summary": "Bazı kişilerde düşük FODMAP diyeti şikâyetleri azaltır; hekim veya diyetisyenle uygulanır.",
+    "rules": [
+      {
+        "rule_id": "ibs_1",
+        "target_type": "tag",
+        "targets": [
+          "fodmap"
+        ],
+        "level": "caution",
+        "message": "FODMAP kaynağı içeriyor. Bazı kişilerde şişkinlik ve ağrıyı artırabilir.",
+        "source_id": 44,
+        "evidence": "Examples of foods that contain FODMAPs"
+      },
+      {
+        "rule_id": "ibs_2",
+        "target_type": "tag",
+        "targets": [
+          "polyol"
+        ],
+        "level": "caution",
+        "message": "Şeker alkolü içeriyor. Bağırsak belirtilerini artırabilir.",
+        "source_id": 44,
+        "evidence": "such as sorbitol, mannitol, xylitol, and maltitol"
+      }
+    ]
+  },
+  {
+    "code": "fatty_liver",
+    "name": "Karaciğer yağlanması",
+    "kind": "disease",
+    "aliases": [
+      "karaciğer yağlanması",
+      "yağlı karaciğer",
+      "nafld",
+      "masld"
+    ],
+    "summary": "Basit şekerler, özellikle fruktoz, doymuş yağ ve alkol sınırlanır.",
+    "rules": [
+      {
+        "rule_id": "fatty_liver_1",
+        "target_type": "tag",
+        "targets": [
+          "added_sugar"
+        ],
+        "level": "limit",
+        "message": "Eklenmiş şeker içeriyor. Basit şekerler, özellikle fruktoz, sınırlanmalıdır.",
+        "source_id": 45,
+        "evidence": "large amounts of simple sugars"
+      },
+      {
+        "rule_id": "fatty_liver_2",
+        "target_type": "nutrient",
+        "targets": [
+          "sugars_high"
+        ],
+        "level": "limit",
+        "message": "Şeker oranı yüksek.",
+        "source_id": 45,
+        "evidence": "large amounts of simple sugars"
+      },
+      {
+        "rule_id": "fatty_liver_3",
+        "target_type": "nutrient",
+        "targets": [
+          "saturated_fat_high"
+        ],
+        "level": "limit",
+        "message": "Doymuş yağ oranı yüksek. Doymamış yağlar tercih edilmelidir.",
+        "source_id": 45,
+        "evidence": "replacing saturated fats and trans fats"
+      },
+      {
+        "rule_id": "fatty_liver_4",
+        "target_type": "tag",
+        "targets": [
+          "alcohol"
+        ],
+        "level": "avoid",
+        "message": "Alkol içeriyor. Karaciğere ek zarar verebilir.",
+        "source_id": 45,
+        "evidence": "you should minimize alcohol use"
+      }
+    ]
+  },
+  {
+    "code": "gallstones",
+    "name": "Safra kesesi taşı",
+    "kind": "disease",
+    "aliases": [
+      "safra taşı",
+      "safra kesesi taşı"
+    ],
+    "summary": "Lif artırılır; rafine karbonhidrat, şeker ve kızartma türü yağlar azaltılır.",
+    "rules": [
+      {
+        "rule_id": "gallstones_1",
+        "target_type": "nutrient",
+        "targets": [
+          "sugars_high"
+        ],
+        "level": "limit",
+        "message": "Şeker oranı yüksek.",
+        "source_id": 46,
+        "evidence": "Eat fewer refined carbohydrates and less sugar"
+      },
+      {
+        "rule_id": "gallstones_2",
+        "target_type": "tag",
+        "targets": [
+          "hydrogenated_fat"
+        ],
+        "level": "limit",
+        "message": "Hidrojene yağ içeriyor. Sağlıksız yağlardan kaçınılması önerilir.",
+        "source_id": 46,
+        "evidence": "Avoid unhealthy fats"
+      },
+      {
+        "rule_id": "gallstones_3",
+        "target_type": "nutrient",
+        "targets": [
+          "fiber_source"
+        ],
+        "level": "favor",
+        "message": "Lif kaynağı.",
+        "source_id": 46,
+        "evidence": "Eat more foods that are high in fiber"
+      }
+    ]
+  },
+  {
+    "code": "iron_deficiency_anemia",
+    "name": "Demir eksikliği anemisi",
+    "kind": "disease",
+    "aliases": [
+      "demir eksikliği",
+      "demir eksikliği anemisi"
+    ],
+    "summary": "Demir ve C vitamini kaynakları birlikte tüketilir, çay öğünden ayrılır.",
+    "rules": [
+      {
+        "rule_id": "iron_deficiency_anemia_1",
+        "target_type": "tag",
+        "targets": [
+          "iron_inhibitor"
+        ],
+        "level": "caution",
+        "message": "Çay veya kahve içeriyor. Demirli öğünle birlikte tüketilmesi demir emilimini azaltabilir.",
+        "source_id": 47,
+        "evidence": "Some foods like black tea can reduce iron absorption"
+      },
+      {
+        "rule_id": "iron_deficiency_anemia_2",
+        "target_type": "tag",
+        "targets": [
+          "iron_added"
+        ],
+        "level": "favor",
+        "message": "Demir eklenmiş.",
+        "source_id": 47,
+        "evidence": "iron-fortified breads and cereals"
+      },
+      {
+        "rule_id": "iron_deficiency_anemia_3",
+        "target_type": "tag",
+        "targets": [
+          "vitamin_c"
+        ],
+        "level": "favor",
+        "message": "C vitamini kaynağı içeriyor. Demir emilimini destekler.",
+        "source_id": 47,
+        "evidence": "Foods that are rich in vitamin C can help your body absorb iron"
+      }
+    ]
+  },
+  {
+    "code": "sulfite_sensitivity",
+    "name": "Sülfit duyarlılığı",
+    "kind": "disease",
+    "aliases": [
+      "sülfit duyarlılığı",
+      "sülfit alerjisi"
+    ],
+    "summary": "Sülfitler duyarlı kişilerde, özellikle bazı astım hastalarında tepkiye yol açabilir.",
+    "rules": [
+      {
+        "rule_id": "sulfite_sensitivity_1",
+        "target_type": "tag",
+        "targets": [
+          "sulfite"
+        ],
+        "level": "avoid",
+        "message": "Sülfit içeriyor. Duyarlı kişilerde tepkiye yol açabilir.",
+        "source_id": 48,
+        "evidence": "can cause reactions in certain people"
+      }
+    ]
+  },
+  {
+    "code": "asthma",
+    "name": "Astım",
+    "kind": "disease",
+    "aliases": [
+      "astım",
+      "astım bronşiyale"
+    ],
+    "summary": "Sülfitler bazı astım hastalarında tepkiye yol açabilir.",
+    "rules": [
+      {
+        "rule_id": "asthma_1",
+        "target_type": "tag",
+        "targets": [
+          "sulfite"
+        ],
+        "level": "caution",
+        "message": "Sülfit içeriyor. Bazı astım hastalarında tepkiye yol açabilir.",
+        "source_id": 48,
+        "evidence": "especially those sensitive to asthma"
+      }
+    ]
+  },
+  {
+    "code": "warfarin",
+    "name": "Kan sulandırıcı (warfarin) kullanımı",
+    "kind": "medication",
+    "aliases": [
+      "warfarin",
+      "kumadin",
+      "coumadin"
+    ],
+    "summary": "K vitamini alımı haftadan haftaya tutarlı olmalıdır.",
+    "rules": [
+      {
+        "rule_id": "warfarin_1",
+        "target_type": "tag",
+        "targets": [
+          "leafy_green"
+        ],
+        "level": "caution",
+        "message": "K vitamininden zengin içerik var. Miktarı haftadan haftaya sabit tut.",
+        "source_id": 49,
+        "evidence": "Eat consistent amounts of vitamin K-containing food"
+      },
+      {
+        "rule_id": "warfarin_2",
+        "target_type": "tag",
+        "targets": [
+          "alcohol"
+        ],
+        "level": "caution",
+        "message": "Alkol içeriyor. Warfarin kullanırken hekimine danış.",
+        "source_id": 49,
+        "evidence": "safe use of alcoholic beverages"
+      },
+      {
+        "rule_id": "warfarin_3",
+        "target_type": "tag",
+        "targets": [
+          "grapefruit"
+        ],
+        "level": "caution",
+        "message": "Greyfurt içeriyor. Warfarin kullanırken hekimine danış.",
+        "source_id": 49,
+        "evidence": "Talk to your doctor about eating grapefruit"
+      }
+    ]
+  },
+  {
+    "code": "maoi",
+    "name": "MAO inhibitörü (fenelzin) kullanımı",
+    "kind": "medication",
+    "aliases": [
+      "maoi",
+      "mao inhibitörü",
+      "fenelzin",
+      "phenelzine"
+    ],
+    "summary": "Tiraminden zengin gıdalar ciddi tepkiye yol açabilir.",
+    "rules": [
+      {
+        "rule_id": "maoi_1",
+        "target_type": "tag",
+        "targets": [
+          "aged_cheese",
+          "cured_meat",
+          "fermented_yeast",
+          "alcohol"
+        ],
+        "level": "avoid",
+        "message": "Tiramin içerebilecek bir bileşen var. Bu ilaçla ciddi tepkiye yol açabilir.",
+        "source_id": 50,
+        "evidence": "serious reaction if you eat foods that are high in tyramine"
+      },
+      {
+        "rule_id": "maoi_2",
+        "target_type": "tag",
+        "targets": [
+          "caffeine"
+        ],
+        "level": "avoid",
+        "message": "Kafein içeriyor. Bu ilaçla tedavi sırasında kaçınılmalıdır.",
+        "source_id": 50,
+        "evidence": "avoid foods and drinks that contain caffeine"
+      }
+    ]
+  },
+  {
+    "code": "levothyroxine",
+    "name": "Levotiroksin (tiroid ilacı) kullanımı",
+    "kind": "medication",
+    "aliases": [
+      "levotiroksin",
+      "levothyroxine",
+      "euthyrox",
+      "levotiron"
+    ],
+    "summary": "Bazı gıdalar ilacın etkisini değiştirebilir; hekime danışılır.",
+    "rules": [
+      {
+        "rule_id": "levothyroxine_1",
+        "target_type": "tag",
+        "targets": [
+          "soy",
+          "walnut"
+        ],
+        "level": "caution",
+        "message": "İlacın etkisini değiştirebilecek soya veya ceviz içeriyor. Hekimine danış.",
+        "source_id": 51,
+        "evidence": "particularly those that contain soybeans, walnuts, and dietary fiber"
+      },
+      {
+        "rule_id": "levothyroxine_2",
+        "target_type": "tag",
+        "targets": [
+          "grapefruit"
+        ],
+        "level": "caution",
+        "message": "Greyfurt içeriyor. Hekimine danış.",
+        "source_id": 51,
+        "evidence": "Talk to your doctor about eating grapefruit"
+      }
+    ]
+  },
+  {
+    "code": "pregnancy",
+    "name": "Gebelik",
+    "kind": "life_stage",
+    "aliases": [
+      "gebe",
+      "hamile",
+      "gebelik",
+      "hamilelik"
+    ],
+    "summary": "Alkol, karaciğer ve meyan köklü bitki çaylarından kaçınılır, kafein günde 200 mg ile sınırlanır.",
+    "rules": [
+      {
+        "rule_id": "pregnancy_1",
+        "target_type": "tag",
+        "targets": [
+          "liver"
+        ],
+        "level": "avoid",
+        "message": "Karaciğer içeriyor. Yüksek A vitamini bebeğe zarar verebilir.",
+        "source_id": 52,
+        "evidence": "have high levels of vitamin A"
+      },
+      {
+        "rule_id": "pregnancy_2",
+        "target_type": "tag",
+        "targets": [
+          "caffeine"
+        ],
+        "level": "limit",
+        "message": "Kafein içeriyor. Gebelikte günde 200 mg aşılmamalıdır.",
+        "source_id": 52,
+        "evidence": "more than 200mg of caffeine a day"
+      },
+      {
+        "rule_id": "pregnancy_3",
+        "target_type": "tag",
+        "targets": [
+          "liquorice"
+        ],
+        "level": "caution",
+        "message": "Meyan kökü içeriyor. Meyan köklü bitki çaylarından kaçınılması önerilir.",
+        "source_id": 52,
+        "evidence": "avoid teas containing liquorice root"
+      },
+      {
+        "rule_id": "pregnancy_4",
+        "target_type": "tag",
+        "targets": [
+          "cured_meat"
+        ],
+        "level": "caution",
+        "message": "Soğuk kürlenmiş et ürünü içerebilir. İyice pişirilmeden tüketilmemelidir.",
+        "source_id": 52,
+        "evidence": "cold cured meats"
+      },
+      {
+        "rule_id": "pregnancy_5",
+        "target_type": "tag",
+        "targets": [
+          "alcohol"
+        ],
+        "level": "avoid",
+        "message": "Alkol içeriyor. Gebelikte tüketilmemelidir.",
+        "source_id": 52,
+        "evidence": "It's safest to avoid alcohol"
+      }
+    ]
+  }
+]

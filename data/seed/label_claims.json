@@ -1,0 +1,307 @@
+[
+  {
+    "code": "low_energy",
+    "name": "Düşük enerji",
+    "phrases": [
+      "düşük kalorili",
+      "düşük enerjili"
+    ],
+    "conditions": [
+      {
+        "nutrient": "energy_kcal",
+        "operator": "max",
+        "solid_100g": 40,
+        "liquid_100ml": 20
+      }
+    ],
+    "condition_text": "Katıda 100 g için en fazla 40 kcal, sıvıda 100 mL için en fazla 20 kcal.",
+    "source_id": 19
+  },
+  {
+    "code": "energy_free",
+    "name": "Enerjisiz",
+    "phrases": [
+      "kalorisiz",
+      "enerjisiz",
+      "sıfır kalori"
+    ],
+    "conditions": [
+      {
+        "nutrient": "energy_kcal",
+        "operator": "max",
+        "solid_100g": null,
+        "liquid_100ml": 4
+      }
+    ],
+    "condition_text": "Sıvıda 100 mL için en fazla 4 kcal.",
+    "source_id": 19
+  },
+  {
+    "code": "low_fat",
+    "name": "Düşük yağ",
+    "phrases": [
+      "az yağlı",
+      "düşük yağlı"
+    ],
+    "conditions": [
+      {
+        "nutrient": "fat",
+        "operator": "max",
+        "solid_100g": 3,
+        "liquid_100ml": 1.5
+      }
+    ],
+    "condition_text": "Katıda 100 g için en fazla 3 g, sıvıda 100 mL için en fazla 1,5 g yağ. Yağ içeriğine göre sınıflandırılan gıdalar için geçerli değildir.",
+    "source_id": 19
+  },
+  {
+    "code": "fat_free",
+    "name": "Yağsız",
+    "phrases": [
+      "yağsız"
+    ],
+    "conditions": [
+      {
+        "nutrient": "fat",
+        "operator": "max",
+        "solid_100g": 0.5,
+        "liquid_100ml": 0.5
+      }
+    ],
+    "condition_text": "100 g veya 100 mL için en fazla 0,5 g yağ. Yağ içeriğine göre sınıflandırılan gıdalar için geçerli değildir.",
+    "source_id": 19
+  },
+  {
+    "code": "low_saturated_fat",
+    "name": "Düşük doymuş yağ",
+    "phrases": [
+      "doymuş yağ oranı düşük",
+      "düşük doymuş yağ"
+    ],
+    "conditions": [
+      {
+        "nutrient": "saturated_and_trans_fat",
+        "operator": "max",
+        "solid_100g": 1.5,
+        "liquid_100ml": 0.75
+      }
+    ],
+    "condition_text": "Katıda 100 g için en fazla 1,5 g, sıvıda 100 mL için en fazla 0,75 g doymuş ve trans yağ toplamı; bu yağlar enerjinin en fazla %10’unu sağlar.",
+    "source_id": 19
+  },
+  {
+    "code": "saturated_fat_free",
+    "name": "Doymuş yağ içermez",
+    "phrases": [
+      "doymuş yağ içermez",
+      "doymuş yağ yoktur"
+    ],
+    "conditions": [
+      {
+        "nutrient": "saturated_and_trans_fat",
+        "operator": "max",
+        "solid_100g": 0.1,
+        "liquid_100ml": 0.1
+      }
+    ],
+    "condition_text": "100 g veya 100 mL için en fazla 0,1 g doymuş ve trans yağ toplamı.",
+    "source_id": 19
+  },
+  {
+    "code": "trans_fat_free",
+    "name": "Trans yağ içermez",
+    "phrases": [
+      "trans yağ içermez",
+      "trans yağ yoktur",
+      "trans yağsız"
+    ],
+    "conditions": [],
+    "condition_text": "Toplam yağın 100 gramında 1 gramdan az trans yağ.",
+    "source_id": 19
+  },
+  {
+    "code": "low_sugar",
+    "name": "Düşük şeker",
+    "phrases": [
+      "az şekerli",
+      "düşük şekerli"
+    ],
+    "conditions": [
+      {
+        "nutrient": "sugars",
+        "operator": "max",
+        "solid_100g": 5,
+        "liquid_100ml": 2.5
+      }
+    ],
+    "condition_text": "Katıda 100 g için en fazla 5 g, sıvıda 100 mL için en fazla 2,5 g şeker.",
+    "source_id": 19
+  },
+  {
+    "code": "sugar_free",
+    "name": "Şekersiz",
+    "phrases": [
+      "şekersiz",
+      "şeker içermez",
+      "sıfır şeker"
+    ],
+    "conditions": [
+      {
+        "nutrient": "sugars",
+        "operator": "max",
+        "solid_100g": 0.5,
+        "liquid_100ml": 0.5
+      }
+    ],
+    "condition_text": "100 g veya 100 mL için en fazla 0,5 g şeker.",
+    "source_id": 19
+  },
+  {
+    "code": "no_added_sugar",
+    "name": "İlave şeker içermez",
+    "phrases": [
+      "ilave şekersiz",
+      "ilave şeker içermez",
+      "şeker ilavesiz",
+      "şeker ilave edilmemiştir"
+    ],
+    "conditions": [],
+    "condition_text": "Mono- veya disakkarit ya da tatlandırma amacıyla başka bir gıda eklenmemiş olmalıdır.",
+    "source_id": 19,
+    "forbidden_tags": [
+      "added_sugar"
+    ]
+  },
+  {
+    "code": "low_salt",
+    "name": "Düşük tuz",
+    "phrases": [
+      "az tuzlu",
+      "düşük tuzlu",
+      "düşük sodyumlu"
+    ],
+    "conditions": [
+      {
+        "nutrient": "salt",
+        "operator": "max",
+        "solid_100g": 0.31,
+        "liquid_100ml": 0.31
+      }
+    ],
+    "condition_text": "100 g veya 100 mL için en fazla 0,31 g tuz.",
+    "source_id": 19
+  },
+  {
+    "code": "very_low_salt",
+    "name": "Çok düşük tuz",
+    "phrases": [
+      "çok az tuzlu",
+      "çok düşük tuzlu"
+    ],
+    "conditions": [
+      {
+        "nutrient": "salt",
+        "operator": "max",
+        "solid_100g": 0.1,
+        "liquid_100ml": 0.1
+      }
+    ],
+    "condition_text": "100 g veya 100 mL için en fazla 0,1 g tuz.",
+    "source_id": 19
+  },
+  {
+    "code": "salt_free",
+    "name": "Tuzsuz",
+    "phrases": [
+      "tuzsuz",
+      "sodyumsuz"
+    ],
+    "conditions": [
+      {
+        "nutrient": "salt",
+        "operator": "max",
+        "solid_100g": 0.013,
+        "liquid_100ml": 0.013
+      }
+    ],
+    "condition_text": "100 g veya 100 mL için en fazla 0,013 g tuz.",
+    "source_id": 19
+  },
+  {
+    "code": "fiber_source",
+    "name": "Lif kaynağı",
+    "phrases": [
+      "lif kaynağı",
+      "lif içerir",
+      "lifli",
+      "lif ilaveli"
+    ],
+    "conditions": [
+      {
+        "nutrient": "fiber",
+        "operator": "min",
+        "solid_100g": 3,
+        "liquid_100ml": null
+      }
+    ],
+    "condition_text": "100 g için en az 3 g veya 100 kcal için en az 1,5 g lif.",
+    "source_id": 19
+  },
+  {
+    "code": "high_fiber",
+    "name": "Yüksek lif",
+    "phrases": [
+      "yüksek lifli",
+      "lif oranı yüksek",
+      "bol lifli"
+    ],
+    "conditions": [
+      {
+        "nutrient": "fiber",
+        "operator": "min",
+        "solid_100g": 6,
+        "liquid_100ml": null
+      }
+    ],
+    "condition_text": "100 g için en az 6 g veya 100 kcal için en az 3 g lif.",
+    "source_id": 19
+  },
+  {
+    "code": "protein_source",
+    "name": "Protein kaynağı",
+    "phrases": [
+      "protein kaynağı",
+      "proteinli",
+      "protein ilaveli"
+    ],
+    "conditions": [
+      {
+        "nutrient": "protein_energy_percent",
+        "operator": "min",
+        "solid_100g": 12,
+        "liquid_100ml": 12
+      }
+    ],
+    "condition_text": "Enerjinin en az %12’si proteinden gelmelidir.",
+    "source_id": 19
+  },
+  {
+    "code": "high_protein",
+    "name": "Yüksek protein",
+    "phrases": [
+      "yüksek proteinli",
+      "protein oranı yüksek",
+      "bol proteinli"
+    ],
+    "conditions": [
+      {
+        "nutrient": "protein_energy_percent",
+        "operator": "min",
+        "solid_100g": 20,
+        "liquid_100ml": 20
+      }
+    ],
+    "condition_text": "Enerjinin en az %20’si proteinden gelmelidir.",
+    "source_id": 19
+  }
+]

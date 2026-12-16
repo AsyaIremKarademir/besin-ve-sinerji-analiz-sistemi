@@ -1,0 +1,5377 @@
+[
+  {
+    "e_code": "E100",
+    "name": "Kurkumin",
+    "aliases": [],
+    "group": "renklendirici",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "Curcumin",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": {
+      "title": "Scientific Opinion on the re‐evaluation of curcumin (E 100) as a food additive",
+      "year": 2010,
+      "doi": "10.2903/j.efsa.2010.1679"
+    },
+    "source_id": 20
+  },
+  {
+    "e_code": "E101",
+    "name": "Riboflavinler",
+    "aliases": [],
+    "group": "renklendirici",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "Riboflavins",
+    "vegan": "maybe",
+    "vegetarian": "yes",
+    "efsa": {
+      "title": "Scientific Opinion on the re‐evaluation of riboflavin (E 101(i)) and riboflavin‐5′‐phosphate sodium (E 101(ii)) as food additives",
+      "year": 2013,
+      "doi": "10.2903/j.efsa.2013.3357"
+    },
+    "source_id": 20
+  },
+  {
+    "e_code": "E102",
+    "name": "Tartrazin",
+    "aliases": [],
+    "group": "renklendirici",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "Tartrazine",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": {
+      "title": "Scientific Opinion on the re-evaluation Tartrazine (E 102)",
+      "year": 2009,
+      "doi": "10.2903/j.efsa.2009.1331"
+    },
+    "source_id": 20
+  },
+  {
+    "e_code": "E104",
+    "name": "Kinolin Sarısı",
+    "aliases": [],
+    "group": "renklendirici",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "Quinoline yellow",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": {
+      "title": "Scientific Opinion on the re-evaluation of Quinoline Yellow (E 104) as a food additive",
+      "year": 2009,
+      "doi": "10.2903/j.efsa.2009.1329"
+    },
+    "source_id": 20
+  },
+  {
+    "e_code": "E110",
+    "name": "Sunset Yellow FCF",
+    "aliases": [
+      "Orange Yellow S"
+    ],
+    "group": "renklendirici",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "Sunset yellow FCF",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": {
+      "title": "Reconsideration of the temporary ADI and refined exposure assessment for Sunset Yellow FCF (E 110)",
+      "year": 2014,
+      "doi": "10.2903/j.efsa.2014.3765"
+    },
+    "source_id": 20
+  },
+  {
+    "e_code": "E120",
+    "name": "Karminik asit",
+    "aliases": [
+      "Karmin",
+      "koşineal"
+    ],
+    "group": "renklendirici",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "Cochineal",
+    "vegan": "no",
+    "vegetarian": "no",
+    "efsa": {
+      "title": "Scientific Opinion on the re‐evaluation of cochineal, carminic acid, carmines (E 120) as a food additive",
+      "year": 2015,
+      "doi": "10.2903/j.efsa.2015.4288"
+    },
+    "source_id": 20
+  },
+  {
+    "e_code": "E122",
+    "name": "Azorubin",
+    "aliases": [
+      "Karmosin"
+    ],
+    "group": "renklendirici",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "Azorubine",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": {
+      "title": "Scientific Opinion on the re-evaluation of Azorubine/Carmoisine (E 122) as a food additive",
+      "year": 2009,
+      "doi": "10.2903/j.efsa.2009.1332"
+    },
+    "source_id": 20
+  },
+  {
+    "e_code": "E123",
+    "name": "Amarant",
+    "aliases": [],
+    "group": "renklendirici",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "Amaranth",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": null,
+    "source_id": 20
+  },
+  {
+    "e_code": "E124",
+    "name": "Ponzo 4R",
+    "aliases": [
+      "Koşineal Red A"
+    ],
+    "group": "renklendirici",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "Ponceau 4r",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": {
+      "title": "Scientific Opinion on the re-evaluation of Ponceau 4R (E 124) as a food additive",
+      "year": 2009,
+      "doi": "10.2903/j.efsa.2009.1328"
+    },
+    "source_id": 20
+  },
+  {
+    "e_code": "E127",
+    "name": "Eritrosin",
+    "aliases": [],
+    "group": "renklendirici",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "Erythrosine",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": {
+      "title": "Scientific Opinion on the re-evaluation of Erythrosine (E 127) as a food additive",
+      "year": 2011,
+      "doi": "10.2903/j.efsa.2011.1854"
+    },
+    "source_id": 20
+  },
+  {
+    "e_code": "E129",
+    "name": "Allura Red AC",
+    "aliases": [],
+    "group": "renklendirici",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "Allura red",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": {
+      "title": "Refined exposure assessment for Allura Red AC (E 129)",
+      "year": 2015,
+      "doi": "10.2903/j.efsa.2015.4007"
+    },
+    "source_id": 20
+  },
+  {
+    "e_code": "E131",
+    "name": "Patent Blue V",
+    "aliases": [],
+    "group": "renklendirici",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "Patent blue v",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": {
+      "title": "Scientific Opinion on the re‐evaluation of Patent Blue V (E 131) as a food additive",
+      "year": 2013,
+      "doi": "10.2903/j.efsa.2013.2818"
+    },
+    "source_id": 20
+  },
+  {
+    "e_code": "E132",
+    "name": "İndigotin",
+    "aliases": [
+      "İndigo karmin"
+    ],
+    "group": "renklendirici",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "Indigotine",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": {
+      "title": "Scientific Opinion on the re-evaluation of Indigo Carmine (E 132) as a food additive",
+      "year": 2014,
+      "doi": "10.2903/j.efsa.2014.3768"
+    },
+    "source_id": 20
+  },
+  {
+    "e_code": "E133",
+    "name": "Brilliant Blue FCF",
+    "aliases": [],
+    "group": "renklendirici",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "Brilliant blue FCF",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": {
+      "title": "Scientific Opinion on the re‐evaluation of Brilliant Blue FCF (E 133) as a food additive",
+      "year": 2010,
+      "doi": "10.2903/j.efsa.2010.1853"
+    },
+    "source_id": 20
+  },
+  {
+    "e_code": "E140",
+    "name": "Klorofiller ve klorofilinler",
+    "aliases": [],
+    "group": "renklendirici",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "Chlorophylls and Chlorophyllins",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": {
+      "title": "Scientific Opinion on the re‐evaluation of chlorophylls (E 140(i)) as food additives",
+      "year": 2015,
+      "doi": "10.2903/j.efsa.2015.4089"
+    },
+    "source_id": 20
+  },
+  {
+    "e_code": "E141",
+    "name": "Klorofillerin ve klorofilinlerin bakır kompleksleri",
+    "aliases": [],
+    "group": "renklendirici",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "Copper complexes of chlorophylls and chlorophyllins",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": {
+      "title": "Scientific Opinion on re‐evaluation of copper complexes of chlorophylls (E 141(i)) and chlorophyllins (E 141(ii)) as food additives",
+      "year": 2015,
+      "doi": "10.2903/j.efsa.2015.4151"
+    },
+    "source_id": 20
+  },
+  {
+    "e_code": "E142",
+    "name": "Green S",
+    "aliases": [],
+    "group": "renklendirici",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "Green s",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": {
+      "title": "Scientific Opinion on the re‐evaluation of Green S (E 142) as a food additive",
+      "year": 2010,
+      "doi": "10.2903/j.efsa.2010.1851"
+    },
+    "source_id": 20
+  },
+  {
+    "e_code": "E150a",
+    "name": "Sade karamel",
+    "aliases": [],
+    "group": "renklendirici",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "Plain caramel",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": {
+      "title": "Refined exposure assessment for caramel colours (E 150a, c, d)",
+      "year": 2012,
+      "doi": "10.2903/j.efsa.2012.3030"
+    },
+    "source_id": 20
+  },
+  {
+    "e_code": "E150b",
+    "name": "Kostik sülfit karamel",
+    "aliases": [],
+    "group": "renklendirici",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "Caustic sulphite caramel",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": {
+      "title": "Scientific Opinion on the re‐evaluation of caramel colours (E 150 a,b,c,d) as food additives",
+      "year": 2011,
+      "doi": "10.2903/j.efsa.2011.2004"
+    },
+    "source_id": 20
+  },
+  {
+    "e_code": "E150c",
+    "name": "Amonyak karamel",
+    "aliases": [],
+    "group": "renklendirici",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "Ammonia caramel",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": {
+      "title": "Refined exposure assessment for caramel colours (E 150a, c, d)",
+      "year": 2012,
+      "doi": "10.2903/j.efsa.2012.3030"
+    },
+    "source_id": 20
+  },
+  {
+    "e_code": "E150d",
+    "name": "Amonyum sülfit karamel",
+    "aliases": [],
+    "group": "renklendirici",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "Sulphite ammonia caramel",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": {
+      "title": "Refined exposure assessment for caramel colours (E 150a, c, d)",
+      "year": 2012,
+      "doi": "10.2903/j.efsa.2012.3030"
+    },
+    "source_id": 20
+  },
+  {
+    "e_code": "E151",
+    "name": "Brilliant Black PN",
+    "aliases": [],
+    "group": "renklendirici",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "Brilliant black bn",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": {
+      "title": "Refined exposure assessment for Brilliant Black BN (E 151)",
+      "year": 2015,
+      "doi": "10.2903/j.efsa.2015.3960"
+    },
+    "source_id": 20
+  },
+  {
+    "e_code": "E153",
+    "name": "Bitkisel karbon",
+    "aliases": [],
+    "group": "renklendirici",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "Vegetable carbon",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": {
+      "title": "Scientific Opinion on the re‐evaluation of vegetable carbon (E 153) as a food additive",
+      "year": 2012,
+      "doi": "10.2903/j.efsa.2012.2592"
+    },
+    "source_id": 20
+  },
+  {
+    "e_code": "E155",
+    "name": "Brown HT",
+    "aliases": [],
+    "group": "renklendirici",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "Brown ht",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": {
+      "title": "Refined exposure assessment of Brown HT (E 155)",
+      "year": 2014,
+      "doi": "10.2903/j.efsa.2014.3719"
+    },
+    "source_id": 20
+  },
+  {
+    "e_code": "E160a",
+    "name": "Karotenler",
+    "aliases": [
+      "beta karoten",
+      "karoten"
+    ],
+    "group": "renklendirici",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "carotene",
+    "vegan": "maybe",
+    "vegetarian": "maybe",
+    "efsa": {
+      "title": "Safety of the proposed extension of use of synthetic β‐carotene [E 160a(ii)] in foods for special medical purposes in young children",
+      "year": 2016,
+      "doi": "10.2903/j.efsa.2016.4434"
+    },
+    "source_id": 20
+  },
+  {
+    "e_code": "E160b(i)",
+    "name": "Anatto biksin",
+    "aliases": [],
+    "group": "renklendirici",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "Annatto bixin",
+    "vegan": null,
+    "vegetarian": null,
+    "efsa": null,
+    "source_id": 20
+  },
+  {
+    "e_code": "E160b(ii)",
+    "name": "Anatto norbiksin",
+    "aliases": [],
+    "group": "renklendirici",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "Annatto norbixin",
+    "vegan": null,
+    "vegetarian": null,
+    "efsa": null,
+    "source_id": 20
+  },
+  {
+    "e_code": "E160c",
+    "name": "Paprika ekstraktı",
+    "aliases": [
+      "kapsantin",
+      "kapsorubin"
+    ],
+    "group": "renklendirici",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "Paprika extract",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": {
+      "title": "Scientific Opinion on the re‐evaluation of paprika extract (E 160c) as a food additive",
+      "year": 2015,
+      "doi": "10.2903/j.efsa.2015.4320"
+    },
+    "source_id": 20
+  },
+  {
+    "e_code": "E160d",
+    "name": "Likopen",
+    "aliases": [],
+    "group": "renklendirici",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "Lycopene",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": {
+      "title": "Scientific Opinion on the reconsideration of the ADI and a refined exposure assessment of β‐apo‐8′‐carotenal (E 160e)",
+      "year": 2014,
+      "doi": "10.2903/j.efsa.2014.3492"
+    },
+    "source_id": 20
+  },
+  {
+    "e_code": "E160e",
+    "name": "Beta-apo-8'-karotenal (C 30)",
+    "aliases": [],
+    "group": "renklendirici",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "Beta-apo-8′-carotenal (c30)",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": {
+      "title": "Scientific Opinion on the reconsideration of the ADI and a refined exposure assessment of β‐apo‐8′‐carotenal (E 160e)",
+      "year": 2014,
+      "doi": "10.2903/j.efsa.2014.3492"
+    },
+    "source_id": 20
+  },
+  {
+    "e_code": "E161b",
+    "name": "Lutein",
+    "aliases": [],
+    "group": "renklendirici",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "Lutein",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": {
+      "title": "Scientific Opinion on the re‐evaluation of lutein (E 161b) as a food additive",
+      "year": 2010,
+      "doi": "10.2903/j.efsa.2010.1678"
+    },
+    "source_id": 20
+  },
+  {
+    "e_code": "E161g",
+    "name": "Kantaksantin",
+    "aliases": [],
+    "group": "renklendirici",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "Canthaxanthin",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": {
+      "title": "Scientific Opinion on the re-evaluation of canthaxanthin (E 161 g) as a food additive",
+      "year": 2010,
+      "doi": "10.2903/j.efsa.2010.1852"
+    },
+    "source_id": 20
+  },
+  {
+    "e_code": "E162",
+    "name": "Pancar kökü kırmızısı",
+    "aliases": [
+      "betanin"
+    ],
+    "group": "renklendirici",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "Beetroot red",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": {
+      "title": "Scientific Opinion on the re‐evaluation of beetroot red (E 162) as a food additive",
+      "year": 2015,
+      "doi": "10.2903/j.efsa.2015.4318"
+    },
+    "source_id": 20
+  },
+  {
+    "e_code": "E163",
+    "name": "Antosiyaninler",
+    "aliases": [],
+    "group": "renklendirici",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "Anthocyanins",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": {
+      "title": "Scientific Opinion on the re‐evaluation of anthocyanins (E 163) as a food additive",
+      "year": 2013,
+      "doi": "10.2903/j.efsa.2013.3145"
+    },
+    "source_id": 20
+  },
+  {
+    "e_code": "E170",
+    "name": "Kalsiyum karbonat",
+    "aliases": [],
+    "group": "renklendirici",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": null,
+    "vegan": null,
+    "vegetarian": null,
+    "efsa": null,
+    "source_id": 20
+  },
+  {
+    "e_code": "E172",
+    "name": "Demir oksitler ve hidroksitler",
+    "aliases": [],
+    "group": "renklendirici",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "Iron oxides and iron hydroxides",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": null,
+    "source_id": 20
+  },
+  {
+    "e_code": "E173",
+    "name": "Alüminyum",
+    "aliases": [],
+    "group": "renklendirici",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "Aluminium",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": null,
+    "source_id": 20
+  },
+  {
+    "e_code": "E174",
+    "name": "Gümüş",
+    "aliases": [],
+    "group": "renklendirici",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "Silver",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": {
+      "title": "Scientific opinion on the re‐evaluation of silver (E 174) as food additive",
+      "year": 2016,
+      "doi": "10.2903/j.efsa.2016.4364"
+    },
+    "source_id": 20
+  },
+  {
+    "e_code": "E175",
+    "name": "Altın",
+    "aliases": [],
+    "group": "renklendirici",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "Gold",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": {
+      "title": "Scientific Opinion on the re‐evaluation of gold (E 175) as a food additive",
+      "year": 2016,
+      "doi": "10.2903/j.efsa.2016.4362"
+    },
+    "source_id": 20
+  },
+  {
+    "e_code": "E180",
+    "name": "Litolrubin BK",
+    "aliases": [],
+    "group": "renklendirici",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "Litholrubine bk",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": {
+      "title": "Scientific Opinion on the re-evaluation of Litholrubine BK (E 180) as a food additive",
+      "year": 2010,
+      "doi": "10.2903/j.efsa.2010.1586"
+    },
+    "source_id": 20
+  },
+  {
+    "e_code": "E420",
+    "name": "Sorbitoller",
+    "aliases": [
+      "sorbitol",
+      "sorbitol şurubu"
+    ],
+    "group": "tatlandirici",
+    "tags": [
+      "sweetener",
+      "polyol"
+    ],
+    "permitted_2023": true,
+    "name_en": "Sorbitol",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": null,
+    "source_id": 20
+  },
+  {
+    "e_code": "E421",
+    "name": "Mannitol",
+    "aliases": [],
+    "group": "tatlandirici",
+    "tags": [
+      "sweetener",
+      "polyol"
+    ],
+    "permitted_2023": true,
+    "name_en": "Mannitol",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": null,
+    "source_id": 20
+  },
+  {
+    "e_code": "E950",
+    "name": "Asesülfam K",
+    "aliases": [
+      "asesülfam potasyum"
+    ],
+    "group": "tatlandirici",
+    "tags": [
+      "sweetener"
+    ],
+    "permitted_2023": true,
+    "name_en": "Acesulfame k",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": {
+      "title": "Safety of the proposed extension of use of acesulfame K (E 950) in foods for special medical purposes in young children",
+      "year": 2016,
+      "doi": "10.2903/j.efsa.2016.4437"
+    },
+    "source_id": 20
+  },
+  {
+    "e_code": "E951",
+    "name": "Aspartam",
+    "aliases": [],
+    "group": "tatlandirici",
+    "tags": [
+      "sweetener",
+      "phenylalanine"
+    ],
+    "permitted_2023": true,
+    "name_en": "Aspartame",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": {
+      "title": "Scientific Opinion on the re‐evaluation of aspartame (E 951) as a food additive",
+      "year": 2013,
+      "doi": "10.2903/j.efsa.2013.3496"
+    },
+    "source_id": 20
+  },
+  {
+    "e_code": "E952",
+    "name": "Siklamatlar",
+    "aliases": [
+      "siklamat",
+      "sodyum siklamat"
+    ],
+    "group": "tatlandirici",
+    "tags": [
+      "sweetener"
+    ],
+    "permitted_2023": true,
+    "name_en": "Cyclamic acid and its Na and Ca salts",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": null,
+    "source_id": 20
+  },
+  {
+    "e_code": "E953",
+    "name": "İzomalt",
+    "aliases": [
+      "isomalt"
+    ],
+    "group": "tatlandirici",
+    "tags": [
+      "sweetener",
+      "polyol"
+    ],
+    "permitted_2023": true,
+    "name_en": "isomalt",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": null,
+    "source_id": 20
+  },
+  {
+    "e_code": "E954",
+    "name": "Sakkarinler",
+    "aliases": [
+      "sakarin",
+      "sodyum sakarin"
+    ],
+    "group": "tatlandirici",
+    "tags": [
+      "sweetener"
+    ],
+    "permitted_2023": true,
+    "name_en": "saccharin and its salts",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": null,
+    "source_id": 20
+  },
+  {
+    "e_code": "E955",
+    "name": "Sukraloz",
+    "aliases": [],
+    "group": "tatlandirici",
+    "tags": [
+      "sweetener"
+    ],
+    "permitted_2023": true,
+    "name_en": "Sucralose",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": {
+      "title": "Safety of the proposed extension of use of sucralose (E 955) in foods for special medical purposes in young children",
+      "year": 2016,
+      "doi": "10.2903/j.efsa.2016.4361"
+    },
+    "source_id": 20
+  },
+  {
+    "e_code": "E957",
+    "name": "Taumatin",
+    "aliases": [],
+    "group": "tatlandirici",
+    "tags": [
+      "sweetener"
+    ],
+    "permitted_2023": true,
+    "name_en": "Thaumatin",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": {
+      "title": "Scientific Opinion on the safety of the extension of use of thaumatin (E 957)",
+      "year": 2015,
+      "doi": "10.2903/j.efsa.2015.4290"
+    },
+    "source_id": 20
+  },
+  {
+    "e_code": "E959",
+    "name": "Neohesperidin DC",
+    "aliases": [],
+    "group": "tatlandirici",
+    "tags": [
+      "sweetener"
+    ],
+    "permitted_2023": true,
+    "name_en": "Neohesperidine dihydrochalcone",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": null,
+    "source_id": 20
+  },
+  {
+    "e_code": "E960a",
+    "name": "Steviadan steviol glikozitler",
+    "aliases": [
+      "stevia",
+      "steviol glikozit"
+    ],
+    "group": "tatlandirici",
+    "tags": [
+      "sweetener"
+    ],
+    "permitted_2023": true,
+    "name_en": "Steviol glycosides from Stevia",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": null,
+    "source_id": 20
+  },
+  {
+    "e_code": "E960c",
+    "name": "Enzimatik olarak üretilen steviol glikozitler",
+    "aliases": [],
+    "group": "tatlandirici",
+    "tags": [
+      "sweetener"
+    ],
+    "permitted_2023": true,
+    "name_en": "Enzymatically produced steviol glycosides",
+    "vegan": null,
+    "vegetarian": null,
+    "efsa": null,
+    "source_id": 20
+  },
+  {
+    "e_code": "E960d",
+    "name": "Glukosile steviol glikozitler",
+    "aliases": [],
+    "group": "tatlandirici",
+    "tags": [
+      "sweetener"
+    ],
+    "permitted_2023": true,
+    "name_en": "Glucosylated steviol glycosides",
+    "vegan": null,
+    "vegetarian": null,
+    "efsa": null,
+    "source_id": 20
+  },
+  {
+    "e_code": "E961",
+    "name": "Neotam",
+    "aliases": [],
+    "group": "tatlandirici",
+    "tags": [
+      "sweetener"
+    ],
+    "permitted_2023": true,
+    "name_en": "Neotame",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": null,
+    "source_id": 20
+  },
+  {
+    "e_code": "E962",
+    "name": "Aspartam-Asesülfam tuzu",
+    "aliases": [],
+    "group": "tatlandirici",
+    "tags": [
+      "sweetener",
+      "phenylalanine"
+    ],
+    "permitted_2023": true,
+    "name_en": "Salt of aspartame-acesulfame",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": null,
+    "source_id": 20
+  },
+  {
+    "e_code": "E964",
+    "name": "Poliglisitol şurup",
+    "aliases": [],
+    "group": "tatlandirici",
+    "tags": [
+      "sweetener",
+      "polyol"
+    ],
+    "permitted_2023": true,
+    "name_en": "Polyglycitol syrup",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": null,
+    "source_id": 20
+  },
+  {
+    "e_code": "E965",
+    "name": "Maltitoller",
+    "aliases": [
+      "maltitol",
+      "maltitol şurubu"
+    ],
+    "group": "tatlandirici",
+    "tags": [
+      "sweetener",
+      "polyol"
+    ],
+    "permitted_2023": true,
+    "name_en": "maltitol",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": {
+      "title": "Opinion of the Scientific Panel on food additives, flavourings, processing aids and materials in contact with food (AFC) related to Maltitol Syrup E 965(ii) new production process. Change of specification",
+      "year": 2006,
+      "doi": "10.2903/j.efsa.2006.354"
+    },
+    "source_id": 20
+  },
+  {
+    "e_code": "E966",
+    "name": "Laktitol",
+    "aliases": [],
+    "group": "tatlandirici",
+    "tags": [
+      "sweetener",
+      "polyol"
+    ],
+    "permitted_2023": true,
+    "name_en": "Lactitol",
+    "vegan": "no",
+    "vegetarian": "yes",
+    "efsa": null,
+    "source_id": 20
+  },
+  {
+    "e_code": "E967",
+    "name": "Ksilitol",
+    "aliases": [
+      "xylitol"
+    ],
+    "group": "tatlandirici",
+    "tags": [
+      "sweetener",
+      "polyol"
+    ],
+    "permitted_2023": true,
+    "name_en": "Xylitol",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": null,
+    "source_id": 20
+  },
+  {
+    "e_code": "E968",
+    "name": "Eritritol",
+    "aliases": [],
+    "group": "tatlandirici",
+    "tags": [
+      "sweetener",
+      "polyol"
+    ],
+    "permitted_2023": true,
+    "name_en": "Erythritol",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": {
+      "title": "Statement in relation to the safety of erythritol (E 968) in light of new data, including a new paediatric study on the gastrointestinal tolerability of erythritol",
+      "year": 2010,
+      "doi": "10.2903/j.efsa.2010.1650"
+    },
+    "source_id": 20
+  },
+  {
+    "e_code": "E969",
+    "name": "Advantam",
+    "aliases": [],
+    "group": "tatlandirici",
+    "tags": [
+      "sweetener"
+    ],
+    "permitted_2023": true,
+    "name_en": "Advantame",
+    "vegan": null,
+    "vegetarian": null,
+    "efsa": null,
+    "source_id": 20
+  },
+  {
+    "e_code": "E200",
+    "name": "Sorbik asit",
+    "aliases": [],
+    "group": "diger",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "Sorbic acid",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": {
+      "title": "Scientific Opinion on the re‐evaluation of sorbic acid (E 200), potassium sorbate (E 202) and calcium sorbate (E 203) as food additives",
+      "year": 2015,
+      "doi": "10.2903/j.efsa.2015.4144"
+    },
+    "source_id": 20
+  },
+  {
+    "e_code": "E202",
+    "name": "Potasyum sorbat",
+    "aliases": [],
+    "group": "diger",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "Potassium sorbate",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": {
+      "title": "Scientific Opinion on the re‐evaluation of sorbic acid (E 200), potassium sorbate (E 202) and calcium sorbate (E 203) as food additives",
+      "year": 2015,
+      "doi": "10.2903/j.efsa.2015.4144"
+    },
+    "source_id": 20
+  },
+  {
+    "e_code": "E210",
+    "name": "Benzoik asit",
+    "aliases": [],
+    "group": "diger",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "Benzoic acid",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": {
+      "title": "Scientific Opinion on the re‐evaluation of benzoic acid (E 210), sodium benzoate (E 211), potassium benzoate (E 212) and calcium benzoate (E 213) as food additives",
+      "year": 2016,
+      "doi": "10.2903/j.efsa.2016.4433"
+    },
+    "source_id": 20
+  },
+  {
+    "e_code": "E211",
+    "name": "Sodyum benzoat",
+    "aliases": [],
+    "group": "diger",
+    "tags": [
+      "sodium_additive"
+    ],
+    "permitted_2023": true,
+    "name_en": "Sodium benzoate",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": {
+      "title": "Scientific Opinion on the re‐evaluation of benzoic acid (E 210), sodium benzoate (E 211), potassium benzoate (E 212) and calcium benzoate (E 213) as food additives",
+      "year": 2016,
+      "doi": "10.2903/j.efsa.2016.4433"
+    },
+    "source_id": 20
+  },
+  {
+    "e_code": "E212",
+    "name": "Potasyum benzoat",
+    "aliases": [],
+    "group": "diger",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "Potassium benzoate",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": {
+      "title": "Scientific Opinion on the re‐evaluation of benzoic acid (E 210), sodium benzoate (E 211), potassium benzoate (E 212) and calcium benzoate (E 213) as food additives",
+      "year": 2016,
+      "doi": "10.2903/j.efsa.2016.4433"
+    },
+    "source_id": 20
+  },
+  {
+    "e_code": "E213",
+    "name": "Kalsiyum benzoat",
+    "aliases": [],
+    "group": "diger",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "Calcium benzoate",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": {
+      "title": "Scientific Opinion on the re‐evaluation of benzoic acid (E 210), sodium benzoate (E 211), potassium benzoate (E 212) and calcium benzoate (E 213) as food additives",
+      "year": 2016,
+      "doi": "10.2903/j.efsa.2016.4433"
+    },
+    "source_id": 20
+  },
+  {
+    "e_code": "E214",
+    "name": "Etil-p-hidroksibenzoat",
+    "aliases": [],
+    "group": "diger",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "Ethyl p-hydroxybenzoate",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": {
+      "title": "Opinion of the Scientific Panel on food additives, flavourings, processing aids and materials in contact with food (AFC) related to para hydroxybenzoates (E 214-219)",
+      "year": 2004,
+      "doi": "10.2903/j.efsa.2004.83"
+    },
+    "source_id": 20
+  },
+  {
+    "e_code": "E215",
+    "name": "Sodyum etil p-hidroksibenzoat",
+    "aliases": [],
+    "group": "diger",
+    "tags": [
+      "sodium_additive"
+    ],
+    "permitted_2023": true,
+    "name_en": "Sodium ethyl p-hydroxybenzoate",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": null,
+    "source_id": 20
+  },
+  {
+    "e_code": "E218",
+    "name": "Metil p-hidroksibenzoat",
+    "aliases": [],
+    "group": "diger",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "Methyl p-hydroxybenzoate",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": null,
+    "source_id": 20
+  },
+  {
+    "e_code": "E219",
+    "name": "Sodyum metil p-hidroksibenzoat",
+    "aliases": [],
+    "group": "diger",
+    "tags": [
+      "sodium_additive"
+    ],
+    "permitted_2023": true,
+    "name_en": "Sodium methyl p-hydroxybenzoate",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": null,
+    "source_id": 20
+  },
+  {
+    "e_code": "E220",
+    "name": "Kükürt dioksit",
+    "aliases": [],
+    "group": "diger",
+    "tags": [
+      "sulfite"
+    ],
+    "permitted_2023": true,
+    "name_en": "Sulphur dioxide",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": {
+      "title": "Scientific Opinion on the re‐evaluation of sulfur dioxide (E 220), sodium sulfite (E 221), sodium bisulfite (E 222), sodium metabisulfite (E 223), potassium metabisulfite (E 224), calcium sulfite (E 226), calcium bisulfite (E 227) and potassium bisulfite (E 228) as food additives",
+      "year": 2016,
+      "doi": "10.2903/j.efsa.2016.4438"
+    },
+    "source_id": 20
+  },
+  {
+    "e_code": "E221",
+    "name": "Sodyum sülfit",
+    "aliases": [],
+    "group": "diger",
+    "tags": [
+      "sulfite",
+      "sodium_additive"
+    ],
+    "permitted_2023": true,
+    "name_en": "Sodium sulphite",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": {
+      "title": "Scientific Opinion on the re‐evaluation of sulfur dioxide (E 220), sodium sulfite (E 221), sodium bisulfite (E 222), sodium metabisulfite (E 223), potassium metabisulfite (E 224), calcium sulfite (E 226), calcium bisulfite (E 227) and potassium bisulfite (E 228) as food additives",
+      "year": 2016,
+      "doi": "10.2903/j.efsa.2016.4438"
+    },
+    "source_id": 20
+  },
+  {
+    "e_code": "E222",
+    "name": "Sodyum hidrojen sülfit",
+    "aliases": [
+      "sodyum bisülfit"
+    ],
+    "group": "diger",
+    "tags": [
+      "sulfite",
+      "sodium_additive"
+    ],
+    "permitted_2023": true,
+    "name_en": "Sodium bisulphite",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": {
+      "title": "Scientific Opinion on the re‐evaluation of sulfur dioxide (E 220), sodium sulfite (E 221), sodium bisulfite (E 222), sodium metabisulfite (E 223), potassium metabisulfite (E 224), calcium sulfite (E 226), calcium bisulfite (E 227) and potassium bisulfite (E 228) as food additives",
+      "year": 2016,
+      "doi": "10.2903/j.efsa.2016.4438"
+    },
+    "source_id": 20
+  },
+  {
+    "e_code": "E223",
+    "name": "Sodyum metabisülfit",
+    "aliases": [
+      "sodyum disülfit"
+    ],
+    "group": "diger",
+    "tags": [
+      "sulfite",
+      "sodium_additive"
+    ],
+    "permitted_2023": true,
+    "name_en": "Sodium metabisulphite",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": {
+      "title": "Scientific Opinion on the re‐evaluation of sulfur dioxide (E 220), sodium sulfite (E 221), sodium bisulfite (E 222), sodium metabisulfite (E 223), potassium metabisulfite (E 224), calcium sulfite (E 226), calcium bisulfite (E 227) and potassium bisulfite (E 228) as food additives",
+      "year": 2016,
+      "doi": "10.2903/j.efsa.2016.4438"
+    },
+    "source_id": 20
+  },
+  {
+    "e_code": "E224",
+    "name": "Potasyum metabisülfit",
+    "aliases": [],
+    "group": "diger",
+    "tags": [
+      "sulfite"
+    ],
+    "permitted_2023": true,
+    "name_en": "Potassium metabisulphite",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": {
+      "title": "Scientific Opinion on the re‐evaluation of sulfur dioxide (E 220), sodium sulfite (E 221), sodium bisulfite (E 222), sodium metabisulfite (E 223), potassium metabisulfite (E 224), calcium sulfite (E 226), calcium bisulfite (E 227) and potassium bisulfite (E 228) as food additives",
+      "year": 2016,
+      "doi": "10.2903/j.efsa.2016.4438"
+    },
+    "source_id": 20
+  },
+  {
+    "e_code": "E226",
+    "name": "Kalsiyum sülfit",
+    "aliases": [],
+    "group": "diger",
+    "tags": [
+      "sulfite"
+    ],
+    "permitted_2023": true,
+    "name_en": "Calcium sulphite",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": {
+      "title": "Scientific Opinion on the re‐evaluation of sulfur dioxide (E 220), sodium sulfite (E 221), sodium bisulfite (E 222), sodium metabisulfite (E 223), potassium metabisulfite (E 224), calcium sulfite (E 226), calcium bisulfite (E 227) and potassium bisulfite (E 228) as food additives",
+      "year": 2016,
+      "doi": "10.2903/j.efsa.2016.4438"
+    },
+    "source_id": 20
+  },
+  {
+    "e_code": "E227",
+    "name": "Kalsiyum hidrojen sülfit",
+    "aliases": [],
+    "group": "diger",
+    "tags": [
+      "sulfite"
+    ],
+    "permitted_2023": true,
+    "name_en": "Calcium bisulphite",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": {
+      "title": "Scientific Opinion on the re‐evaluation of sulfur dioxide (E 220), sodium sulfite (E 221), sodium bisulfite (E 222), sodium metabisulfite (E 223), potassium metabisulfite (E 224), calcium sulfite (E 226), calcium bisulfite (E 227) and potassium bisulfite (E 228) as food additives",
+      "year": 2016,
+      "doi": "10.2903/j.efsa.2016.4438"
+    },
+    "source_id": 20
+  },
+  {
+    "e_code": "E228",
+    "name": "Potasyum hidrojen sülfit",
+    "aliases": [],
+    "group": "diger",
+    "tags": [
+      "sulfite"
+    ],
+    "permitted_2023": true,
+    "name_en": "Potassium bisulphite",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": {
+      "title": "Scientific Opinion on the re‐evaluation of sulfur dioxide (E 220), sodium sulfite (E 221), sodium bisulfite (E 222), sodium metabisulfite (E 223), potassium metabisulfite (E 224), calcium sulfite (E 226), calcium bisulfite (E 227) and potassium bisulfite (E 228) as food additives",
+      "year": 2016,
+      "doi": "10.2903/j.efsa.2016.4438"
+    },
+    "source_id": 20
+  },
+  {
+    "e_code": "E234",
+    "name": "Nisin",
+    "aliases": [],
+    "group": "diger",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "Nisin",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": {
+      "title": "Opinion of the Scientific Panel on food additives, flavourings, processing aids and materials in contact with food (AFC) related to The use of nisin (E 234) as a food additive",
+      "year": 2006,
+      "doi": "10.2903/j.efsa.2006.314"
+    },
+    "source_id": 20
+  },
+  {
+    "e_code": "E235",
+    "name": "Natamisin",
+    "aliases": [],
+    "group": "diger",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "Natamycin",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": {
+      "title": "Scientific Opinion on the use of natamycin (E 235) as a food additive",
+      "year": 2009,
+      "doi": "10.2903/j.efsa.2009.1412"
+    },
+    "source_id": 20
+  },
+  {
+    "e_code": "E239",
+    "name": "Hekzametilen tetramin",
+    "aliases": [],
+    "group": "diger",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "Hexamethylene tetramine",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": {
+      "title": "Scientific Opinion on the re‐evaluation of hexamethylene tetramine (E 239) as a food additive",
+      "year": 2014,
+      "doi": "10.2903/j.efsa.2014.3696"
+    },
+    "source_id": 20
+  },
+  {
+    "e_code": "E242",
+    "name": "Dimetil dikarbonat",
+    "aliases": [],
+    "group": "diger",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "Dimethyl dicarbonate",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": {
+      "title": "Scientific opinion on the re‐evaluation of dimethyl dicarbonate (DMDC, E 242) as a food additive",
+      "year": 2015,
+      "doi": "10.2903/j.efsa.2015.4319"
+    },
+    "source_id": 20
+  },
+  {
+    "e_code": "E243",
+    "name": "Etil laurol arjinat",
+    "aliases": [],
+    "group": "diger",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "Ethyl lauroyl arginate",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": {
+      "title": "Safety of ethyl lauroyl arginate (E 243) as a food additive in the light of the new information provided and the proposed extension of use",
+      "year": 2019,
+      "doi": "10.2903/j.efsa.2019.5621"
+    },
+    "source_id": 20
+  },
+  {
+    "e_code": "E246",
+    "name": "Glikolipitler",
+    "aliases": [],
+    "group": "diger",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "Glycolipids",
+    "vegan": null,
+    "vegetarian": null,
+    "efsa": null,
+    "source_id": 20
+  },
+  {
+    "e_code": "E249",
+    "name": "Potasyum nitrit",
+    "aliases": [],
+    "group": "diger",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "Potassium nitrite",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": null,
+    "source_id": 20
+  },
+  {
+    "e_code": "E250",
+    "name": "Sodyum nitrit",
+    "aliases": [],
+    "group": "diger",
+    "tags": [
+      "sodium_additive"
+    ],
+    "permitted_2023": true,
+    "name_en": "Sodium nitrite",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": null,
+    "source_id": 20
+  },
+  {
+    "e_code": "E251",
+    "name": "Sodyum nitrat",
+    "aliases": [],
+    "group": "diger",
+    "tags": [
+      "sodium_additive"
+    ],
+    "permitted_2023": true,
+    "name_en": "Sodium nitrate",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": {
+      "title": "Re‐evaluation of sodium nitrate (E 251) and potassium nitrate (E 252) as food additives",
+      "year": 2017,
+      "doi": "10.2903/j.efsa.2017.4787"
+    },
+    "source_id": 20
+  },
+  {
+    "e_code": "E252",
+    "name": "Potasyum nitrat",
+    "aliases": [],
+    "group": "diger",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "Potassium nitrate",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": {
+      "title": "Re‐evaluation of sodium nitrate (E 251) and potassium nitrate (E 252) as food additives",
+      "year": 2017,
+      "doi": "10.2903/j.efsa.2017.4787"
+    },
+    "source_id": 20
+  },
+  {
+    "e_code": "E260",
+    "name": "Asetik asit",
+    "aliases": [],
+    "group": "diger",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "Acetic acid",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": null,
+    "source_id": 20
+  },
+  {
+    "e_code": "E261",
+    "name": "Potasyum asetatlar",
+    "aliases": [],
+    "group": "diger",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "Potassium acetates",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": null,
+    "source_id": 20
+  },
+  {
+    "e_code": "E262",
+    "name": "Sodyum asetatlar",
+    "aliases": [
+      "sodyum asetat",
+      "sodyum diasetat"
+    ],
+    "group": "diger",
+    "tags": [
+      "sodium_additive"
+    ],
+    "permitted_2023": true,
+    "name_en": "Sodium acetates",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": null,
+    "source_id": 20
+  },
+  {
+    "e_code": "E263",
+    "name": "Kalsiyum asetat",
+    "aliases": [],
+    "group": "diger",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "Calcium acetate",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": null,
+    "source_id": 20
+  },
+  {
+    "e_code": "E270",
+    "name": "Laktik asit",
+    "aliases": [],
+    "group": "diger",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": null,
+    "vegan": null,
+    "vegetarian": null,
+    "efsa": null,
+    "source_id": 20
+  },
+  {
+    "e_code": "E280",
+    "name": "Propiyonik asit",
+    "aliases": [],
+    "group": "diger",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "Propionic acid",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": {
+      "title": "Scientific Opinion on the re-evaluation of propionic acid (E 280), sodium propionate (E 281), calcium propionate (E 282) and potassium propionate (E 283) as food additives",
+      "year": 2014,
+      "doi": "10.2903/j.efsa.2014.3779"
+    },
+    "source_id": 20
+  },
+  {
+    "e_code": "E281",
+    "name": "Sodyum propiyonat",
+    "aliases": [],
+    "group": "diger",
+    "tags": [
+      "sodium_additive"
+    ],
+    "permitted_2023": true,
+    "name_en": "Sodium propionate",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": {
+      "title": "Scientific Opinion on the re-evaluation of propionic acid (E 280), sodium propionate (E 281), calcium propionate (E 282) and potassium propionate (E 283) as food additives",
+      "year": 2014,
+      "doi": "10.2903/j.efsa.2014.3779"
+    },
+    "source_id": 20
+  },
+  {
+    "e_code": "E282",
+    "name": "Kalsiyum propiyonat",
+    "aliases": [],
+    "group": "diger",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "calcium propionate",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": {
+      "title": "Scientific Opinion on the re-evaluation of propionic acid (E 280), sodium propionate (E 281), calcium propionate (E 282) and potassium propionate (E 283) as food additives",
+      "year": 2014,
+      "doi": "10.2903/j.efsa.2014.3779"
+    },
+    "source_id": 20
+  },
+  {
+    "e_code": "E283",
+    "name": "Potasyum propiyonat",
+    "aliases": [],
+    "group": "diger",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "Potassium propionate",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": {
+      "title": "Scientific Opinion on the re-evaluation of propionic acid (E 280), sodium propionate (E 281), calcium propionate (E 282) and potassium propionate (E 283) as food additives",
+      "year": 2014,
+      "doi": "10.2903/j.efsa.2014.3779"
+    },
+    "source_id": 20
+  },
+  {
+    "e_code": "E284",
+    "name": "Borik asit",
+    "aliases": [],
+    "group": "diger",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "Boric acid",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": {
+      "title": "Scientific Opinion on the re‐evaluation of boric acid (E 284) and sodium tetraborate (borax) (E 285) as food additives",
+      "year": 2013,
+      "doi": "10.2903/j.efsa.2013.3407"
+    },
+    "source_id": 20
+  },
+  {
+    "e_code": "E285",
+    "name": "Sodyum tetraborat (boraks)",
+    "aliases": [],
+    "group": "diger",
+    "tags": [
+      "sodium_additive"
+    ],
+    "permitted_2023": true,
+    "name_en": "Sodium tetraborate (borax)",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": {
+      "title": "Scientific Opinion on the re‐evaluation of boric acid (E 284) and sodium tetraborate (borax) (E 285) as food additives",
+      "year": 2013,
+      "doi": "10.2903/j.efsa.2013.3407"
+    },
+    "source_id": 20
+  },
+  {
+    "e_code": "E290",
+    "name": "Karbon dioksit",
+    "aliases": [],
+    "group": "diger",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "Carbon dioxide",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": null,
+    "source_id": 20
+  },
+  {
+    "e_code": "E296",
+    "name": "Malik asit",
+    "aliases": [],
+    "group": "diger",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "Malic acid",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": null,
+    "source_id": 20
+  },
+  {
+    "e_code": "E297",
+    "name": "Fumarik asit",
+    "aliases": [],
+    "group": "diger",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "Fumaric acid",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": null,
+    "source_id": 20
+  },
+  {
+    "e_code": "E300",
+    "name": "Askorbik asit",
+    "aliases": [
+      "C vitamini"
+    ],
+    "group": "diger",
+    "tags": [
+      "vitamin_c"
+    ],
+    "permitted_2023": true,
+    "name_en": "Ascorbic acid",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": {
+      "title": "Scientific Opinion on the re‐evaluation of ascorbic acid (E 300), sodium ascorbate (E 301) and calcium ascorbate (E 302) as food additives",
+      "year": 2015,
+      "doi": "10.2903/j.efsa.2015.4087"
+    },
+    "source_id": 20
+  },
+  {
+    "e_code": "E301",
+    "name": "Sodyum askorbat",
+    "aliases": [],
+    "group": "diger",
+    "tags": [
+      "sodium_additive",
+      "vitamin_c"
+    ],
+    "permitted_2023": true,
+    "name_en": "Sodium ascorbate",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": {
+      "title": "Scientific Opinion on the re‐evaluation of ascorbic acid (E 300), sodium ascorbate (E 301) and calcium ascorbate (E 302) as food additives",
+      "year": 2015,
+      "doi": "10.2903/j.efsa.2015.4087"
+    },
+    "source_id": 20
+  },
+  {
+    "e_code": "E302",
+    "name": "Kalsiyum askorbat",
+    "aliases": [],
+    "group": "diger",
+    "tags": [
+      "vitamin_c"
+    ],
+    "permitted_2023": true,
+    "name_en": "Calcium ascorbate",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": {
+      "title": "Scientific Opinion on the re‐evaluation of ascorbic acid (E 300), sodium ascorbate (E 301) and calcium ascorbate (E 302) as food additives",
+      "year": 2015,
+      "doi": "10.2903/j.efsa.2015.4087"
+    },
+    "source_id": 20
+  },
+  {
+    "e_code": "E304",
+    "name": "Askorbik asidin yağ asidi esterleri",
+    "aliases": [],
+    "group": "diger",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "Fatty acid esters of ascorbic acid",
+    "vegan": "maybe",
+    "vegetarian": "maybe",
+    "efsa": {
+      "title": "Scientific Opinion on the re‐evaluation of ascorbyl palmitate (E 304(i)) and ascorbyl stearate (E 304(ii)) as food additives",
+      "year": 2015,
+      "doi": "10.2903/j.efsa.2015.4289"
+    },
+    "source_id": 20
+  },
+  {
+    "e_code": "E306",
+    "name": "Tokoferolce zengin ekstrakt",
+    "aliases": [
+      "tokoferol"
+    ],
+    "group": "diger",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "Tocopherol-rich extract",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": {
+      "title": "Scientific Opinion on the re‐evaluation of tocopherol‐rich extract (E 306), α‐tocopherol (E 307), γ‐tocopherol (E 308) and δ‐tocopherol (E 309) as food additives",
+      "year": 2015,
+      "doi": "10.2903/j.efsa.2015.4247"
+    },
+    "source_id": 20
+  },
+  {
+    "e_code": "E307",
+    "name": "Alfa-tokoferol",
+    "aliases": [],
+    "group": "diger",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "Alpha-tocopherol",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": {
+      "title": "Scientific Opinion on the re‐evaluation of tocopherol‐rich extract (E 306), α‐tocopherol (E 307), γ‐tocopherol (E 308) and δ‐tocopherol (E 309) as food additives",
+      "year": 2015,
+      "doi": "10.2903/j.efsa.2015.4247"
+    },
+    "source_id": 20
+  },
+  {
+    "e_code": "E308",
+    "name": "Gama-tokoferol",
+    "aliases": [],
+    "group": "diger",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "Gamme-tocopherol",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": {
+      "title": "Scientific Opinion on the re‐evaluation of tocopherol‐rich extract (E 306), α‐tocopherol (E 307), γ‐tocopherol (E 308) and δ‐tocopherol (E 309) as food additives",
+      "year": 2015,
+      "doi": "10.2903/j.efsa.2015.4247"
+    },
+    "source_id": 20
+  },
+  {
+    "e_code": "E309",
+    "name": "Delta-tokoferol",
+    "aliases": [],
+    "group": "diger",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "Delta-tocopherol",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": {
+      "title": "Scientific Opinion on the re‐evaluation of tocopherol‐rich extract (E 306), α‐tocopherol (E 307), γ‐tocopherol (E 308) and δ‐tocopherol (E 309) as food additives",
+      "year": 2015,
+      "doi": "10.2903/j.efsa.2015.4247"
+    },
+    "source_id": 20
+  },
+  {
+    "e_code": "E310",
+    "name": "Propil gallat",
+    "aliases": [],
+    "group": "diger",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "Propyl gallate",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": {
+      "title": "Scientific Opinion on the re‐evaluation of propyl gallate (E 310) as a food additive",
+      "year": 2014,
+      "doi": "10.2903/j.efsa.2014.3642"
+    },
+    "source_id": 20
+  },
+  {
+    "e_code": "E315",
+    "name": "Eritorbik asit",
+    "aliases": [],
+    "group": "diger",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "Erythorbic acid",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": {
+      "title": "Scientific Opinion on the re‐evaluation of erythorbic acid (E 315) and sodium erythorbate (E 316) as food additives",
+      "year": 2016,
+      "doi": "10.2903/j.efsa.2016.4360"
+    },
+    "source_id": 20
+  },
+  {
+    "e_code": "E316",
+    "name": "Sodyum eritorbat",
+    "aliases": [],
+    "group": "diger",
+    "tags": [
+      "sodium_additive"
+    ],
+    "permitted_2023": true,
+    "name_en": "sodium erythorbate",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": {
+      "title": "Scientific Opinion on the re‐evaluation of erythorbic acid (E 315) and sodium erythorbate (E 316) as food additives",
+      "year": 2016,
+      "doi": "10.2903/j.efsa.2016.4360"
+    },
+    "source_id": 20
+  },
+  {
+    "e_code": "E319",
+    "name": "Tersinir-bütil hidrokinon (TBHQ)",
+    "aliases": [
+      "TBHQ"
+    ],
+    "group": "diger",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "Tertiary-butylhydroquinone (tbhq)",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": {
+      "title": "Statement on the refined exposure assessment of tertiary‐butyl hydroquinone (E 319)",
+      "year": 2016,
+      "doi": "10.2903/j.efsa.2016.4363"
+    },
+    "source_id": 20
+  },
+  {
+    "e_code": "E320",
+    "name": "Bütillendirilmiş hidroksianisol (BHA)",
+    "aliases": [
+      "BHA"
+    ],
+    "group": "diger",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "Butylated hydroxyanisole (bha)",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": {
+      "title": "Statement on the safety assessment of the exposure to butylated hydroxyanisole E 320 (BHA) by applying a new exposure assessment methodology",
+      "year": 2012,
+      "doi": "10.2903/j.efsa.2012.2759"
+    },
+    "source_id": 20
+  },
+  {
+    "e_code": "E321",
+    "name": "Bütillendirilmiş hidroksitoluen (BHT)",
+    "aliases": [
+      "BHT"
+    ],
+    "group": "diger",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "Butylated hydroxytoluene",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": {
+      "title": "Scientific Opinion on the re‐evaluation of butylated hydroxytoluene BHT (E 321) as a food additive",
+      "year": 2012,
+      "doi": "10.2903/j.efsa.2012.2588"
+    },
+    "source_id": 20
+  },
+  {
+    "e_code": "E322",
+    "name": "Lesitinler",
+    "aliases": [
+      "lesitin"
+    ],
+    "group": "diger",
+    "tags": [
+      "soy_possible",
+      "egg_possible"
+    ],
+    "permitted_2023": true,
+    "name_en": "Lecithins",
+    "vegan": "maybe",
+    "vegetarian": "maybe",
+    "efsa": null,
+    "source_id": 20
+  },
+  {
+    "e_code": "E322a",
+    "name": "Yulaf lesitini",
+    "aliases": [],
+    "group": "diger",
+    "tags": [
+      "gluten"
+    ],
+    "permitted_2023": true,
+    "name_en": "Oat lecithin",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": null,
+    "source_id": 20
+  },
+  {
+    "e_code": "E325",
+    "name": "Sodyum laktat",
+    "aliases": [],
+    "group": "diger",
+    "tags": [
+      "sodium_additive"
+    ],
+    "permitted_2023": true,
+    "name_en": "sodium lactate",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": null,
+    "source_id": 20
+  },
+  {
+    "e_code": "E326",
+    "name": "Potasyum laktat",
+    "aliases": [],
+    "group": "diger",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "potassium lactate",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": null,
+    "source_id": 20
+  },
+  {
+    "e_code": "E327",
+    "name": "Kalsiyum laktat",
+    "aliases": [],
+    "group": "diger",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "calcium lactate",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": null,
+    "source_id": 20
+  },
+  {
+    "e_code": "E330",
+    "name": "Sitrik asit",
+    "aliases": [
+      "limon tuzu"
+    ],
+    "group": "diger",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "Citric acid",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": {
+      "title": "Scientific Opinion on the safety evaluation of the active substances citric acid (E330) and sodium hydrogen carbonate (E500ii), used as carbon dioxide generators, together with liquid absorbers cellulose and polyacrylic acid sodium salt crosslinked, in active food contact materials",
+      "year": 2013,
+      "doi": "10.2903/j.efsa.2013.3152"
+    },
+    "source_id": 20
+  },
+  {
+    "e_code": "E331",
+    "name": "Sodyum sitratlar",
+    "aliases": [
+      "sodyum sitrat",
+      "trisodyum sitrat"
+    ],
+    "group": "diger",
+    "tags": [
+      "sodium_additive"
+    ],
+    "permitted_2023": true,
+    "name_en": "Sodium citrates",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": null,
+    "source_id": 20
+  },
+  {
+    "e_code": "E332",
+    "name": "Potasyum sitratlar",
+    "aliases": [
+      "potasyum sitrat"
+    ],
+    "group": "diger",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "Potassium citrates",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": null,
+    "source_id": 20
+  },
+  {
+    "e_code": "E333",
+    "name": "Kalsiyum sitratlar",
+    "aliases": [
+      "kalsiyum sitrat"
+    ],
+    "group": "diger",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "Calcium citrates",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": null,
+    "source_id": 20
+  },
+  {
+    "e_code": "E334",
+    "name": "Tartarik asit (L(+)-)",
+    "aliases": [],
+    "group": "diger",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "L(+)-tartaric acid",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": null,
+    "source_id": 20
+  },
+  {
+    "e_code": "E335",
+    "name": "Sodyum tartaratlar",
+    "aliases": [],
+    "group": "diger",
+    "tags": [
+      "sodium_additive"
+    ],
+    "permitted_2023": true,
+    "name_en": "Sodium tartrates",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": null,
+    "source_id": 20
+  },
+  {
+    "e_code": "E336",
+    "name": "Potasyum tartaratlar",
+    "aliases": [],
+    "group": "diger",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "Potassium tartrates",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": null,
+    "source_id": 20
+  },
+  {
+    "e_code": "E337",
+    "name": "Sodyum potasyum tartarat",
+    "aliases": [],
+    "group": "diger",
+    "tags": [
+      "sodium_additive"
+    ],
+    "permitted_2023": true,
+    "name_en": "Potassium sodium tartrate",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": null,
+    "source_id": 20
+  },
+  {
+    "e_code": "E338",
+    "name": "Fosforik asit",
+    "aliases": [],
+    "group": "diger",
+    "tags": [
+      "phosphate"
+    ],
+    "permitted_2023": true,
+    "name_en": "Phosphoric acid",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": {
+      "title": "Re‐evaluation of phosphoric acid–phosphates – di‐, tri‐ and polyphosphates (E 338–341, E 343, E 450–452) as food additives and the safety of proposed extension of use",
+      "year": 2019,
+      "doi": "10.2903/j.efsa.2019.5674"
+    },
+    "source_id": 20
+  },
+  {
+    "e_code": "E339",
+    "name": "Sodyum fosfatlar",
+    "aliases": [
+      "sodyum fosfat",
+      "disodyum fosfat",
+      "monosodyum fosfat",
+      "trisodyum fosfat"
+    ],
+    "group": "diger",
+    "tags": [
+      "phosphate",
+      "sodium_additive"
+    ],
+    "permitted_2023": true,
+    "name_en": "Sodium phosphates",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": {
+      "title": "Re‐evaluation of phosphoric acid–phosphates – di‐, tri‐ and polyphosphates (E 338–341, E 343, E 450–452) as food additives and the safety of proposed extension of use",
+      "year": 2019,
+      "doi": "10.2903/j.efsa.2019.5674"
+    },
+    "source_id": 20
+  },
+  {
+    "e_code": "E340",
+    "name": "Potasyum fosfatlar",
+    "aliases": [
+      "potasyum fosfat",
+      "dipotasyum fosfat"
+    ],
+    "group": "diger",
+    "tags": [
+      "phosphate"
+    ],
+    "permitted_2023": true,
+    "name_en": "Potassium phosphates",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": {
+      "title": "Re‐evaluation of phosphoric acid–phosphates – di‐, tri‐ and polyphosphates (E 338–341, E 343, E 450–452) as food additives and the safety of proposed extension of use",
+      "year": 2019,
+      "doi": "10.2903/j.efsa.2019.5674"
+    },
+    "source_id": 20
+  },
+  {
+    "e_code": "E341",
+    "name": "Kalsiyum fosfatlar",
+    "aliases": [
+      "kalsiyum fosfat",
+      "trikalsiyum fosfat",
+      "dikalsiyum fosfat"
+    ],
+    "group": "diger",
+    "tags": [
+      "phosphate"
+    ],
+    "permitted_2023": true,
+    "name_en": "Calcium phosphates",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": {
+      "title": "Re‐evaluation of phosphoric acid–phosphates – di‐, tri‐ and polyphosphates (E 338–341, E 343, E 450–452) as food additives and the safety of proposed extension of use",
+      "year": 2019,
+      "doi": "10.2903/j.efsa.2019.5674"
+    },
+    "source_id": 20
+  },
+  {
+    "e_code": "E343",
+    "name": "Magnezyum fosfatlar",
+    "aliases": [],
+    "group": "diger",
+    "tags": [
+      "phosphate"
+    ],
+    "permitted_2023": true,
+    "name_en": "Magnesium phosphates",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": {
+      "title": "Re‐evaluation of phosphoric acid–phosphates – di‐, tri‐ and polyphosphates (E 338–341, E 343, E 450–452) as food additives and the safety of proposed extension of use",
+      "year": 2019,
+      "doi": "10.2903/j.efsa.2019.5674"
+    },
+    "source_id": 20
+  },
+  {
+    "e_code": "E350",
+    "name": "Sodyum malatlar",
+    "aliases": [],
+    "group": "diger",
+    "tags": [
+      "sodium_additive"
+    ],
+    "permitted_2023": true,
+    "name_en": "Sodium malates",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": null,
+    "source_id": 20
+  },
+  {
+    "e_code": "E351",
+    "name": "Potasyum malat",
+    "aliases": [],
+    "group": "diger",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "Potassium malate",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": null,
+    "source_id": 20
+  },
+  {
+    "e_code": "E352",
+    "name": "Kalsiyum malatlar",
+    "aliases": [],
+    "group": "diger",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "Calcium malates",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": null,
+    "source_id": 20
+  },
+  {
+    "e_code": "E353",
+    "name": "Metatartarik asit",
+    "aliases": [],
+    "group": "diger",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "Metatartaric acid",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": null,
+    "source_id": 20
+  },
+  {
+    "e_code": "E354",
+    "name": "Kalsiyum tartarat",
+    "aliases": [],
+    "group": "diger",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "Calcium tartrate",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": null,
+    "source_id": 20
+  },
+  {
+    "e_code": "E355",
+    "name": "Adipik asit",
+    "aliases": [],
+    "group": "diger",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "Adipic acid",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": null,
+    "source_id": 20
+  },
+  {
+    "e_code": "E356",
+    "name": "Sodyum adipat",
+    "aliases": [],
+    "group": "diger",
+    "tags": [
+      "sodium_additive"
+    ],
+    "permitted_2023": true,
+    "name_en": "Sodium adipate",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": null,
+    "source_id": 20
+  },
+  {
+    "e_code": "E357",
+    "name": "Potasyum adipat",
+    "aliases": [],
+    "group": "diger",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "Potassium adipate",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": null,
+    "source_id": 20
+  },
+  {
+    "e_code": "E363",
+    "name": "Süksinik asit",
+    "aliases": [],
+    "group": "diger",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "Succinic acid",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": null,
+    "source_id": 20
+  },
+  {
+    "e_code": "E380",
+    "name": "Triamonyum sitrat",
+    "aliases": [],
+    "group": "diger",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "Triammonium citrate",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": null,
+    "source_id": 20
+  },
+  {
+    "e_code": "E385",
+    "name": "Kalsiyum disodyum etilen diamin tetra-asetat (Kalsiyum disodyum EDTA)",
+    "aliases": [
+      "kalsiyum disodyum EDTA"
+    ],
+    "group": "diger",
+    "tags": [
+      "sodium_additive"
+    ],
+    "permitted_2023": true,
+    "name_en": "Calcium disodium ethylenediaminetetraacetate",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": null,
+    "source_id": 20
+  },
+  {
+    "e_code": "E392",
+    "name": "Biberiye ekstraktları",
+    "aliases": [],
+    "group": "diger",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "Extracts of rosemary",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": {
+      "title": "Extension of use of extracts of rosemary (E 392) in fat‐based spreads",
+      "year": 2015,
+      "doi": "10.2903/j.efsa.2015.4090"
+    },
+    "source_id": 20
+  },
+  {
+    "e_code": "E400",
+    "name": "Aljinik asit",
+    "aliases": [],
+    "group": "diger",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "Alginic acid",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": {
+      "title": "Re‐evaluation of alginic acid and its sodium, potassium, ammonium and calcium salts (E 400–E 404) as food additives",
+      "year": 2017,
+      "doi": "10.2903/j.efsa.2017.5049"
+    },
+    "source_id": 20
+  },
+  {
+    "e_code": "E401",
+    "name": "Sodyum aljinat",
+    "aliases": [],
+    "group": "diger",
+    "tags": [
+      "sodium_additive"
+    ],
+    "permitted_2023": true,
+    "name_en": "sodium alginate",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": {
+      "title": "Re‐evaluation of alginic acid and its sodium, potassium, ammonium and calcium salts (E 400–E 404) as food additives",
+      "year": 2017,
+      "doi": "10.2903/j.efsa.2017.5049"
+    },
+    "source_id": 20
+  },
+  {
+    "e_code": "E402",
+    "name": "Potasyum aljinat",
+    "aliases": [],
+    "group": "diger",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "Potassium alginate",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": {
+      "title": "Re‐evaluation of alginic acid and its sodium, potassium, ammonium and calcium salts (E 400–E 404) as food additives",
+      "year": 2017,
+      "doi": "10.2903/j.efsa.2017.5049"
+    },
+    "source_id": 20
+  },
+  {
+    "e_code": "E403",
+    "name": "Amonyum aljinat",
+    "aliases": [],
+    "group": "diger",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "Ammonium alginate",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": {
+      "title": "Re‐evaluation of alginic acid and its sodium, potassium, ammonium and calcium salts (E 400–E 404) as food additives",
+      "year": 2017,
+      "doi": "10.2903/j.efsa.2017.5049"
+    },
+    "source_id": 20
+  },
+  {
+    "e_code": "E404",
+    "name": "Kalsiyum aljinat",
+    "aliases": [],
+    "group": "diger",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "Calcium alginate",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": {
+      "title": "Re‐evaluation of alginic acid and its sodium, potassium, ammonium and calcium salts (E 400–E 404) as food additives",
+      "year": 2017,
+      "doi": "10.2903/j.efsa.2017.5049"
+    },
+    "source_id": 20
+  },
+  {
+    "e_code": "E405",
+    "name": "Propan-1, 2-diol aljinat",
+    "aliases": [],
+    "group": "diger",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "Propane-1\\",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": null,
+    "source_id": 20
+  },
+  {
+    "e_code": "E406",
+    "name": "Agar",
+    "aliases": [],
+    "group": "diger",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "Agar",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": null,
+    "source_id": 20
+  },
+  {
+    "e_code": "E407",
+    "name": "Karragenan",
+    "aliases": [
+      "karagenan"
+    ],
+    "group": "diger",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "Carrageenan",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": {
+      "title": "Re‐evaluation of carrageenan (E 407) and processed Eucheuma seaweed (E 407a) as food additives",
+      "year": 2018,
+      "doi": "10.2903/j.efsa.2018.5238"
+    },
+    "source_id": 20
+  },
+  {
+    "e_code": "E407a",
+    "name": "İşlenmiş eucheuma deniz yosunu",
+    "aliases": [],
+    "group": "diger",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "Processed eucheuma seaweed",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": {
+      "title": "Re‐evaluation of carrageenan (E 407) and processed Eucheuma seaweed (E 407a) as food additives",
+      "year": 2018,
+      "doi": "10.2903/j.efsa.2018.5238"
+    },
+    "source_id": 20
+  },
+  {
+    "e_code": "E410",
+    "name": "Locust bean gum",
+    "aliases": [
+      "Keçiboynuzu gamı",
+      "keçiboynuzu zamkı"
+    ],
+    "group": "diger",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "Locust bean gum",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": {
+      "title": "Re‐evaluation of locust bean gum (E 410) as a food additive",
+      "year": 2017,
+      "doi": "10.2903/j.efsa.2017.4646"
+    },
+    "source_id": 20
+  },
+  {
+    "e_code": "E412",
+    "name": "Guar gam",
+    "aliases": [
+      "guar gum",
+      "guar zamkı"
+    ],
+    "group": "diger",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "Guar gum",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": null,
+    "source_id": 20
+  },
+  {
+    "e_code": "E413",
+    "name": "Tragacanth",
+    "aliases": [
+      "Kitre gamı"
+    ],
+    "group": "diger",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "Tragacanth",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": {
+      "title": "Re‐evaluation of tragacanth (E 413) as a food additive",
+      "year": 2017,
+      "doi": "10.2903/j.efsa.2017.4789"
+    },
+    "source_id": 20
+  },
+  {
+    "e_code": "E414",
+    "name": "Gam arabik (akasya gamı)",
+    "aliases": [
+      "arap zamkı",
+      "akasya gamı"
+    ],
+    "group": "diger",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "Acacia gum",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": null,
+    "source_id": 20
+  },
+  {
+    "e_code": "E415",
+    "name": "Ksantan gam",
+    "aliases": [
+      "ksantan gum",
+      "ksantan zamkı"
+    ],
+    "group": "diger",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "Xanthan gum",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": {
+      "title": "Re‐evaluation of xanthan gum (E 415) as a food additive",
+      "year": 2017,
+      "doi": "10.2903/j.efsa.2017.4909"
+    },
+    "source_id": 20
+  },
+  {
+    "e_code": "E416",
+    "name": "Karaya gam",
+    "aliases": [],
+    "group": "diger",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "Karaya-gum",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": {
+      "title": "Re‐evaluation of karaya gum (E 416) as a food additive",
+      "year": 2016,
+      "doi": "10.2903/j.efsa.2016.4598"
+    },
+    "source_id": 20
+  },
+  {
+    "e_code": "E417",
+    "name": "Tara gam",
+    "aliases": [],
+    "group": "diger",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "Tara gum",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": {
+      "title": "Re‐evaluation of tara gum (E 417) as a food additive",
+      "year": 2017,
+      "doi": "10.2903/j.efsa.2017.4863"
+    },
+    "source_id": 20
+  },
+  {
+    "e_code": "E418",
+    "name": "Jellan gam",
+    "aliases": [],
+    "group": "diger",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "Gellan gum",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": {
+      "title": "Re‐evaluation of gellan gum (E 418) as food additive",
+      "year": 2018,
+      "doi": "10.2903/j.efsa.2018.5296"
+    },
+    "source_id": 20
+  },
+  {
+    "e_code": "E422",
+    "name": "Gliserol",
+    "aliases": [
+      "gliserin"
+    ],
+    "group": "diger",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "Glycerol",
+    "vegan": "maybe",
+    "vegetarian": "maybe",
+    "efsa": null,
+    "source_id": 20
+  },
+  {
+    "e_code": "E423",
+    "name": "Gam arabikle modifiye edilmiş oktenil süksinik asit",
+    "aliases": [],
+    "group": "diger",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": null,
+    "vegan": null,
+    "vegetarian": null,
+    "efsa": null,
+    "source_id": 20
+  },
+  {
+    "e_code": "E425",
+    "name": "Konjak",
+    "aliases": [],
+    "group": "diger",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "Konjac",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": null,
+    "source_id": 20
+  },
+  {
+    "e_code": "E426",
+    "name": "Soya fasulyesi hemiselülozu",
+    "aliases": [],
+    "group": "diger",
+    "tags": [
+      "soy"
+    ],
+    "permitted_2023": true,
+    "name_en": "Soybean hemicellulose",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": null,
+    "source_id": 20
+  },
+  {
+    "e_code": "E427",
+    "name": "Cassia gum",
+    "aliases": [
+      "Sinameki gam"
+    ],
+    "group": "diger",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "Cassia gum",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": null,
+    "source_id": 20
+  },
+  {
+    "e_code": "E431",
+    "name": "Polioksietilen (40) stearat",
+    "aliases": [],
+    "group": "diger",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "Polyoxyethylene (40) stearate",
+    "vegan": "maybe",
+    "vegetarian": "maybe",
+    "efsa": null,
+    "source_id": 20
+  },
+  {
+    "e_code": "E432",
+    "name": "Polioksietilen sorbitan monolaurat (polisorbat 20)",
+    "aliases": [],
+    "group": "diger",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "Polyoxyethylene sorbitan monolaurate",
+    "vegan": "maybe",
+    "vegetarian": "maybe",
+    "efsa": {
+      "title": "Scientific Opinion on the re‐evaluation of polyoxyethylene sorbitan monolaurate (E 432), polyoxyethylene sorbitan monooleate (E 433), polyoxyethylene sorbitan monopalmitate (E 434), polyoxyethylene sorbitan monostearate (E 435) and polyoxyethylene sorbitan tristearate (E 436) as food additives",
+      "year": 2015,
+      "doi": "10.2903/j.efsa.2015.4152"
+    },
+    "source_id": 20
+  },
+  {
+    "e_code": "E433",
+    "name": "Polioksietilen sorbitan monooleat (polisorbat 80)",
+    "aliases": [],
+    "group": "diger",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "Polyoxyethylene sorbitan monooleate",
+    "vegan": "maybe",
+    "vegetarian": "maybe",
+    "efsa": {
+      "title": "Scientific Opinion on the re‐evaluation of polyoxyethylene sorbitan monolaurate (E 432), polyoxyethylene sorbitan monooleate (E 433), polyoxyethylene sorbitan monopalmitate (E 434), polyoxyethylene sorbitan monostearate (E 435) and polyoxyethylene sorbitan tristearate (E 436) as food additives",
+      "year": 2015,
+      "doi": "10.2903/j.efsa.2015.4152"
+    },
+    "source_id": 20
+  },
+  {
+    "e_code": "E434",
+    "name": "Polioksietilen sorbitan monopalmitat (polisorbat 40)",
+    "aliases": [],
+    "group": "diger",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "Polyoxyethylene sorbitan monopalmitate",
+    "vegan": "maybe",
+    "vegetarian": "maybe",
+    "efsa": {
+      "title": "Scientific Opinion on the re‐evaluation of polyoxyethylene sorbitan monolaurate (E 432), polyoxyethylene sorbitan monooleate (E 433), polyoxyethylene sorbitan monopalmitate (E 434), polyoxyethylene sorbitan monostearate (E 435) and polyoxyethylene sorbitan tristearate (E 436) as food additives",
+      "year": 2015,
+      "doi": "10.2903/j.efsa.2015.4152"
+    },
+    "source_id": 20
+  },
+  {
+    "e_code": "E435",
+    "name": "Polioksietilen sorbitan monostearat (polisorbat 60)",
+    "aliases": [],
+    "group": "diger",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "Polyoxyethylene sorbitan monostearate",
+    "vegan": "maybe",
+    "vegetarian": "maybe",
+    "efsa": {
+      "title": "Scientific Opinion on the re‐evaluation of polyoxyethylene sorbitan monolaurate (E 432), polyoxyethylene sorbitan monooleate (E 433), polyoxyethylene sorbitan monopalmitate (E 434), polyoxyethylene sorbitan monostearate (E 435) and polyoxyethylene sorbitan tristearate (E 436) as food additives",
+      "year": 2015,
+      "doi": "10.2903/j.efsa.2015.4152"
+    },
+    "source_id": 20
+  },
+  {
+    "e_code": "E436",
+    "name": "Polioksietilen sorbitan tristearat (polisorbat 65)",
+    "aliases": [],
+    "group": "diger",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "Polyoxyethylene sorbitan tristearate",
+    "vegan": "maybe",
+    "vegetarian": "maybe",
+    "efsa": {
+      "title": "Scientific Opinion on the re‐evaluation of polyoxyethylene sorbitan monolaurate (E 432), polyoxyethylene sorbitan monooleate (E 433), polyoxyethylene sorbitan monopalmitate (E 434), polyoxyethylene sorbitan monostearate (E 435) and polyoxyethylene sorbitan tristearate (E 436) as food additives",
+      "year": 2015,
+      "doi": "10.2903/j.efsa.2015.4152"
+    },
+    "source_id": 20
+  },
+  {
+    "e_code": "E440",
+    "name": "Pektinler",
+    "aliases": [
+      "pektin"
+    ],
+    "group": "diger",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "Pectins",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": null,
+    "source_id": 20
+  },
+  {
+    "e_code": "E442",
+    "name": "Amonyum fosfatitler",
+    "aliases": [],
+    "group": "diger",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "Ammonium phosphatides",
+    "vegan": "maybe",
+    "vegetarian": "maybe",
+    "efsa": null,
+    "source_id": 20
+  },
+  {
+    "e_code": "E444",
+    "name": "Sukroz asetat izobütirat",
+    "aliases": [],
+    "group": "diger",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "Sucrose acetate isobutyrate",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": {
+      "title": "Re‐evaluation of sucrose acetate isobutyrate (E 444) as a food additive",
+      "year": 2016,
+      "doi": "10.2903/j.efsa.2016.4489"
+    },
+    "source_id": 20
+  },
+  {
+    "e_code": "E445",
+    "name": "Ağaç reçinesinin gliserol esterleri",
+    "aliases": [],
+    "group": "diger",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "Glycerol esters of wood rosin",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": null,
+    "source_id": 20
+  },
+  {
+    "e_code": "E450",
+    "name": "Difosfatlar",
+    "aliases": [
+      "difosfat",
+      "pirofosfat",
+      "sodyum asit pirofosfat",
+      "disodyum difosfat"
+    ],
+    "group": "diger",
+    "tags": [
+      "phosphate"
+    ],
+    "permitted_2023": true,
+    "name_en": "Diphosphates",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": {
+      "title": "Re‐evaluation of phosphoric acid–phosphates – di‐, tri‐ and polyphosphates (E 338–341, E 343, E 450–452) as food additives and the safety of proposed extension of use",
+      "year": 2019,
+      "doi": "10.2903/j.efsa.2019.5674"
+    },
+    "source_id": 20
+  },
+  {
+    "e_code": "E451",
+    "name": "Trifosfatlar",
+    "aliases": [
+      "trifosfat",
+      "sodyum trifosfat"
+    ],
+    "group": "diger",
+    "tags": [
+      "phosphate"
+    ],
+    "permitted_2023": true,
+    "name_en": "Triphosphates",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": {
+      "title": "Re‐evaluation of phosphoric acid–phosphates – di‐, tri‐ and polyphosphates (E 338–341, E 343, E 450–452) as food additives and the safety of proposed extension of use",
+      "year": 2019,
+      "doi": "10.2903/j.efsa.2019.5674"
+    },
+    "source_id": 20
+  },
+  {
+    "e_code": "E452",
+    "name": "Polifosfatlar",
+    "aliases": [
+      "polifosfat",
+      "sodyum polifosfat"
+    ],
+    "group": "diger",
+    "tags": [
+      "phosphate"
+    ],
+    "permitted_2023": true,
+    "name_en": "Polyphosphates",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": {
+      "title": "Re‐evaluation of phosphoric acid–phosphates – di‐, tri‐ and polyphosphates (E 338–341, E 343, E 450–452) as food additives and the safety of proposed extension of use",
+      "year": 2019,
+      "doi": "10.2903/j.efsa.2019.5674"
+    },
+    "source_id": 20
+  },
+  {
+    "e_code": "E456",
+    "name": "Potasyum poliaspartat",
+    "aliases": [],
+    "group": "diger",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": null,
+    "vegan": null,
+    "vegetarian": null,
+    "efsa": null,
+    "source_id": 20
+  },
+  {
+    "e_code": "E459",
+    "name": "Beta-siklodekstrin",
+    "aliases": [],
+    "group": "diger",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "Beta-cyclodextrine",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": {
+      "title": "Re‐evaluation of β‐cyclodextrin (E 459) as a food additive",
+      "year": 2016,
+      "doi": "10.2903/j.efsa.2016.4628"
+    },
+    "source_id": 20
+  },
+  {
+    "e_code": "E460",
+    "name": "Selüloz",
+    "aliases": [],
+    "group": "diger",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "Cellulose",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": null,
+    "source_id": 20
+  },
+  {
+    "e_code": "E461",
+    "name": "Metil selüloz",
+    "aliases": [],
+    "group": "diger",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "methyl cellulose",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": null,
+    "source_id": 20
+  },
+  {
+    "e_code": "E462",
+    "name": "Etil selüloz",
+    "aliases": [],
+    "group": "diger",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "Ethyl cellulose",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": null,
+    "source_id": 20
+  },
+  {
+    "e_code": "E463",
+    "name": "Hidroksipropil selüloz",
+    "aliases": [],
+    "group": "diger",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "Hydroxypropyl cellulose",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": null,
+    "source_id": 20
+  },
+  {
+    "e_code": "E463a",
+    "name": "Düşük sübstitüe hidroksipropil selüloz (L-HPC)",
+    "aliases": [],
+    "group": "diger",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": null,
+    "vegan": null,
+    "vegetarian": null,
+    "efsa": null,
+    "source_id": 20
+  },
+  {
+    "e_code": "E464",
+    "name": "Hidroksipropil metil selüloz",
+    "aliases": [],
+    "group": "diger",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "Hydroxypropyl methyl cellulose",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": {
+      "title": "Safety of a change in specifications for the food additive hydroxypropyl methyl cellulose (E 464)",
+      "year": 2015,
+      "doi": "10.2903/j.efsa.2015.4088"
+    },
+    "source_id": 20
+  },
+  {
+    "e_code": "E465",
+    "name": "Etil metil selüloz",
+    "aliases": [],
+    "group": "diger",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "Ethyl methyl cellulose",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": null,
+    "source_id": 20
+  },
+  {
+    "e_code": "E466",
+    "name": "Sodyum karboksi metil selüloz",
+    "aliases": [
+      "Selüloz gam",
+      "CMC",
+      "karboksimetil selüloz"
+    ],
+    "group": "diger",
+    "tags": [
+      "sodium_additive"
+    ],
+    "permitted_2023": true,
+    "name_en": "Sodium carboxy methyl cellulose",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": null,
+    "source_id": 20
+  },
+  {
+    "e_code": "E468",
+    "name": "Çapraz-bağlı sodyum karboksi metil selüloz",
+    "aliases": [
+      "çapraz bağlı selüloz gam"
+    ],
+    "group": "diger",
+    "tags": [
+      "sodium_additive"
+    ],
+    "permitted_2023": true,
+    "name_en": "Cross-linked sodium carboxymethylcellulose",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": null,
+    "source_id": 20
+  },
+  {
+    "e_code": "E469",
+    "name": "Enzimatik hidrolize karboksi metil selüloz",
+    "aliases": [
+      "Enzimatik hidrolize selüloz gam"
+    ],
+    "group": "diger",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "Enzymatically hydrolysed carboxymethylcellulose",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": null,
+    "source_id": 20
+  },
+  {
+    "e_code": "E470a",
+    "name": "Yağ asitlerinin sodyum, potasyum ve kalsiyum tuzları",
+    "aliases": [],
+    "group": "diger",
+    "tags": [
+      "sodium_additive"
+    ],
+    "permitted_2023": true,
+    "name_en": "Sodium/potassium and calcium salts of fatty acids",
+    "vegan": "maybe",
+    "vegetarian": "maybe",
+    "efsa": null,
+    "source_id": 20
+  },
+  {
+    "e_code": "E470b",
+    "name": "Yağ asitlerinin magnezyum tuzları",
+    "aliases": [],
+    "group": "diger",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "Magnesium salts of fatty acids",
+    "vegan": "maybe",
+    "vegetarian": "maybe",
+    "efsa": null,
+    "source_id": 20
+  },
+  {
+    "e_code": "E471",
+    "name": "Yağ asitlerinin mono- ve digliseritleri",
+    "aliases": [
+      "mono ve digliseritler"
+    ],
+    "group": "diger",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "Mono- and diglycerides of fatty acids",
+    "vegan": "maybe",
+    "vegetarian": "maybe",
+    "efsa": null,
+    "source_id": 20
+  },
+  {
+    "e_code": "E472a",
+    "name": "Yağ asitlerinin mono- ve digliseritlerinin asetik asit esterleri",
+    "aliases": [],
+    "group": "diger",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "Acetic acid esters of mono- and diglycerides of fatty acids",
+    "vegan": "maybe",
+    "vegetarian": "maybe",
+    "efsa": null,
+    "source_id": 20
+  },
+  {
+    "e_code": "E472b",
+    "name": "Yağ asitlerinin mono- ve digliseritlerinin laktik asit esterleri",
+    "aliases": [],
+    "group": "diger",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "Lactic acid esters of mono- and diglycerides of fatty acids",
+    "vegan": "maybe",
+    "vegetarian": "maybe",
+    "efsa": null,
+    "source_id": 20
+  },
+  {
+    "e_code": "E472c",
+    "name": "Yağ asitlerinin mono- ve digliseritlerinin sitrik asit esterleri",
+    "aliases": [],
+    "group": "diger",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "Citric acid esters of mono- and diglycerides of fatty acids",
+    "vegan": "maybe",
+    "vegetarian": "maybe",
+    "efsa": null,
+    "source_id": 20
+  },
+  {
+    "e_code": "E472d",
+    "name": "Yağ asitlerinin mono- ve digliseritlerinin tartarik asit esterleri",
+    "aliases": [],
+    "group": "diger",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "Tartaric acid esters of mono- and diglycerides of fatty acids",
+    "vegan": "maybe",
+    "vegetarian": "maybe",
+    "efsa": null,
+    "source_id": 20
+  },
+  {
+    "e_code": "E472e",
+    "name": "Yağ asitlerinin mono- ve digliseritlerinin mono- ve diasetil tartarik asit esterleri",
+    "aliases": [],
+    "group": "diger",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "Mono- and diacetyltartaric acid esters of mono- and diglycerides of fatty acids",
+    "vegan": "maybe",
+    "vegetarian": "maybe",
+    "efsa": null,
+    "source_id": 20
+  },
+  {
+    "e_code": "E472f",
+    "name": "Yağ asitlerinin mono- ve digliseritlerinin tartarik ve asetik asit karışımlarının esterleri",
+    "aliases": [],
+    "group": "diger",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "Mixed acetic and tartaric acid esters of mono- and diglycerides of fatty acids",
+    "vegan": "maybe",
+    "vegetarian": "maybe",
+    "efsa": null,
+    "source_id": 20
+  },
+  {
+    "e_code": "E473",
+    "name": "Yağ asitlerinin sukroz esterleri",
+    "aliases": [],
+    "group": "diger",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "Sucrose esters of fatty acids",
+    "vegan": "maybe",
+    "vegetarian": "maybe",
+    "efsa": {
+      "title": "Refined exposure assessment of sucrose esters of fatty acids (E 473) from its use as a food additive",
+      "year": 2018,
+      "doi": "10.2903/j.efsa.2018.5087"
+    },
+    "source_id": 20
+  },
+  {
+    "e_code": "E474",
+    "name": "Sukrogliseritler",
+    "aliases": [],
+    "group": "diger",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "Sucroglycerides",
+    "vegan": "maybe",
+    "vegetarian": "maybe",
+    "efsa": {
+      "title": "Opinion of the Scientific Panel on food additives, flavourings, processing aids and materials in contact with food (AFC) on Sucrose esters of fatty acids E 473 and sucroglycerides E 474",
+      "year": 2004,
+      "doi": "10.2903/j.efsa.2004.106"
+    },
+    "source_id": 20
+  },
+  {
+    "e_code": "E475",
+    "name": "Yağ asitlerinin poligliserol esterleri",
+    "aliases": [],
+    "group": "diger",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "Polyglycerol esters of fatty acids",
+    "vegan": "maybe",
+    "vegetarian": "maybe",
+    "efsa": null,
+    "source_id": 20
+  },
+  {
+    "e_code": "E476",
+    "name": "Poligliserol polirisinoleat",
+    "aliases": [
+      "PGPR"
+    ],
+    "group": "diger",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "Polyglycerol polyricinoleate",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": null,
+    "source_id": 20
+  },
+  {
+    "e_code": "E477",
+    "name": "Yağ asitlerinin propan-1,2-diol esterleri",
+    "aliases": [],
+    "group": "diger",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "Propane-1\\",
+    "vegan": "maybe",
+    "vegetarian": "maybe",
+    "efsa": null,
+    "source_id": 20
+  },
+  {
+    "e_code": "E479b",
+    "name": "Yağ asitlerinin mono- ve digliseritleri ile reaksiyona girmiş, ısıl işlemle okside edilmiş soya fasulyesi yağı",
+    "aliases": [],
+    "group": "diger",
+    "tags": [
+      "soy"
+    ],
+    "permitted_2023": true,
+    "name_en": "Thermally oxidised soya bean oil interacted with mono- and diglycerides of fatty acids",
+    "vegan": "maybe",
+    "vegetarian": "maybe",
+    "efsa": null,
+    "source_id": 20
+  },
+  {
+    "e_code": "E481",
+    "name": "Sodyum stearol-2-laktilat",
+    "aliases": [
+      "sodyum stearoil-2-laktilat",
+      "sodyum stearoil laktilat"
+    ],
+    "group": "diger",
+    "tags": [
+      "sodium_additive"
+    ],
+    "permitted_2023": true,
+    "name_en": "Sodium stearoyl-2-lactylate",
+    "vegan": "maybe",
+    "vegetarian": "maybe",
+    "efsa": {
+      "title": "Scientific Opinion on the re‐evaluation of sodium stearoyl‐2‐lactylate (E 481) and calcium stearoyl‐2‐lactylate (E 482) as food additives",
+      "year": 2013,
+      "doi": "10.2903/j.efsa.2013.3144"
+    },
+    "source_id": 20
+  },
+  {
+    "e_code": "E482",
+    "name": "Kalsiyum stearol-2-laktilat",
+    "aliases": [
+      "kalsiyum stearoil-2-laktilat"
+    ],
+    "group": "diger",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "Calcium stearoyl-2-lactylate",
+    "vegan": "maybe",
+    "vegetarian": "maybe",
+    "efsa": {
+      "title": "Scientific Opinion on the re‐evaluation of sodium stearoyl‐2‐lactylate (E 481) and calcium stearoyl‐2‐lactylate (E 482) as food additives",
+      "year": 2013,
+      "doi": "10.2903/j.efsa.2013.3144"
+    },
+    "source_id": 20
+  },
+  {
+    "e_code": "E483",
+    "name": "Stearil tartarat",
+    "aliases": [],
+    "group": "diger",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "Stearyl tartrate",
+    "vegan": "maybe",
+    "vegetarian": "maybe",
+    "efsa": null,
+    "source_id": 20
+  },
+  {
+    "e_code": "E491",
+    "name": "Sorbitan monostearat",
+    "aliases": [],
+    "group": "diger",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "Sorbitan monostearate",
+    "vegan": "maybe",
+    "vegetarian": "maybe",
+    "efsa": {
+      "title": "Re‐evaluation of sorbitan monostearate (E 491), sorbitan tristearate (E 492), sorbitan monolaurate (E 493), sorbitan monooleate (E 494) and sorbitan monopalmitate (E 495) when used as food additives",
+      "year": 2017,
+      "doi": "10.2903/j.efsa.2017.4788"
+    },
+    "source_id": 20
+  },
+  {
+    "e_code": "E492",
+    "name": "Sorbitan tristearat",
+    "aliases": [],
+    "group": "diger",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "Sorbitan tristearate",
+    "vegan": "maybe",
+    "vegetarian": "maybe",
+    "efsa": {
+      "title": "Re‐evaluation of sorbitan monostearate (E 491), sorbitan tristearate (E 492), sorbitan monolaurate (E 493), sorbitan monooleate (E 494) and sorbitan monopalmitate (E 495) when used as food additives",
+      "year": 2017,
+      "doi": "10.2903/j.efsa.2017.4788"
+    },
+    "source_id": 20
+  },
+  {
+    "e_code": "E493",
+    "name": "Sorbitan monolaurat",
+    "aliases": [],
+    "group": "diger",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "Sorbitan monolaurate",
+    "vegan": "maybe",
+    "vegetarian": "maybe",
+    "efsa": {
+      "title": "Re‐evaluation of sorbitan monostearate (E 491), sorbitan tristearate (E 492), sorbitan monolaurate (E 493), sorbitan monooleate (E 494) and sorbitan monopalmitate (E 495) when used as food additives",
+      "year": 2017,
+      "doi": "10.2903/j.efsa.2017.4788"
+    },
+    "source_id": 20
+  },
+  {
+    "e_code": "E494",
+    "name": "Sorbitan monooleat",
+    "aliases": [],
+    "group": "diger",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "Sorbitan monooleate",
+    "vegan": "maybe",
+    "vegetarian": "maybe",
+    "efsa": {
+      "title": "Re‐evaluation of sorbitan monostearate (E 491), sorbitan tristearate (E 492), sorbitan monolaurate (E 493), sorbitan monooleate (E 494) and sorbitan monopalmitate (E 495) when used as food additives",
+      "year": 2017,
+      "doi": "10.2903/j.efsa.2017.4788"
+    },
+    "source_id": 20
+  },
+  {
+    "e_code": "E495",
+    "name": "Sorbitan monopalmitat",
+    "aliases": [],
+    "group": "diger",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "Sorbitan monopalmitate",
+    "vegan": "maybe",
+    "vegetarian": "maybe",
+    "efsa": {
+      "title": "Re‐evaluation of sorbitan monostearate (E 491), sorbitan tristearate (E 492), sorbitan monolaurate (E 493), sorbitan monooleate (E 494) and sorbitan monopalmitate (E 495) when used as food additives",
+      "year": 2017,
+      "doi": "10.2903/j.efsa.2017.4788"
+    },
+    "source_id": 20
+  },
+  {
+    "e_code": "E499",
+    "name": "Stigmasterol yönünden zengin bitki sterolleri",
+    "aliases": [],
+    "group": "diger",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": null,
+    "vegan": null,
+    "vegetarian": null,
+    "efsa": null,
+    "source_id": 20
+  },
+  {
+    "e_code": "E500",
+    "name": "Sodyum karbonatlar",
+    "aliases": [
+      "sodyum bikarbonat",
+      "sodyum hidrojen karbonat",
+      "karbonat"
+    ],
+    "group": "diger",
+    "tags": [
+      "sodium_additive"
+    ],
+    "permitted_2023": true,
+    "name_en": "Sodium carbonates",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": {
+      "title": "Scientific Opinion on the safety evaluation of the active substances citric acid (E330) and sodium hydrogen carbonate (E500ii), used as carbon dioxide generators, together with liquid absorbers cellulose and polyacrylic acid sodium salt crosslinked, in active food contact materials",
+      "year": 2013,
+      "doi": "10.2903/j.efsa.2013.3152"
+    },
+    "source_id": 20
+  },
+  {
+    "e_code": "E501",
+    "name": "Potasyum karbonatlar",
+    "aliases": [
+      "potasyum karbonat",
+      "potasyum bikarbonat"
+    ],
+    "group": "diger",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "Potassium carbonates",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": null,
+    "source_id": 20
+  },
+  {
+    "e_code": "E503",
+    "name": "Amonyum karbonatlar",
+    "aliases": [
+      "amonyum bikarbonat",
+      "amonyum hidrojen karbonat"
+    ],
+    "group": "diger",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "Ammonium carbonates",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": null,
+    "source_id": 20
+  },
+  {
+    "e_code": "E504",
+    "name": "Magnezyum karbonatlar",
+    "aliases": [],
+    "group": "diger",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "Magnesium carbonates",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": null,
+    "source_id": 20
+  },
+  {
+    "e_code": "E507",
+    "name": "Hidroklorik asit",
+    "aliases": [],
+    "group": "diger",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "Hydrochloric acid",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": {
+      "title": "Re‐evaluation of hydrochloric acid (E 507), potassium chloride (E 508), calcium chloride (E 509) and magnesium chloride (E 511) as food additives",
+      "year": 2019,
+      "doi": "10.2903/j.efsa.2019.5751"
+    },
+    "source_id": 20
+  },
+  {
+    "e_code": "E508",
+    "name": "Potasyum klorür",
+    "aliases": [],
+    "group": "diger",
+    "tags": [
+      "potassium_chloride"
+    ],
+    "permitted_2023": true,
+    "name_en": "Potassium chloride",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": {
+      "title": "Re‐evaluation of hydrochloric acid (E 507), potassium chloride (E 508), calcium chloride (E 509) and magnesium chloride (E 511) as food additives",
+      "year": 2019,
+      "doi": "10.2903/j.efsa.2019.5751"
+    },
+    "source_id": 20
+  },
+  {
+    "e_code": "E509",
+    "name": "Kalsiyum klorür",
+    "aliases": [],
+    "group": "diger",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "Calcium chloride",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": {
+      "title": "Re‐evaluation of hydrochloric acid (E 507), potassium chloride (E 508), calcium chloride (E 509) and magnesium chloride (E 511) as food additives",
+      "year": 2019,
+      "doi": "10.2903/j.efsa.2019.5751"
+    },
+    "source_id": 20
+  },
+  {
+    "e_code": "E511",
+    "name": "Magnezyum klorür",
+    "aliases": [],
+    "group": "diger",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "Magnesium chloride",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": {
+      "title": "Re‐evaluation of hydrochloric acid (E 507), potassium chloride (E 508), calcium chloride (E 509) and magnesium chloride (E 511) as food additives",
+      "year": 2019,
+      "doi": "10.2903/j.efsa.2019.5751"
+    },
+    "source_id": 20
+  },
+  {
+    "e_code": "E512",
+    "name": "Kalay klorür",
+    "aliases": [],
+    "group": "diger",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "Stannous chloride",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": null,
+    "source_id": 20
+  },
+  {
+    "e_code": "E513",
+    "name": "Sülfürik asit",
+    "aliases": [],
+    "group": "diger",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "Sulphuric acid",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": null,
+    "source_id": 20
+  },
+  {
+    "e_code": "E514",
+    "name": "Sodyum sülfatlar",
+    "aliases": [],
+    "group": "diger",
+    "tags": [
+      "sodium_additive"
+    ],
+    "permitted_2023": true,
+    "name_en": "Sodium sulphates",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": null,
+    "source_id": 20
+  },
+  {
+    "e_code": "E515",
+    "name": "Potasyum sülfatlar",
+    "aliases": [],
+    "group": "diger",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "Potassium sulphates",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": null,
+    "source_id": 20
+  },
+  {
+    "e_code": "E516",
+    "name": "Kalsiyum sülfat",
+    "aliases": [],
+    "group": "diger",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "Calcium sulphate",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": null,
+    "source_id": 20
+  },
+  {
+    "e_code": "E517",
+    "name": "Amonyum sülfat",
+    "aliases": [],
+    "group": "diger",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "Ammonium sulphate",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": null,
+    "source_id": 20
+  },
+  {
+    "e_code": "E520",
+    "name": "Alüminyum sülfat",
+    "aliases": [],
+    "group": "diger",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "Aluminium sulphate",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": null,
+    "source_id": 20
+  },
+  {
+    "e_code": "E521",
+    "name": "Alüminyum sodyum sülfat",
+    "aliases": [],
+    "group": "diger",
+    "tags": [
+      "sodium_additive"
+    ],
+    "permitted_2023": true,
+    "name_en": "Aluminium sodium sulphate",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": null,
+    "source_id": 20
+  },
+  {
+    "e_code": "E522",
+    "name": "Alüminyum potasyum sülfat",
+    "aliases": [],
+    "group": "diger",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "Aluminium potassium sulphate",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": null,
+    "source_id": 20
+  },
+  {
+    "e_code": "E523",
+    "name": "Alüminyum amonyum sülfat",
+    "aliases": [],
+    "group": "diger",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "Aluminium ammonium sulphate",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": null,
+    "source_id": 20
+  },
+  {
+    "e_code": "E524",
+    "name": "Sodyum hidroksit",
+    "aliases": [],
+    "group": "diger",
+    "tags": [
+      "sodium_additive"
+    ],
+    "permitted_2023": true,
+    "name_en": "Sodium hydroxide",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": null,
+    "source_id": 20
+  },
+  {
+    "e_code": "E525",
+    "name": "Potasyum hidroksit",
+    "aliases": [],
+    "group": "diger",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "Potassium hydroxide",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": null,
+    "source_id": 20
+  },
+  {
+    "e_code": "E526",
+    "name": "Kalsiyum hidroksit",
+    "aliases": [],
+    "group": "diger",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "Calcium hydroxide",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": null,
+    "source_id": 20
+  },
+  {
+    "e_code": "E527",
+    "name": "Amonyum hidroksit",
+    "aliases": [],
+    "group": "diger",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "Ammonium hydroxide",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": null,
+    "source_id": 20
+  },
+  {
+    "e_code": "E528",
+    "name": "Magnezyum hidroksit",
+    "aliases": [],
+    "group": "diger",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "Magnesium hydroxide",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": null,
+    "source_id": 20
+  },
+  {
+    "e_code": "E529",
+    "name": "Kalsiyum oksit",
+    "aliases": [],
+    "group": "diger",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "Calcium oxide",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": null,
+    "source_id": 20
+  },
+  {
+    "e_code": "E530",
+    "name": "Magnezyum oksit",
+    "aliases": [],
+    "group": "diger",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "Magnesium oxide",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": null,
+    "source_id": 20
+  },
+  {
+    "e_code": "E534",
+    "name": "Demir tartarat",
+    "aliases": [],
+    "group": "diger",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": null,
+    "vegan": null,
+    "vegetarian": null,
+    "efsa": null,
+    "source_id": 20
+  },
+  {
+    "e_code": "E535",
+    "name": "Sodyum ferrosiyanür",
+    "aliases": [],
+    "group": "diger",
+    "tags": [
+      "sodium_additive"
+    ],
+    "permitted_2023": true,
+    "name_en": "Sodium ferrocyanide",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": null,
+    "source_id": 20
+  },
+  {
+    "e_code": "E536",
+    "name": "Potasyum ferrosiyanür",
+    "aliases": [],
+    "group": "diger",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "Potassium ferrocyanide",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": null,
+    "source_id": 20
+  },
+  {
+    "e_code": "E538",
+    "name": "Kalsiyum ferrosiyanür",
+    "aliases": [],
+    "group": "diger",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "Calcium ferrocyanide",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": null,
+    "source_id": 20
+  },
+  {
+    "e_code": "E541",
+    "name": "Sodyum alüminyum fosfat asidik",
+    "aliases": [],
+    "group": "diger",
+    "tags": [
+      "phosphate",
+      "sodium_additive"
+    ],
+    "permitted_2023": true,
+    "name_en": "Sodium aluminium phosphate",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": null,
+    "source_id": 20
+  },
+  {
+    "e_code": "E551",
+    "name": "Silikon dioksit",
+    "aliases": [
+      "silisyum dioksit",
+      "silika"
+    ],
+    "group": "diger",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "Silicon dioxide",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": null,
+    "source_id": 20
+  },
+  {
+    "e_code": "E552",
+    "name": "Kalsiyum silikat",
+    "aliases": [],
+    "group": "diger",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "Calcium silicate",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": null,
+    "source_id": 20
+  },
+  {
+    "e_code": "E553a",
+    "name": "Magnezyum silikat",
+    "aliases": [],
+    "group": "diger",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "synthetic magnesium silicates",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": null,
+    "source_id": 20
+  },
+  {
+    "e_code": "E553b",
+    "name": "Talk",
+    "aliases": [],
+    "group": "diger",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "Talc",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": null,
+    "source_id": 20
+  },
+  {
+    "e_code": "E554",
+    "name": "Sodyum alüminyum silikat",
+    "aliases": [],
+    "group": "diger",
+    "tags": [
+      "sodium_additive"
+    ],
+    "permitted_2023": true,
+    "name_en": "Sodium aluminium silicate",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": null,
+    "source_id": 20
+  },
+  {
+    "e_code": "E555",
+    "name": "Potasyum alüminyum silikat",
+    "aliases": [],
+    "group": "diger",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "Potassium aluminium silicate",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": null,
+    "source_id": 20
+  },
+  {
+    "e_code": "E570",
+    "name": "Yağ asitleri",
+    "aliases": [],
+    "group": "diger",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "Fatty acids",
+    "vegan": "maybe",
+    "vegetarian": "maybe",
+    "efsa": null,
+    "source_id": 20
+  },
+  {
+    "e_code": "E574",
+    "name": "Glukonik asit",
+    "aliases": [],
+    "group": "diger",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "Gluconic acid",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": null,
+    "source_id": 20
+  },
+  {
+    "e_code": "E575",
+    "name": "Glukono-delta-lakton",
+    "aliases": [],
+    "group": "diger",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "Glucono-delta-lactone",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": null,
+    "source_id": 20
+  },
+  {
+    "e_code": "E576",
+    "name": "Sodyum glukonat",
+    "aliases": [],
+    "group": "diger",
+    "tags": [
+      "sodium_additive"
+    ],
+    "permitted_2023": true,
+    "name_en": "Sodium gluconate",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": null,
+    "source_id": 20
+  },
+  {
+    "e_code": "E577",
+    "name": "Potasyum glukonat",
+    "aliases": [],
+    "group": "diger",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "Potassium gluconate",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": null,
+    "source_id": 20
+  },
+  {
+    "e_code": "E578",
+    "name": "Kalsiyum glukonat",
+    "aliases": [],
+    "group": "diger",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "calcium gluconate",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": null,
+    "source_id": 20
+  },
+  {
+    "e_code": "E579",
+    "name": "Ferro glukonat",
+    "aliases": [],
+    "group": "diger",
+    "tags": [
+      "iron_added"
+    ],
+    "permitted_2023": true,
+    "name_en": "iron gluconate",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": null,
+    "source_id": 20
+  },
+  {
+    "e_code": "E585",
+    "name": "Ferro laktat",
+    "aliases": [],
+    "group": "diger",
+    "tags": [
+      "iron_added"
+    ],
+    "permitted_2023": true,
+    "name_en": "Ferrous lactate",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": null,
+    "source_id": 20
+  },
+  {
+    "e_code": "E586",
+    "name": "4-Heksilresorsinol",
+    "aliases": [],
+    "group": "diger",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "4-hexylresorcinol",
+    "vegan": null,
+    "vegetarian": null,
+    "efsa": {
+      "title": "Scientific Opinion on the re‐evaluation of 4‐hexylresorcinol (E 586) as a food additive",
+      "year": 2014,
+      "doi": "10.2903/j.efsa.2014.3643"
+    },
+    "source_id": 20
+  },
+  {
+    "e_code": "E620",
+    "name": "Glutamik asit",
+    "aliases": [],
+    "group": "diger",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "Glutamic acid",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": {
+      "title": "Scientific Opinion on the safety of the change in the production method of L-glutamic acid (E620), monosodium L-glutamate (E621), monopotassium L-glutamate (E622), calcium di-L-glutamate (E623), monoammonium L-glutamate (E624) and magnesium di-L-glutamate",
+      "year": 2015,
+      "doi": "10.2903/j.efsa.2015.3981"
+    },
+    "source_id": 20
+  },
+  {
+    "e_code": "E621",
+    "name": "Monosodyum glutamat",
+    "aliases": [
+      "MSG",
+      "mono sodyum glutamat",
+      "Çin tuzu"
+    ],
+    "group": "diger",
+    "tags": [
+      "sodium_additive"
+    ],
+    "permitted_2023": true,
+    "name_en": "Monosodium glutamate",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": {
+      "title": "Re‐evaluation of glutamic acid (E 620), sodium glutamate (E 621), potassium glutamate (E 622), calcium glutamate (E 623), ammonium glutamate (E 624) and magnesium glutamate (E 625) as food additives",
+      "year": 2017,
+      "doi": "10.2903/j.efsa.2017.4910"
+    },
+    "source_id": 20
+  },
+  {
+    "e_code": "E622",
+    "name": "Monopotasyum glutamat",
+    "aliases": [],
+    "group": "diger",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "Monopotassium glutamate",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": {
+      "title": "Scientific Opinion on the safety of the change in the production method of L-glutamic acid (E620), monosodium L-glutamate (E621), monopotassium L-glutamate (E622), calcium di-L-glutamate (E623), monoammonium L-glutamate (E624) and magnesium di-L-glutamate",
+      "year": 2015,
+      "doi": "10.2903/j.efsa.2015.3981"
+    },
+    "source_id": 20
+  },
+  {
+    "e_code": "E623",
+    "name": "Kalsiyum diglutamat",
+    "aliases": [],
+    "group": "diger",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "Calcium diglutamate",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": {
+      "title": "Scientific Opinion on the safety of the change in the production method of L-glutamic acid (E620), monosodium L-glutamate (E621), monopotassium L-glutamate (E622), calcium di-L-glutamate (E623), monoammonium L-glutamate (E624) and magnesium di-L-glutamate",
+      "year": 2015,
+      "doi": "10.2903/j.efsa.2015.3981"
+    },
+    "source_id": 20
+  },
+  {
+    "e_code": "E624",
+    "name": "Monoamonyum glutamat",
+    "aliases": [],
+    "group": "diger",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "Monoammonium glutamate",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": {
+      "title": "Scientific Opinion on the safety of the change in the production method of L-glutamic acid (E620), monosodium L-glutamate (E621), monopotassium L-glutamate (E622), calcium di-L-glutamate (E623), monoammonium L-glutamate (E624) and magnesium di-L-glutamate",
+      "year": 2015,
+      "doi": "10.2903/j.efsa.2015.3981"
+    },
+    "source_id": 20
+  },
+  {
+    "e_code": "E625",
+    "name": "Magnezyum diglutamat",
+    "aliases": [],
+    "group": "diger",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "Magnesium diglutamate",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": {
+      "title": "Scientific Opinion on the safety of the change in the production method of L-glutamic acid (E620), monosodium L-glutamate (E621), monopotassium L-glutamate (E622), calcium di-L-glutamate (E623), monoammonium L-glutamate (E624) and magnesium di-L-glutamate",
+      "year": 2015,
+      "doi": "10.2903/j.efsa.2015.3981"
+    },
+    "source_id": 20
+  },
+  {
+    "e_code": "E626",
+    "name": "Guanilik asit",
+    "aliases": [],
+    "group": "diger",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "Guanylic acid",
+    "vegan": "no",
+    "vegetarian": "no",
+    "efsa": null,
+    "source_id": 20
+  },
+  {
+    "e_code": "E627",
+    "name": "Disodyum guanilat",
+    "aliases": [],
+    "group": "diger",
+    "tags": [
+      "sodium_additive"
+    ],
+    "permitted_2023": true,
+    "name_en": "Disodium guanylate",
+    "vegan": "maybe",
+    "vegetarian": "maybe",
+    "efsa": null,
+    "source_id": 20
+  },
+  {
+    "e_code": "E628",
+    "name": "Dipotasyum guanilat",
+    "aliases": [],
+    "group": "diger",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "Dipotassium guanylate",
+    "vegan": "maybe",
+    "vegetarian": "maybe",
+    "efsa": null,
+    "source_id": 20
+  },
+  {
+    "e_code": "E629",
+    "name": "Kalsiyum guanilat",
+    "aliases": [],
+    "group": "diger",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "Calcium guanylate",
+    "vegan": "maybe",
+    "vegetarian": "maybe",
+    "efsa": null,
+    "source_id": 20
+  },
+  {
+    "e_code": "E630",
+    "name": "İnosinik asit",
+    "aliases": [],
+    "group": "diger",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "Inosinic acid",
+    "vegan": "no",
+    "vegetarian": "no",
+    "efsa": null,
+    "source_id": 20
+  },
+  {
+    "e_code": "E631",
+    "name": "Disodyum inosinat",
+    "aliases": [],
+    "group": "diger",
+    "tags": [
+      "sodium_additive"
+    ],
+    "permitted_2023": true,
+    "name_en": "Disodium inosinate",
+    "vegan": "maybe",
+    "vegetarian": "maybe",
+    "efsa": null,
+    "source_id": 20
+  },
+  {
+    "e_code": "E632",
+    "name": "Dipotasyum inosinat",
+    "aliases": [],
+    "group": "diger",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "Dipotassium inosinate",
+    "vegan": "no",
+    "vegetarian": "no",
+    "efsa": null,
+    "source_id": 20
+  },
+  {
+    "e_code": "E633",
+    "name": "Kalsiyum inosinat",
+    "aliases": [],
+    "group": "diger",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "Calcium inosinate",
+    "vegan": "no",
+    "vegetarian": "no",
+    "efsa": null,
+    "source_id": 20
+  },
+  {
+    "e_code": "E634",
+    "name": "Kalsiyum 5'-ribonükleotitler",
+    "aliases": [],
+    "group": "diger",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "Calcium 5'-ribonucleotide",
+    "vegan": "no",
+    "vegetarian": "no",
+    "efsa": null,
+    "source_id": 20
+  },
+  {
+    "e_code": "E635",
+    "name": "Disodyum 5'-ribonükleotitler",
+    "aliases": [],
+    "group": "diger",
+    "tags": [
+      "sodium_additive"
+    ],
+    "permitted_2023": true,
+    "name_en": "Disodium 5'-ribonucleotide",
+    "vegan": "maybe",
+    "vegetarian": "maybe",
+    "efsa": null,
+    "source_id": 20
+  },
+  {
+    "e_code": "E640",
+    "name": "Glisin ve glisinin sodyum tuzu",
+    "aliases": [],
+    "group": "diger",
+    "tags": [
+      "sodium_additive"
+    ],
+    "permitted_2023": true,
+    "name_en": "Glycine and its sodium salt",
+    "vegan": "maybe",
+    "vegetarian": "maybe",
+    "efsa": null,
+    "source_id": 20
+  },
+  {
+    "e_code": "E641",
+    "name": "L-lösin",
+    "aliases": [],
+    "group": "diger",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "Leucine",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": null,
+    "source_id": 20
+  },
+  {
+    "e_code": "E650",
+    "name": "Çinko asetat",
+    "aliases": [],
+    "group": "diger",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "Zinc acetate",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": null,
+    "source_id": 20
+  },
+  {
+    "e_code": "E900",
+    "name": "Dimetil polisiloksan",
+    "aliases": [],
+    "group": "diger",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "Dimethylpolysiloxane and Methylphenylpolysiloxane",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": null,
+    "source_id": 20
+  },
+  {
+    "e_code": "E901",
+    "name": "Balmumu, beyaz ve sarı",
+    "aliases": [],
+    "group": "diger",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "white and yellow beeswax",
+    "vegan": "no",
+    "vegetarian": "yes",
+    "efsa": {
+      "title": "Beeswax (E 901) as a glazing agent and as carrier for flavours - Scientific Opinion of the Panel on Food additives, Flavourings, Processing aids and Materials in Contact with Food (AFC)",
+      "year": 2007,
+      "doi": "10.2903/j.efsa.2007.615"
+    },
+    "source_id": 20
+  },
+  {
+    "e_code": "E902",
+    "name": "Kandelila mumu",
+    "aliases": [],
+    "group": "diger",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "Candelilla wax",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": {
+      "title": "Scientific Opinion on the re-evaluation of candelilla wax (E 902) as a food additive",
+      "year": 2012,
+      "doi": "10.2903/j.efsa.2012.2946"
+    },
+    "source_id": 20
+  },
+  {
+    "e_code": "E903",
+    "name": "Karnauba mumu",
+    "aliases": [
+      "karnauba"
+    ],
+    "group": "diger",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "Carnauba wax",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": {
+      "title": "Scientific Opinion on the re‐evaluation of carnauba wax (E 903) as a food additive",
+      "year": 2012,
+      "doi": "10.2903/j.efsa.2012.2880"
+    },
+    "source_id": 20
+  },
+  {
+    "e_code": "E904",
+    "name": "Şellak",
+    "aliases": [],
+    "group": "diger",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "Shellac",
+    "vegan": "no",
+    "vegetarian": "no",
+    "efsa": null,
+    "source_id": 20
+  },
+  {
+    "e_code": "E905",
+    "name": "Mikrokristalin mum",
+    "aliases": [],
+    "group": "diger",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "Synthetic wax",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": {
+      "title": "Scientific Opinion on the re‐evaluation of microcrystalline wax (E 905) as a food additive",
+      "year": 2013,
+      "doi": "10.2903/j.efsa.2013.3146"
+    },
+    "source_id": 20
+  },
+  {
+    "e_code": "E907",
+    "name": "Hidrojenize poli-1-deken",
+    "aliases": [],
+    "group": "diger",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "Hydrogenated poly-1-decene",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": null,
+    "source_id": 20
+  },
+  {
+    "e_code": "E914",
+    "name": "Oksitlenmiş polietilen mumu",
+    "aliases": [],
+    "group": "diger",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "Oxidised polyethylene wax",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": {
+      "title": "Scientific Opinion on the re‐evaluation of oxidised polyethylene wax (E 914) as a food additive",
+      "year": 2015,
+      "doi": "10.2903/j.efsa.2015.4145"
+    },
+    "source_id": 20
+  },
+  {
+    "e_code": "E920",
+    "name": "L-sistein",
+    "aliases": [
+      "sistein",
+      "L-sistein hidroklorür"
+    ],
+    "group": "diger",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "l-cysteine",
+    "vegan": "maybe",
+    "vegetarian": "maybe",
+    "efsa": null,
+    "source_id": 20
+  },
+  {
+    "e_code": "E927b",
+    "name": "Karbamid",
+    "aliases": [],
+    "group": "diger",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "Carbamide",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": null,
+    "source_id": 20
+  },
+  {
+    "e_code": "E938",
+    "name": "Argon",
+    "aliases": [],
+    "group": "diger",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "Argon",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": null,
+    "source_id": 20
+  },
+  {
+    "e_code": "E939",
+    "name": "Helyum",
+    "aliases": [],
+    "group": "diger",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "Helium",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": null,
+    "source_id": 20
+  },
+  {
+    "e_code": "E941",
+    "name": "Azot",
+    "aliases": [],
+    "group": "diger",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "Nitrogen",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": null,
+    "source_id": 20
+  },
+  {
+    "e_code": "E942",
+    "name": "Azot oksit",
+    "aliases": [],
+    "group": "diger",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "Nitrous oxide",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": null,
+    "source_id": 20
+  },
+  {
+    "e_code": "E943a",
+    "name": "Bütan",
+    "aliases": [],
+    "group": "diger",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "Butane",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": null,
+    "source_id": 20
+  },
+  {
+    "e_code": "E943b",
+    "name": "İzobütan",
+    "aliases": [],
+    "group": "diger",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "Isobutane",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": null,
+    "source_id": 20
+  },
+  {
+    "e_code": "E944",
+    "name": "Propan",
+    "aliases": [],
+    "group": "diger",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "Propane",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": null,
+    "source_id": 20
+  },
+  {
+    "e_code": "E948",
+    "name": "Oksijen",
+    "aliases": [],
+    "group": "diger",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "Oxygen",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": null,
+    "source_id": 20
+  },
+  {
+    "e_code": "E949",
+    "name": "Hidrojen",
+    "aliases": [],
+    "group": "diger",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "Hydrogen",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": null,
+    "source_id": 20
+  },
+  {
+    "e_code": "E999",
+    "name": "Kuilaya ekstraktı",
+    "aliases": [],
+    "group": "diger",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "Quillaia extract",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": null,
+    "source_id": 20
+  },
+  {
+    "e_code": "E1103",
+    "name": "İnvertaz",
+    "aliases": [],
+    "group": "diger",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "Invertase",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": null,
+    "source_id": 20
+  },
+  {
+    "e_code": "E1105",
+    "name": "Lisozim",
+    "aliases": [
+      "lizozim"
+    ],
+    "group": "diger",
+    "tags": [
+      "egg"
+    ],
+    "permitted_2023": true,
+    "name_en": "Lysozyme",
+    "vegan": "maybe",
+    "vegetarian": "yes",
+    "efsa": null,
+    "source_id": 20
+  },
+  {
+    "e_code": "E1200",
+    "name": "Polidekstroz",
+    "aliases": [],
+    "group": "diger",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "Polydextrose",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": null,
+    "source_id": 20
+  },
+  {
+    "e_code": "E1201",
+    "name": "Polivinilpirolidon",
+    "aliases": [],
+    "group": "diger",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "Polyvinylpyrrolidone",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": null,
+    "source_id": 20
+  },
+  {
+    "e_code": "E1202",
+    "name": "Polivinilpolipirolidon",
+    "aliases": [],
+    "group": "diger",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "Polyvinylpolypyrrolidone",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": null,
+    "source_id": 20
+  },
+  {
+    "e_code": "E1203",
+    "name": "Polivinil alkol (PVA)",
+    "aliases": [],
+    "group": "diger",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "Polyvinyl alcohol",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": null,
+    "source_id": 20
+  },
+  {
+    "e_code": "E1204",
+    "name": "Pullulan",
+    "aliases": [],
+    "group": "diger",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "Pullulan",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": null,
+    "source_id": 20
+  },
+  {
+    "e_code": "E1205",
+    "name": "Bazik metakrilat kopolimeri",
+    "aliases": [],
+    "group": "diger",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "Basic methacrylate copolymer",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": {
+      "title": "Safety of the proposed amendment of the specifications for basic methacrylate copolymer (E 1205) as a food additive",
+      "year": 2016,
+      "doi": "10.2903/j.efsa.2016.4490"
+    },
+    "source_id": 20
+  },
+  {
+    "e_code": "E1206",
+    "name": "Nötr metakrilat kopolimeri",
+    "aliases": [],
+    "group": "diger",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "Neutral methacrylate copolymer",
+    "vegan": null,
+    "vegetarian": null,
+    "efsa": null,
+    "source_id": 20
+  },
+  {
+    "e_code": "E1207",
+    "name": "Anyonik metakrilat kopolimeri",
+    "aliases": [],
+    "group": "diger",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "Anionic methacrylate copolymer",
+    "vegan": null,
+    "vegetarian": null,
+    "efsa": null,
+    "source_id": 20
+  },
+  {
+    "e_code": "E1208",
+    "name": "Polivinilpirolidon-vinil asetat kopolimeri",
+    "aliases": [],
+    "group": "diger",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "Polyvinylpyrrolidone-vinyl acetate copolymer",
+    "vegan": null,
+    "vegetarian": null,
+    "efsa": null,
+    "source_id": 20
+  },
+  {
+    "e_code": "E1209",
+    "name": "Polivinil alkol-polietilen glikol-aşılı-kopolimer",
+    "aliases": [],
+    "group": "diger",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "Polyvinyl alcohol-polyethylene glycol-graft-co-polymer",
+    "vegan": null,
+    "vegetarian": null,
+    "efsa": null,
+    "source_id": 20
+  },
+  {
+    "e_code": "E1210",
+    "name": "Karbomer",
+    "aliases": [],
+    "group": "diger",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "Carbomer",
+    "vegan": null,
+    "vegetarian": null,
+    "efsa": null,
+    "source_id": 20
+  },
+  {
+    "e_code": "E1404",
+    "name": "Okside edilmiş nişasta",
+    "aliases": [],
+    "group": "diger",
+    "tags": [
+      "gluten_possible"
+    ],
+    "permitted_2023": true,
+    "name_en": "Oxidised starch",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": null,
+    "source_id": 20
+  },
+  {
+    "e_code": "E1410",
+    "name": "Mononişasta fosfat",
+    "aliases": [],
+    "group": "diger",
+    "tags": [
+      "phosphate",
+      "gluten_possible"
+    ],
+    "permitted_2023": true,
+    "name_en": "Monostarch phosphate",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": null,
+    "source_id": 20
+  },
+  {
+    "e_code": "E1412",
+    "name": "Dinişasta fosfat",
+    "aliases": [],
+    "group": "diger",
+    "tags": [
+      "phosphate",
+      "gluten_possible"
+    ],
+    "permitted_2023": true,
+    "name_en": "Distarch phosphate",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": null,
+    "source_id": 20
+  },
+  {
+    "e_code": "E1413",
+    "name": "Fosfatlandırılmış dinişasta fosfat",
+    "aliases": [],
+    "group": "diger",
+    "tags": [
+      "phosphate",
+      "gluten_possible"
+    ],
+    "permitted_2023": true,
+    "name_en": "Phosphated distarch phosphate",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": null,
+    "source_id": 20
+  },
+  {
+    "e_code": "E1414",
+    "name": "Asetillendirilmiş dinişasta fosfat",
+    "aliases": [],
+    "group": "diger",
+    "tags": [
+      "phosphate",
+      "gluten_possible"
+    ],
+    "permitted_2023": true,
+    "name_en": "Acetylated distarch phosphate",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": null,
+    "source_id": 20
+  },
+  {
+    "e_code": "E1420",
+    "name": "Asetillendirilmiş nişasta",
+    "aliases": [],
+    "group": "diger",
+    "tags": [
+      "gluten_possible"
+    ],
+    "permitted_2023": true,
+    "name_en": "Acetylated starch",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": null,
+    "source_id": 20
+  },
+  {
+    "e_code": "E1422",
+    "name": "Asetillendirilmiş dinişasta adipat",
+    "aliases": [],
+    "group": "diger",
+    "tags": [
+      "gluten_possible"
+    ],
+    "permitted_2023": true,
+    "name_en": "Acetylated distarch adipate",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": null,
+    "source_id": 20
+  },
+  {
+    "e_code": "E1440",
+    "name": "Hidroksi propil nişasta",
+    "aliases": [],
+    "group": "diger",
+    "tags": [
+      "gluten_possible"
+    ],
+    "permitted_2023": true,
+    "name_en": "Hydroxypropyl starch",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": null,
+    "source_id": 20
+  },
+  {
+    "e_code": "E1442",
+    "name": "Hidroksi propil dinişasta fosfat",
+    "aliases": [],
+    "group": "diger",
+    "tags": [
+      "phosphate",
+      "gluten_possible"
+    ],
+    "permitted_2023": true,
+    "name_en": "Hydroxypropyl distarch phosphate",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": null,
+    "source_id": 20
+  },
+  {
+    "e_code": "E1450",
+    "name": "Nişasta sodyum oktenil suksinat",
+    "aliases": [],
+    "group": "diger",
+    "tags": [
+      "sodium_additive",
+      "gluten_possible"
+    ],
+    "permitted_2023": true,
+    "name_en": "Starch sodium octenyl succinate",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": null,
+    "source_id": 20
+  },
+  {
+    "e_code": "E1451",
+    "name": "Asetillendirilmiş okside edilmiş nişasta",
+    "aliases": [],
+    "group": "diger",
+    "tags": [
+      "gluten_possible"
+    ],
+    "permitted_2023": true,
+    "name_en": "Acetylated oxidised starch",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": null,
+    "source_id": 20
+  },
+  {
+    "e_code": "E1452",
+    "name": "Nişasta alüminyum oktenil suksinat",
+    "aliases": [],
+    "group": "diger",
+    "tags": [
+      "gluten_possible"
+    ],
+    "permitted_2023": true,
+    "name_en": "Starch aluminium octenyl succinate",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": null,
+    "source_id": 20
+  },
+  {
+    "e_code": "E1505",
+    "name": "Trietil sitrat",
+    "aliases": [],
+    "group": "diger",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "Triethyl citrate",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": null,
+    "source_id": 20
+  },
+  {
+    "e_code": "E1517",
+    "name": "Gliseril diasetat (diasetin)",
+    "aliases": [],
+    "group": "diger",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "Glyceryl diacetate",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": null,
+    "source_id": 20
+  },
+  {
+    "e_code": "E1518",
+    "name": "Gliseril triasetat (triasetin)",
+    "aliases": [],
+    "group": "diger",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "Glyceryl triacetate",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": null,
+    "source_id": 20
+  },
+  {
+    "e_code": "E1519",
+    "name": "Benzil alkol",
+    "aliases": [],
+    "group": "diger",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "Benzyl alcohol",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": null,
+    "source_id": 20
+  },
+  {
+    "e_code": "E1520",
+    "name": "Propan-1, 2-diol (propilen glikol)",
+    "aliases": [],
+    "group": "diger",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "Propylene glycol",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": {
+      "title": "Re‐evaluation of propane‐1,2‐diol (E 1520) as a food additive",
+      "year": 2018,
+      "doi": "10.2903/j.efsa.2018.5235"
+    },
+    "source_id": 20
+  },
+  {
+    "e_code": "E1521",
+    "name": "Polietilen glikol",
+    "aliases": [],
+    "group": "diger",
+    "tags": [],
+    "permitted_2023": true,
+    "name_en": "Polyethylene glycol",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": {
+      "title": "Refined exposure assessment of polyethylene glycol (E 1521) from its use as a food additive",
+      "year": 2018,
+      "doi": "10.2903/j.efsa.2018.5293"
+    },
+    "source_id": 20
+  },
+  {
+    "e_code": "E171",
+    "name": "Titanyum dioksit",
+    "aliases": [],
+    "group": "renklendirici",
+    "tags": [],
+    "permitted_2023": false,
+    "name_en": "Titanium dioxide",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": {
+      "title": "Re-evaluation of titanium dioxide (E 171) as a food additive",
+      "year": 2016,
+      "doi": "10.2903/j.efsa.2016.4545"
+    },
+    "source_id": 20
+  },
+  {
+    "e_code": "E203",
+    "name": "Kalsiyum sorbat",
+    "aliases": [],
+    "group": "diger",
+    "tags": [],
+    "permitted_2023": false,
+    "name_en": "Calcium sorbate",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": {
+      "title": "Scientific Opinion on the re‐evaluation of sorbic acid (E 200), potassium sorbate (E 202) and calcium sorbate (E 203) as food additives",
+      "year": 2015,
+      "doi": "10.2903/j.efsa.2015.4144"
+    },
+    "source_id": 20
+  },
+  {
+    "e_code": "E311",
+    "name": "Oktil gallat",
+    "aliases": [],
+    "group": "diger",
+    "tags": [],
+    "permitted_2023": false,
+    "name_en": "Octyl gallate",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": {
+      "title": "Scientific Opinion on the re-evaluation of octyl gallate (E 311) as a food additive",
+      "year": 2015,
+      "doi": "10.2903/j.efsa.2015.4248"
+    },
+    "source_id": 20
+  },
+  {
+    "e_code": "E312",
+    "name": "Dodesil gallat",
+    "aliases": [],
+    "group": "diger",
+    "tags": [],
+    "permitted_2023": false,
+    "name_en": "Dodecyl gallate",
+    "vegan": "maybe",
+    "vegetarian": "maybe",
+    "efsa": {
+      "title": "Scientific Opinion on the re‐evaluation of dodecyl gallate (E 312) as a food additive",
+      "year": 2015,
+      "doi": "10.2903/j.efsa.2015.4086"
+    },
+    "source_id": 20
+  },
+  {
+    "e_code": "E556",
+    "name": "Kalsiyum alüminyum silikat",
+    "aliases": [],
+    "group": "diger",
+    "tags": [],
+    "permitted_2023": false,
+    "name_en": "Calcium aluminium silicate",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": null,
+    "source_id": 20
+  },
+  {
+    "e_code": "E559",
+    "name": "Alüminyum silikat (Kaolin)",
+    "aliases": [],
+    "group": "diger",
+    "tags": [],
+    "permitted_2023": false,
+    "name_en": "Aluminium silicate",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": null,
+    "source_id": 20
+  },
+  {
+    "e_code": "E912",
+    "name": "Montan asit esterleri",
+    "aliases": [],
+    "group": "diger",
+    "tags": [],
+    "permitted_2023": false,
+    "name_en": "Montanic acid esters",
+    "vegan": "yes",
+    "vegetarian": "yes",
+    "efsa": {
+      "title": "Scientific Opinion on the re-evaluation of montan acid esters (E 912) as a food additive",
+      "year": 2013,
+      "doi": "10.2903/j.efsa.2013.3236"
+    },
+    "source_id": 20
+  }
+]
