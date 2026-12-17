@@ -1,9 +1,11 @@
 from __future__ import annotations
 
+import json
 import sqlite3
 from collections.abc import Iterable
 
-from besin_sinerji.data.models import LabelFunction, LabelIngredient
+from besin_sinerji.data.models import LabelExplanation, LabelFunction, LabelIngredient
+from besin_sinerji.text.normalize import fold, normalize_term
 
 
 def replace_label_functions(conn: sqlite3.Connection, functions: Iterable[LabelFunction]) -> int:
@@ -91,3 +93,46 @@ def list_label_ingredients(conn: sqlite3.Connection) -> list[LabelIngredient]:
         )
         for r in conn.execute("SELECT * FROM LabelIngredient ORDER BY ingredient_id")
     ]
+
+
+def explanation_key(term: str) -> str:
+    return fold(normalize_term(term))
+
+
+def save_explanations(conn: sqlite3.Connection, explanations: Iterable[LabelExplanation]) -> None:
+    conn.executemany(
+        "INSERT INTO LabelExplanation (term_key, term, recognized, description, tags, model) VALUES (?, ?, ?, ?, ?, ?) "
+        "ON CONFLICT (term_key) DO UPDATE SET term = excluded.term, recognized = excluded.recognized, "
+        "description = excluded.description, tags = excluded.tags, model = excluded.model, "
+        "created_at = CURRENT_TIMESTAMP",
+        [
+            (explanation_key(e.term), e.term, int(e.recognized), e.description, json.dumps(list(e.tags)), e.model)
+            for e in explanations
+            if explanation_key(e.term)
+        ],
+    )
+
+
+def list_explanations(conn: sqlite3.Connection) -> dict[str, LabelExplanation]:
+    return {
+        r["term_key"]: LabelExplanation(
+            r["term"], bool(r["recognized"]), r["description"], tuple(json.loads(r["tags"])), r["model"]
+        )
+        for r in conn.execute("SELECT * FROM LabelExplanation")
+    }
+
+
+def requests_on(conn: sqlite3.Connection, day: str) -> int:
+    row = conn.execute("SELECT requests FROM LabelRequestCount WHERE day = ?", (day,)).fetchone()
+    return row["requests"] if row else 0
+
+
+def reserve_request(conn: sqlite3.Connection, day: str, limit: int) -> bool:
+    if limit < 1:
+        return False
+    changed = conn.execute(
+        "INSERT INTO LabelRequestCount (day, requests) VALUES (?, 1) "
+        "ON CONFLICT (day) DO UPDATE SET requests = requests + 1 WHERE requests < ?",
+        (day, limit),
+    ).rowcount
+    return changed > 0

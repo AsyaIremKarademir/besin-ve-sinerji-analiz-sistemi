@@ -3353,7 +3353,9 @@
   {
     "e_code": "E425",
     "name": "Konjak",
-    "aliases": [],
+    "aliases": [
+      "konjak unu"
+    ],
     "group": "diger",
     "tags": [],
     "permitted_2023": true,

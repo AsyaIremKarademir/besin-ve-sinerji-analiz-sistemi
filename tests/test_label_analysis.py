@@ -345,3 +345,7 @@ def test_misspelled_filler_word_is_ignored(matcher):
 )
 def test_common_label_words_are_known(matcher, text):
     assert _names(matcher, text, "unknown") == []
+
+
+def test_spelta_is_not_suitable_for_celiac(conn):
+    assert analyze_label(conn, "pirinç unu, spelta", _profile("celiac")).verdict == "unsuitable"

@@ -11,8 +11,9 @@ import ui
 from besin_sinerji import evaluation, service
 from besin_sinerji.analysis import MealAnalysis
 from besin_sinerji.assistant.agent import NutritionAssistant, answer
+from besin_sinerji.assistant.label_explainer import DAILY_REQUEST_LIMIT, ExplainerError, LabelExplainer, prepare_terms
 from besin_sinerji.config import load_settings
-from besin_sinerji.data import condition_repository, profile_repository, rule_repository
+from besin_sinerji.data import condition_repository, label_repository, profile_repository, rule_repository
 from besin_sinerji.data.db import MEMORY_DB, connect, get_connection
 from besin_sinerji.data.models import Condition, UserProfile
 from besin_sinerji.data.schema import ALLERGENS, HEALTH_CONTEXT_MAX_LENGTH, MEAL_TEXT_MAX_LENGTH
@@ -69,6 +70,12 @@ def _assistant_for(model: str, has_key: bool) -> NutritionAssistant | None:
 
 def get_assistant() -> NutritionAssistant | None:
     return _assistant_for(settings.gemini_model, settings.has_gemini_key)
+
+
+@st.cache_resource
+def _explainer_for(model: str, has_key: bool) -> LabelExplainer | None:
+    with connection() as conn:
+        return LabelExplainer.from_settings(settings, condition_repository.label_tag_names(conn))
 
 
 def connection():
@@ -435,6 +442,39 @@ def check_label_text() -> None:
     st.session_state["checked_label"] = st.session_state.get("label_text", "").strip()
 
 
+def reserve_label_request() -> bool:
+    with connection() as conn:
+        return label_repository.reserve_request(conn, service.today(), DAILY_REQUEST_LIMIT)
+
+
+def explain_section(terms: list[str]) -> None:
+    explainer = _explainer_for(settings.gemini_model, settings.has_gemini_key)
+    if explainer is None or not terms:
+        return
+    with connection() as conn:
+        left = max(0, DAILY_REQUEST_LIMIT - label_repository.requests_on(conn, service.today()))
+    names = ", ".join(terms)
+    st.markdown("**Listemizde olmayan içerikler:**")
+    st.text(names)
+    if st.button("Yapay zekâya sor", disabled=not left):
+        try:
+            with st.spinner("Yapay zekâ açıklıyor..."):
+                found = explainer.explain(terms, reserve_label_request)
+        except ExplainerError as exc:
+            st.warning(str(exc))
+            return
+        with connection() as conn:
+            label_repository.save_explanations(conn, found)
+        if found:
+            st.rerun()
+        st.warning("Yapay zekâdan bir açıklama gelmedi.")
+        return
+    st.caption(
+        "Yalnızca yukarıdaki adlar Google Gemini'ye gönderilir; hastalık ve alerji bilgin gönderilmez. "
+        f"Bugün kalan hakkın: {left}/{DAILY_REQUEST_LIMIT}."
+    )
+
+
 def label_tab(profile: UserProfile | None) -> None:
     if profile is None:
         st.info("Etiket kontrolü için önce **Profil** sayfasından bir profil oluştur.")
@@ -466,6 +506,7 @@ def label_tab(profile: UserProfile | None) -> None:
         result = analyze_label(conn, text, profile)
         sources = [s for s in rule_repository.list_sources(conn) if s.source_id in result.source_ids]
     st.html(ui.label_verdict(result))
+    explain_section(prepare_terms(result.unasked))
     st.html(ui.label_findings(result))
     if sources:
         with st.expander("Kaynaklar"):

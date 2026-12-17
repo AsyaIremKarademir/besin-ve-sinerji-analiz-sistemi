@@ -2,10 +2,10 @@ from __future__ import annotations
 
 import sqlite3
 from collections.abc import Iterable
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 
 from besin_sinerji.data import condition_repository, label_repository
-from besin_sinerji.data.models import Condition, ConditionRule, LabelFunction, UserProfile
+from besin_sinerji.data.models import Condition, ConditionRule, LabelExplanation, LabelFunction, UserProfile
 from besin_sinerji.rules.checks import ALLERGEN_LABELS, SEVERITY_ORDER
 from besin_sinerji.rules.conditions import LEVEL_SEVERITY, active_conditions
 from besin_sinerji.rules.warning import HealthWarning
@@ -24,6 +24,7 @@ CAUTION = "caution"
 OK = "ok"
 UNKNOWN = "unknown"
 UNSPECIFIED = "unspecified"
+EXPLAINED = "explained"
 UNREADABLE = "unreadable"
 STATUS_LABELS = {
     UNSUITABLE: "Uygun değil",
@@ -31,6 +32,7 @@ STATUS_LABELS = {
     OK: "Sorun görünmüyor",
     UNKNOWN: "Kayıtlı bilgimiz yok",
     UNSPECIFIED: "Türü yazmıyor",
+    EXPLAINED: "Yapay zekâ açıkladı, doğrulanmadı",
     UNREADABLE: "İçindekiler listesi okunamadı",
 }
 NUTRIENT_LABELS = {
@@ -62,6 +64,7 @@ class LabelFinding:
     status: str
     description: str
     reasons: tuple[HealthWarning, ...] = ()
+    explanation: LabelExplanation | None = None
 
     @property
     def status_label(self) -> str:
@@ -85,12 +88,20 @@ class LabelAnalysis:
         return tuple(f for f in self.findings if f.entry.kind == "unknown")
 
     @property
+    def unasked(self) -> tuple[str, ...]:
+        return tuple(f.entry.name for f in self.unknown if f.explanation is None)
+
+    @property
+    def explained(self) -> tuple[LabelFinding, ...]:
+        return tuple(f for f in self.findings if f.entry.kind == "explained")
+
+    @property
     def unspecified(self) -> tuple[LabelFinding, ...]:
         return tuple(f for f in self.findings if f.entry.kind == "class")
 
     @property
     def is_complete(self) -> bool:
-        return bool(self.findings) and not self.unknown and not self.unspecified
+        return bool(self.findings) and not (self.unknown or self.unspecified or self.explained)
 
     @property
     def source_ids(self) -> tuple[int, ...]:
@@ -100,6 +111,8 @@ class LabelAnalysis:
 
 
 def _uncertain_message(entry: LabelEntry, name: str) -> str:
+    if entry.kind == "explained":
+        return f"Yapay zekâya göre {name} içerebilir. Doğrulanmadı; etiketi veya üreticiyi kontrol et."
     if entry.trace:
         return f"Etikette eser miktar veya çapraz bulaşma uyarısı var: {name}."
     return f"Kaynağı veya içeriği kesin değil, {name} içerebilir. Etiketi veya üreticiyi kontrol et."
@@ -227,19 +240,21 @@ def describe(entry: LabelEntry, names: dict[str, str], functions: dict[str, Labe
 
 
 def _status(entry: LabelEntry, reasons: Iterable[HealthWarning]) -> str:
-    if entry.kind != "ingredient":
+    if entry.kind in ("class", "unknown"):
         return UNSPECIFIED if entry.kind == "class" else UNKNOWN
     severities = {r.severity for r in reasons}
     if "high" in severities:
         return UNSUITABLE
-    return CAUTION if severities & {"medium", "low"} else OK
+    if severities & {"medium", "low"}:
+        return CAUTION
+    return EXPLAINED if entry.kind == "explained" else OK
 
 
 def _verdict(findings: list[LabelFinding]) -> str:
     if all(f.entry.kind == "unknown" for f in findings):
         return UNREADABLE
     statuses = {f.status for f in findings}
-    return next(s for s in (UNSUITABLE, CAUTION, UNKNOWN, UNSPECIFIED, OK) if s in statuses)
+    return next(s for s in (UNSUITABLE, CAUTION, UNKNOWN, EXPLAINED, UNSPECIFIED, OK) if s in statuses)
 
 
 def _grouped(findings: Iterable[LabelFinding]) -> list[HealthWarning]:
@@ -264,12 +279,22 @@ def analyze_label(conn: sqlite3.Connection, text: str, profile: UserProfile) -> 
     conditions = active_conditions(conn, profile)
     names = condition_repository.label_tag_names(conn)
     sources = condition_repository.label_tag_sources(conn)
+    explanations = label_repository.list_explanations(conn)
     findings = []
     for entry in parse_label(text, matcher):
+        explanation = None
+        if entry.kind == "unknown":
+            explanation = explanations.get(label_repository.explanation_key(entry.name))
+            if explanation is not None and explanation.recognized:
+                tags = {t: MAY_CONTAIN for t in explanation.tags if t in names}
+                entry = replace(entry, kind="explained", tags=tags)
         reasons = [r for c in conditions for r in _condition_reasons(entry, c, names)]
         reasons += _allergy_reasons(entry, profile, sources) + _diet_reasons(entry, profile)
         reasons.sort(key=lambda r: REASON_ORDER[r.severity])
-        findings.append(LabelFinding(entry, _status(entry, reasons), describe(entry, names, functions), tuple(reasons)))
+        description = describe(entry, names, functions)
+        if explanation is not None:
+            description = explanation.description or "Bu içerik listemizde yok, yapay zekâ da tanıyamadı."
+        findings.append(LabelFinding(entry, _status(entry, reasons), description, tuple(reasons), explanation))
     grouped = _grouped(findings)
     return LabelAnalysis(
         _verdict(findings),

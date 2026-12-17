@@ -26,7 +26,7 @@ from besin_sinerji.response.format import (
 )
 from besin_sinerji.response.generator import contributions
 from besin_sinerji.rules.engine import RuleMatch
-from besin_sinerji.rules.label import CAUTION, OK, STATUS_LABELS, UNKNOWN, UNREADABLE, UNSPECIFIED, UNSUITABLE, LabelAnalysis, LabelFinding
+from besin_sinerji.rules.label import CAUTION, EXPLAINED, OK, STATUS_LABELS, UNKNOWN, UNREADABLE, UNSPECIFIED, UNSUITABLE, LabelAnalysis, LabelFinding
 
 COMPONENT_LABELS = {
     "nonheme_iron": "bitkisel demir",
@@ -49,6 +49,7 @@ VERDICT_TEXTS = {
     UNSUITABLE: "Bu üründe profiline uymayan içerikler var.",
     CAUTION: "Bu üründe dikkat etmen gereken içerikler var.",
     UNKNOWN: "Tanıdığımız içeriklerde uyarı çıkmadı, ama hakkında bilgimiz olmayan içerikler var.",
+    EXPLAINED: "Bir uyarı çıkmadı, ama bazı içerikleri yapay zekâ açıkladı ve bu bilgiler doğrulanmadı.",
     UNSPECIFIED: "Bir uyarı çıkmadı, ama bazı içeriklerin hangi madde olduğu etikette yazmıyor.",
     OK: "Kayıtlarımızda profilin için bir uyarı çıkmadı.",
     UNREADABLE: "Yazdıklarında tanıdığımız bir içerik bulamadık. Listeyi paketteki gibi, virgülleriyle yaz.",
@@ -365,6 +366,8 @@ def _label_item(finding: LabelFinding) -> str:
         cites = ", ".join(str(i) for i in r.source_ids)
         note = f" <small>(kaynak {escape(cites)})</small>" if cites else ""
         reasons += f"<p class=\"why\">{escape(capitalize(r.message))}{note}</p>"
+    if finding.entry.kind == "explained":
+        reasons += "<p><small>Yapay zekâ açıklaması, doğrulanmadı.</small></p>"
     return (
         f'<div class="item"><b>{escape(capitalize(finding.entry.name))}</b><p>{escape(finding.description)}</p>{reasons}'
         "</div>"
@@ -373,7 +376,7 @@ def _label_item(finding: LabelFinding) -> str:
 
 def label_findings(result: LabelAnalysis) -> str:
     blocks = ""
-    for status in (UNSUITABLE, CAUTION, UNKNOWN, UNSPECIFIED, OK):
+    for status in (UNSUITABLE, CAUTION, UNKNOWN, EXPLAINED, UNSPECIFIED, OK):
         items = [f for f in result.findings if f.status == status]
         if items:
             blocks += (

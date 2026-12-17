@@ -157,6 +157,15 @@ class LabelIngredient:
 
 
 @dataclass(frozen=True)
+class LabelExplanation:
+    term: str
+    recognized: bool
+    description: str
+    tags: tuple[str, ...]
+    model: str
+
+
+@dataclass(frozen=True)
 class LabelThreshold:
     code: str
     name: str

@@ -459,6 +459,21 @@ CREATE TABLE IF NOT EXISTS LabelIngredientFunction (
     function_code   TEXT    NOT NULL REFERENCES LabelFunction(code) ON DELETE CASCADE,
     PRIMARY KEY (ingredient_id, function_code)
 ) STRICT;
+
+CREATE TABLE IF NOT EXISTS LabelExplanation (
+    term_key        TEXT    PRIMARY KEY CHECK (length(term_key) > 0),
+    term            TEXT    NOT NULL,
+    recognized      INTEGER NOT NULL CHECK (recognized IN (0, 1)),
+    description     TEXT    NOT NULL,
+    tags            TEXT    NOT NULL CHECK (json_valid(tags)),
+    model           TEXT    NOT NULL,
+    created_at      TEXT    NOT NULL DEFAULT CURRENT_TIMESTAMP
+) STRICT;
+
+CREATE TABLE IF NOT EXISTS LabelRequestCount (
+    day             TEXT    PRIMARY KEY,
+    requests        INTEGER NOT NULL CHECK (requests > 0)
+) STRICT;
 """
 
 SCHEMA_PARTS: tuple[str, ...] = (
