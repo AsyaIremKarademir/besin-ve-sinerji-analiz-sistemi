@@ -12,6 +12,7 @@ from besin_sinerji import evaluation, service
 from besin_sinerji.analysis import MealAnalysis
 from besin_sinerji.assistant.agent import NutritionAssistant, answer
 from besin_sinerji.assistant.label_explainer import DAILY_REQUEST_LIMIT, ExplainerError, LabelExplainer, prepare_terms
+from besin_sinerji.assistant.label_reader import UNREADABLE_MARK, LabelReader
 from besin_sinerji.config import load_settings
 from besin_sinerji.data import condition_repository, label_repository, profile_repository, rule_repository
 from besin_sinerji.data.db import MEMORY_DB, connect, get_connection
@@ -76,6 +77,11 @@ def get_assistant() -> NutritionAssistant | None:
 def _explainer_for(model: str, has_key: bool) -> LabelExplainer | None:
     with connection() as conn:
         return LabelExplainer.from_settings(settings, condition_repository.label_tag_names(conn))
+
+
+@st.cache_resource
+def _reader_for(model: str, has_key: bool) -> LabelReader | None:
+    return LabelReader.from_settings(settings)
 
 
 def connection():
@@ -447,12 +453,46 @@ def reserve_label_request() -> bool:
         return label_repository.reserve_request(conn, service.today(), DAILY_REQUEST_LIMIT)
 
 
+def requests_left() -> int:
+    with connection() as conn:
+        return max(0, DAILY_REQUEST_LIMIT - label_repository.requests_on(conn, service.today()))
+
+
+def photo_section() -> None:
+    reader = _reader_for(settings.gemini_model, settings.has_gemini_key)
+    if reader is None:
+        return
+    photo = st.file_uploader("Etiketin fotoğrafını yükle", type=["jpg", "jpeg", "png", "webp"], key="label_photo")
+    if photo is None:
+        return
+    left = requests_left()
+    st.image(photo, width=420)
+    if st.button("Yazıyı oku", type="primary", disabled=not left):
+        try:
+            with st.spinner("Etiket okunuyor..."):
+                text = reader.read(photo.getvalue(), reserve_label_request)
+        except ExplainerError as exc:
+            st.warning(str(exc))
+        else:
+            st.session_state["label_text"] = text[:LABEL_MAX_LENGTH]
+            st.session_state["read_photo"] = photo.file_id
+            st.session_state.pop("checked_label", None)
+        left = requests_left()
+    if st.session_state.get("read_photo") == photo.file_id and st.session_state.get("label_text"):
+        st.success("Yazı okundu. Yapay zekâ yanlış okumuş olabilir: aşağıdaki metni fotoğrafla karşılaştır, sonra **Kontrol et**'e bas.")
+        if UNREADABLE_MARK in st.session_state["label_text"]:
+            st.warning(f"{UNREADABLE_MARK} yazan yerler fotoğrafta okunamadı. Paketten bakıp tamamla veya daha net bir fotoğraf yükle.")
+    st.caption(
+        "Fotoğraf okunması için Google Gemini'ye gönderilir, bu uygulamada saklanmaz. Kadrajda yalnızca etiket olsun. "
+        f"Bugün kalan hakkın: {left}/{DAILY_REQUEST_LIMIT}."
+    )
+
+
 def explain_section(terms: list[str]) -> None:
     explainer = _explainer_for(settings.gemini_model, settings.has_gemini_key)
     if explainer is None or not terms:
         return
-    with connection() as conn:
-        left = max(0, DAILY_REQUEST_LIMIT - label_repository.requests_on(conn, service.today()))
+    left = requests_left()
     names = ", ".join(terms)
     st.markdown("**Listemizde olmayan içerikler:**")
     st.text(names)
@@ -486,6 +526,7 @@ def label_tab(profile: UserProfile | None) -> None:
             "Profilinde hastalık veya alerji seçili değil. İçeriklerin ne olduğunu görürsün, ama sana özel uyarı "
             "çıkması için **Profil** sayfasından seçim yapmalısın."
         )
+    photo_section()
     st.text_area(
         "İçindekiler listesi",
         key="label_text",
@@ -709,7 +750,7 @@ def main() -> None:
     performance = st.Page(performance_tab, title="Sistem performansı", url_path="performans")
     texts = {
         "sohbet": ("Ne yedin?", "Öğününü günlük dille yaz, ardından soru sorabilirsin."),
-        "etiket": ("Bu ürün sana uygun mu?", "Paketin arkasındaki içindekiler listesini yapıştır, neyin ne olduğunu ve sana uyup uymadığını gör."),
+        "etiket": ("Bu ürün sana uygun mu?", "Paketteki içindekiler listesini fotoğrafla veya yazarak ekle, neyin ne olduğunu ve sana uyup uymadığını gör."),
         "bugun": ("Bugün", "Analiz edilen öğünlerin toplamı. Geçmişe kaydedilmeyenler yalnızca bu oturumda hesaba katılır."),
         "profil": ("Profil", "Enerji tahmini ve sana uygun referans değerler bu bilgilere göre seçilir."),
         "gecmis": ("Geçmiş", "Kaydettiğin öğünler ve analizleri."),

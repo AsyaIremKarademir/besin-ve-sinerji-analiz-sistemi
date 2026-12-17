@@ -27,3 +27,7 @@ linkColor = "#ff9a66"
 borderColor = "#4a4332"
 dataframeBorderColor = "#4a4332"
 dataframeHeaderBackgroundColor = "#2b2618"
+
+[server]
+maxUploadSize = 15
+address = "localhost"

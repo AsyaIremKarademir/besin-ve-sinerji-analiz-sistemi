@@ -86,9 +86,31 @@ def _without_assurances(text: str) -> str:
     return kept if len(kept) <= MAX_DESCRIPTION_LENGTH else kept[: MAX_DESCRIPTION_LENGTH - 1].rstrip() + "…"
 
 
+def request_with_limit(
+    client: genai.Client,
+    models: Sequence[str],
+    contents: str | list[types.Content],
+    config: types.GenerateContentConfig,
+    reserve: Callable[[], bool],
+) -> tuple[types.GenerateContentResponse, str]:
+    for attempt in range(MAX_ATTEMPTS):
+        model = models[min(attempt, len(models) - 1)]
+        if not reserve():
+            raise LimitReachedError("Bugünkü yapay zekâ hakkın doldu.")
+        try:
+            return client.models.generate_content(model=model, contents=contents, config=config), model
+        except TRANSPORT_ERRORS as exc:
+            logger.warning("Gemini %s modeline ulaşılamadı: %s", model, type(exc).__name__)
+        except errors.APIError as exc:
+            logger.warning("Gemini %s modeli %s hatası verdi", model, exc.code)
+            if exc.code not in RETRY_STATUSES:
+                break
+    raise ExplainerError("Yapay zekâya şu an ulaşılamadı. Biraz sonra tekrar dene.")
+
+
 def prepare_terms(terms: Sequence[str]) -> list[str]:
     cleaned = (" ".join(t.split()) for t in terms)
-    return list(dict.fromkeys(t for t in cleaned if 2 < len(t) <= MAX_TERM_LENGTH))[:MAX_TERMS]
+    return list(dict.fromkeys(t for t in cleaned if 2 < len(t) <= MAX_TERM_LENGTH and "okunamad" not in fold(turkish_lower(t))))[:MAX_TERMS]
 
 
 class LabelExplainer:
@@ -132,23 +154,8 @@ class LabelExplainer:
         if not terms:
             return []
         prompt = "\n".join(f"{i}. {term}" for i, term in enumerate(terms, start=1))
-        response, model = self._generate(prompt, reserve)
+        response, model = request_with_limit(self.client, self.models, prompt, self.config, reserve)
         return self._parse(response.text or "", terms, model)
-
-    def _generate(self, prompt: str, reserve: Callable[[], bool]) -> tuple[types.GenerateContentResponse, str]:
-        for attempt in range(MAX_ATTEMPTS):
-            model = self.models[min(attempt, len(self.models) - 1)]
-            if not reserve():
-                raise LimitReachedError("Bugünkü yapay zekâ hakkın doldu.")
-            try:
-                return self.client.models.generate_content(model=model, contents=prompt, config=self.config), model
-            except TRANSPORT_ERRORS as exc:
-                logger.warning("Gemini %s modeline ulaşılamadı: %s", model, type(exc).__name__)
-            except errors.APIError as exc:
-                logger.warning("Gemini %s modeli %s hatası verdi", model, exc.code)
-                if exc.code not in RETRY_STATUSES:
-                    break
-        raise ExplainerError("Yapay zekâya şu an ulaşılamadı. Biraz sonra tekrar dene.")
 
     @staticmethod
     def _parse(text: str, terms: Sequence[str], model: str) -> list[LabelExplanation]:

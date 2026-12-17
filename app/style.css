@@ -226,3 +226,8 @@
 
 [data-testid="stSidebarHeader"] { background: var(--lemon); border-bottom: 3px solid var(--on-lemon); height: 4rem; margin: 0 -1.25rem 1rem; padding: 0 1.25rem; }
 [data-testid="stSidebarHeader"] :is(button, svg, [data-testid="stIconMaterial"]) { color: var(--on-lemon) !important; }
+
+[data-testid="stFileUploaderDropzone"] > span button [data-testid="stMarkdownContainer"] { font-size: 0; }
+[data-testid="stFileUploaderDropzone"] > span button [data-testid="stMarkdownContainer"]::after { content: "Fotoğraf seç"; font-size: 1rem; }
+[data-testid="stFileUploaderDropzoneInstructions"] * { font-size: 0 !important; }
+[data-testid="stFileUploaderDropzoneInstructions"]::after { content: "En fazla 15 MB, JPG, PNG veya WEBP"; color: var(--mute); font-size: 0.875rem; }

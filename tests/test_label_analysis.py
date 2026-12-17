@@ -391,3 +391,8 @@ def test_nutrition_table_is_not_read_as_ingredients(matcher):
 
 def test_unknown_code_is_still_reported(matcher):
     assert "E777" in _names(matcher, "su, E777", "unknown")
+
+
+def test_unreadable_part_never_looks_fine(conn):
+    for text in ("pirinç, [okunamadı], tuz", "pirinç, tuz [okunamadı]", "pirinç [okunamadı] tuz", "pirinç, tuz, [okunamadı]"):
+        assert analyze_label(conn, text, _profile()).verdict == "unknown", text
