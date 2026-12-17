@@ -349,3 +349,45 @@ def test_common_label_words_are_known(matcher, text):
 
 def test_spelta_is_not_suitable_for_celiac(conn):
     assert analyze_label(conn, "pirinç unu, spelta", _profile("celiac")).verdict == "unsuitable"
+
+
+@pytest.mark.parametrize(
+    ("text", "tag", "certainty"),
+    [
+        ("şeker, yağsız süttozu", "milk", "contains"),
+        ("şeker, tam yağlı süttozu", "lactose", "contains"),
+        ("orkinos, ayçiçek yağı, tuz", "fish", "contains"),
+        ("su, süt bileşenleri, tuz", "milk", "contains"),
+        ("şeker, gofret yaprağı", "gluten", "contains"),
+        ("su, peyniraltı suyu proteini konsantresi", "lactose", "contains"),
+        ("maltodekstrin, omega-3 yağ asitleri", "fish", "may_contain"),
+        ("şeker, laktoz monohidrat", "lactose", "contains"),
+    ],
+)
+def test_real_label_spellings_keep_their_allergens(matcher, text, tag, certainty):
+    assert {t: c for e in parse_label(text, matcher) for t, c in e.tags.items()}.get(tag) == certainty
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "Su, şeker (S) veya fruktoz-glukoz şurubu (F), karbondioksit, kafein (maks. 0,150 g/l)",
+        "emülgatörler (yağ asitlerinin mono ve digliseridleri, poligliserol polirisinolat, amonyum fosfatidler)",
+        "gofret yaprağı, shea, sade yağ, marshmallow, kakao kuru maddesi en az %30'dur",
+        "vitaminler (A, E, C, D3, B1, B2, B6, B12, pteroilmonoglutamik asit, kalsiyum D-pantotenat)",
+        "mürver, aspir çiçeği konsantresi, frenk üzümü, misket limonu, turna yemişi, gam arabik, keçi boynuzu gamı",
+        "kakao yağı. Serin ve kuru yerde muhafaza ediniz",
+        "su, tuz. Üretim tarihi, tavsiye edilen tüketim tarihi ve parti no kapak üzerindedir",
+    ],
+)
+def test_real_label_wording_is_understood(matcher, text):
+    assert _names(matcher, text, "unknown") == []
+
+
+def test_nutrition_table_is_not_read_as_ingredients(matcher):
+    entries = parse_label("İçindekiler: pirinç, tuz. Enerji (kJ/kcal) 1500/360 Yağ (g) 2 Protein (g) 7", matcher)
+    assert [e.name for e in entries] == ["pirinç", "tuz"]
+
+
+def test_unknown_code_is_still_reported(matcher):
+    assert "E777" in _names(matcher, "su, E777", "unknown")

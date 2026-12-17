@@ -2,7 +2,10 @@
   {
     "e_code": "E100",
     "name": "Kurkumin",
-    "aliases": [],
+    "aliases": [
+      "zerdeçal özütü",
+      "zerdeçal ekstraktı"
+    ],
     "group": "renklendirici",
     "tags": [],
     "permitted_2023": true,
@@ -83,7 +86,9 @@
     "e_code": "E110",
     "name": "Sunset Yellow FCF",
     "aliases": [
-      "Orange Yellow S"
+      "Orange Yellow S",
+      "gün batımı sarısı",
+      "sunset yellow"
     ],
     "group": "renklendirici",
     "tags": [],
@@ -106,7 +111,10 @@
     "name": "Karminik asit",
     "aliases": [
       "Karmin",
-      "koşineal"
+      "koşineal",
+      "koşnil",
+      "cochineal",
+      "koşinil"
     ],
     "group": "renklendirici",
     "tags": [],
@@ -128,7 +136,8 @@
     "e_code": "E122",
     "name": "Azorubin",
     "aliases": [
-      "Karmosin"
+      "Karmosin",
+      "carmoisine"
     ],
     "group": "renklendirici",
     "tags": [],
@@ -166,7 +175,10 @@
     "e_code": "E124",
     "name": "Ponzo 4R",
     "aliases": [
-      "Koşineal Red A"
+      "Koşineal Red A",
+      "ponso 4R",
+      "ponceau 4R",
+      "ponceau"
     ],
     "group": "renklendirici",
     "tags": [],
@@ -207,7 +219,10 @@
   {
     "e_code": "E129",
     "name": "Allura Red AC",
-    "aliases": [],
+    "aliases": [
+      "allura red",
+      "allura kırmızısı"
+    ],
     "group": "renklendirici",
     "tags": [],
     "permitted_2023": true,
@@ -227,7 +242,10 @@
   {
     "e_code": "E131",
     "name": "Patent Blue V",
-    "aliases": [],
+    "aliases": [
+      "patent mavisi V",
+      "patent blue"
+    ],
     "group": "renklendirici",
     "tags": [],
     "permitted_2023": true,
@@ -269,7 +287,11 @@
   {
     "e_code": "E133",
     "name": "Brilliant Blue FCF",
-    "aliases": [],
+    "aliases": [
+      "brillant blue FCF",
+      "brilliant blue",
+      "parlak mavi"
+    ],
     "group": "renklendirici",
     "tags": [],
     "permitted_2023": true,
@@ -289,7 +311,12 @@
   {
     "e_code": "E140",
     "name": "Klorofiller ve klorofilinler",
-    "aliases": [],
+    "aliases": [
+      "klorofil",
+      "klorofilin",
+      "klorofiller",
+      "klorofilinler"
+    ],
     "group": "renklendirici",
     "tags": [],
     "permitted_2023": true,
@@ -309,7 +336,12 @@
   {
     "e_code": "E141",
     "name": "Klorofillerin ve klorofilinlerin bakır kompleksleri",
-    "aliases": [],
+    "aliases": [
+      "bakır klorofil",
+      "bakır klorofilin",
+      "bakırlı klorofil",
+      "bakırlı klorofilin"
+    ],
     "group": "renklendirici",
     "tags": [],
     "permitted_2023": true,
@@ -389,7 +421,9 @@
   {
     "e_code": "E150c",
     "name": "Amonyak karamel",
-    "aliases": [],
+    "aliases": [
+      "amonyaklı karamel"
+    ],
     "group": "renklendirici",
     "tags": [],
     "permitted_2023": true,
@@ -409,7 +443,11 @@
   {
     "e_code": "E150d",
     "name": "Amonyum sülfit karamel",
-    "aliases": [],
+    "aliases": [
+      "sülfit amonyak karamel",
+      "sülfit amonyaklı karamel",
+      "amonyum sülfitli karamel"
+    ],
     "group": "renklendirici",
     "tags": [],
     "permitted_2023": true,
@@ -449,7 +487,9 @@
   {
     "e_code": "E153",
     "name": "Bitkisel karbon",
-    "aliases": [],
+    "aliases": [
+      "bitkisel kömür"
+    ],
     "group": "renklendirici",
     "tags": [],
     "permitted_2023": true,
@@ -491,7 +531,10 @@
     "name": "Karotenler",
     "aliases": [
       "beta karoten",
-      "karoten"
+      "karoten",
+      "betakaroten",
+      "karotenoidler",
+      "karotenoid"
     ],
     "group": "renklendirici",
     "tags": [],
@@ -512,7 +555,12 @@
   {
     "e_code": "E160b(i)",
     "name": "Anatto biksin",
-    "aliases": [],
+    "aliases": [
+      "anatto",
+      "annatto",
+      "annato",
+      "biksin"
+    ],
     "group": "renklendirici",
     "tags": [],
     "permitted_2023": true,
@@ -528,7 +576,9 @@
   {
     "e_code": "E160b(ii)",
     "name": "Anatto norbiksin",
-    "aliases": [],
+    "aliases": [
+      "norbiksin"
+    ],
     "group": "renklendirici",
     "tags": [],
     "permitted_2023": true,
@@ -547,7 +597,9 @@
     "aliases": [
       "kapsantin",
       "kapsorubin",
-      "paprika oleoresin"
+      "paprika oleoresin",
+      "kırmızı biber ekstraktı",
+      "paprika özütü"
     ],
     "group": "renklendirici",
     "tags": [],
@@ -649,7 +701,12 @@
     "e_code": "E162",
     "name": "Pancar kökü kırmızısı",
     "aliases": [
-      "betanin"
+      "betanin",
+      "pancar kırmızısı",
+      "pancar konsantresi",
+      "pancar kökü suyu konsantresi",
+      "pancar kökü suyu",
+      "pancar suyu konsantresi"
     ],
     "group": "renklendirici",
     "tags": [],
@@ -670,7 +727,11 @@
   {
     "e_code": "E163",
     "name": "Antosiyaninler",
-    "aliases": [],
+    "aliases": [
+      "antosiyanin",
+      "üzüm kabuğu özütü",
+      "üzüm kabuğu ekstraktı"
+    ],
     "group": "renklendirici",
     "tags": [],
     "permitted_2023": true,
@@ -690,7 +751,9 @@
   {
     "e_code": "E170",
     "name": "Kalsiyum karbonat",
-    "aliases": [],
+    "aliases": [
+      "kalsiyum karbonatlar"
+    ],
     "group": "renklendirici",
     "tags": [],
     "permitted_2023": true,
@@ -707,7 +770,10 @@
   {
     "e_code": "E172",
     "name": "Demir oksitler ve hidroksitler",
-    "aliases": [],
+    "aliases": [
+      "demir oksit",
+      "demir oksitler"
+    ],
     "group": "renklendirici",
     "tags": [],
     "permitted_2023": true,
@@ -891,7 +957,8 @@
     "name": "Siklamatlar",
     "aliases": [
       "siklamat",
-      "sodyum siklamat"
+      "sodyum siklamat",
+      "siklamik asit"
     ],
     "group": "tatlandirici",
     "tags": [
@@ -933,7 +1000,9 @@
     "name": "Sakkarinler",
     "aliases": [
       "sakarin",
-      "sodyum sakarin"
+      "sodyum sakarin",
+      "sakkarin",
+      "sodyum sakkarin"
     ],
     "group": "tatlandirici",
     "tags": [
@@ -996,7 +1065,9 @@
   {
     "e_code": "E959",
     "name": "Neohesperidin DC",
-    "aliases": [],
+    "aliases": [
+      "neohesperidin"
+    ],
     "group": "tatlandirici",
     "tags": [
       "sweetener"
@@ -1017,7 +1088,10 @@
     "aliases": [
       "stevia",
       "steviol glikozit",
-      "stevya"
+      "stevya",
+      "steviol glikozitler",
+      "steviol glikozitleri",
+      "stevia ekstraktı"
     ],
     "group": "tatlandirici",
     "tags": [
@@ -1430,7 +1504,9 @@
     "e_code": "E220",
     "name": "Kükürt dioksit",
     "aliases": [
-      "sülfür dioksit"
+      "sülfür dioksit",
+      "kükürtdioksit",
+      "sülfürdioksit"
     ],
     "group": "diger",
     "tags": [
@@ -1505,7 +1581,8 @@
     "e_code": "E223",
     "name": "Sodyum metabisülfit",
     "aliases": [
-      "sodyum disülfit"
+      "sodyum disülfit",
+      "sodyum meta bisülfit"
     ],
     "group": "diger",
     "tags": [
@@ -1530,7 +1607,9 @@
   {
     "e_code": "E224",
     "name": "Potasyum metabisülfit",
-    "aliases": [],
+    "aliases": [
+      "potasyum meta bisülfit"
+    ],
     "group": "diger",
     "tags": [
       "sulfite"
@@ -1831,7 +1910,10 @@
   {
     "e_code": "E261",
     "name": "Potasyum asetatlar",
-    "aliases": [],
+    "aliases": [
+      "potasyum asetat",
+      "potasyum diasetat"
+    ],
     "group": "diger",
     "tags": [],
     "permitted_2023": true,
@@ -2046,7 +2128,10 @@
   {
     "e_code": "E296",
     "name": "Malik asit",
-    "aliases": [],
+    "aliases": [
+      "elma asidi",
+      "DL-malik asit"
+    ],
     "group": "diger",
     "tags": [],
     "permitted_2023": true,
@@ -2081,7 +2166,9 @@
     "e_code": "E300",
     "name": "Askorbik asit",
     "aliases": [
-      "C vitamini"
+      "C vitamini",
+      "L-askorbik asit",
+      "vitamin C"
     ],
     "group": "diger",
     "tags": [
@@ -2105,7 +2192,9 @@
   {
     "e_code": "E301",
     "name": "Sodyum askorbat",
-    "aliases": [],
+    "aliases": [
+      "sodyum L-askorbat"
+    ],
     "group": "diger",
     "tags": [
       "sodium_additive",
@@ -2150,7 +2239,11 @@
   {
     "e_code": "E304",
     "name": "Askorbik asidin yağ asidi esterleri",
-    "aliases": [],
+    "aliases": [
+      "askorbil palmitat",
+      "askorbil stearat",
+      "L-askorbil palmitat"
+    ],
     "group": "diger",
     "tags": [],
     "permitted_2023": true,
@@ -2171,7 +2264,12 @@
     "e_code": "E306",
     "name": "Tokoferolce zengin ekstrakt",
     "aliases": [
-      "tokoferol"
+      "tokoferol",
+      "tokoferolce zengin öz",
+      "tokoferoller",
+      "tokoferol karışımı",
+      "karışık tokoferoller",
+      "tokoferolce zengin özüt"
     ],
     "group": "diger",
     "tags": [],
@@ -2192,7 +2290,9 @@
   {
     "e_code": "E307",
     "name": "Alfa-tokoferol",
-    "aliases": [],
+    "aliases": [
+      "DL-alfa-tokoferol"
+    ],
     "group": "diger",
     "tags": [],
     "permitted_2023": true,
@@ -2315,7 +2415,8 @@
     "e_code": "E319",
     "name": "Tersinir-bütil hidrokinon (TBHQ)",
     "aliases": [
-      "TBHQ"
+      "TBHQ",
+      "tersiyer bütil hidrokinon"
     ],
     "group": "diger",
     "tags": [],
@@ -2337,7 +2438,8 @@
     "e_code": "E320",
     "name": "Bütillendirilmiş hidroksianisol (BHA)",
     "aliases": [
-      "BHA"
+      "BHA",
+      "bütillenmiş hidroksianisol"
     ],
     "group": "diger",
     "tags": [],
@@ -2359,7 +2461,8 @@
     "e_code": "E321",
     "name": "Bütillendirilmiş hidroksitoluen (BHT)",
     "aliases": [
-      "BHT"
+      "BHT",
+      "bütillenmiş hidroksitoluen"
     ],
     "group": "diger",
     "tags": [],
@@ -2381,7 +2484,8 @@
     "e_code": "E322",
     "name": "Lesitinler",
     "aliases": [
-      "lesitin"
+      "lesitin",
+      "bitkisel lesitin"
     ],
     "group": "diger",
     "tags": [
@@ -2470,7 +2574,8 @@
     "e_code": "E330",
     "name": "Sitrik asit",
     "aliases": [
-      "limon tuzu"
+      "limon tuzu",
+      "sitrik asit monohidrat"
     ],
     "group": "diger",
     "tags": [],
@@ -2494,7 +2599,9 @@
     "name": "Sodyum sitratlar",
     "aliases": [
       "sodyum sitrat",
-      "trisodyum sitrat"
+      "trisodyum sitrat",
+      "tri sodyum sitrat",
+      "monosodyum sitrat"
     ],
     "group": "diger",
     "tags": [
@@ -2515,7 +2622,9 @@
     "e_code": "E332",
     "name": "Potasyum sitratlar",
     "aliases": [
-      "potasyum sitrat"
+      "potasyum sitrat",
+      "tripotasyum sitrat",
+      "tri potasyum sitrat"
     ],
     "group": "diger",
     "tags": [],
@@ -2534,7 +2643,9 @@
     "e_code": "E333",
     "name": "Kalsiyum sitratlar",
     "aliases": [
-      "kalsiyum sitrat"
+      "kalsiyum sitrat",
+      "trikalsiyum sitrat",
+      "tri kalsiyum sitrat"
     ],
     "group": "diger",
     "tags": [],
@@ -2552,7 +2663,10 @@
   {
     "e_code": "E334",
     "name": "Tartarik asit (L(+)-)",
-    "aliases": [],
+    "aliases": [
+      "tartarik asit",
+      "L-tartarik asit"
+    ],
     "group": "diger",
     "tags": [],
     "permitted_2023": true,
@@ -2569,7 +2683,9 @@
   {
     "e_code": "E335",
     "name": "Sodyum tartaratlar",
-    "aliases": [],
+    "aliases": [
+      "sodyum tartarat"
+    ],
     "group": "diger",
     "tags": [
       "sodium_additive"
@@ -2588,7 +2704,12 @@
   {
     "e_code": "E336",
     "name": "Potasyum tartaratlar",
-    "aliases": [],
+    "aliases": [
+      "potasyum tartarat",
+      "krem tartar",
+      "potasyum bitartrat",
+      "potasyum hidrojen tartarat"
+    ],
     "group": "diger",
     "tags": [],
     "permitted_2023": true,
@@ -2651,7 +2772,9 @@
       "sodyum fosfat",
       "disodyum fosfat",
       "monosodyum fosfat",
-      "trisodyum fosfat"
+      "trisodyum fosfat",
+      "disodyum hidrojen fosfat",
+      "sodyum dihidrojen fosfat"
     ],
     "group": "diger",
     "tags": [
@@ -2678,7 +2801,9 @@
     "name": "Potasyum fosfatlar",
     "aliases": [
       "potasyum fosfat",
-      "dipotasyum fosfat"
+      "dipotasyum fosfat",
+      "monopotasyum fosfat",
+      "tripotasyum fosfat"
     ],
     "group": "diger",
     "tags": [
@@ -2706,7 +2831,9 @@
       "kalsiyum fosfat",
       "trikalsiyum fosfat",
       "dikalsiyum fosfat",
-      "monokalsiyum fosfat"
+      "monokalsiyum fosfat",
+      "tri kalsiyum fosfat",
+      "mono kalsiyum fosfat"
     ],
     "group": "diger",
     "tags": [
@@ -2730,7 +2857,9 @@
   {
     "e_code": "E343",
     "name": "Magnezyum fosfatlar",
-    "aliases": [],
+    "aliases": [
+      "magnezyum fosfat"
+    ],
     "group": "diger",
     "tags": [
       "phosphate"
@@ -2753,7 +2882,9 @@
   {
     "e_code": "E350",
     "name": "Sodyum malatlar",
-    "aliases": [],
+    "aliases": [
+      "sodyum malat"
+    ],
     "group": "diger",
     "tags": [
       "sodium_additive"
@@ -2787,7 +2918,9 @@
   {
     "e_code": "E352",
     "name": "Kalsiyum malatlar",
-    "aliases": [],
+    "aliases": [
+      "kalsiyum malat"
+    ],
     "group": "diger",
     "tags": [],
     "permitted_2023": true,
@@ -2920,7 +3053,9 @@
     "e_code": "E385",
     "name": "Kalsiyum disodyum etilen diamin tetra-asetat (Kalsiyum disodyum EDTA)",
     "aliases": [
-      "kalsiyum disodyum EDTA"
+      "kalsiyum disodyum EDTA",
+      "EDTA",
+      "kalsiyum disodyum etilendiamin tetraasetat"
     ],
     "group": "diger",
     "tags": [
@@ -2940,7 +3075,10 @@
   {
     "e_code": "E392",
     "name": "Biberiye ekstraktları",
-    "aliases": [],
+    "aliases": [
+      "biberiye ekstraktı",
+      "biberiye özütü"
+    ],
     "group": "diger",
     "tags": [],
     "permitted_2023": true,
@@ -2981,7 +3119,10 @@
   {
     "e_code": "E401",
     "name": "Sodyum aljinat",
-    "aliases": [],
+    "aliases": [
+      "sodyum alginat",
+      "aljinat"
+    ],
     "group": "diger",
     "tags": [
       "sodium_additive"
@@ -3084,7 +3225,9 @@
   {
     "e_code": "E406",
     "name": "Agar",
-    "aliases": [],
+    "aliases": [
+      "agar agar"
+    ],
     "group": "diger",
     "tags": [],
     "permitted_2023": true,
@@ -3102,7 +3245,9 @@
     "e_code": "E407",
     "name": "Karragenan",
     "aliases": [
-      "karagenan"
+      "karagenan",
+      "karajenan",
+      "carrageenan"
     ],
     "group": "diger",
     "tags": [],
@@ -3147,7 +3292,11 @@
     "name": "Locust bean gum",
     "aliases": [
       "Keçiboynuzu gamı",
-      "keçiboynuzu zamkı"
+      "keçiboynuzu zamkı",
+      "keçi boynuzu gamı",
+      "keçi boynuzu zamkı",
+      "locust bean gam",
+      "harnup gamı"
     ],
     "group": "diger",
     "tags": [],
@@ -3171,7 +3320,8 @@
     "name": "Guar gam",
     "aliases": [
       "guar gum",
-      "guar zamkı"
+      "guar zamkı",
+      "guar"
     ],
     "group": "diger",
     "tags": [],
@@ -3190,7 +3340,9 @@
     "e_code": "E413",
     "name": "Tragacanth",
     "aliases": [
-      "Kitre gamı"
+      "Kitre gamı",
+      "kitre",
+      "tragakant"
     ],
     "group": "diger",
     "tags": [],
@@ -3214,7 +3366,12 @@
     "name": "Gam arabik (akasya gamı)",
     "aliases": [
       "arap zamkı",
-      "akasya gamı"
+      "akasya gamı",
+      "gam arabik",
+      "arabik gam",
+      "arap gamı",
+      "akasya zamkı",
+      "gum arabik"
     ],
     "group": "diger",
     "tags": [],
@@ -3234,7 +3391,11 @@
     "name": "Ksantan gam",
     "aliases": [
       "ksantan gum",
-      "ksantan zamkı"
+      "ksantan zamkı",
+      "ksantan",
+      "ksanthan gam",
+      "xanthan gam",
+      "xantan gam"
     ],
     "group": "diger",
     "tags": [],
@@ -3277,7 +3438,9 @@
   {
     "e_code": "E417",
     "name": "Tara gam",
-    "aliases": [],
+    "aliases": [
+      "tara gum"
+    ],
     "group": "diger",
     "tags": [],
     "permitted_2023": true,
@@ -3298,7 +3461,12 @@
   {
     "e_code": "E418",
     "name": "Jellan gam",
-    "aliases": [],
+    "aliases": [
+      "gellan gam",
+      "jellan gum",
+      "jellan",
+      "gellan gum"
+    ],
     "group": "diger",
     "tags": [],
     "permitted_2023": true,
@@ -3320,7 +3488,8 @@
     "e_code": "E422",
     "name": "Gliserol",
     "aliases": [
-      "gliserin"
+      "gliserin",
+      "bitkisel gliserin"
     ],
     "group": "diger",
     "tags": [],
@@ -3354,7 +3523,10 @@
     "e_code": "E425",
     "name": "Konjak",
     "aliases": [
-      "konjak unu"
+      "konjak unu",
+      "konjak gam",
+      "konjak glukomannan",
+      "glukomannan"
     ],
     "group": "diger",
     "tags": [],
@@ -3426,7 +3598,9 @@
   {
     "e_code": "E432",
     "name": "Polioksietilen sorbitan monolaurat (polisorbat 20)",
-    "aliases": [],
+    "aliases": [
+      "polisorbat 20"
+    ],
     "group": "diger",
     "tags": [],
     "permitted_2023": true,
@@ -3446,7 +3620,9 @@
   {
     "e_code": "E433",
     "name": "Polioksietilen sorbitan monooleat (polisorbat 80)",
-    "aliases": [],
+    "aliases": [
+      "polisorbat 80"
+    ],
     "group": "diger",
     "tags": [],
     "permitted_2023": true,
@@ -3486,7 +3662,9 @@
   {
     "e_code": "E435",
     "name": "Polioksietilen sorbitan monostearat (polisorbat 60)",
-    "aliases": [],
+    "aliases": [
+      "polisorbat 60"
+    ],
     "group": "diger",
     "tags": [],
     "permitted_2023": true,
@@ -3527,7 +3705,10 @@
     "e_code": "E440",
     "name": "Pektinler",
     "aliases": [
-      "pektin"
+      "pektin",
+      "amid pektin",
+      "amide pektin",
+      "elma pektini"
     ],
     "group": "diger",
     "tags": [],
@@ -3545,7 +3726,10 @@
   {
     "e_code": "E442",
     "name": "Amonyum fosfatitler",
-    "aliases": [],
+    "aliases": [
+      "amonyum fosfatidler",
+      "amonyum fosfatid"
+    ],
     "group": "diger",
     "tags": [],
     "permitted_2023": true,
@@ -3561,7 +3745,9 @@
   {
     "e_code": "E444",
     "name": "Sukroz asetat izobütirat",
-    "aliases": [],
+    "aliases": [
+      "sakkaroz asetat izobütirat"
+    ],
     "group": "diger",
     "tags": [],
     "permitted_2023": true,
@@ -3581,7 +3767,11 @@
   {
     "e_code": "E445",
     "name": "Ağaç reçinesinin gliserol esterleri",
-    "aliases": [],
+    "aliases": [
+      "ağaç reçinesi gliserol esteri",
+      "ağaç reçinesinin gliserol esteri",
+      "ester gam"
+    ],
     "group": "diger",
     "tags": [],
     "permitted_2023": true,
@@ -3601,7 +3791,12 @@
       "difosfat",
       "pirofosfat",
       "sodyum asit pirofosfat",
-      "disodyum difosfat"
+      "disodyum difosfat",
+      "sodyum asit piro fosfat",
+      "sodyum pirofosfat",
+      "disodyum pirofosfat",
+      "sodyum difosfat",
+      "tetrasodyum pirofosfat"
     ],
     "group": "diger",
     "tags": [
@@ -3627,7 +3822,10 @@
     "name": "Trifosfatlar",
     "aliases": [
       "trifosfat",
-      "sodyum trifosfat"
+      "sodyum trifosfat",
+      "sodyum tripolifosfat",
+      "pentasodyum trifosfat",
+      "tripolifosfat"
     ],
     "group": "diger",
     "tags": [
@@ -3653,7 +3851,8 @@
     "name": "Polifosfatlar",
     "aliases": [
       "polifosfat",
-      "sodyum polifosfat"
+      "sodyum polifosfat",
+      "sodyum heksametafosfat"
     ],
     "group": "diger",
     "tags": [
@@ -3714,7 +3913,12 @@
   {
     "e_code": "E460",
     "name": "Selüloz",
-    "aliases": [],
+    "aliases": [
+      "mikrokristalin selüloz",
+      "mikrokristal selüloz",
+      "selüloz tozu",
+      "mikrokristalin"
+    ],
     "group": "diger",
     "tags": [],
     "permitted_2023": true,
@@ -3731,7 +3935,9 @@
   {
     "e_code": "E461",
     "name": "Metil selüloz",
-    "aliases": [],
+    "aliases": [
+      "metilselüloz"
+    ],
     "group": "diger",
     "tags": [],
     "permitted_2023": true,
@@ -3798,7 +4004,10 @@
   {
     "e_code": "E464",
     "name": "Hidroksipropil metil selüloz",
-    "aliases": [],
+    "aliases": [
+      "hidroksipropil metilselüloz",
+      "HPMC"
+    ],
     "group": "diger",
     "tags": [],
     "permitted_2023": true,
@@ -3839,7 +4048,10 @@
     "aliases": [
       "Selüloz gam",
       "CMC",
-      "karboksimetil selüloz"
+      "karboksimetil selüloz",
+      "sodyum karboksimetil selüloz",
+      "karboksi metil selüloz",
+      "sodyum karboksimetilselüloz"
     ],
     "group": "diger",
     "tags": [
@@ -3917,7 +4129,9 @@
   {
     "e_code": "E470b",
     "name": "Yağ asitlerinin magnezyum tuzları",
-    "aliases": [],
+    "aliases": [
+      "magnezyum stearat"
+    ],
     "group": "diger",
     "tags": [],
     "permitted_2023": true,
@@ -3936,7 +4150,23 @@
     "name": "Yağ asitlerinin mono- ve digliseritleri",
     "aliases": [
       "mono ve digliseritler",
-      "gliserol monostearat"
+      "gliserol monostearat",
+      "yağ asitlerinin mono ve digliseridleri",
+      "yağ asitlerinin mono digliseritleri",
+      "yağ asitlerinin mono digliseridleri",
+      "bitkisel yağ asitlerinin mono ve digliseritleri",
+      "bitkisel yağ asitlerinin mono ve digliseridleri",
+      "bitkisel yağ asitlerinin mono digliseritleri",
+      "bitkisel yağ asitlerinin mono digliseridleri",
+      "mono ve digliserit",
+      "mono ve digliserid",
+      "mono ve digliseritleri",
+      "mono ve digliseridleri",
+      "monogliserit",
+      "monogliseritler",
+      "digliserit",
+      "digliseritler",
+      "gliseril monostearat"
     ],
     "group": "diger",
     "tags": [],
@@ -3953,7 +4183,20 @@
   {
     "e_code": "E472a",
     "name": "Yağ asitlerinin mono- ve digliseritlerinin asetik asit esterleri",
-    "aliases": [],
+    "aliases": [
+      "mono ve digliseritlerinin asetik asit esterleri",
+      "mono ve digliseridlerinin asetik asit esterleri",
+      "mono ve digliseritlerin asetik asit esterleri",
+      "mono ve digliseridlerin asetik asit esterleri",
+      "yağ asitlerinin mono ve digliseridlerinin asetik asit esterleri",
+      "yağ asitlerinin mono ve digliseritlerin asetik asit esterleri",
+      "yağ asitlerinin mono ve digliseridlerin asetik asit esterleri",
+      "bitkisel yağ asitlerinin mono ve digliseritlerinin asetik asit esterleri",
+      "bitkisel yağ asitlerinin mono ve digliseridlerinin asetik asit esterleri",
+      "bitkisel yağ asitlerinin mono ve digliseritlerin asetik asit esterleri",
+      "bitkisel yağ asitlerinin mono ve digliseridlerin asetik asit esterleri",
+      "asetik asit esterleri"
+    ],
     "group": "diger",
     "tags": [],
     "permitted_2023": true,
@@ -3969,7 +4212,20 @@
   {
     "e_code": "E472b",
     "name": "Yağ asitlerinin mono- ve digliseritlerinin laktik asit esterleri",
-    "aliases": [],
+    "aliases": [
+      "mono ve digliseritlerinin laktik asit esterleri",
+      "mono ve digliseridlerinin laktik asit esterleri",
+      "mono ve digliseritlerin laktik asit esterleri",
+      "mono ve digliseridlerin laktik asit esterleri",
+      "yağ asitlerinin mono ve digliseridlerinin laktik asit esterleri",
+      "yağ asitlerinin mono ve digliseritlerin laktik asit esterleri",
+      "yağ asitlerinin mono ve digliseridlerin laktik asit esterleri",
+      "bitkisel yağ asitlerinin mono ve digliseritlerinin laktik asit esterleri",
+      "bitkisel yağ asitlerinin mono ve digliseridlerinin laktik asit esterleri",
+      "bitkisel yağ asitlerinin mono ve digliseritlerin laktik asit esterleri",
+      "bitkisel yağ asitlerinin mono ve digliseridlerin laktik asit esterleri",
+      "laktik asit esterleri"
+    ],
     "group": "diger",
     "tags": [],
     "permitted_2023": true,
@@ -3985,7 +4241,20 @@
   {
     "e_code": "E472c",
     "name": "Yağ asitlerinin mono- ve digliseritlerinin sitrik asit esterleri",
-    "aliases": [],
+    "aliases": [
+      "mono ve digliseritlerinin sitrik asit esterleri",
+      "mono ve digliseridlerinin sitrik asit esterleri",
+      "mono ve digliseritlerin sitrik asit esterleri",
+      "mono ve digliseridlerin sitrik asit esterleri",
+      "yağ asitlerinin mono ve digliseridlerinin sitrik asit esterleri",
+      "yağ asitlerinin mono ve digliseritlerin sitrik asit esterleri",
+      "yağ asitlerinin mono ve digliseridlerin sitrik asit esterleri",
+      "bitkisel yağ asitlerinin mono ve digliseritlerinin sitrik asit esterleri",
+      "bitkisel yağ asitlerinin mono ve digliseridlerinin sitrik asit esterleri",
+      "bitkisel yağ asitlerinin mono ve digliseritlerin sitrik asit esterleri",
+      "bitkisel yağ asitlerinin mono ve digliseridlerin sitrik asit esterleri",
+      "sitrik asit esterleri"
+    ],
     "group": "diger",
     "tags": [],
     "permitted_2023": true,
@@ -4017,7 +4286,34 @@
   {
     "e_code": "E472e",
     "name": "Yağ asitlerinin mono- ve digliseritlerinin mono- ve diasetil tartarik asit esterleri",
-    "aliases": [],
+    "aliases": [
+      "mono ve digliseritlerinin mono ve diasetil tartarik asit esterleri",
+      "mono ve digliseritlerinin diasetil tartarik asit esterleri",
+      "mono ve digliseridlerinin mono ve diasetil tartarik asit esterleri",
+      "mono ve digliseridlerinin diasetil tartarik asit esterleri",
+      "mono ve digliseritlerin mono ve diasetil tartarik asit esterleri",
+      "mono ve digliseritlerin diasetil tartarik asit esterleri",
+      "mono ve digliseridlerin mono ve diasetil tartarik asit esterleri",
+      "mono ve digliseridlerin diasetil tartarik asit esterleri",
+      "yağ asitlerinin mono ve digliseritlerinin diasetil tartarik asit esterleri",
+      "yağ asitlerinin mono ve digliseridlerinin mono ve diasetil tartarik asit esterleri",
+      "yağ asitlerinin mono ve digliseridlerinin diasetil tartarik asit esterleri",
+      "yağ asitlerinin mono ve digliseritlerin mono ve diasetil tartarik asit esterleri",
+      "yağ asitlerinin mono ve digliseritlerin diasetil tartarik asit esterleri",
+      "yağ asitlerinin mono ve digliseridlerin mono ve diasetil tartarik asit esterleri",
+      "yağ asitlerinin mono ve digliseridlerin diasetil tartarik asit esterleri",
+      "bitkisel yağ asitlerinin mono ve digliseritlerinin mono ve diasetil tartarik asit esterleri",
+      "bitkisel yağ asitlerinin mono ve digliseritlerinin diasetil tartarik asit esterleri",
+      "bitkisel yağ asitlerinin mono ve digliseridlerinin mono ve diasetil tartarik asit esterleri",
+      "bitkisel yağ asitlerinin mono ve digliseridlerinin diasetil tartarik asit esterleri",
+      "bitkisel yağ asitlerinin mono ve digliseritlerin mono ve diasetil tartarik asit esterleri",
+      "bitkisel yağ asitlerinin mono ve digliseritlerin diasetil tartarik asit esterleri",
+      "bitkisel yağ asitlerinin mono ve digliseridlerin mono ve diasetil tartarik asit esterleri",
+      "bitkisel yağ asitlerinin mono ve digliseridlerin diasetil tartarik asit esterleri",
+      "mono ve diasetil tartarik asit esterleri",
+      "diasetil tartarik asit esterleri",
+      "DATEM"
+    ],
     "group": "diger",
     "tags": [],
     "permitted_2023": true,
@@ -4049,7 +4345,11 @@
   {
     "e_code": "E473",
     "name": "Yağ asitlerinin sukroz esterleri",
-    "aliases": [],
+    "aliases": [
+      "yağ asitlerinin sakkaroz esterleri",
+      "sukroz esterleri",
+      "sakkaroz esterleri"
+    ],
     "group": "diger",
     "tags": [],
     "permitted_2023": true,
@@ -4089,7 +4389,10 @@
   {
     "e_code": "E475",
     "name": "Yağ asitlerinin poligliserol esterleri",
-    "aliases": [],
+    "aliases": [
+      "poligliserol esterleri",
+      "bitkisel yağ asitlerinin poligliserol esterleri"
+    ],
     "group": "diger",
     "tags": [],
     "permitted_2023": true,
@@ -4106,7 +4409,16 @@
     "e_code": "E476",
     "name": "Poligliserol polirisinoleat",
     "aliases": [
-      "PGPR"
+      "PGPR",
+      "poligliserol polirisinolat",
+      "poligliserol poliricinoleat",
+      "poligliserol poliglisinoleat",
+      "poligliserol",
+      "polirisinoleat",
+      "poliglisinoleat",
+      "polirisinolat",
+      "poligliserol poliristinoleat",
+      "polyglycerol polyricinoleate"
     ],
     "group": "diger",
     "tags": [],
@@ -4123,7 +4435,9 @@
   {
     "e_code": "E477",
     "name": "Yağ asitlerinin propan-1,2-diol esterleri",
-    "aliases": [],
+    "aliases": [
+      "propilen glikol esterleri"
+    ],
     "group": "diger",
     "tags": [],
     "permitted_2023": true,
@@ -4159,7 +4473,8 @@
     "name": "Sodyum stearol-2-laktilat",
     "aliases": [
       "sodyum stearoil-2-laktilat",
-      "sodyum stearoil laktilat"
+      "sodyum stearoil laktilat",
+      "sodyum stearol laktilat"
     ],
     "group": "diger",
     "tags": [
@@ -4183,7 +4498,9 @@
     "e_code": "E482",
     "name": "Kalsiyum stearol-2-laktilat",
     "aliases": [
-      "kalsiyum stearoil-2-laktilat"
+      "kalsiyum stearoil-2-laktilat",
+      "kalsiyum stearoil laktilat",
+      "kalsiyum stearol laktilat"
     ],
     "group": "diger",
     "tags": [],
@@ -4340,7 +4657,10 @@
       "sodyum bikarbonat",
       "sodyum hidrojen karbonat",
       "karbonat",
-      "sodyum karbonat"
+      "sodyum karbonat",
+      "sodyum hidrojenkarbonat",
+      "yemek sodası",
+      "karbonatlar"
     ],
     "group": "diger",
     "tags": [
@@ -4366,7 +4686,8 @@
     "name": "Potasyum karbonatlar",
     "aliases": [
       "potasyum karbonat",
-      "potasyum bikarbonat"
+      "potasyum bikarbonat",
+      "potasyum hidrojen karbonat"
     ],
     "group": "diger",
     "tags": [],
@@ -4386,7 +4707,8 @@
     "name": "Amonyum karbonatlar",
     "aliases": [
       "amonyum bikarbonat",
-      "amonyum hidrojen karbonat"
+      "amonyum hidrojen karbonat",
+      "amonyum hidrojenkarbonat"
     ],
     "group": "diger",
     "tags": [],
@@ -4404,7 +4726,9 @@
   {
     "e_code": "E504",
     "name": "Magnezyum karbonatlar",
-    "aliases": [],
+    "aliases": [
+      "magnezyum karbonat"
+    ],
     "group": "diger",
     "tags": [],
     "permitted_2023": true,
@@ -4802,7 +5126,9 @@
   {
     "e_code": "E535",
     "name": "Sodyum ferrosiyanür",
-    "aliases": [],
+    "aliases": [
+      "sodyum ferrosiyanid"
+    ],
     "group": "diger",
     "tags": [
       "sodium_additive"
@@ -4820,7 +5146,9 @@
   {
     "e_code": "E536",
     "name": "Potasyum ferrosiyanür",
-    "aliases": [],
+    "aliases": [
+      "potasyum ferrosiyanid"
+    ],
     "group": "diger",
     "tags": [],
     "permitted_2023": true,
@@ -4873,7 +5201,9 @@
     "name": "Silikon dioksit",
     "aliases": [
       "silisyum dioksit",
-      "silika"
+      "silika",
+      "silisyumdioksit",
+      "silikondioksit"
     ],
     "group": "diger",
     "tags": [],
@@ -4972,7 +5302,9 @@
   {
     "e_code": "E570",
     "name": "Yağ asitleri",
-    "aliases": [],
+    "aliases": [
+      "stearik asit"
+    ],
     "group": "diger",
     "tags": [],
     "permitted_2023": true,
@@ -5072,7 +5404,10 @@
   {
     "e_code": "E579",
     "name": "Ferro glukonat",
-    "aliases": [],
+    "aliases": [
+      "ferroglukonat",
+      "demir glukonat"
+    ],
     "group": "diger",
     "tags": [
       "iron_added"
@@ -5151,7 +5486,9 @@
     "aliases": [
       "MSG",
       "mono sodyum glutamat",
-      "Çin tuzu"
+      "Çin tuzu",
+      "glutamat",
+      "sodyum glutamat"
     ],
     "group": "diger",
     "tags": [
@@ -5270,7 +5607,9 @@
   {
     "e_code": "E627",
     "name": "Disodyum guanilat",
-    "aliases": [],
+    "aliases": [
+      "sodyum guanilat"
+    ],
     "group": "diger",
     "tags": [
       "sodium_additive"
@@ -5336,7 +5675,9 @@
   {
     "e_code": "E631",
     "name": "Disodyum inosinat",
-    "aliases": [],
+    "aliases": [
+      "sodyum inosinat"
+    ],
     "group": "diger",
     "tags": [
       "sodium_additive"
@@ -5403,7 +5744,10 @@
     "e_code": "E635",
     "name": "Disodyum 5'-ribonükleotitler",
     "aliases": [
-      "disodyum 5'-ribonükleotit"
+      "disodyum 5'-ribonükleotit",
+      "disodyum ribonükleotit",
+      "disodyum ribonükleotid",
+      "disodyum 5'-ribonükleotid"
     ],
     "group": "diger",
     "tags": [
@@ -5422,7 +5766,9 @@
   {
     "e_code": "E640",
     "name": "Glisin ve glisinin sodyum tuzu",
-    "aliases": [],
+    "aliases": [
+      "glisin"
+    ],
     "group": "diger",
     "tags": [
       "sodium_additive"
@@ -5472,7 +5818,9 @@
   {
     "e_code": "E900",
     "name": "Dimetil polisiloksan",
-    "aliases": [],
+    "aliases": [
+      "dimetilpolisiloksan"
+    ],
     "group": "diger",
     "tags": [],
     "permitted_2023": true,
@@ -5489,7 +5837,8 @@
     "e_code": "E901",
     "name": "Balmumu, beyaz ve sarı",
     "aliases": [
-      "balmumu"
+      "balmumu",
+      "bal mumu"
     ],
     "group": "diger",
     "tags": [],
@@ -5531,7 +5880,8 @@
     "e_code": "E903",
     "name": "Karnauba mumu",
     "aliases": [
-      "karnauba"
+      "karnauba",
+      "carnauba mumu"
     ],
     "group": "diger",
     "tags": [],
@@ -5552,7 +5902,10 @@
   {
     "e_code": "E904",
     "name": "Şellak",
-    "aliases": [],
+    "aliases": [
+      "shellac",
+      "gomalak"
+    ],
     "group": "diger",
     "tags": [],
     "permitted_2023": true,
@@ -5691,7 +6044,9 @@
   {
     "e_code": "E941",
     "name": "Azot",
-    "aliases": [],
+    "aliases": [
+      "azot gazı"
+    ],
     "group": "diger",
     "tags": [],
     "permitted_2023": true,
@@ -6115,7 +6470,9 @@
   {
     "e_code": "E1414",
     "name": "Asetillendirilmiş dinişasta fosfat",
-    "aliases": [],
+    "aliases": [
+      "asetillenmiş dinişasta fosfat"
+    ],
     "group": "diger",
     "tags": [
       "phosphate",
@@ -6135,7 +6492,9 @@
   {
     "e_code": "E1420",
     "name": "Asetillendirilmiş nişasta",
-    "aliases": [],
+    "aliases": [
+      "asetillenmiş nişasta"
+    ],
     "group": "diger",
     "tags": [
       "gluten_possible"
@@ -6154,7 +6513,9 @@
   {
     "e_code": "E1422",
     "name": "Asetillendirilmiş dinişasta adipat",
-    "aliases": [],
+    "aliases": [
+      "asetillenmiş dinişasta adipat"
+    ],
     "group": "diger",
     "tags": [
       "gluten_possible"
@@ -6173,7 +6534,9 @@
   {
     "e_code": "E1440",
     "name": "Hidroksi propil nişasta",
-    "aliases": [],
+    "aliases": [
+      "hidroksipropil nişasta"
+    ],
     "group": "diger",
     "tags": [
       "gluten_possible"
@@ -6192,7 +6555,9 @@
   {
     "e_code": "E1442",
     "name": "Hidroksi propil dinişasta fosfat",
-    "aliases": [],
+    "aliases": [
+      "hidroksipropil dinişasta fosfat"
+    ],
     "group": "diger",
     "tags": [
       "phosphate",
@@ -6212,7 +6577,9 @@
   {
     "e_code": "E1450",
     "name": "Nişasta sodyum oktenil suksinat",
-    "aliases": [],
+    "aliases": [
+      "sodyum oktenil süksinat nişasta"
+    ],
     "group": "diger",
     "tags": [
       "sodium_additive",
@@ -6302,7 +6669,9 @@
   {
     "e_code": "E1518",
     "name": "Gliseril triasetat (triasetin)",
-    "aliases": [],
+    "aliases": [
+      "triasetin"
+    ],
     "group": "diger",
     "tags": [],
     "permitted_2023": true,
@@ -6334,7 +6703,9 @@
   {
     "e_code": "E1520",
     "name": "Propan-1, 2-diol (propilen glikol)",
-    "aliases": [],
+    "aliases": [
+      "propilen glikol"
+    ],
     "group": "diger",
     "tags": [],
     "permitted_2023": true,

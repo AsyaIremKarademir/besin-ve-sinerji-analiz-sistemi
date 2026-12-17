@@ -16,6 +16,7 @@ POSSIBLE_TAGS = {
     "soy_possible": ("soy",),
     "egg_possible": ("egg",),
     "milk_possible": ("milk", "lactose"),
+    "fish_possible": ("fish",),
 }
 FREE_FROM = {
     "glutensiz": ("gluten", "gluten_possible"),
@@ -55,17 +56,33 @@ FILLERS = frozenset(
     bilgisi dikkat lutfen not icerik icindekiler isaretli belirtilen koyu yazilan bulunan bulunabilir
     degisen oranlarda dahil
     i ii iii iv v vi glutensizdir laktozsuzdur
+    dir dur tir tur maks mak oran oranla kullanilan ek yagina acik siyah beyaz kirmizi sari yesil kahverengi mor
+    yas sade aci tatli bol sadece yerli ithal sanayi citir kiyilmis kavrulmamis kabuksuz kabuklu ince kalin
+    cozunebilir granul instant yapay kaliteli secilmis ozel cesidine gore oleik asitli koyulastirilmis yogunlastirilmis
+    karamelize fermente isil islem gormus gorme pastorizasyon kismen kisimda yenilebilir gidada suda yagda damla
+    kodlanmistir uzerine uzerinde uzerindedir paket ambalaj ambalaji kapak buyuk harfle harflerle yazilmistir
+    bitkisel fazla cikolatadaki cikolatada maddedeki icerisinde icerisindeki dondurularak desen ozdes
+    preparat preparati preparatlar preperat turev turevi turevleri
     """.split()
 )
 BOUND_HEADS = frozenset({"unu", "sutu"})
+PART_HEADS = frozenset(
+    """
+    suyu unu yagi lifi pulpu tohumu tohumlari cekirdegi cekirdekleri yapragi yapraklari kabugu kabuklari jolesi gevregi
+    cesnisi koku nektari kirmasi eksisi izolati enzimi patlagi kirintisi kirintilari cicegi ici sapi filizi ruseymi posasi pulu
+    """.split()
+)
 NON_ORIGIN_HEADS = frozenset({"nisastasi", "cayi"})
 SUGGESTION_CUTOFF = 0.8
 
-_HEADER = re.compile(r"\b(?:icindekiler|bilesenler|icerik(?:ler)?(?=\s*:))\s*:?")
+_HEADER = re.compile(r"\b(?:icindekiler|bilesenler\b|icerik(?:ler)?(?=\s*:))\s*:?")
 _STOP = re.compile(
     r"(?:^|[.\n])\s*(?:besin degerleri|besin ogeleri|enerji ve besin|beslenme bilgi|ortalama enerji|saklama kosul|"
     r"son tuketim|tavsiye edilen|net miktar|net agirlik|net:|uretici|uretim yeri|uretim izin|parti no|mense|"
-    r"isletme kayit|serin ve kuru)"
+    r"isletme kayit|serin ve kuru|serin|(?:lutfen )?karistirarak|muhafaza|icilmeden|dogrudan gunes)"
+    r"|[.\n,;)\]]\s*(?:uretim tarihi|tavsiye edilen|son kullanma|tett\b|parti no|(?:paket|ambalaj|kapak) uzerin|"
+    r"enerji ve besin|besin ogeleri|100 (?:g|ml) icin)"
+    r"|\benerji\s*(?:[(:]|\d|kj|kcal)|\bher 100 ?(?:g|ml)"
 )
 _TRACE_VERB = (
     r"icerebilir|bulunabilir|(?:icerme|bulunma)\w*\s+(?:ihtimal|risk|olasilig)\w*|islen(?:en|mekte|dig)\w*|"
@@ -87,6 +104,7 @@ _PERCENT = re.compile(r"%\s*\d+(?:[.,]\d+)?|\d+(?:[.,]\d+)?\s*%")
 _HYPHEN_BREAK = re.compile(r"(?<=[^\W\d_])[-­]\s*\n\s*(?!ve\b)(?=[^\W\d_])")
 _CODE_LIST = re.compile(r"(\b[eE]\s*-?\s*\d{3,4})\s*,(?=\d{3})")
 _NOT_LETTER = re.compile(r"[\d\W_]+")
+_SENTENCE_END = re.compile(r"(?:[iu]n[iu]z|m[iu]st[iu]r|m[ae]lidir|[ae]bilir|maktadir|mektedir)$")
 _OPEN, _CLOSE = "([{", ")]}"
 
 
@@ -257,7 +275,11 @@ class LabelMatcher:
             if found is None:
                 token = tokens[i]
                 n = 1
-                if token in FILLERS or token.isdigit() or token.endswith(("siz", "suz")):
+                code = token == "e" and tokens[i + 1 : i + 2] and tokens[i + 1].isdigit() and len(tokens[i + 1]) > 2
+                skipped = token in FILLERS or (len(token) == 1 and not code) or token.isdigit() or token.endswith(("siz", "suz"))
+                if skipped or (token in PART_HEADS and last_match_end == i):
+                    if not skipped:
+                        last_match_end = i + 1
                     i += 1
                     continue
                 found = self._infer(token, last_match_end == i)
@@ -485,12 +507,19 @@ def parse_label(text: str, matcher: LabelMatcher) -> list[LabelEntry]:
             continue
         if result.classes and not result.matches and not result.unknown and not origins and not labels_parent:
             entries.append(LabelEntry(node.text, result.classes[0], "class"))
+        if not result.matches and not result.classes and _is_sentence(node.text):
+            continue
         for name in result.unknown:
             whole = node.text if not result.matches and not result.classes and len(result.unknown) == 1 else name
             entries.append(
                 LabelEntry(node.text, whole, "unknown", role=roles[0] if roles else None, suggestion=matcher.suggest(whole))
             )
     return _unique(entries)
+
+
+def _is_sentence(text: str) -> bool:
+    words = _key(text)
+    return len(words) > 1 and bool(_SENTENCE_END.search(words[-1]))
 
 
 def _unique(entries: Iterable[LabelEntry]) -> list[LabelEntry]:

@@ -11,7 +11,9 @@
     "name": "asitlik düzenleyici",
     "aliases": [
       "asit düzenleyici",
-      "asitliği düzenleyici"
+      "asitliği düzenleyici",
+      "pH düzenleyici",
+      "asidite düzenleyici"
     ],
     "description": "Gıdanın asitlik derecesini ayarlar ve sabit tutar; tadı ve dayanıklılığı etkiler.",
     "source_id": 21
@@ -21,7 +23,9 @@
     "name": "topaklanmayı önleyici",
     "aliases": [
       "topaklanma önleyici",
-      "topaklaşmayı önleyici"
+      "topaklaşmayı önleyici",
+      "topaklanmayı önleyici madde",
+      "topaklaşma önleyici"
     ],
     "description": "Toz hâlindeki gıdaların birbirine yapışıp topaklanmasını azaltır.",
     "source_id": 21
@@ -112,7 +116,10 @@
       "lezzet arttırıcı",
       "lezzet artırıcı",
       "tat arttırıcı",
-      "tat artırıcı"
+      "tat artırıcı",
+      "lezzet verici",
+      "tat verici",
+      "çeşni verici"
     ],
     "description": "Gıdada zaten bulunan tadı veya kokuyu güçlendirir.",
     "source_id": 21
@@ -122,7 +129,9 @@
     "name": "un işlem maddesi",
     "aliases": [
       "un işleme maddesi",
-      "un geliştirici"
+      "un geliştirici",
+      "ekmek geliştirici",
+      "hamur geliştirici"
     ],
     "description": "Una veya hamura eklenir, pişme kalitesini iyileştirir. Un içerdiği anlamına gelmez.",
     "source_id": 21
@@ -152,7 +161,9 @@
     "name": "parlatıcı",
     "aliases": [
       "parlatıcı madde",
-      "kaplama maddesi"
+      "kaplama maddesi",
+      "parlatma maddesi",
+      "kaplama malzemesi"
     ],
     "description": "Yüzeye sürülür; parlak görünüm veya koruyucu bir tabaka sağlar.",
     "source_id": 21
@@ -162,7 +173,8 @@
     "name": "nem verici",
     "aliases": [
       "nem tutucu",
-      "nemlendirici"
+      "nemlendirici",
+      "nem tutucu madde"
     ],
     "description": "Gıdanın kurumasını önler, yumuşak kalmasını sağlar.",
     "source_id": 21
@@ -243,7 +255,9 @@
     "aliases": [
       "kıvam artırıcı",
       "kıvam verici",
-      "koyulaştırıcı"
+      "koyulaştırıcı",
+      "kıvam düzenleyici",
+      "yoğunlaştırıcı"
     ],
     "description": "Gıdayı koyulaştırır. Sos, çorba ve puding gibi ürünlerde kullanılır.",
     "source_id": 21

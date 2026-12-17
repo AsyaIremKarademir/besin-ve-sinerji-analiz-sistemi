@@ -48,11 +48,13 @@ GROUP_DESCRIPTIONS = {
 SPICE_DESCRIPTION = "Baharatların veya tat vericilerin karışımı."
 DIET_LABELS = {"vegetarian": "vejetaryen", "vegan": "vegan", "pescatarian": "pesketaryen"}
 MEAT_TAGS = frozenset({"red_meat", "organ_meat", "liver", "cured_meat"})
-MEAT_NAMES = frozenset({"tavuk eti", "hindi eti", "jelatin", "kuyruk yağı", "et", "tavuk yağı", "sığır bağırsağı", "et suyu", "tavuk suyu", "kan plazması", "kolajen"})
+MEAT_NAMES = frozenset({"tavuk eti", "hindi eti", "jelatin", "kuyruk yağı", "et", "tavuk yağı", "sığır bağırsağı", "et suyu", "tavuk suyu", "kan plazması", "kolajen", "piliç eti", "dana yağı", "domuz yağı"})
 SEAFOOD_TAGS = frozenset({"fish", "shellfish", "mollusc"})
 ANIMAL_TAGS = frozenset({"milk", "egg"})
 ANIMAL_NAMES = frozenset({"bal"})
-UNCERTAIN_ORIGIN_NAMES = frozenset({"peynir mayası"})
+UNCERTAIN_ORIGIN_NAMES = frozenset(
+    {"peynir mayası", "marshmallow", "şekerleme", "mantı", "hyalüronik asit", "glukozamin", "kondroitin", "protein tozu"}
+)
 ADDITIVE_DIET_SOURCE = 21
 LEVELS = {**LEVEL_SEVERITY, "info": "low"}
 REASON_ORDER = {**SEVERITY_ORDER, "good": 3}

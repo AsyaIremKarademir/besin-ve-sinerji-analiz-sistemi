@@ -114,6 +114,12 @@
     "source_id": null
   },
   {
+    "code": "fish_possible",
+    "name": "Balık içerebilir",
+    "kind": "possible",
+    "source_id": null
+  },
+  {
     "code": "added_sugar",
     "name": "Eklenmiş şeker",
     "kind": "component",
