@@ -70,6 +70,7 @@ LABEL_TAG_KINDS = ("allergen", "possible", "component")
 CONDITION_KINDS = ("disease", "medication", "life_stage")
 CONDITION_TARGET_TYPES = ("tag", "nutrient")
 CONDITION_LEVELS = ("avoid", "limit", "caution", "info", "favor")
+DIET_SUITABILITY = ("yes", "maybe", "no")
 
 
 def _sql_list(values: tuple[str, ...]) -> str:
@@ -416,6 +417,50 @@ CREATE INDEX IF NOT EXISTS idx_condition_rule_condition ON ConditionRule(conditi
 CREATE INDEX IF NOT EXISTS idx_food_label_tag_tag ON FoodLabelTag(tag);
 """
 
+LABEL_TABLES = f"""
+CREATE TABLE IF NOT EXISTS LabelIngredient (
+    ingredient_id   INTEGER PRIMARY KEY,
+    name            TEXT    NOT NULL CHECK (length(trim(name)) > 0),
+    e_code          TEXT    UNIQUE,
+    description     TEXT,
+    permitted       INTEGER NOT NULL DEFAULT 1 CHECK (permitted IN (0, 1)),
+    vegan           TEXT    CHECK (vegan IS NULL OR vegan IN ({_sql_list(DIET_SUITABILITY)})),
+    vegetarian      TEXT    CHECK (vegetarian IS NULL OR vegetarian IN ({_sql_list(DIET_SUITABILITY)})),
+    source_id       INTEGER REFERENCES Source(source_id) ON DELETE RESTRICT,
+    note            TEXT
+) STRICT;
+
+CREATE TABLE IF NOT EXISTS LabelIngredientAlias (
+    ingredient_id   INTEGER NOT NULL REFERENCES LabelIngredient(ingredient_id) ON DELETE CASCADE,
+    alias           TEXT    NOT NULL CHECK (length(trim(alias)) > 0),
+    PRIMARY KEY (ingredient_id, alias)
+) STRICT;
+
+CREATE TABLE IF NOT EXISTS LabelIngredientTag (
+    ingredient_id   INTEGER NOT NULL REFERENCES LabelIngredient(ingredient_id) ON DELETE CASCADE,
+    tag             TEXT    NOT NULL REFERENCES LabelTag(code) ON DELETE RESTRICT,
+    PRIMARY KEY (ingredient_id, tag)
+) STRICT;
+
+CREATE TABLE IF NOT EXISTS LabelFunction (
+    code            TEXT    PRIMARY KEY,
+    name            TEXT    NOT NULL UNIQUE,
+    description     TEXT    NOT NULL CHECK (length(trim(description)) > 0),
+    source_id       INTEGER NOT NULL REFERENCES Source(source_id) ON DELETE RESTRICT
+) STRICT;
+
+CREATE TABLE IF NOT EXISTS LabelFunctionAlias (
+    alias           TEXT    PRIMARY KEY CHECK (length(trim(alias)) > 0),
+    function_code   TEXT    NOT NULL REFERENCES LabelFunction(code) ON DELETE CASCADE
+) STRICT;
+
+CREATE TABLE IF NOT EXISTS LabelIngredientFunction (
+    ingredient_id   INTEGER NOT NULL REFERENCES LabelIngredient(ingredient_id) ON DELETE CASCADE,
+    function_code   TEXT    NOT NULL REFERENCES LabelFunction(code) ON DELETE CASCADE,
+    PRIMARY KEY (ingredient_id, function_code)
+) STRICT;
+"""
+
 SCHEMA_PARTS: tuple[str, ...] = (
     FOOD_TABLES,
     PROFILE_TABLES,
@@ -425,6 +470,7 @@ SCHEMA_PARTS: tuple[str, ...] = (
     RECIPE_TABLES,
     REFERENCE_TABLES,
     CONDITION_TABLES,
+    LABEL_TABLES,
 )
 
 

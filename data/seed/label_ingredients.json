@@ -7,7 +7,8 @@
     "tags": [
       "gluten",
       "fodmap"
-    ]
+    ],
+    "description": "Ekmek, un ve makarnanın temel tahılı."
   },
   {
     "name": "buğday unu",
@@ -19,7 +20,8 @@
     "tags": [
       "gluten",
       "fodmap"
-    ]
+    ],
+    "description": "Buğdayın öğütülmüş hâli."
   },
   {
     "name": "buğday nişastası",
@@ -27,7 +29,8 @@
     "tags": [
       "gluten",
       "fodmap"
-    ]
+    ],
+    "description": "Buğday unundan ayrılan nişasta; kıvam ve doku verir."
   },
   {
     "name": "buğday proteini",
@@ -41,7 +44,8 @@
     "tags": [
       "gluten",
       "fodmap"
-    ]
+    ],
+    "description": "Buğdayın proteini, yani gluten. Hamura esneklik verir."
   },
   {
     "name": "buğday lifi",
@@ -49,7 +53,8 @@
     "tags": [
       "gluten",
       "fodmap"
-    ]
+    ],
+    "description": "Buğdaydan elde edilen lif; lif oranını ve su tutmayı artırır."
   },
   {
     "name": "buğday ruşeymi",
@@ -57,7 +62,8 @@
     "tags": [
       "gluten",
       "fodmap"
-    ]
+    ],
+    "description": "Buğday tanesinin filizlenen özü."
   },
   {
     "name": "irmik",
@@ -69,7 +75,8 @@
     "tags": [
       "gluten",
       "fodmap"
-    ]
+    ],
+    "description": "Sert buğdayın iri öğütülmüş hâli."
   },
   {
     "name": "durum buğdayı",
@@ -79,7 +86,8 @@
     "tags": [
       "gluten",
       "fodmap"
-    ]
+    ],
+    "description": "Makarna yapımında kullanılan sert buğday."
   },
   {
     "name": "kılçıksız buğday",
@@ -90,7 +98,8 @@
     "tags": [
       "gluten",
       "fodmap"
-    ]
+    ],
+    "description": "Eski bir buğday türü; diğer adı spelt."
   },
   {
     "name": "siyez",
@@ -101,7 +110,8 @@
     "tags": [
       "gluten",
       "fodmap"
-    ]
+    ],
+    "description": "Anadolu'da yetişen eski bir buğday türü."
   },
   {
     "name": "kavılca",
@@ -111,7 +121,8 @@
     "tags": [
       "gluten",
       "fodmap"
-    ]
+    ],
+    "description": "Anadolu'da yetişen eski bir buğday türü."
   },
   {
     "name": "kamut",
@@ -119,7 +130,8 @@
     "tags": [
       "gluten",
       "fodmap"
-    ]
+    ],
+    "description": "Horasan buğdayının ticari adı; bir buğday türüdür."
   },
   {
     "name": "bulgur",
@@ -127,7 +139,8 @@
     "tags": [
       "gluten",
       "fodmap"
-    ]
+    ],
+    "description": "Kaynatılıp kurutulmuş ve kırılmış buğday."
   },
   {
     "name": "firik",
@@ -135,7 +148,8 @@
     "tags": [
       "gluten",
       "fodmap"
-    ]
+    ],
+    "description": "Yeşilken toplanıp ateşte kavrulmuş buğday."
   },
   {
     "name": "kuskus",
@@ -143,7 +157,8 @@
     "tags": [
       "gluten",
       "fodmap"
-    ]
+    ],
+    "description": "İrmikten yapılan küçük taneli makarna benzeri ürün."
   },
   {
     "name": "çavdar",
@@ -151,7 +166,8 @@
     "tags": [
       "gluten",
       "fodmap"
-    ]
+    ],
+    "description": "Buğdaya akraba bir tahıl."
   },
   {
     "name": "çavdar unu",
@@ -159,7 +175,8 @@
     "tags": [
       "gluten",
       "fodmap"
-    ]
+    ],
+    "description": "Çavdarın öğütülmüş hâli."
   },
   {
     "name": "tritikale",
@@ -167,7 +184,8 @@
     "tags": [
       "gluten",
       "fodmap"
-    ]
+    ],
+    "description": "Buğday ile çavdarın melezi."
   },
   {
     "name": "makarna",
@@ -175,7 +193,8 @@
     "tags": [
       "gluten",
       "fodmap"
-    ]
+    ],
+    "description": "Genellikle durum buğdayından yapılan hamur ürünü."
   },
   {
     "name": "erişte",
@@ -183,7 +202,8 @@
     "tags": [
       "gluten",
       "fodmap"
-    ]
+    ],
+    "description": "Undan, çoğunlukla yumurtayla yapılan hamur ürünü."
   },
   {
     "name": "şehriye",
@@ -191,7 +211,8 @@
     "tags": [
       "gluten",
       "fodmap"
-    ]
+    ],
+    "description": "Küçük taneli veya ince telli makarna."
   },
   {
     "name": "ekmek",
@@ -199,7 +220,8 @@
     "tags": [
       "gluten",
       "fodmap"
-    ]
+    ],
+    "description": "Undan yapılan fırın ürünü."
   },
   {
     "name": "galeta unu",
@@ -207,7 +229,8 @@
     "tags": [
       "gluten",
       "fodmap"
-    ]
+    ],
+    "description": "Kurutulmuş ekmeğin öğütülmüş hâli; kaplamada kullanılır."
   },
   {
     "name": "kruton",
@@ -215,7 +238,8 @@
     "tags": [
       "gluten",
       "fodmap"
-    ]
+    ],
+    "description": "Kızartılmış küçük ekmek küpleri."
   },
   {
     "name": "yufka",
@@ -223,7 +247,8 @@
     "tags": [
       "gluten",
       "fodmap"
-    ]
+    ],
+    "description": "Undan açılan ince hamur."
   },
   {
     "name": "bisküvi",
@@ -231,15 +256,19 @@
     "tags": [
       "gluten",
       "fodmap"
-    ]
+    ],
+    "description": "Un, şeker ve yağdan yapılan fırın ürünü."
   },
   {
     "name": "gofret",
-    "aliases": [],
+    "aliases": [
+      "wafer"
+    ],
     "tags": [
       "gluten",
       "fodmap"
-    ]
+    ],
+    "description": "Undan yapılan ince, gevrek yaprak."
   },
   {
     "name": "kadayıf",
@@ -247,7 +276,8 @@
     "tags": [
       "gluten",
       "fodmap"
-    ]
+    ],
+    "description": "Undan yapılan ince tel hamur."
   },
   {
     "name": "tarhana",
@@ -257,7 +287,8 @@
       "fodmap",
       "milk",
       "lactose"
-    ]
+    ],
+    "description": "Un, yoğurt ve sebzenin mayalanıp kurutulmuş hâli."
   },
   {
     "name": "tam buğday unu",
@@ -269,7 +300,8 @@
       "gluten",
       "fodmap",
       "whole_grain"
-    ]
+    ],
+    "description": "Kepeği ve özü ayrılmamış buğday unu."
   },
   {
     "name": "tam çavdar unu",
@@ -278,7 +310,8 @@
       "gluten",
       "fodmap",
       "whole_grain"
-    ]
+    ],
+    "description": "Kepeği ve özü ayrılmamış çavdar unu."
   },
   {
     "name": "buğday kepeği",
@@ -290,7 +323,8 @@
       "fodmap",
       "oxalate",
       "whole_grain"
-    ]
+    ],
+    "description": "Buğday tanesinin lifli dış kabuğu."
   },
   {
     "name": "glüten",
@@ -299,28 +333,32 @@
     ],
     "tags": [
       "gluten"
-    ]
+    ],
+    "description": "Buğday, arpa ve çavdarda bulunan protein; hamura esneklik verir."
   },
   {
     "name": "arpa",
     "aliases": [],
     "tags": [
       "gluten"
-    ]
+    ],
+    "description": "Malt ve bira yapımında da kullanılan bir tahıl."
   },
   {
     "name": "arpa unu",
     "aliases": [],
     "tags": [
       "gluten"
-    ]
+    ],
+    "description": "Arpanın öğütülmüş hâli."
   },
   {
     "name": "arpa ezmesi",
     "aliases": [],
     "tags": [
       "gluten"
-    ]
+    ],
+    "description": "Arpanın ezilip yassılaştırılmış hâli."
   },
   {
     "name": "malt",
@@ -329,7 +367,8 @@
     ],
     "tags": [
       "gluten"
-    ]
+    ],
+    "description": "Çimlendirilip kurutulmuş tahıl, genellikle arpa."
   },
   {
     "name": "malt özütü",
@@ -342,21 +381,24 @@
     ],
     "tags": [
       "gluten"
-    ]
+    ],
+    "description": "Maltın koyu, tatlı şurubu veya tozu. Adında yazmasa da kaynağı genellikle arpadır."
   },
   {
     "name": "malt sirkesi",
     "aliases": [],
     "tags": [
       "gluten"
-    ]
+    ],
+    "description": "Arpa maltından yapılan sirke."
   },
   {
     "name": "malt aroması",
     "aliases": [],
     "tags": [
       "gluten"
-    ]
+    ],
+    "description": "Malttan gelen tat verici."
   },
   {
     "name": "yulaf",
@@ -366,7 +408,8 @@
     "tags": [
       "gluten"
     ],
-    "note": "Çölyak hastalarının çoğu saf yulafı tolere edebilir, ancak çapraz bulaşma yaygındır; yalnızca glutensiz etiketli yulaf ve hekim onayıyla."
+    "note": "Çölyak hastalarının çoğu saf yulafı tolere edebilir, ancak çapraz bulaşma yaygındır; yalnızca glutensiz etiketli yulaf ve hekim onayıyla.",
+    "description": "Lif yönünden zengin bir tahıl."
   },
   {
     "name": "un",
@@ -376,7 +419,8 @@
     "tags": [
       "gluten"
     ],
-    "note": "Türü belirtilmemiş un, güvenli tarafta kalmak için buğday unu kabul edilir."
+    "note": "Türü belirtilmemiş un, güvenli tarafta kalmak için buğday unu kabul edilir.",
+    "description": "Öğütülmüş tahıl. Türü yazmıyorsa genellikle buğday unudur."
   },
   {
     "name": "yulaf ezmesi",
@@ -387,7 +431,8 @@
     "tags": [
       "gluten",
       "whole_grain"
-    ]
+    ],
+    "description": "Yulaf tanesinin ezilip yassılaştırılmış hâli."
   },
   {
     "name": "yulaf kepeği",
@@ -397,7 +442,8 @@
     "tags": [
       "gluten",
       "whole_grain"
-    ]
+    ],
+    "description": "Yulaf tanesinin lifli dış kısmı."
   },
   {
     "name": "bira",
@@ -406,7 +452,8 @@
       "gluten",
       "alcohol",
       "beer"
-    ]
+    ],
+    "description": "Genellikle arpa maltından yapılan alkollü içecek."
   },
   {
     "name": "bira mayası",
@@ -414,21 +461,24 @@
     "tags": [
       "gluten",
       "fermented_yeast"
-    ]
+    ],
+    "description": "Bira yapımından gelen maya."
   },
   {
     "name": "nişasta",
     "aliases": [],
     "tags": [
       "gluten_possible"
-    ]
+    ],
+    "description": "Tahıl veya patatesten elde edilen, kıvam veren karbonhidrat."
   },
   {
     "name": "modifiye nişasta",
     "aliases": [],
     "tags": [
       "gluten_possible"
-    ]
+    ],
+    "description": "Isı, asit veya enzim gibi işlemlerle daha dayanıklı hâle getirilmiş nişasta; kıvam verir."
   },
   {
     "name": "bitkisel protein",
@@ -437,14 +487,16 @@
     ],
     "tags": [
       "gluten_possible"
-    ]
+    ],
+    "description": "Bitkilerden elde edilen protein; kaynağı soya, buğday veya bezelye olabilir."
   },
   {
     "name": "dekstrin",
     "aliases": [],
     "tags": [
       "gluten_possible"
-    ]
+    ],
+    "description": "Nişastanın parçalanmasıyla elde edilen karbonhidrat."
   },
   {
     "name": "tahıl unu",
@@ -453,33 +505,38 @@
     ],
     "tags": [
       "gluten_possible"
-    ]
+    ],
+    "description": "Öğütülmüş tahıl; hangi tahıl olduğu yazmıyor."
   },
   {
     "name": "mısır nişastası",
     "aliases": [
       "modifiye mısır nişastası"
     ],
-    "tags": []
+    "tags": [],
+    "description": "Mısırdan elde edilen, kıvam veren nişasta."
   },
   {
     "name": "patates nişastası",
     "aliases": [
       "modifiye patates nişastası"
     ],
-    "tags": []
+    "tags": [],
+    "description": "Patatesten elde edilen, kıvam veren nişasta."
   },
   {
     "name": "tapyoka nişastası",
     "aliases": [
       "modifiye tapyoka nişastası"
     ],
-    "tags": []
+    "tags": [],
+    "description": "Manyok kökünden elde edilen, kıvam veren nişasta."
   },
   {
     "name": "pirinç nişastası",
     "aliases": [],
-    "tags": []
+    "tags": [],
+    "description": "Pirinçten elde edilen, kıvam veren nişasta."
   },
   {
     "name": "maltodekstrin",
@@ -488,7 +545,8 @@
       "mısır maltodekstrini"
     ],
     "tags": [],
-    "note": "Buğday bazlı maltodekstrin, yönetmeliğin gluten bildirim istisnaları arasındadır."
+    "note": "Buğday bazlı maltodekstrin, yönetmeliğin gluten bildirim istisnaları arasındadır.",
+    "description": "Nişastadan elde edilen, hızlı sindirilen karbonhidrat tozu; dolgu ve kıvam için kullanılır."
   },
   {
     "name": "karabuğday",
@@ -497,175 +555,209 @@
       "greçka"
     ],
     "tags": [],
-    "note": "Adında buğday geçse de buğday türü değildir ve gluten içermez."
+    "note": "Adında buğday geçse de buğday türü değildir ve gluten içermez.",
+    "description": "Buğdayla akraba olmayan, tahıl gibi kullanılan bir tohum."
   },
   {
     "name": "mısır unu",
     "aliases": [
       "mısır irmiği"
     ],
-    "tags": []
+    "tags": [],
+    "description": "Mısırın öğütülmüş hâli."
   },
   {
     "name": "mısır",
     "aliases": [],
-    "tags": []
+    "tags": [],
+    "description": "Doğal olarak gluten içermeyen bir tahıl."
   },
   {
     "name": "pirinç unu",
     "aliases": [],
-    "tags": []
+    "tags": [],
+    "description": "Pirincin öğütülmüş hâli."
   },
   {
     "name": "pirinç",
     "aliases": [],
-    "tags": []
+    "tags": [],
+    "description": "Doğal olarak gluten içermeyen bir tahıl."
   },
   {
     "name": "patates",
     "aliases": [],
-    "tags": []
+    "tags": [],
+    "description": "Nişasta yönünden zengin bir yumru sebze."
   },
   {
     "name": "kinoa",
     "aliases": [],
-    "tags": []
+    "tags": [],
+    "description": "Tahıl gibi kullanılan bir tohum."
   },
   {
     "name": "amarant",
     "aliases": [],
-    "tags": []
+    "tags": [],
+    "description": "Tahıl gibi kullanılan bir tohum."
   },
   {
     "name": "darı",
     "aliases": [],
-    "tags": []
+    "tags": [],
+    "description": "Küçük taneli bir tahıl."
   },
   {
     "name": "tapyoka",
     "aliases": [],
-    "tags": []
+    "tags": [],
+    "description": "Manyok kökünden elde edilen nişastalı ürün."
   },
   {
     "name": "su",
     "aliases": [
       "içme suyu"
     ],
-    "tags": []
+    "tags": [],
+    "description": "İçme suyu."
   },
   {
     "name": "maya",
     "aliases": [
       "ekmek mayası"
     ],
-    "tags": []
+    "tags": [],
+    "description": "Hamuru kabartan canlı mikroorganizma."
   },
   {
     "name": "aroma verici",
     "aliases": [
       "aroma vericiler",
       "doğal aroma vericiler",
-      "aroma"
+      "aroma",
+      "aroması",
+      "aromalı",
+      "doğala özdeş aroma"
     ],
-    "tags": []
+    "tags": [],
+    "description": "Gıdaya tat veya koku veren maddelerin genel adı. Etikette hangisi olduğu çoğu zaman yazmaz."
   },
   {
     "name": "bitkisel lif",
     "aliases": [],
-    "tags": []
+    "tags": [],
+    "description": "Bitkilerden elde edilen lif; kıvamı ve lif oranını artırır."
   },
   {
     "name": "peynir mayası",
     "aliases": [],
-    "tags": []
+    "tags": [],
+    "description": "Sütü pıhtılaştırıp peynire dönüştüren enzim. Hayvansal, bitkisel veya mikrobiyal olabilir."
   },
   {
     "name": "karanfil",
     "aliases": [],
-    "tags": []
+    "tags": [],
+    "description": "Keskin kokulu bir baharat."
   },
   {
     "name": "tarçın",
     "aliases": [],
-    "tags": []
+    "tags": [],
+    "description": "Ağaç kabuğundan elde edilen baharat."
   },
   {
     "name": "kimyon",
     "aliases": [],
-    "tags": []
+    "tags": [],
+    "description": "Tohumu kullanılan bir baharat."
   },
   {
     "name": "zerdeçal",
     "aliases": [],
-    "tags": []
+    "tags": [],
+    "description": "Sarı renk veren kök baharat."
   },
   {
     "name": "zencefil",
     "aliases": [],
-    "tags": []
+    "tags": [],
+    "description": "Hafif yakıcı kök baharat."
   },
   {
     "name": "kekik",
     "aliases": [],
-    "tags": []
+    "tags": [],
+    "description": "Yaprağı kullanılan bir baharat."
   },
   {
     "name": "biberiye",
     "aliases": [],
-    "tags": []
+    "tags": [],
+    "description": "İğne yapraklı aromatik bitki."
   },
   {
     "name": "sumak",
     "aliases": [],
-    "tags": []
+    "tags": [],
+    "description": "Ekşi tatlı kırmızı baharat."
   },
   {
     "name": "ayçiçek yağı",
     "aliases": [
       "ayçiçeği yağı"
     ],
-    "tags": []
+    "tags": [],
+    "description": "Ayçiçeği tohumundan elde edilen sıvı yağ."
   },
   {
     "name": "zeytinyağı",
     "aliases": [],
-    "tags": []
+    "tags": [],
+    "description": "Zeytinden elde edilen sıvı yağ."
   },
   {
     "name": "kanola yağı",
     "aliases": [],
-    "tags": []
+    "tags": [],
+    "description": "Kolza tohumundan elde edilen sıvı yağ."
   },
   {
     "name": "mısır yağı",
     "aliases": [
       "mısırözü yağı"
     ],
-    "tags": []
+    "tags": [],
+    "description": "Mısır özünden elde edilen sıvı yağ."
   },
   {
     "name": "ayçiçek lesitini",
     "aliases": [
       "ayçiçeği lesitini"
     ],
-    "tags": []
+    "tags": [],
+    "description": "Ayçiçeğinden elde edilen emülgatör; yağ ile suyun karışmasını sağlar."
   },
   {
     "name": "soda",
     "aliases": [
       "maden suyu"
     ],
-    "tags": []
+    "tags": [],
+    "description": "Gazlı mineralli su."
   },
   {
     "name": "havuç",
     "aliases": [],
-    "tags": []
+    "tags": [],
+    "description": "Sebze."
   },
   {
     "name": "kabak",
     "aliases": [],
-    "tags": []
+    "tags": [],
+    "description": "Sebze."
   },
   {
     "name": "jelatin",
@@ -674,31 +766,38 @@
     ],
     "tags": [
       "protein_rich"
-    ]
+    ],
+    "description": "Hayvan derisi ve kemiğinden elde edilen, jel oluşturan protein. Hangi hayvandan olduğu yazmıyorsa üreticiye sor."
   },
   {
     "name": "hindistan cevizi sütü",
     "aliases": [],
-    "tags": []
+    "tags": [],
+    "description": "Hindistan cevizinden elde edilen bitkisel içecek; hayvansal süt değildir."
   },
   {
     "name": "pirinç içeceği",
     "aliases": [],
-    "tags": []
+    "tags": [],
+    "description": "Pirinçten yapılan bitkisel içecek; hayvansal süt değildir."
   },
   {
     "name": "margarin",
-    "aliases": [],
+    "aliases": [
+      "bitkisel margarin"
+    ],
     "tags": [
       "milk_possible"
-    ]
+    ],
+    "description": "Bitkisel yağlardan yapılan sürülebilir yağ; bazılarına süt bileşeni eklenir."
   },
   {
     "name": "bitkisel yağ",
     "aliases": [
       "bitkisel yağlar"
     ],
-    "tags": []
+    "tags": [],
+    "description": "Bitkilerden elde edilen yağların genel adı. Hangi bitkiden olduğu ayrıca yazmalıdır."
   },
   {
     "name": "hindistan cevizi",
@@ -707,7 +806,8 @@
       "hindistan cevizi rendesi"
     ],
     "tags": [],
-    "note": "Yönetmelikteki sert kabuklu meyveler listesinde yer almaz."
+    "note": "Yönetmelikteki sert kabuklu meyveler listesinde yer almaz.",
+    "description": "Tropikal bir palmiye meyvesi."
   },
   {
     "name": "esmer pirinç",
@@ -716,14 +816,16 @@
     ],
     "tags": [
       "whole_grain"
-    ]
+    ],
+    "description": "Kepeği ayrılmamış pirinç."
   },
   {
     "name": "tam mısır unu",
     "aliases": [],
     "tags": [
       "whole_grain"
-    ]
+    ],
+    "description": "Mısır tanesinin tamamından öğütülen un."
   },
   {
     "name": "süt",
@@ -740,7 +842,8 @@
       "lactose",
       "fodmap",
       "protein_rich"
-    ]
+    ],
+    "description": "Hayvansal süt."
   },
   {
     "name": "yağsız süt",
@@ -750,7 +853,8 @@
       "lactose",
       "fodmap",
       "protein_rich"
-    ]
+    ],
+    "description": "Yağı alınmış süt."
   },
   {
     "name": "süt tozu",
@@ -763,7 +867,8 @@
       "lactose",
       "fodmap",
       "protein_rich"
-    ]
+    ],
+    "description": "Suyu uçurulmuş süt."
   },
   {
     "name": "yağsız süt tozu",
@@ -775,7 +880,8 @@
       "lactose",
       "fodmap",
       "protein_rich"
-    ]
+    ],
+    "description": "Yağı alınmış ve suyu uçurulmuş süt."
   },
   {
     "name": "peynir altı suyu",
@@ -787,7 +893,8 @@
       "lactose",
       "fodmap",
       "protein_rich"
-    ]
+    ],
+    "description": "Peynir yapılırken sütten ayrılan sıvı."
   },
   {
     "name": "peynir altı suyu tozu",
@@ -800,7 +907,8 @@
       "lactose",
       "fodmap",
       "protein_rich"
-    ]
+    ],
+    "description": "Peynir yapılırken ayrılan sıvının kurutulmuş hâli; süt ürünüdür."
   },
   {
     "name": "yoğurt",
@@ -812,7 +920,8 @@
       "lactose",
       "fodmap",
       "protein_rich"
-    ]
+    ],
+    "description": "Yararlı bakterilerle mayalanmış süt."
   },
   {
     "name": "kefir",
@@ -822,7 +931,8 @@
       "lactose",
       "fodmap",
       "protein_rich"
-    ]
+    ],
+    "description": "Kefir tanesiyle mayalanmış süt içeceği."
   },
   {
     "name": "ayran",
@@ -832,7 +942,8 @@
       "lactose",
       "fodmap",
       "protein_rich"
-    ]
+    ],
+    "description": "Yoğurt, su ve tuzdan yapılan içecek."
   },
   {
     "name": "lor",
@@ -845,7 +956,8 @@
       "lactose",
       "fodmap",
       "protein_rich"
-    ]
+    ],
+    "description": "Peynir altı suyundan veya sütten yapılan yumuşak peynir."
   },
   {
     "name": "süt katı maddeleri",
@@ -858,7 +970,8 @@
       "lactose",
       "fodmap",
       "protein_rich"
-    ]
+    ],
+    "description": "Sütün suyu dışındaki kısmı: protein, laktoz ve mineraller."
   },
   {
     "name": "süt reçeli",
@@ -868,7 +981,8 @@
       "lactose",
       "fodmap",
       "protein_rich"
-    ]
+    ],
+    "description": "Süt ve şekerin kaynatılıp koyulaştırılmış hâli."
   },
   {
     "name": "dondurma",
@@ -878,7 +992,8 @@
       "lactose",
       "fodmap",
       "protein_rich"
-    ]
+    ],
+    "description": "Süt, şeker ve yağdan yapılan dondurulmuş tatlı."
   },
   {
     "name": "yayık altı",
@@ -890,7 +1005,8 @@
       "lactose",
       "fodmap",
       "protein_rich"
-    ]
+    ],
+    "description": "Tereyağı yapılırken kalan sütlü sıvı."
   },
   {
     "name": "laktoz",
@@ -901,7 +1017,8 @@
       "milk",
       "lactose",
       "fodmap"
-    ]
+    ],
+    "description": "Sütün doğal şekeri."
   },
   {
     "name": "kazein",
@@ -913,7 +1030,8 @@
     "tags": [
       "milk",
       "protein_rich"
-    ]
+    ],
+    "description": "Sütün ana proteini. Adında süt geçmese de süt ürünüdür."
   },
   {
     "name": "süt proteini",
@@ -923,7 +1041,8 @@
     "tags": [
       "milk",
       "protein_rich"
-    ]
+    ],
+    "description": "Sütten ayrılan protein; protein oranını ve kıvamı artırır."
   },
   {
     "name": "peynir altı suyu proteini",
@@ -935,7 +1054,8 @@
     "tags": [
       "milk",
       "protein_rich"
-    ]
+    ],
+    "description": "Peynir yapılırken ayrılan sıvıdan elde edilen süt proteini."
   },
   {
     "name": "krema",
@@ -947,7 +1067,8 @@
       "milk",
       "lactose",
       "saturated_fat"
-    ]
+    ],
+    "description": "Sütün yağlı kısmı."
   },
   {
     "name": "tereyağı",
@@ -956,7 +1077,8 @@
       "milk",
       "lactose",
       "saturated_fat"
-    ]
+    ],
+    "description": "Süt yağından yapılan katı yağ."
   },
   {
     "name": "kaymak",
@@ -965,7 +1087,8 @@
       "milk",
       "lactose",
       "saturated_fat"
-    ]
+    ],
+    "description": "Sütün üzerinde toplanan yoğun yağlı tabaka."
   },
   {
     "name": "sadeyağ",
@@ -976,7 +1099,8 @@
     "tags": [
       "milk",
       "saturated_fat"
-    ]
+    ],
+    "description": "Suyu ve süt proteini büyük ölçüde ayrılmış tereyağı."
   },
   {
     "name": "peynir",
@@ -990,7 +1114,8 @@
       "aged_cheese",
       "saturated_fat",
       "protein_rich"
-    ]
+    ],
+    "description": "Pıhtılaştırılmış sütten yapılan ürün."
   },
   {
     "name": "kaşar",
@@ -1003,7 +1128,8 @@
       "aged_cheese",
       "saturated_fat",
       "protein_rich"
-    ]
+    ],
+    "description": "Haşlanıp yoğrulan olgunlaştırılmış peynir."
   },
   {
     "name": "tulum peyniri",
@@ -1014,7 +1140,8 @@
       "aged_cheese",
       "saturated_fat",
       "protein_rich"
-    ]
+    ],
+    "description": "Tulumda veya bidonda olgunlaştırılan peynir."
   },
   {
     "name": "parmesan",
@@ -1027,7 +1154,8 @@
       "aged_cheese",
       "saturated_fat",
       "protein_rich"
-    ]
+    ],
+    "description": "Uzun süre olgunlaştırılan sert peynir."
   },
   {
     "name": "gravyer",
@@ -1038,7 +1166,8 @@
       "aged_cheese",
       "saturated_fat",
       "protein_rich"
-    ]
+    ],
+    "description": "Olgunlaştırılmış, gözenekli sert peynir."
   },
   {
     "name": "rokfor",
@@ -1051,7 +1180,8 @@
       "aged_cheese",
       "saturated_fat",
       "protein_rich"
-    ]
+    ],
+    "description": "Küfle olgunlaştırılan peynir."
   },
   {
     "name": "eritme peyniri",
@@ -1062,7 +1192,8 @@
       "aged_cheese",
       "saturated_fat",
       "protein_rich"
-    ]
+    ],
+    "description": "Peynirlerin eritme tuzlarıyla eritilip şekillendirilmiş hâli."
   },
   {
     "name": "hellim",
@@ -1073,7 +1204,8 @@
       "aged_cheese",
       "saturated_fat",
       "protein_rich"
-    ]
+    ],
+    "description": "Kızartmaya uygun yarı sert peynir."
   },
   {
     "name": "çedar",
@@ -1086,7 +1218,8 @@
       "aged_cheese",
       "saturated_fat",
       "protein_rich"
-    ]
+    ],
+    "description": "Olgunlaştırılmış sert peynir."
   },
   {
     "name": "bitkisel krema",
@@ -1095,7 +1228,8 @@
     ],
     "tags": [
       "milk_possible"
-    ]
+    ],
+    "description": "Bitkisel yağdan yapılan krema benzeri ürün; bazılarında süt proteini bulunur."
   },
   {
     "name": "yumurta",
@@ -1106,7 +1240,8 @@
     "tags": [
       "egg",
       "protein_rich"
-    ]
+    ],
+    "description": "Tavuk yumurtası."
   },
   {
     "name": "yumurta tozu",
@@ -1114,7 +1249,8 @@
     "tags": [
       "egg",
       "protein_rich"
-    ]
+    ],
+    "description": "Kurutulmuş yumurta."
   },
   {
     "name": "yumurta sarısı",
@@ -1124,7 +1260,8 @@
     "tags": [
       "egg",
       "protein_rich"
-    ]
+    ],
+    "description": "Yumurtanın yağlı sarı kısmı; doğal emülgatör olarak da kullanılır."
   },
   {
     "name": "yumurta akı",
@@ -1135,7 +1272,8 @@
     "tags": [
       "egg",
       "protein_rich"
-    ]
+    ],
+    "description": "Yumurtanın protein yönünden zengin beyaz kısmı."
   },
   {
     "name": "albümin",
@@ -1145,14 +1283,16 @@
     "tags": [
       "egg",
       "protein_rich"
-    ]
+    ],
+    "description": "Yumurta akının ana proteini."
   },
   {
     "name": "mayonez",
     "aliases": [],
     "tags": [
       "egg"
-    ]
+    ],
+    "description": "Yağ, yumurta ve sirkeden yapılan sos."
   },
   {
     "name": "soya",
@@ -1163,7 +1303,8 @@
     "tags": [
       "soy",
       "protein_rich"
-    ]
+    ],
+    "description": "Protein yönünden zengin bir baklagil."
   },
   {
     "name": "soya proteini",
@@ -1176,7 +1317,8 @@
     "tags": [
       "soy",
       "protein_rich"
-    ]
+    ],
+    "description": "Soyadan ayrılan protein; et ürünlerinde ve barlarda sık kullanılır."
   },
   {
     "name": "tofu",
@@ -1184,7 +1326,8 @@
     "tags": [
       "soy",
       "protein_rich"
-    ]
+    ],
+    "description": "Soya sütünden yapılan peynir benzeri ürün."
   },
   {
     "name": "soya sütü",
@@ -1194,7 +1337,8 @@
     "tags": [
       "soy",
       "protein_rich"
-    ]
+    ],
+    "description": "Soyadan yapılan bitkisel içecek; hayvansal süt değildir."
   },
   {
     "name": "soya lesitini",
@@ -1203,7 +1347,8 @@
     ],
     "tags": [
       "soy"
-    ]
+    ],
+    "description": "Soyadan elde edilen emülgatör; yağ ile suyun karışmasını sağlar."
   },
   {
     "name": "soya yağı",
@@ -1213,7 +1358,8 @@
     "tags": [
       "soy"
     ],
-    "note": "Yönetmelikte yalnızca tam rafine soya yağı alerjen bildiriminden muaftır."
+    "note": "Yönetmelikte yalnızca tam rafine soya yağı alerjen bildiriminden muaftır.",
+    "description": "Soyadan elde edilen sıvı yağ."
   },
   {
     "name": "soya sosu",
@@ -1225,7 +1371,8 @@
       "gluten",
       "salt",
       "fermented_yeast"
-    ]
+    ],
+    "description": "Soya ve çoğunlukla buğdayın mayalanmasıyla yapılan tuzlu sos."
   },
   {
     "name": "yer fıstığı",
@@ -1237,7 +1384,8 @@
       "peanut",
       "oxalate",
       "protein_rich"
-    ]
+    ],
+    "description": "Kuruyemiş gibi tüketilen bir baklagil."
   },
   {
     "name": "yer fıstığı ezmesi",
@@ -1248,7 +1396,8 @@
       "peanut",
       "oxalate",
       "protein_rich"
-    ]
+    ],
+    "description": "Ezilmiş yer fıstığı."
   },
   {
     "name": "yer fıstığı unu",
@@ -1257,14 +1406,16 @@
       "peanut",
       "oxalate",
       "protein_rich"
-    ]
+    ],
+    "description": "Öğütülmüş yer fıstığı."
   },
   {
     "name": "yer fıstığı yağı",
     "aliases": [],
     "tags": [
       "peanut"
-    ]
+    ],
+    "description": "Yer fıstığından elde edilen yağ."
   },
   {
     "name": "fındık",
@@ -1276,7 +1427,8 @@
       "oxalate",
       "copper",
       "protein_rich"
-    ]
+    ],
+    "description": "Sert kabuklu yemiş."
   },
   {
     "name": "fındık ezmesi",
@@ -1289,7 +1441,8 @@
       "oxalate",
       "copper",
       "protein_rich"
-    ]
+    ],
+    "description": "Ezilmiş fındık."
   },
   {
     "name": "badem",
@@ -1302,7 +1455,8 @@
       "oxalate",
       "copper",
       "protein_rich"
-    ]
+    ],
+    "description": "Sert kabuklu yemiş."
   },
   {
     "name": "kaju",
@@ -1314,7 +1468,8 @@
       "oxalate",
       "copper",
       "protein_rich"
-    ]
+    ],
+    "description": "Sert kabuklu yemiş."
   },
   {
     "name": "antep fıstığı",
@@ -1326,7 +1481,8 @@
       "oxalate",
       "copper",
       "protein_rich"
-    ]
+    ],
+    "description": "Sert kabuklu yemiş."
   },
   {
     "name": "pikan cevizi",
@@ -1336,7 +1492,8 @@
       "oxalate",
       "copper",
       "protein_rich"
-    ]
+    ],
+    "description": "Sert kabuklu yemiş."
   },
   {
     "name": "brezilya fındığı",
@@ -1348,7 +1505,8 @@
       "oxalate",
       "copper",
       "protein_rich"
-    ]
+    ],
+    "description": "Sert kabuklu yemiş."
   },
   {
     "name": "macadamia",
@@ -1361,19 +1519,23 @@
       "oxalate",
       "copper",
       "protein_rich"
-    ]
+    ],
+    "description": "Sert kabuklu yemiş."
   },
   {
     "name": "sert kabuklu yemiş",
     "aliases": [
-      "sert kabuklu meyveler"
+      "sert kabuklu meyveler",
+      "kabuklu yemiş",
+      "sert kabuklu"
     ],
     "tags": [
       "tree_nut",
       "oxalate",
       "copper",
       "protein_rich"
-    ]
+    ],
+    "description": "Fındık, badem, ceviz ve benzerlerinin genel adı."
   },
   {
     "name": "ceviz",
@@ -1384,14 +1546,16 @@
       "copper",
       "protein_rich",
       "walnut"
-    ]
+    ],
+    "description": "Sert kabuklu yemiş."
   },
   {
     "name": "fındık yağı",
     "aliases": [],
     "tags": [
       "tree_nut"
-    ]
+    ],
+    "description": "Fındıktan elde edilen yağ."
   },
   {
     "name": "badem sütü",
@@ -1400,7 +1564,8 @@
     ],
     "tags": [
       "tree_nut"
-    ]
+    ],
+    "description": "Bademden yapılan bitkisel içecek; hayvansal süt değildir."
   },
   {
     "name": "balık",
@@ -1410,7 +1575,8 @@
     "tags": [
       "fish",
       "protein_rich"
-    ]
+    ],
+    "description": "Balık eti."
   },
   {
     "name": "hamsi",
@@ -1420,7 +1586,8 @@
     "tags": [
       "fish",
       "protein_rich"
-    ]
+    ],
+    "description": "Bir balık türü."
   },
   {
     "name": "ton balığı",
@@ -1428,7 +1595,8 @@
     "tags": [
       "fish",
       "protein_rich"
-    ]
+    ],
+    "description": "Bir balık türü."
   },
   {
     "name": "somon",
@@ -1436,7 +1604,8 @@
     "tags": [
       "fish",
       "protein_rich"
-    ]
+    ],
+    "description": "Bir balık türü."
   },
   {
     "name": "uskumru",
@@ -1444,7 +1613,8 @@
     "tags": [
       "fish",
       "protein_rich"
-    ]
+    ],
+    "description": "Bir balık türü."
   },
   {
     "name": "sardalya",
@@ -1452,7 +1622,8 @@
     "tags": [
       "fish",
       "protein_rich"
-    ]
+    ],
+    "description": "Bir balık türü."
   },
   {
     "name": "mezgit",
@@ -1460,7 +1631,8 @@
     "tags": [
       "fish",
       "protein_rich"
-    ]
+    ],
+    "description": "Bir balık türü."
   },
   {
     "name": "morina",
@@ -1468,7 +1640,8 @@
     "tags": [
       "fish",
       "protein_rich"
-    ]
+    ],
+    "description": "Bir balık türü."
   },
   {
     "name": "alabalık",
@@ -1476,14 +1649,16 @@
     "tags": [
       "fish",
       "protein_rich"
-    ]
+    ],
+    "description": "Bir balık türü."
   },
   {
     "name": "balık yağı",
     "aliases": [],
     "tags": [
       "fish"
-    ]
+    ],
+    "description": "Balıktan elde edilen, omega-3 içeren yağ."
   },
   {
     "name": "balık jelatini",
@@ -1491,14 +1666,16 @@
     "tags": [
       "fish"
     ],
-    "note": "Vitamin taşıyıcısı veya bira ve şarapta durultma amacıyla kullanıldığında alerjen bildiriminden muaftır."
+    "note": "Vitamin taşıyıcısı veya bira ve şarapta durultma amacıyla kullanıldığında alerjen bildiriminden muaftır.",
+    "description": "Balık derisi ve kemiğinden elde edilen, jel oluşturan protein."
   },
   {
     "name": "balık sosu",
     "aliases": [],
     "tags": [
       "fish"
-    ]
+    ],
+    "description": "Tuzlanıp mayalanmış balıktan yapılan sos."
   },
   {
     "name": "karides",
@@ -1507,7 +1684,8 @@
       "shellfish",
       "copper",
       "protein_rich"
-    ]
+    ],
+    "description": "Kabuklu deniz ürünü."
   },
   {
     "name": "yengeç",
@@ -1516,7 +1694,8 @@
       "shellfish",
       "copper",
       "protein_rich"
-    ]
+    ],
+    "description": "Kabuklu deniz ürünü."
   },
   {
     "name": "ıstakoz",
@@ -1525,7 +1704,8 @@
       "shellfish",
       "copper",
       "protein_rich"
-    ]
+    ],
+    "description": "Kabuklu deniz ürünü."
   },
   {
     "name": "kerevit",
@@ -1534,18 +1714,21 @@
       "shellfish",
       "copper",
       "protein_rich"
-    ]
+    ],
+    "description": "Kabuklu tatlı su ürünü."
   },
   {
     "name": "kabuklular",
     "aliases": [
-      "kabuklu deniz ürünleri"
+      "kabuklu deniz ürünleri",
+      "kabuklu deniz ürünü"
     ],
     "tags": [
       "shellfish",
       "copper",
       "protein_rich"
-    ]
+    ],
+    "description": "Karides, yengeç ve benzerlerinin genel adı."
   },
   {
     "name": "midye",
@@ -1554,7 +1737,8 @@
       "mollusc",
       "copper",
       "protein_rich"
-    ]
+    ],
+    "description": "Kabuklu bir yumuşakça."
   },
   {
     "name": "istiridye",
@@ -1563,7 +1747,8 @@
       "mollusc",
       "copper",
       "protein_rich"
-    ]
+    ],
+    "description": "Kabuklu bir yumuşakça."
   },
   {
     "name": "deniz tarağı",
@@ -1572,7 +1757,8 @@
       "mollusc",
       "copper",
       "protein_rich"
-    ]
+    ],
+    "description": "Kabuklu bir yumuşakça."
   },
   {
     "name": "kalamar",
@@ -1581,7 +1767,8 @@
       "mollusc",
       "copper",
       "protein_rich"
-    ]
+    ],
+    "description": "Bir yumuşakça."
   },
   {
     "name": "ahtapot",
@@ -1590,7 +1777,8 @@
       "mollusc",
       "copper",
       "protein_rich"
-    ]
+    ],
+    "description": "Bir yumuşakça."
   },
   {
     "name": "mürekkep balığı",
@@ -1599,16 +1787,20 @@
       "mollusc",
       "copper",
       "protein_rich"
-    ]
+    ],
+    "description": "Adında balık geçse de bir yumuşakçadır."
   },
   {
     "name": "yumuşakçalar",
-    "aliases": [],
+    "aliases": [
+      "yumuşakça"
+    ],
     "tags": [
       "mollusc",
       "copper",
       "protein_rich"
-    ]
+    ],
+    "description": "Midye, kalamar ve benzerlerinin genel adı."
   },
   {
     "name": "susam",
@@ -1617,21 +1809,24 @@
     ],
     "tags": [
       "sesame"
-    ]
+    ],
+    "description": "Yağlı bir tohum."
   },
   {
     "name": "tahin",
     "aliases": [],
     "tags": [
       "sesame"
-    ]
+    ],
+    "description": "Ezilmiş susam."
   },
   {
     "name": "susam yağı",
     "aliases": [],
     "tags": [
       "sesame"
-    ]
+    ],
+    "description": "Susamdan elde edilen yağ."
   },
   {
     "name": "helva",
@@ -1642,7 +1837,8 @@
       "sesame",
       "added_sugar",
       "fructose"
-    ]
+    ],
+    "description": "Çoğunlukla tahin ve şekerden yapılan tatlı."
   },
   {
     "name": "hardal",
@@ -1651,14 +1847,16 @@
     ],
     "tags": [
       "mustard"
-    ]
+    ],
+    "description": "Hardal tohumundan yapılan keskin tatlı çeşni."
   },
   {
     "name": "hardal tohumu",
     "aliases": [],
     "tags": [
       "mustard"
-    ]
+    ],
+    "description": "Keskin tatlı bir tohum baharatı."
   },
   {
     "name": "kereviz",
@@ -1667,21 +1865,24 @@
     ],
     "tags": [
       "celery"
-    ]
+    ],
+    "description": "Kökü ve sapı yenen bir sebze."
   },
   {
     "name": "kereviz tohumu",
     "aliases": [],
     "tags": [
       "celery"
-    ]
+    ],
+    "description": "Baharat olarak kullanılan kereviz tohumu."
   },
   {
     "name": "kereviz kökü",
     "aliases": [],
     "tags": [
       "celery"
-    ]
+    ],
+    "description": "Kerevizin yenen kökü."
   },
   {
     "name": "acı bakla",
@@ -1691,14 +1892,16 @@
     ],
     "tags": [
       "lupin"
-    ]
+    ],
+    "description": "Unu ve proteini gıdalarda kullanılan bir baklagil; diğer adı lüpen."
   },
   {
     "name": "termiye",
     "aliases": [],
     "tags": [
       "lupin"
-    ]
+    ],
+    "description": "Acı baklanın halk arasındaki adı."
   },
   {
     "name": "sülfit",
@@ -1707,7 +1910,8 @@
     ],
     "tags": [
       "sulfite"
-    ]
+    ],
+    "description": "Koruyucu olarak kullanılan kükürtlü bileşiklerin genel adı; kuru meyve ve şarapta sık bulunur."
   },
   {
     "name": "bakla",
@@ -1718,7 +1922,8 @@
     ],
     "tags": [
       "fava"
-    ]
+    ],
+    "description": "Bir baklagil."
   },
   {
     "name": "şeker",
@@ -1734,7 +1939,8 @@
     "tags": [
       "added_sugar",
       "fructose"
-    ]
+    ],
+    "description": "Pancar veya kamıştan elde edilen sofra şekeri."
   },
   {
     "name": "sakkaroz",
@@ -1745,7 +1951,8 @@
     "tags": [
       "added_sugar",
       "fructose"
-    ]
+    ],
+    "description": "Sofra şekerinin kimyasal adı."
   },
   {
     "name": "invert şeker",
@@ -1755,7 +1962,8 @@
     "tags": [
       "added_sugar",
       "fructose"
-    ]
+    ],
+    "description": "Sofra şekerinin glukoz ve fruktoza ayrılmış hâli; ürünü yumuşak tutar."
   },
   {
     "name": "şeker pancarı şurubu",
@@ -1765,7 +1973,8 @@
     "tags": [
       "added_sugar",
       "fructose"
-    ]
+    ],
+    "description": "Şeker pancarından elde edilen tatlı şurup."
   },
   {
     "name": "pekmez",
@@ -1777,7 +1986,8 @@
     "tags": [
       "added_sugar",
       "fructose"
-    ]
+    ],
+    "description": "Meyve suyunun kaynatılıp koyulaştırılmış hâli."
   },
   {
     "name": "melas",
@@ -1785,7 +1995,8 @@
     "tags": [
       "added_sugar",
       "fructose"
-    ]
+    ],
+    "description": "Şeker üretiminden kalan koyu şurup."
   },
   {
     "name": "karamel",
@@ -1795,7 +2006,8 @@
     "tags": [
       "added_sugar",
       "fructose"
-    ]
+    ],
+    "description": "Isıtılıp esmerleştirilmiş şeker."
   },
   {
     "name": "agave şurubu",
@@ -1805,7 +2017,8 @@
     "tags": [
       "added_sugar",
       "fructose"
-    ]
+    ],
+    "description": "Agave bitkisinden elde edilen, fruktoz oranı yüksek şurup."
   },
   {
     "name": "akçaağaç şurubu",
@@ -1813,7 +2026,8 @@
     "tags": [
       "added_sugar",
       "fructose"
-    ]
+    ],
+    "description": "Akçaağaç özsuyundan yapılan şurup."
   },
   {
     "name": "hurma şurubu",
@@ -1823,7 +2037,8 @@
     "tags": [
       "added_sugar",
       "fructose"
-    ]
+    ],
+    "description": "Hurmadan elde edilen tatlı şurup."
   },
   {
     "name": "meyve suyu konsantresi",
@@ -1835,7 +2050,8 @@
     "tags": [
       "added_sugar",
       "fructose"
-    ]
+    ],
+    "description": "Suyu uçurularak koyulaştırılmış meyve suyu; tatlandırmak için de kullanılır."
   },
   {
     "name": "hindistan cevizi şekeri",
@@ -1843,7 +2059,8 @@
     "tags": [
       "added_sugar",
       "fructose"
-    ]
+    ],
+    "description": "Hindistan cevizi palmiyesinin özsuyundan elde edilen şeker."
   },
   {
     "name": "fruktoz",
@@ -1854,7 +2071,8 @@
       "added_sugar",
       "fructose",
       "fodmap"
-    ]
+    ],
+    "description": "Meyvelerde de bulunan basit şeker."
   },
   {
     "name": "yüksek fruktozlu mısır şurubu",
@@ -1869,7 +2087,8 @@
       "added_sugar",
       "fructose",
       "fodmap"
-    ]
+    ],
+    "description": "Nişastadan üretilen, glukoz ve fruktoz içeren tatlı şurup."
   },
   {
     "name": "bal",
@@ -1881,7 +2100,8 @@
       "added_sugar",
       "fructose",
       "fodmap"
-    ]
+    ],
+    "description": "Arıların çiçek özünden yaptığı tatlı besin."
   },
   {
     "name": "glukoz şurubu",
@@ -1893,7 +2113,8 @@
     "tags": [
       "added_sugar"
     ],
-    "note": "Buğday ve arpa bazlı glukoz şurupları, yönetmeliğin gluten bildirim istisnaları arasındadır."
+    "note": "Buğday ve arpa bazlı glukoz şurupları, yönetmeliğin gluten bildirim istisnaları arasındadır.",
+    "description": "Nişastadan üretilen tatlı şurup; kıvam ve parlaklık verir."
   },
   {
     "name": "glukoz",
@@ -1904,21 +2125,24 @@
     ],
     "tags": [
       "added_sugar"
-    ]
+    ],
+    "description": "Basit bir şeker."
   },
   {
     "name": "maltoz",
     "aliases": [],
     "tags": [
       "added_sugar"
-    ]
+    ],
+    "description": "İki glukozdan oluşan malt şekeri."
   },
   {
     "name": "pirinç şurubu",
     "aliases": [],
     "tags": [
       "added_sugar"
-    ]
+    ],
+    "description": "Pirinç nişastasından üretilen tatlı şurup."
   },
   {
     "name": "arpa maltı şurubu",
@@ -1928,7 +2152,8 @@
     "tags": [
       "added_sugar",
       "gluten"
-    ]
+    ],
+    "description": "Arpa maltından elde edilen tatlı şurup."
   },
   {
     "name": "tuz",
@@ -1942,14 +2167,16 @@
     ],
     "tags": [
       "salt"
-    ]
+    ],
+    "description": "Sodyum klorür; tat verir ve gıdayı korur."
   },
   {
     "name": "salamura",
     "aliases": [],
     "tags": [
       "salt"
-    ]
+    ],
+    "description": "Tuzlu su çözeltisi."
   },
   {
     "name": "hidrojene yağ",
@@ -1959,7 +2186,8 @@
     ],
     "tags": [
       "hydrogenated_fat"
-    ]
+    ],
+    "description": "Hidrojenle işlenerek katılaştırılmış yağ."
   },
   {
     "name": "kısmen hidrojene yağ",
@@ -1968,7 +2196,8 @@
     ],
     "tags": [
       "hydrogenated_fat"
-    ]
+    ],
+    "description": "Kısmen katılaştırılmış yağ; trans yağ içerebilir."
   },
   {
     "name": "tam hidrojene yağ",
@@ -1977,7 +2206,8 @@
     ],
     "tags": [
       "hydrogenated_fat"
-    ]
+    ],
+    "description": "Tamamen katılaştırılmış yağ."
   },
   {
     "name": "şortening",
@@ -1986,7 +2216,8 @@
     ],
     "tags": [
       "hydrogenated_fat"
-    ]
+    ],
+    "description": "Hamur işlerine gevreklik veren katı yağ."
   },
   {
     "name": "palm yağı",
@@ -1996,7 +2227,8 @@
     ],
     "tags": [
       "saturated_fat"
-    ]
+    ],
+    "description": "Palmiye meyvesinden elde edilen, oda sıcaklığında yarı katı yağ."
   },
   {
     "name": "palm çekirdeği yağı",
@@ -2005,7 +2237,8 @@
     ],
     "tags": [
       "saturated_fat"
-    ]
+    ],
+    "description": "Palmiye çekirdeğinden elde edilen katı yağ."
   },
   {
     "name": "palm olein",
@@ -2014,24 +2247,28 @@
     ],
     "tags": [
       "saturated_fat"
-    ]
+    ],
+    "description": "Palm yağının ayrıştırılmış bir kısmı."
   },
   {
     "name": "hindistan cevizi yağı",
     "aliases": [],
     "tags": [
       "saturated_fat"
-    ]
+    ],
+    "description": "Hindistan cevizinden elde edilen, oda sıcaklığında katı yağ."
   },
   {
     "name": "kuyruk yağı",
     "aliases": [
       "iç yağı",
-      "hayvansal yağ"
+      "hayvansal yağ",
+      "sığır yağı"
     ],
     "tags": [
       "saturated_fat"
-    ]
+    ],
+    "description": "Hayvansal katı yağ."
   },
   {
     "name": "kakao yağı",
@@ -2040,7 +2277,8 @@
     ],
     "tags": [
       "saturated_fat"
-    ]
+    ],
+    "description": "Kakao çekirdeğinin yağı; çikolataya kıvamını verir. Tereyağı değildir."
   },
   {
     "name": "kakao",
@@ -2052,7 +2290,8 @@
       "chocolate",
       "caffeine",
       "copper"
-    ]
+    ],
+    "description": "Kakao çekirdeğinin öğütülmüş hâli."
   },
   {
     "name": "kakao kitlesi",
@@ -2064,7 +2303,8 @@
       "chocolate",
       "caffeine",
       "copper"
-    ]
+    ],
+    "description": "Kakao çekirdeğinin ezilmiş hâli; çikolatanın ana maddesi. Likör adı alkol içerdiği anlamına gelmez."
   },
   {
     "name": "çikolata",
@@ -2079,7 +2319,8 @@
       "fructose",
       "saturated_fat",
       "milk_possible"
-    ]
+    ],
+    "description": "Kakao, kakao yağı ve şekerden yapılan ürün."
   },
   {
     "name": "sütlü çikolata",
@@ -2093,7 +2334,8 @@
       "saturated_fat",
       "milk",
       "lactose"
-    ]
+    ],
+    "description": "Süt eklenmiş çikolata."
   },
   {
     "name": "beyaz çikolata",
@@ -2104,14 +2346,16 @@
       "saturated_fat",
       "milk",
       "lactose"
-    ]
+    ],
+    "description": "Kakao yağı, süt ve şekerden yapılan çikolata."
   },
   {
     "name": "kafein",
     "aliases": [],
     "tags": [
       "caffeine"
-    ]
+    ],
+    "description": "Kahve, çay ve kakaoda bulunan uyarıcı madde."
   },
   {
     "name": "guarana",
@@ -2120,7 +2364,8 @@
     ],
     "tags": [
       "caffeine"
-    ]
+    ],
+    "description": "Kafein içeren bir bitki tohumu."
   },
   {
     "name": "mate",
@@ -2129,7 +2374,8 @@
     ],
     "tags": [
       "caffeine"
-    ]
+    ],
+    "description": "Kafein içeren bir bitki çayı."
   },
   {
     "name": "kahve",
@@ -2140,7 +2386,8 @@
     "tags": [
       "caffeine",
       "iron_inhibitor"
-    ]
+    ],
+    "description": "Kafein içeren kavrulmuş çekirdek."
   },
   {
     "name": "çay",
@@ -2151,7 +2398,8 @@
     "tags": [
       "caffeine",
       "iron_inhibitor"
-    ]
+    ],
+    "description": "Kafein içeren çay yaprağı."
   },
   {
     "name": "yeşil çay",
@@ -2161,7 +2409,8 @@
     "tags": [
       "caffeine",
       "iron_inhibitor"
-    ]
+    ],
+    "description": "Kafein içeren, az işlenmiş çay yaprağı."
   },
   {
     "name": "alkol",
@@ -2171,21 +2420,24 @@
     ],
     "tags": [
       "alcohol"
-    ]
+    ],
+    "description": "İçeceklerde bulunan etil alkol; aroma çözücüsü olarak da kullanılır."
   },
   {
     "name": "likör",
     "aliases": [],
     "tags": [
       "alcohol"
-    ]
+    ],
+    "description": "Şekerli alkollü içecek."
   },
   {
     "name": "rom",
     "aliases": [],
     "tags": [
       "alcohol"
-    ]
+    ],
+    "description": "Şeker kamışından yapılan alkollü içecek."
   },
   {
     "name": "konyak",
@@ -2194,14 +2446,16 @@
     ],
     "tags": [
       "alcohol"
-    ]
+    ],
+    "description": "Üzümden damıtılan alkollü içecek."
   },
   {
     "name": "votka",
     "aliases": [],
     "tags": [
       "alcohol"
-    ]
+    ],
+    "description": "Damıtılmış alkollü içecek."
   },
   {
     "name": "şarap",
@@ -2212,7 +2466,8 @@
     "tags": [
       "alcohol",
       "sulfite"
-    ]
+    ],
+    "description": "Üzümden yapılan alkollü içecek."
   },
   {
     "name": "meyan",
@@ -2223,7 +2478,8 @@
     ],
     "tags": [
       "liquorice"
-    ]
+    ],
+    "description": "Tatlı tadı olan bir bitki kökü."
   },
   {
     "name": "glisirizik asit",
@@ -2233,7 +2489,8 @@
     ],
     "tags": [
       "liquorice"
-    ]
+    ],
+    "description": "Meyan kökünün tatlı bileşeni."
   },
   {
     "name": "ıspanak",
@@ -2243,63 +2500,72 @@
     "tags": [
       "oxalate",
       "leafy_green"
-    ]
+    ],
+    "description": "Yeşil yapraklı sebze."
   },
   {
     "name": "kara lahana",
     "aliases": [],
     "tags": [
       "leafy_green"
-    ]
+    ],
+    "description": "Yeşil yapraklı sebze."
   },
   {
     "name": "maydanoz",
     "aliases": [],
     "tags": [
       "leafy_green"
-    ]
+    ],
+    "description": "Yeşil yapraklı ot."
   },
   {
     "name": "pazı",
     "aliases": [],
     "tags": [
       "leafy_green"
-    ]
+    ],
+    "description": "Yeşil yapraklı sebze."
   },
   {
     "name": "brokoli",
     "aliases": [],
     "tags": [
       "leafy_green"
-    ]
+    ],
+    "description": "Yeşil sebze."
   },
   {
     "name": "roka",
     "aliases": [],
     "tags": [
       "leafy_green"
-    ]
+    ],
+    "description": "Yeşil yapraklı sebze."
   },
   {
     "name": "marul",
     "aliases": [],
     "tags": [
       "leafy_green"
-    ]
+    ],
+    "description": "Yeşil yapraklı sebze."
   },
   {
     "name": "tere",
     "aliases": [],
     "tags": [
       "leafy_green"
-    ]
+    ],
+    "description": "Yeşil yapraklı ot."
   },
   {
     "name": "ravent",
     "aliases": [],
     "tags": [
       "oxalate"
-    ]
+    ],
+    "description": "Sapı yenen ekşi bir bitki."
   },
   {
     "name": "mantar",
@@ -2309,7 +2575,8 @@
     "tags": [
       "copper",
       "fodmap"
-    ]
+    ],
+    "description": "Yenilebilir mantar."
   },
   {
     "name": "karaciğer",
@@ -2323,7 +2590,8 @@
       "organ_meat",
       "copper",
       "protein_rich"
-    ]
+    ],
+    "description": "Sakatat; A vitamini çok yüksektir."
   },
   {
     "name": "sakatat",
@@ -2331,7 +2599,8 @@
     "tags": [
       "organ_meat",
       "protein_rich"
-    ]
+    ],
+    "description": "Karaciğer, böbrek, yürek gibi iç organların genel adı."
   },
   {
     "name": "böbrek",
@@ -2339,7 +2608,8 @@
     "tags": [
       "organ_meat",
       "protein_rich"
-    ]
+    ],
+    "description": "Sakatat."
   },
   {
     "name": "yürek",
@@ -2347,7 +2617,8 @@
     "tags": [
       "organ_meat",
       "protein_rich"
-    ]
+    ],
+    "description": "Sakatat."
   },
   {
     "name": "işkembe",
@@ -2355,7 +2626,8 @@
     "tags": [
       "organ_meat",
       "protein_rich"
-    ]
+    ],
+    "description": "Sakatat."
   },
   {
     "name": "dana eti",
@@ -2367,7 +2639,8 @@
     "tags": [
       "red_meat",
       "protein_rich"
-    ]
+    ],
+    "description": "Kırmızı et."
   },
   {
     "name": "kuzu eti",
@@ -2377,7 +2650,8 @@
     "tags": [
       "red_meat",
       "protein_rich"
-    ]
+    ],
+    "description": "Kırmızı et."
   },
   {
     "name": "domuz eti",
@@ -2385,7 +2659,8 @@
     "tags": [
       "red_meat",
       "protein_rich"
-    ]
+    ],
+    "description": "Domuz eti."
   },
   {
     "name": "tavuk eti",
@@ -2395,7 +2670,8 @@
     ],
     "tags": [
       "protein_rich"
-    ]
+    ],
+    "description": "Beyaz et."
   },
   {
     "name": "hindi eti",
@@ -2404,14 +2680,16 @@
     ],
     "tags": [
       "protein_rich"
-    ]
+    ],
+    "description": "Beyaz et."
   },
   {
     "name": "bezelye proteini",
     "aliases": [],
     "tags": [
       "protein_rich"
-    ]
+    ],
+    "description": "Bezelyeden ayrılan bitkisel protein."
   },
   {
     "name": "nohut",
@@ -2421,7 +2699,8 @@
     "tags": [
       "protein_rich",
       "fodmap"
-    ]
+    ],
+    "description": "Baklagil."
   },
   {
     "name": "mercimek",
@@ -2431,7 +2710,8 @@
     "tags": [
       "protein_rich",
       "fodmap"
-    ]
+    ],
+    "description": "Baklagil."
   },
   {
     "name": "kuru fasulye",
@@ -2441,7 +2721,8 @@
     "tags": [
       "protein_rich",
       "fodmap"
-    ]
+    ],
+    "description": "Baklagil."
   },
   {
     "name": "sucuk",
@@ -2451,7 +2732,8 @@
       "salt",
       "red_meat",
       "protein_rich"
-    ]
+    ],
+    "description": "Baharatlı, mayalanmış ve kurutulmuş et ürünü."
   },
   {
     "name": "salam",
@@ -2461,7 +2743,8 @@
       "salt",
       "red_meat",
       "protein_rich"
-    ]
+    ],
+    "description": "Pişirilmiş, işlenmiş et ürünü."
   },
   {
     "name": "sosis",
@@ -2471,7 +2754,8 @@
       "salt",
       "red_meat",
       "protein_rich"
-    ]
+    ],
+    "description": "Pişirilmiş, işlenmiş et ürünü."
   },
   {
     "name": "pastırma",
@@ -2481,7 +2765,8 @@
       "salt",
       "red_meat",
       "protein_rich"
-    ]
+    ],
+    "description": "Çemenle kaplanıp kurutulmuş et."
   },
   {
     "name": "jambon",
@@ -2491,7 +2776,8 @@
       "salt",
       "red_meat",
       "protein_rich"
-    ]
+    ],
+    "description": "Tuzlanmış veya tütsülenmiş et ürünü."
   },
   {
     "name": "füme et",
@@ -2501,7 +2787,8 @@
       "salt",
       "red_meat",
       "protein_rich"
-    ]
+    ],
+    "description": "Tütsülenmiş et."
   },
   {
     "name": "kavurma",
@@ -2511,7 +2798,8 @@
       "salt",
       "red_meat",
       "protein_rich"
-    ]
+    ],
+    "description": "Kendi yağında pişirilmiş et."
   },
   {
     "name": "deniz yosunu",
@@ -2522,21 +2810,24 @@
     ],
     "tags": [
       "seaweed"
-    ]
+    ],
+    "description": "Denizden toplanan, iyot yönünden zengin bitki."
   },
   {
     "name": "nori",
     "aliases": [],
     "tags": [
       "seaweed"
-    ]
+    ],
+    "description": "Suşide kullanılan kurutulmuş deniz yosunu."
   },
   {
     "name": "wakame",
     "aliases": [],
     "tags": [
       "seaweed"
-    ]
+    ],
+    "description": "Çorba ve salatada kullanılan deniz yosunu."
   },
   {
     "name": "limon suyu",
@@ -2547,7 +2838,8 @@
     "tags": [
       "acidic",
       "vitamin_c"
-    ]
+    ],
+    "description": "Limonun suyu; ekşilik verir."
   },
   {
     "name": "portakal",
@@ -2558,7 +2850,8 @@
     "tags": [
       "acidic",
       "vitamin_c"
-    ]
+    ],
+    "description": "Turunçgil meyvesi."
   },
   {
     "name": "mandalina",
@@ -2566,7 +2859,8 @@
     "tags": [
       "acidic",
       "vitamin_c"
-    ]
+    ],
+    "description": "Turunçgil meyvesi."
   },
   {
     "name": "domates",
@@ -2578,7 +2872,8 @@
     "tags": [
       "acidic",
       "vitamin_c"
-    ]
+    ],
+    "description": "Sebze."
   },
   {
     "name": "salça",
@@ -2588,7 +2883,8 @@
     "tags": [
       "acidic",
       "vitamin_c"
-    ]
+    ],
+    "description": "Koyulaştırılmış domates."
   },
   {
     "name": "greyfurt",
@@ -2599,7 +2895,8 @@
       "acidic",
       "vitamin_c",
       "grapefruit"
-    ]
+    ],
+    "description": "Bazı ilaçlarla etkileşebilen turunçgil meyvesi."
   },
   {
     "name": "sirke",
@@ -2609,7 +2906,8 @@
     ],
     "tags": [
       "acidic"
-    ]
+    ],
+    "description": "Mayalanmış meyve veya tahıldan elde edilen ekşi sıvı."
   },
   {
     "name": "kırmızı biber",
@@ -2618,28 +2916,32 @@
     ],
     "tags": [
       "vitamin_c"
-    ]
+    ],
+    "description": "Sebze veya kurutulmuş baharat."
   },
   {
     "name": "çilek",
     "aliases": [],
     "tags": [
       "vitamin_c"
-    ]
+    ],
+    "description": "Meyve."
   },
   {
     "name": "kivi",
     "aliases": [],
     "tags": [
       "vitamin_c"
-    ]
+    ],
+    "description": "Meyve."
   },
   {
     "name": "kuşburnu",
     "aliases": [],
     "tags": [
       "vitamin_c"
-    ]
+    ],
+    "description": "Yabani gülün meyvesi."
   },
   {
     "name": "nane",
@@ -2649,14 +2951,16 @@
     ],
     "tags": [
       "mint"
-    ]
+    ],
+    "description": "Aromatik ot."
   },
   {
     "name": "mentol",
     "aliases": [],
     "tags": [
       "mint"
-    ]
+    ],
+    "description": "Nanenin serinlik veren bileşeni."
   },
   {
     "name": "acı biber",
@@ -2666,28 +2970,32 @@
     ],
     "tags": [
       "spicy"
-    ]
+    ],
+    "description": "Yakıcı tatlı biber."
   },
   {
     "name": "karabiber",
     "aliases": [],
     "tags": [
       "spicy"
-    ]
+    ],
+    "description": "Yakıcı tatlı baharat."
   },
   {
     "name": "acı sos",
     "aliases": [],
     "tags": [
       "spicy"
-    ]
+    ],
+    "description": "Acı biberden yapılan sos."
   },
   {
     "name": "jalapeno",
     "aliases": [],
     "tags": [
       "spicy"
-    ]
+    ],
+    "description": "Bir acı biber türü."
   },
   {
     "name": "biber özütü",
@@ -2696,7 +3004,8 @@
     ],
     "tags": [
       "spicy"
-    ]
+    ],
+    "description": "Biberden elde edilen yoğun özüt."
   },
   {
     "name": "soğan",
@@ -2705,7 +3014,8 @@
     ],
     "tags": [
       "fodmap"
-    ]
+    ],
+    "description": "Sebze."
   },
   {
     "name": "sarımsak",
@@ -2714,7 +3024,8 @@
     ],
     "tags": [
       "fodmap"
-    ]
+    ],
+    "description": "Sebze."
   },
   {
     "name": "inülin",
@@ -2724,28 +3035,32 @@
     ],
     "tags": [
       "fodmap"
-    ]
+    ],
+    "description": "Çoğunlukla hindiba kökünden elde edilen lif."
   },
   {
     "name": "enginar",
     "aliases": [],
     "tags": [
       "fodmap"
-    ]
+    ],
+    "description": "Sebze."
   },
   {
     "name": "karnabahar",
     "aliases": [],
     "tags": [
       "fodmap"
-    ]
+    ],
+    "description": "Sebze."
   },
   {
     "name": "lahana",
     "aliases": [],
     "tags": [
       "fodmap"
-    ]
+    ],
+    "description": "Sebze."
   },
   {
     "name": "elma",
@@ -2756,7 +3071,8 @@
     "tags": [
       "fodmap",
       "fructose"
-    ]
+    ],
+    "description": "Meyve."
   },
   {
     "name": "armut",
@@ -2766,7 +3082,8 @@
     "tags": [
       "fodmap",
       "fructose"
-    ]
+    ],
+    "description": "Meyve."
   },
   {
     "name": "kiraz",
@@ -2774,7 +3091,8 @@
     "tags": [
       "fodmap",
       "fructose"
-    ]
+    ],
+    "description": "Meyve."
   },
   {
     "name": "karpuz",
@@ -2782,7 +3100,8 @@
     "tags": [
       "fodmap",
       "fructose"
-    ]
+    ],
+    "description": "Meyve."
   },
   {
     "name": "mango",
@@ -2790,7 +3109,8 @@
     "tags": [
       "fodmap",
       "fructose"
-    ]
+    ],
+    "description": "Meyve."
   },
   {
     "name": "erik",
@@ -2798,7 +3118,8 @@
     "tags": [
       "fodmap",
       "fructose"
-    ]
+    ],
+    "description": "Meyve."
   },
   {
     "name": "kayısı",
@@ -2808,7 +3129,8 @@
     "tags": [
       "fodmap",
       "fructose"
-    ]
+    ],
+    "description": "Meyve."
   },
   {
     "name": "böğürtlen",
@@ -2816,7 +3138,8 @@
     "tags": [
       "fodmap",
       "fructose"
-    ]
+    ],
+    "description": "Meyve."
   },
   {
     "name": "üzüm",
@@ -2826,14 +3149,16 @@
     ],
     "tags": [
       "fructose"
-    ]
+    ],
+    "description": "Meyve."
   },
   {
     "name": "hurma",
     "aliases": [],
     "tags": [
       "fructose"
-    ]
+    ],
+    "description": "Doğal şekeri yüksek meyve."
   },
   {
     "name": "incir",
@@ -2842,7 +3167,8 @@
     ],
     "tags": [
       "fructose"
-    ]
+    ],
+    "description": "Meyve."
   },
   {
     "name": "muz",
@@ -2851,7 +3177,8 @@
     ],
     "tags": [
       "fructose"
-    ]
+    ],
+    "description": "Meyve."
   },
   {
     "name": "meyve püresi",
@@ -2860,7 +3187,8 @@
     ],
     "tags": [
       "fructose"
-    ]
+    ],
+    "description": "Ezilmiş meyve."
   },
   {
     "name": "nar",
@@ -2870,7 +3198,8 @@
     ],
     "tags": [
       "fructose"
-    ]
+    ],
+    "description": "Meyve."
   },
   {
     "name": "maya özütü",
@@ -2879,14 +3208,16 @@
     ],
     "tags": [
       "fermented_yeast"
-    ]
+    ],
+    "description": "Mayadan elde edilen, gıdaya et suyu benzeri tat veren madde."
   },
   {
     "name": "lahana turşusu",
     "aliases": [],
     "tags": [
       "fermented_yeast"
-    ]
+    ],
+    "description": "Tuzla mayalanmış lahana."
   },
   {
     "name": "miso",
@@ -2896,7 +3227,8 @@
       "fermented_yeast",
       "salt",
       "gluten_possible"
-    ]
+    ],
+    "description": "Mayalanmış soya ezmesi."
   },
   {
     "name": "demir",
@@ -2911,7 +3243,8 @@
     ],
     "tags": [
       "iron_added"
-    ]
+    ],
+    "description": "Gıdaya eklenen demir minerali."
   },
   {
     "name": "bitkisel sterol",
@@ -2923,7 +3256,8 @@
     ],
     "tags": [
       "plant_sterol"
-    ]
+    ],
+    "description": "Bitkilerden elde edilen, bazı margarin ve yoğurtlara eklenen madde."
   },
   {
     "name": "kabartma tozu",
@@ -2932,6 +3266,1306 @@
     ],
     "tags": [
       "sodium_additive"
-    ]
+    ],
+    "description": "Hamuru kabartan karışım; genellikle sodyum bikarbonat ve bir asit içerir."
+  },
+  {
+    "name": "fenilalanin",
+    "aliases": [
+      "fenilalanin kaynağı"
+    ],
+    "tags": [
+      "phenylalanine"
+    ],
+    "description": "Proteinlerde ve aspartamda bulunan bir amino asit. Fenilketonüri hastaları için önemlidir."
+  },
+  {
+    "name": "vanilin",
+    "aliases": [
+      "etil vanilin"
+    ],
+    "tags": [],
+    "description": "Vanilya tadı ve kokusu veren aroma maddesi."
+  },
+  {
+    "name": "pamuk yağı",
+    "aliases": [
+      "pamuk çekirdeği yağı"
+    ],
+    "tags": [],
+    "description": "Pamuk tohumundan elde edilen sıvı yağ."
+  },
+  {
+    "name": "aspir yağı",
+    "aliases": [],
+    "tags": [],
+    "description": "Aspir tohumundan elde edilen sıvı yağ."
+  },
+  {
+    "name": "üzüm çekirdeği yağı",
+    "aliases": [],
+    "tags": [],
+    "description": "Üzüm çekirdeğinden elde edilen sıvı yağ."
+  },
+  {
+    "name": "keten tohumu yağı",
+    "aliases": [],
+    "tags": [],
+    "description": "Keten tohumundan elde edilen sıvı yağ."
+  },
+  {
+    "name": "sıvı yağ",
+    "aliases": [
+      "katı yağ",
+      "nebati yağ"
+    ],
+    "tags": [],
+    "description": "Yağın genel adı; hangi kaynaktan geldiği yazmıyor."
+  },
+  {
+    "name": "ay çekirdeği",
+    "aliases": [
+      "ayçekirdeği",
+      "ayçiçek çekirdeği",
+      "ayçiçeği çekirdeği",
+      "ayçiçeği tohumu"
+    ],
+    "tags": [],
+    "description": "Ayçiçeğinin yağlı tohumu."
+  },
+  {
+    "name": "kabak çekirdeği",
+    "aliases": [],
+    "tags": [],
+    "description": "Kabağın yağlı tohumu."
+  },
+  {
+    "name": "chia tohumu",
+    "aliases": [
+      "chia"
+    ],
+    "tags": [],
+    "description": "Lif yönünden zengin küçük bir tohum."
+  },
+  {
+    "name": "keten tohumu",
+    "aliases": [],
+    "tags": [],
+    "description": "Lif yönünden zengin yağlı bir tohum."
+  },
+  {
+    "name": "haşhaş",
+    "aliases": [
+      "haşhaş tohumu",
+      "haşhaş ezmesi"
+    ],
+    "tags": [],
+    "description": "Hamur işlerinde kullanılan küçük tohum."
+  },
+  {
+    "name": "çörek otu",
+    "aliases": [],
+    "tags": [],
+    "description": "Hamur işlerinde kullanılan siyah tohum."
+  },
+  {
+    "name": "kenevir tohumu",
+    "aliases": [
+      "kenevir"
+    ],
+    "tags": [],
+    "description": "Yenilebilir yağlı bir tohum."
+  },
+  {
+    "name": "vanilya",
+    "aliases": [
+      "vanilya özütü",
+      "vanilya ekstraktı",
+      "vanilya çubuğu"
+    ],
+    "tags": [],
+    "description": "Vanilya orkidesinden elde edilen tat verici."
+  },
+  {
+    "name": "kakule",
+    "aliases": [],
+    "tags": [],
+    "description": "Keskin kokulu tohum baharatı."
+  },
+  {
+    "name": "muskat",
+    "aliases": [
+      "küçük hindistan cevizi",
+      "muskat cevizi"
+    ],
+    "tags": [],
+    "description": "Rendelenerek kullanılan tohum baharatı. Adında ceviz geçse de ceviz değildir."
+  },
+  {
+    "name": "defne yaprağı",
+    "aliases": [
+      "defne"
+    ],
+    "tags": [],
+    "description": "Yemeklere koku veren yaprak."
+  },
+  {
+    "name": "fesleğen",
+    "aliases": [
+      "reyhan"
+    ],
+    "tags": [],
+    "description": "Aromatik ot."
+  },
+  {
+    "name": "dereotu",
+    "aliases": [],
+    "tags": [],
+    "description": "Aromatik ot."
+  },
+  {
+    "name": "rezene",
+    "aliases": [],
+    "tags": [],
+    "description": "Anasona benzer tatta bitki."
+  },
+  {
+    "name": "anason",
+    "aliases": [
+      "yıldız anason"
+    ],
+    "tags": [],
+    "description": "Keskin kokulu tohum baharatı."
+  },
+  {
+    "name": "yenibahar",
+    "aliases": [],
+    "tags": [],
+    "description": "Tane hâlinde kullanılan baharat."
+  },
+  {
+    "name": "köri",
+    "aliases": [],
+    "tags": [],
+    "description": "Zerdeçal, kişniş, kimyon gibi baharatların karışımı. Hardal veya kereviz içerebileceği için ayrıntısına bak."
+  },
+  {
+    "name": "safran",
+    "aliases": [],
+    "tags": [],
+    "description": "Sarı renk ve koku veren baharat."
+  },
+  {
+    "name": "isot",
+    "aliases": [
+      "urfa biberi"
+    ],
+    "tags": [
+      "spicy"
+    ],
+    "description": "Koyu renkli, acı biber baharatı."
+  },
+  {
+    "name": "biber",
+    "aliases": [
+      "toz biber",
+      "kırmızı toz biber",
+      "yeşil biber",
+      "tatlı toz biber",
+      "paprika"
+    ],
+    "tags": [],
+    "description": "Sebze veya kurutulup öğütülmüş baharat."
+  },
+  {
+    "name": "kişniş",
+    "aliases": [],
+    "tags": [],
+    "description": "Tohumu ve yaprağı kullanılan baharat."
+  },
+  {
+    "name": "tarhun",
+    "aliases": [],
+    "tags": [],
+    "description": "Aromatik ot."
+  },
+  {
+    "name": "mercanköşk",
+    "aliases": [],
+    "tags": [],
+    "description": "Kekiğe benzer aromatik ot."
+  },
+  {
+    "name": "adaçayı",
+    "aliases": [],
+    "tags": [],
+    "description": "Aromatik ot."
+  },
+  {
+    "name": "çemen",
+    "aliases": [
+      "çemen otu"
+    ],
+    "tags": [],
+    "description": "Pastırma kaplamasında kullanılan tohum baharatı."
+  },
+  {
+    "name": "mahlep",
+    "aliases": [],
+    "tags": [],
+    "description": "Yabani kiraz çekirdeğinden yapılan baharat."
+  },
+  {
+    "name": "damla sakızı",
+    "aliases": [
+      "sakız"
+    ],
+    "tags": [],
+    "description": "Sakız ağacından elde edilen aromatik reçine."
+  },
+  {
+    "name": "sakız mayası",
+    "aliases": [],
+    "tags": [],
+    "description": "Sakızın çiğnenen, yutulmayan ana maddesi."
+  },
+  {
+    "name": "salep",
+    "aliases": [
+      "sahlep"
+    ],
+    "tags": [],
+    "description": "Orkide yumrusundan elde edilen, kıvam veren toz."
+  },
+  {
+    "name": "gül suyu",
+    "aliases": [],
+    "tags": [],
+    "description": "Gülden elde edilen kokulu su."
+  },
+  {
+    "name": "ekşi maya",
+    "aliases": [
+      "ekşi hamur"
+    ],
+    "tags": [
+      "gluten"
+    ],
+    "description": "Un ve suyun doğal mayalanmasıyla elde edilen hamur mayası."
+  },
+  {
+    "name": "starter kültür",
+    "aliases": [
+      "yoğurt kültürü",
+      "peynir kültürü",
+      "kültür",
+      "starter",
+      "probiyotik kültür",
+      "probiyotik",
+      "laktik asit bakterileri",
+      "laktik kültür",
+      "lactobacillus",
+      "lactobacillus acidophilus",
+      "bifidobacterium",
+      "lactobacillus bulgaricus",
+      "streptococcus thermophilus",
+      "kefir kültürü"
+    ],
+    "tags": [],
+    "description": "Yoğurt ve peynir gibi ürünleri mayalayan yararlı bakteriler."
+  },
+  {
+    "name": "amilaz",
+    "aliases": [
+      "alfa amilaz"
+    ],
+    "tags": [],
+    "description": "Nişastayı parçalayan enzim; ekmeğin yumuşak kalmasına yardım eder."
+  },
+  {
+    "name": "lipaz",
+    "aliases": [],
+    "tags": [],
+    "description": "Yağı parçalayan enzim."
+  },
+  {
+    "name": "proteaz",
+    "aliases": [],
+    "tags": [],
+    "description": "Proteini parçalayan enzim."
+  },
+  {
+    "name": "laktaz",
+    "aliases": [
+      "beta galaktosidaz"
+    ],
+    "tags": [],
+    "description": "Süt şekeri laktozu parçalayan enzim; laktozsuz ürünlerde kullanılır."
+  },
+  {
+    "name": "lakaz",
+    "aliases": [],
+    "tags": [],
+    "description": "Bazı bileşikleri oksitleyen bir enzim."
+  },
+  {
+    "name": "transglutaminaz",
+    "aliases": [],
+    "tags": [],
+    "description": "Proteinleri birbirine bağlayan enzim; et ve süt ürünlerinde yapıyı sıkılaştırır."
+  },
+  {
+    "name": "çinko",
+    "aliases": [
+      "çinko oksit",
+      "çinko sülfat",
+      "çinko glukonat"
+    ],
+    "tags": [],
+    "description": "Gıdaya eklenen çinko minerali."
+  },
+  {
+    "name": "magnezyum",
+    "aliases": [
+      "magnezyum oksit",
+      "magnezyum sitrat"
+    ],
+    "tags": [],
+    "description": "Gıdaya eklenen magnezyum minerali."
+  },
+  {
+    "name": "kalsiyum",
+    "aliases": [],
+    "tags": [],
+    "description": "Gıdaya eklenen kalsiyum minerali."
+  },
+  {
+    "name": "potasyum",
+    "aliases": [],
+    "tags": [],
+    "description": "Gıdada bulunan veya eklenen potasyum minerali."
+  },
+  {
+    "name": "iyot",
+    "aliases": [
+      "potasyum iyodür",
+      "potasyum iyodat"
+    ],
+    "tags": [],
+    "description": "Çoğunlukla tuza eklenen mineral."
+  },
+  {
+    "name": "selenyum",
+    "aliases": [
+      "sodyum selenit"
+    ],
+    "tags": [],
+    "description": "Gıdaya eklenen selenyum minerali."
+  },
+  {
+    "name": "vitaminler",
+    "aliases": [
+      "vitamin",
+      "vitamin karışımı"
+    ],
+    "tags": [],
+    "description": "Gıdaya eklenen vitaminlerin genel adı."
+  },
+  {
+    "name": "mineraller",
+    "aliases": [
+      "mineral",
+      "mineral maddeler"
+    ],
+    "tags": [],
+    "description": "Gıdaya eklenen minerallerin genel adı."
+  },
+  {
+    "name": "A vitamini",
+    "aliases": [
+      "retinol",
+      "retinil asetat",
+      "retinil palmitat"
+    ],
+    "tags": [],
+    "description": "Gıdaya eklenen A vitamini."
+  },
+  {
+    "name": "D vitamini",
+    "aliases": [
+      "D3 vitamini",
+      "D2 vitamini",
+      "kolekalsiferol"
+    ],
+    "tags": [],
+    "description": "Gıdaya eklenen D vitamini."
+  },
+  {
+    "name": "E vitamini",
+    "aliases": [],
+    "tags": [],
+    "description": "Gıdaya eklenen E vitamini; yağın acımasını da geciktirir."
+  },
+  {
+    "name": "K vitamini",
+    "aliases": [
+      "K1 vitamini",
+      "K2 vitamini"
+    ],
+    "tags": [],
+    "description": "Gıdaya eklenen K vitamini. Kan sulandırıcı kullanıyorsan hekimine danış."
+  },
+  {
+    "name": "B1 vitamini",
+    "aliases": [
+      "tiamin"
+    ],
+    "tags": [],
+    "description": "Gıdaya eklenen B1 vitamini."
+  },
+  {
+    "name": "B2 vitamini",
+    "aliases": [
+      "riboflavin"
+    ],
+    "tags": [],
+    "description": "Gıdaya eklenen B2 vitamini; sarı renk de verir."
+  },
+  {
+    "name": "B6 vitamini",
+    "aliases": [
+      "piridoksin"
+    ],
+    "tags": [],
+    "description": "Gıdaya eklenen B6 vitamini."
+  },
+  {
+    "name": "B12 vitamini",
+    "aliases": [
+      "kobalamin",
+      "siyanokobalamin"
+    ],
+    "tags": [],
+    "description": "Gıdaya eklenen B12 vitamini."
+  },
+  {
+    "name": "niasin",
+    "aliases": [
+      "B3 vitamini",
+      "nikotinamid"
+    ],
+    "tags": [],
+    "description": "Gıdaya eklenen B3 vitamini."
+  },
+  {
+    "name": "folik asit",
+    "aliases": [
+      "folat",
+      "B9 vitamini"
+    ],
+    "tags": [],
+    "description": "Gıdaya eklenen B9 vitamini."
+  },
+  {
+    "name": "biotin",
+    "aliases": [
+      "biyotin",
+      "B7 vitamini"
+    ],
+    "tags": [],
+    "description": "Gıdaya eklenen B7 vitamini."
+  },
+  {
+    "name": "pantotenik asit",
+    "aliases": [
+      "B5 vitamini",
+      "kalsiyum pantotenat"
+    ],
+    "tags": [],
+    "description": "Gıdaya eklenen B5 vitamini."
+  },
+  {
+    "name": "taurin",
+    "aliases": [],
+    "tags": [],
+    "description": "Enerji içeceklerinde kullanılan bir amino asit türevi."
+  },
+  {
+    "name": "inositol",
+    "aliases": [],
+    "tags": [],
+    "description": "Enerji içeceklerinde kullanılan, şekere benzer bir madde."
+  },
+  {
+    "name": "L-karnitin",
+    "aliases": [
+      "karnitin"
+    ],
+    "tags": [],
+    "description": "Amino asitlerden oluşan, sporcu ürünlerinde kullanılan madde."
+  },
+  {
+    "name": "kreatin",
+    "aliases": [],
+    "tags": [],
+    "description": "Sporcu ürünlerinde kullanılan madde."
+  },
+  {
+    "name": "kolajen",
+    "aliases": [
+      "kollajen",
+      "hidrolize kolajen",
+      "kolajen kılıf",
+      "kollajen kılıf"
+    ],
+    "tags": [
+      "protein_rich"
+    ],
+    "description": "Hayvan derisi, kemiği veya balıktan elde edilen protein. Kaynağı yazmıyorsa üreticiye sor."
+  },
+  {
+    "name": "ginseng",
+    "aliases": [
+      "ginseng özütü"
+    ],
+    "tags": [],
+    "description": "Enerji içeceklerinde ve takviyelerde kullanılan bitki kökü."
+  },
+  {
+    "name": "arı sütü",
+    "aliases": [],
+    "tags": [],
+    "description": "Arıların ürettiği besin. Arı ürünlerine alerjisi olanlar dikkat etmeli."
+  },
+  {
+    "name": "propolis",
+    "aliases": [],
+    "tags": [],
+    "description": "Arıların ürettiği reçineli madde. Arı ürünlerine alerjisi olanlar dikkat etmeli."
+  },
+  {
+    "name": "polen",
+    "aliases": [
+      "arı poleni"
+    ],
+    "tags": [],
+    "description": "Çiçek tozu. Polen alerjisi olanlar dikkat etmeli."
+  },
+  {
+    "name": "salatalık",
+    "aliases": [
+      "hıyar"
+    ],
+    "tags": [],
+    "description": "Sebze."
+  },
+  {
+    "name": "bezelye",
+    "aliases": [],
+    "tags": [],
+    "description": "Baklagil."
+  },
+  {
+    "name": "bezelye nişastası",
+    "aliases": [],
+    "tags": [],
+    "description": "Bezelyeden elde edilen, kıvam veren nişasta."
+  },
+  {
+    "name": "bezelye lifi",
+    "aliases": [],
+    "tags": [],
+    "description": "Bezelyeden elde edilen lif."
+  },
+  {
+    "name": "börülce",
+    "aliases": [],
+    "tags": [],
+    "description": "Baklagil."
+  },
+  {
+    "name": "barbunya",
+    "aliases": [],
+    "tags": [],
+    "description": "Baklagil."
+  },
+  {
+    "name": "zeytin",
+    "aliases": [
+      "siyah zeytin",
+      "yeşil zeytin"
+    ],
+    "tags": [],
+    "description": "Zeytin meyvesi."
+  },
+  {
+    "name": "turşu",
+    "aliases": [
+      "salatalık turşusu"
+    ],
+    "tags": [
+      "salt"
+    ],
+    "description": "Tuz ve sirkeyle mayalanmış sebze."
+  },
+  {
+    "name": "pancar",
+    "aliases": [
+      "pancar tozu",
+      "kırmızı pancar",
+      "pancar suyu"
+    ],
+    "tags": [],
+    "description": "Kırmızı renk de veren kök sebze."
+  },
+  {
+    "name": "sebze",
+    "aliases": [
+      "sebzeler",
+      "kurutulmuş sebze",
+      "sebze suyu"
+    ],
+    "tags": [],
+    "description": "Sebzelerin genel adı; hangisi olduğu yazmıyor."
+  },
+  {
+    "name": "domates kurusu",
+    "aliases": [
+      "kurutulmuş domates"
+    ],
+    "tags": [
+      "acidic",
+      "vitamin_c"
+    ],
+    "description": "Kurutulmuş domates."
+  },
+  {
+    "name": "yaban mersini",
+    "aliases": [],
+    "tags": [],
+    "description": "Meyve."
+  },
+  {
+    "name": "ahududu",
+    "aliases": [
+      "frambuaz"
+    ],
+    "tags": [],
+    "description": "Meyve."
+  },
+  {
+    "name": "vişne",
+    "aliases": [
+      "vişne suyu"
+    ],
+    "tags": [
+      "fructose"
+    ],
+    "description": "Meyve."
+  },
+  {
+    "name": "ananas",
+    "aliases": [
+      "ananas suyu"
+    ],
+    "tags": [
+      "fructose"
+    ],
+    "description": "Meyve."
+  },
+  {
+    "name": "şeftali",
+    "aliases": [
+      "şeftali püresi",
+      "şeftali suyu"
+    ],
+    "tags": [
+      "fructose"
+    ],
+    "description": "Meyve."
+  },
+  {
+    "name": "kavun",
+    "aliases": [],
+    "tags": [
+      "fructose"
+    ],
+    "description": "Meyve."
+  },
+  {
+    "name": "avokado",
+    "aliases": [],
+    "tags": [],
+    "description": "Yağ yönünden zengin meyve."
+  },
+  {
+    "name": "kiraz suyu",
+    "aliases": [],
+    "tags": [
+      "fodmap",
+      "fructose"
+    ],
+    "description": "Kirazın suyu."
+  },
+  {
+    "name": "meyve suyu",
+    "aliases": [
+      "meyveler",
+      "kuru meyve"
+    ],
+    "tags": [
+      "fructose"
+    ],
+    "description": "Meyve veya meyveden elde edilen içecek; hangisi olduğu yazmıyor."
+  },
+  {
+    "name": "keçiboynuzu",
+    "aliases": [
+      "keçiboynuzu unu",
+      "harnup"
+    ],
+    "tags": [
+      "fructose"
+    ],
+    "description": "Tatlı bir ağaç meyvesi; tozu kakao yerine de kullanılır."
+  },
+  {
+    "name": "hindistan cevizi unu",
+    "aliases": [],
+    "tags": [],
+    "description": "Hindistan cevizinin kurutulup öğütülmüş hâli."
+  },
+  {
+    "name": "limon kabuğu",
+    "aliases": [
+      "limon kabuğu rendesi"
+    ],
+    "tags": [
+      "acidic"
+    ],
+    "description": "Limonun aromatik kabuğu."
+  },
+  {
+    "name": "portakal kabuğu",
+    "aliases": [
+      "portakal kabuğu rendesi"
+    ],
+    "tags": [
+      "acidic"
+    ],
+    "description": "Portakalın aromatik kabuğu."
+  },
+  {
+    "name": "narenciye lifi",
+    "aliases": [
+      "turunçgil lifi"
+    ],
+    "tags": [],
+    "description": "Turunçgillerden elde edilen, kıvam veren lif."
+  },
+  {
+    "name": "elma lifi",
+    "aliases": [],
+    "tags": [
+      "fructose"
+    ],
+    "description": "Elmadan elde edilen lif."
+  },
+  {
+    "name": "bambu lifi",
+    "aliases": [],
+    "tags": [],
+    "description": "Bambudan elde edilen lif."
+  },
+  {
+    "name": "patates lifi",
+    "aliases": [],
+    "tags": [],
+    "description": "Patatesten elde edilen lif."
+  },
+  {
+    "name": "psyllium",
+    "aliases": [
+      "karnıyarık otu",
+      "karnıyarık otu tohumu"
+    ],
+    "tags": [],
+    "description": "Su çekince jelleşen lif; glutensiz ekmekte sık kullanılır."
+  },
+  {
+    "name": "oligofruktoz",
+    "aliases": [
+      "fruktooligosakkarit",
+      "FOS"
+    ],
+    "tags": [
+      "fodmap",
+      "fructose"
+    ],
+    "description": "Lif gibi davranan, hafif tatlı karbonhidrat."
+  },
+  {
+    "name": "dirençli nişasta",
+    "aliases": [],
+    "tags": [
+      "gluten_possible"
+    ],
+    "description": "Sindirilmeden kalın bağırsağa geçen, lif gibi davranan nişasta."
+  },
+  {
+    "name": "patates gevreği",
+    "aliases": [
+      "patates granülü"
+    ],
+    "tags": [],
+    "description": "Kurutulmuş patates püresi."
+  },
+  {
+    "name": "et",
+    "aliases": [],
+    "tags": [
+      "red_meat",
+      "protein_rich"
+    ],
+    "description": "Et; hangi hayvandan olduğu yazmıyor."
+  },
+  {
+    "name": "tavuk yağı",
+    "aliases": [
+      "tavuk derisi"
+    ],
+    "tags": [],
+    "description": "Tavuktan elde edilen yağ veya deri."
+  },
+  {
+    "name": "sığır bağırsağı",
+    "aliases": [
+      "koyun bağırsağı",
+      "doğal kılıf"
+    ],
+    "tags": [],
+    "description": "Sucuk ve sosis kılıfı olarak kullanılan bağırsak."
+  },
+  {
+    "name": "et suyu",
+    "aliases": [
+      "kemik suyu",
+      "et özütü"
+    ],
+    "tags": [
+      "red_meat"
+    ],
+    "description": "Et veya kemiğin kaynatılmasıyla elde edilen su."
+  },
+  {
+    "name": "tavuk suyu",
+    "aliases": [
+      "tavuk özütü"
+    ],
+    "tags": [],
+    "description": "Tavuğun kaynatılmasıyla elde edilen su."
+  },
+  {
+    "name": "bulyon",
+    "aliases": [
+      "sebze bulyon",
+      "et bulyon",
+      "tavuk bulyon"
+    ],
+    "tags": [
+      "salt",
+      "gluten_possible"
+    ],
+    "description": "Tuz, baharat ve tat vericilerden yapılan yoğun çorbalık."
+  },
+  {
+    "name": "kan plazması",
+    "aliases": [],
+    "tags": [],
+    "description": "Hayvan kanının sıvı kısmı; et ürünlerinde bağlayıcı olarak kullanılır."
+  },
+  {
+    "name": "yumurta kabuğu",
+    "aliases": [
+      "yumurta kabuğu tozu"
+    ],
+    "tags": [
+      "egg"
+    ],
+    "description": "Kalsiyum kaynağı olarak kullanılan yumurta kabuğu."
+  },
+  {
+    "name": "soya kıyması",
+    "aliases": [],
+    "tags": [
+      "soy",
+      "protein_rich"
+    ],
+    "description": "Soya proteininden yapılan kıyma benzeri ürün."
+  },
+  {
+    "name": "pestil",
+    "aliases": [],
+    "tags": [
+      "added_sugar",
+      "fructose"
+    ],
+    "description": "Meyve ezmesinin serilip kurutulmuş hâli."
+  },
+  {
+    "name": "lokum",
+    "aliases": [],
+    "tags": [
+      "added_sugar",
+      "fructose",
+      "gluten_possible"
+    ],
+    "description": "Şeker ve nişastadan yapılan tatlı."
+  },
+  {
+    "name": "reçel",
+    "aliases": [
+      "marmelat",
+      "meyve sosu"
+    ],
+    "tags": [
+      "added_sugar",
+      "fructose"
+    ],
+    "description": "Meyve ve şekerin kaynatılmış hâli."
+  },
+  {
+    "name": "ketçap",
+    "aliases": [],
+    "tags": [
+      "added_sugar",
+      "fructose",
+      "salt",
+      "acidic"
+    ],
+    "description": "Domates, şeker, sirke ve tuzdan yapılan sos."
+  },
+  {
+    "name": "biber salçası",
+    "aliases": [],
+    "tags": [],
+    "description": "Koyulaştırılmış kırmızı biber."
+  },
+  {
+    "name": "balzamik sirke",
+    "aliases": [],
+    "tags": [
+      "acidic",
+      "sulfite"
+    ],
+    "description": "Üzümden yapılan tatlımsı sirke; çoğunlukla doğal olarak veya eklenmiş sülfit içerir."
+  },
+  {
+    "name": "kahve kreması",
+    "aliases": [],
+    "tags": [
+      "milk_possible"
+    ],
+    "description": "Kahveye eklenen krema tozu; bitkisel yağ ve çoğunlukla süt proteini içerir."
+  },
+  {
+    "name": "damla çikolata",
+    "aliases": [
+      "çikolata parçacıkları",
+      "çikolata parçaları"
+    ],
+    "tags": [
+      "chocolate",
+      "caffeine",
+      "copper",
+      "added_sugar",
+      "fructose",
+      "saturated_fat",
+      "milk_possible"
+    ],
+    "description": "Küçük çikolata parçaları."
+  },
+  {
+    "name": "kakaolu fındık kreması",
+    "aliases": [
+      "fındık kreması"
+    ],
+    "tags": [
+      "tree_nut",
+      "added_sugar",
+      "fructose",
+      "chocolate",
+      "milk_possible",
+      "soy_possible"
+    ],
+    "description": "Fındık, şeker, yağ ve kakaodan yapılan sürülebilir krema."
+  },
+  {
+    "name": "bisküvi kırıntısı",
+    "aliases": [],
+    "tags": [
+      "gluten",
+      "fodmap"
+    ],
+    "description": "Ufalanmış bisküvi."
+  },
+  {
+    "name": "pandispanya",
+    "aliases": [],
+    "tags": [
+      "gluten",
+      "fodmap",
+      "egg",
+      "added_sugar",
+      "fructose"
+    ],
+    "description": "Un, yumurta ve şekerden yapılan kek tabanı."
+  },
+  {
+    "name": "pirinç patlağı",
+    "aliases": [
+      "patlamış pirinç",
+      "pirinç gevreği"
+    ],
+    "tags": [
+      "gluten_possible"
+    ],
+    "description": "Şişirilmiş pirinç; bazı ürünlere arpa maltı eklenir."
+  },
+  {
+    "name": "mısır gevreği",
+    "aliases": [],
+    "tags": [
+      "gluten_possible"
+    ],
+    "description": "Mısırdan yapılan gevrek; bazı ürünlere arpa maltı eklenir."
+  },
+  {
+    "name": "mısır patlağı",
+    "aliases": [
+      "patlamış mısır"
+    ],
+    "tags": [],
+    "description": "Patlatılmış mısır tanesi."
+  },
+  {
+    "name": "granola",
+    "aliases": [
+      "müsli"
+    ],
+    "tags": [
+      "gluten"
+    ],
+    "description": "Yulaf ve diğer tahılların karışımı."
+  },
+  {
+    "name": "süt mineralleri",
+    "aliases": [
+      "süt kalsiyumu"
+    ],
+    "tags": [
+      "milk"
+    ],
+    "description": "Sütten elde edilen mineral karışımı."
+  },
+  {
+    "name": "peynir altı suyu permeatı",
+    "aliases": [
+      "peynir altı suyu permeat",
+      "permeat"
+    ],
+    "tags": [
+      "milk",
+      "lactose",
+      "fodmap"
+    ],
+    "description": "Peynir altı suyunun proteini ayrılmış, laktozlu kısmı."
+  },
+  {
+    "name": "ekşi krema",
+    "aliases": [],
+    "tags": [
+      "milk",
+      "lactose",
+      "saturated_fat"
+    ],
+    "description": "Mayalanmış krema."
+  },
+  {
+    "name": "labne",
+    "aliases": [
+      "krem peynir",
+      "ricotta"
+    ],
+    "tags": [
+      "milk",
+      "lactose",
+      "fodmap",
+      "saturated_fat",
+      "protein_rich"
+    ],
+    "description": "Yumuşak, taze peynir."
+  },
+  {
+    "name": "mozzarella",
+    "aliases": [],
+    "tags": [
+      "milk",
+      "lactose",
+      "saturated_fat",
+      "protein_rich"
+    ],
+    "description": "Pizzada da kullanılan taze peynir."
+  },
+  {
+    "name": "çökelek",
+    "aliases": [],
+    "tags": [
+      "milk",
+      "lactose",
+      "fodmap",
+      "protein_rich"
+    ],
+    "description": "Yoğurt veya ayranın ısıtılıp süzülmesiyle yapılan peynir."
+  },
+  {
+    "name": "keçi peyniri",
+    "aliases": [
+      "koyun peyniri",
+      "ezine peyniri",
+      "mihaliç peyniri"
+    ],
+    "tags": [
+      "milk",
+      "lactose",
+      "aged_cheese",
+      "saturated_fat",
+      "protein_rich"
+    ],
+    "description": "Olgunlaştırılmış peynir."
+  },
+  {
+    "name": "maltoz şurubu",
+    "aliases": [],
+    "tags": [
+      "added_sugar"
+    ],
+    "description": "Nişastadan üretilen, maltoz yönünden zengin tatlı şurup."
+  },
+  {
+    "name": "espresso",
+    "aliases": [],
+    "tags": [
+      "caffeine",
+      "iron_inhibitor"
+    ],
+    "description": "Yoğun demlenmiş kahve."
+  },
+  {
+    "name": "ıhlamur",
+    "aliases": [
+      "ıhlamur çayı"
+    ],
+    "tags": [],
+    "description": "Çiçeği demlenen bitki."
+  },
+  {
+    "name": "papatya",
+    "aliases": [
+      "papatya çayı"
+    ],
+    "tags": [],
+    "description": "Çiçeği demlenen bitki."
+  },
+  {
+    "name": "rooibos",
+    "aliases": [
+      "rooibos çayı"
+    ],
+    "tags": [],
+    "description": "Kafeinsiz bir bitki çayı."
+  },
+  {
+    "name": "hibiskus",
+    "aliases": [
+      "hibiskus çayı"
+    ],
+    "tags": [],
+    "description": "Ekşi tatlı, kırmızı çiçek."
+  },
+  {
+    "name": "bitki çayı",
+    "aliases": [],
+    "tags": [],
+    "description": "Çeşitli bitkilerin demlenmesiyle yapılan çay; hangi bitkiler olduğu yazmıyor."
+  },
+  {
+    "name": "tütsü aroması",
+    "aliases": [
+      "duman aroması",
+      "sıvı duman"
+    ],
+    "tags": [],
+    "description": "Tütsülenmiş tat veren madde."
+  },
+  {
+    "name": "tereyağı aroması",
+    "aliases": [],
+    "tags": [
+      "milk_possible"
+    ],
+    "description": "Tereyağı tadı veren madde; süt bileşeni içerip içermediği ayrıca yazmalıdır."
+  },
+  {
+    "name": "karamel rengi",
+    "aliases": [
+      "karamel renklendirici"
+    ],
+    "tags": [],
+    "description": "Kahverengi renk veren katkı (E150 grubu)."
+  },
+  {
+    "name": "fosfat",
+    "aliases": [
+      "fosfatlar"
+    ],
+    "tags": [
+      "phosphate"
+    ],
+    "description": "Fosforlu katkıların genel adı; su tutmayı ve kıvamı artırır."
+  },
+  {
+    "name": "nitrit",
+    "aliases": [
+      "nitritler"
+    ],
+    "tags": [
+      "sodium_additive"
+    ],
+    "description": "Et ürünlerinde rengi koruyan ve bakteri gelişimini önleyen koruyucu."
+  },
+  {
+    "name": "nitrat",
+    "aliases": [
+      "nitratlar"
+    ],
+    "tags": [
+      "sodium_additive"
+    ],
+    "description": "Et ürünlerinde rengi koruyan ve bakteri gelişimini önleyen koruyucu."
+  },
+  {
+    "name": "hindiba",
+    "aliases": [
+      "hindiba kökü"
+    ],
+    "tags": [],
+    "description": "Kökünden lif ve kahve benzeri içecek elde edilen bitki."
+  },
+  {
+    "name": "üzüm çekirdeği özütü",
+    "aliases": [],
+    "tags": [],
+    "description": "Üzüm çekirdeğinden elde edilen bitkisel özüt."
   }
 ]

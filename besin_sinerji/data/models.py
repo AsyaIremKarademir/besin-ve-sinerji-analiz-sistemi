@@ -133,6 +133,30 @@ class FoodLabelTag:
 
 
 @dataclass(frozen=True)
+class LabelFunction:
+    code: str
+    name: str
+    aliases: tuple[str, ...]
+    description: str
+    source_id: int
+
+
+@dataclass(frozen=True)
+class LabelIngredient:
+    name: str
+    aliases: tuple[str, ...] = ()
+    tags: tuple[str, ...] = ()
+    e_code: str | None = None
+    functions: tuple[str, ...] = ()
+    description: str | None = None
+    permitted: bool = True
+    vegan: str | None = None
+    vegetarian: str | None = None
+    source_id: int | None = None
+    note: str | None = None
+
+
+@dataclass(frozen=True)
 class LabelThreshold:
     code: str
     name: str

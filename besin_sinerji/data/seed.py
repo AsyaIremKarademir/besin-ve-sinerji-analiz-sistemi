@@ -6,9 +6,25 @@ import zlib
 from pathlib import Path
 
 from besin_sinerji.config import SEED_DIR
-from besin_sinerji.data import condition_repository, food_repository, recipe_repository, reference_repository, rule_repository
+from besin_sinerji.data import (
+    condition_repository,
+    food_repository,
+    label_repository,
+    recipe_repository,
+    reference_repository,
+    rule_repository,
+)
 from besin_sinerji.data.errors import NotFoundError
-from besin_sinerji.data.models import Condition, ConditionRule, FoodLabelTag, InteractionRule, LabelThreshold, Source
+from besin_sinerji.data.models import (
+    Condition,
+    ConditionRule,
+    FoodLabelTag,
+    InteractionRule,
+    LabelFunction,
+    LabelIngredient,
+    LabelThreshold,
+    Source,
+)
 from besin_sinerji.data.turkomp import SOURCE_NAME as TURKOMP_SOURCE
 
 NUTRIENT_KEYS = {"code", "name", "unit", "category"}
@@ -56,6 +72,22 @@ CONDITION_KEYS = {"code", "name", "kind", "aliases", "summary", "rules"}
 CONDITION_RULE_KEYS = {"rule_id", "target_type", "targets", "level", "message", "source_id", "evidence"}
 CONDITION_NUTRIENT_TARGETS = ("fat_high", "saturated_fat_high", "sugars_high", "salt_high", "fiber_source")
 FOOD_LABEL_TAG_KEYS = {"tag", "contains", "may_contain"}
+LABEL_FUNCTION_KEYS = {"code", "name", "aliases", "description", "source_id"}
+LABEL_INGREDIENT_KEYS = {"name", "aliases", "tags", "description"}
+ADDITIVE_KEYS = {
+    "name",
+    "aliases",
+    "tags",
+    "functions",
+    "e_code",
+    "group",
+    "permitted_2023",
+    "name_en",
+    "vegan",
+    "vegetarian",
+    "efsa",
+    "source_id",
+}
 SEED_FILES = (
     "nutrients.json",
     "sources.json",
@@ -68,6 +100,9 @@ SEED_FILES = (
     "label_thresholds.json",
     "conditions.json",
     "food_label_tags.json",
+    "label_functions.json",
+    "label_ingredients.json",
+    "additives.json",
 )
 
 
@@ -402,6 +437,48 @@ def seed_food_label_tags(conn: sqlite3.Connection, path: Path | None = None) -> 
     return condition_repository.replace_food_label_tags(conn, result)
 
 
+def seed_label_functions(conn: sqlite3.Connection, path: Path | None = None) -> int:
+    path = path or SEED_DIR / "label_functions.json"
+    functions = []
+    for i, record in enumerate(load_json(path), start=1):
+        _check_keys(record, LABEL_FUNCTION_KEYS, set(), f"{path.name} kayıt {i}")
+        functions.append(LabelFunction(**{**record, "aliases": tuple(record["aliases"])}))
+    return label_repository.replace_label_functions(conn, functions)
+
+
+def seed_label_ingredients(
+    conn: sqlite3.Connection, path: Path | None = None, additives_path: Path | None = None
+) -> int:
+    path = path or SEED_DIR / "label_ingredients.json"
+    additives_path = additives_path or SEED_DIR / "additives.json"
+    tags = condition_repository.label_tag_names(conn)
+    functions = {f.code for f in label_repository.list_label_functions(conn)}
+    ingredients = []
+    for file, keys in ((path, LABEL_INGREDIENT_KEYS), (additives_path, ADDITIVE_KEYS)):
+        for i, record in enumerate(load_json(file), start=1):
+            where = f"{file.name} kayıt {i}"
+            _check_keys(record, keys, {"note"}, where)
+            unknown = (set(record["tags"]) - set(tags)) | (set(record.get("functions", ())) - functions)
+            if unknown:
+                raise SeedError(f"{where} ({record['name']}): geçersiz özellikler {sorted(unknown)}")
+            ingredients.append(
+                LabelIngredient(
+                    name=record["name"],
+                    aliases=tuple(record["aliases"]),
+                    tags=tuple(record["tags"]),
+                    e_code=record.get("e_code"),
+                    functions=tuple(record.get("functions", ())),
+                    description=record.get("description"),
+                    permitted=record.get("permitted_2023", True),
+                    vegan=record.get("vegan"),
+                    vegetarian=record.get("vegetarian"),
+                    source_id=record.get("source_id"),
+                    note=record.get("note"),
+                )
+            )
+    return label_repository.replace_label_ingredients(conn, ingredients)
+
+
 def seed_all(conn: sqlite3.Connection) -> dict[str, int]:
     counts = {
         "besin ögesi": seed_nutrients(conn),
@@ -415,6 +492,8 @@ def seed_all(conn: sqlite3.Connection) -> dict[str, int]:
         "etiket eşiği": seed_thresholds(conn),
         "sağlık durumu": seed_conditions(conn),
         "gıda etiket eşleşmesi": seed_food_label_tags(conn),
+        "katkı görevi": seed_label_functions(conn),
+        "etiket içeriği": seed_label_ingredients(conn),
     }
     conn.execute(f"PRAGMA user_version = {seed_version()}")
     return counts

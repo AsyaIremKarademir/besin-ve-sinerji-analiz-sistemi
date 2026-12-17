@@ -30,6 +30,7 @@ from besin_sinerji.profile.validation import (
 from besin_sinerji.response.format import MEAL_TIME_LABELS, number
 from besin_sinerji.rules.checks import ALLERGEN_LABELS
 from besin_sinerji.rules.conditions import PREGNANCY, active_codes, conditions_in_note
+from besin_sinerji.rules.label import analyze_label
 from besin_sinerji.text.matching import FoodIndex
 from besin_sinerji.text.normalize import turkish_lower
 
@@ -42,6 +43,11 @@ EXAMPLES = (
     "Sabah 1 haşlanmış yumurta, 4 zeytin, 1 dilim beyaz peynir ve 1 çay bardağı çay",
     "Akşam 1 porsiyon kuru fasulye, 1 porsiyon pirinç pilavı ve 1 kase yoğurt",
 )
+LABEL_EXAMPLE = (
+    "Buğday unu, şeker, bitkisel yağ (palm, ayçiçek), yağsız süt tozu, emülgatör (soya lesitini, E471), "
+    "kabartıcı (sodyum bikarbonat), tuz, aroma verici. Eser miktarda fındık ve yer fıstığı içerebilir."
+)
+LABEL_MAX_LENGTH = 3000
 APP_DIR = Path(__file__).resolve().parent
 LOGO = str(APP_DIR / "logo.svg")
 
@@ -420,6 +426,56 @@ def chat_tab(profile: UserProfile | None) -> None:
         st.html(ui.day_label(day_advice(profile)))
 
 
+def fill_label_example() -> None:
+    st.session_state["label_text"] = LABEL_EXAMPLE
+    st.session_state["checked_label"] = LABEL_EXAMPLE
+
+
+def check_label_text() -> None:
+    st.session_state["checked_label"] = st.session_state.get("label_text", "").strip()
+
+
+def label_tab(profile: UserProfile | None) -> None:
+    if profile is None:
+        st.info("Etiket kontrolü için önce **Profil** sayfasından bir profil oluştur.")
+        return
+    note_hint(profile)
+    codes = active_codes(profile)
+    if not codes and not profile.allergies:
+        st.info(
+            "Profilinde hastalık veya alerji seçili değil. İçeriklerin ne olduğunu görürsün, ama sana özel uyarı "
+            "çıkması için **Profil** sayfasından seçim yapmalısın."
+        )
+    st.text_area(
+        "İçindekiler listesi",
+        key="label_text",
+        height=140,
+        max_chars=LABEL_MAX_LENGTH,
+        placeholder="Paketin arkasındaki içindekiler yazısını buraya yaz veya yapıştır",
+    )
+    actions = st.container(horizontal=True)
+    actions.button("Kontrol et", type="primary", on_click=check_label_text)
+    actions.button("Örnek bir ürünle dene", on_click=fill_label_example)
+    text = st.session_state.get("checked_label")
+    if text is None:
+        return
+    if not text:
+        st.warning("Önce içindekiler listesini yaz.")
+        return
+    with connection() as conn:
+        result = analyze_label(conn, text, profile)
+        sources = [s for s in rule_repository.list_sources(conn) if s.source_id in result.source_ids]
+    st.html(ui.label_verdict(result))
+    st.html(ui.label_findings(result))
+    if sources:
+        with st.expander("Kaynaklar"):
+            st.markdown("\n".join(f"- {s.citation}" for s in sources))
+    st.caption(
+        "“Sorun görünmüyor” ürünün kesin güvenli olduğu anlamına gelmez, yalnızca kayıtlarımızda uyarı çıkmadığını "
+        "gösterir. Alerjin veya çölyağın varsa paketin üzerindeki uyarıları da mutlaka oku."
+    )
+
+
 def today_tab(profile: UserProfile | None) -> None:
     if profile is None:
         st.info("Günlük durumunu görmek için bir profil seç veya oluştur.")
@@ -605,18 +661,20 @@ def main() -> None:
     profiles = load_profiles()
     holder: dict[str, UserProfile | None] = {}
     chat = st.Page(lambda: chat_tab(holder["profile"]), title="Öğün analizi", url_path="sohbet", default=True)
+    label = st.Page(lambda: label_tab(holder["profile"]), title="Etiket kontrolü", url_path="etiket")
     today = st.Page(lambda: today_tab(holder["profile"]), title="Bugün", url_path="bugun")
     profile = st.Page(lambda: profile_tab(holder["profile"]), title="Profil", url_path="profil")
     history = st.Page(lambda: history_tab(holder["profile"]), title="Geçmiş", url_path="gecmis")
     performance = st.Page(performance_tab, title="Sistem performansı", url_path="performans")
     texts = {
         "sohbet": ("Ne yedin?", "Öğününü günlük dille yaz, ardından soru sorabilirsin."),
+        "etiket": ("Bu ürün sana uygun mu?", "Paketin arkasındaki içindekiler listesini yapıştır, neyin ne olduğunu ve sana uyup uymadığını gör."),
         "bugun": ("Bugün", "Analiz edilen öğünlerin toplamı. Geçmişe kaydedilmeyenler yalnızca bu oturumda hesaba katılır."),
         "profil": ("Profil", "Enerji tahmini ve sana uygun referans değerler bu bilgilere göre seçilir."),
         "gecmis": ("Geçmiş", "Kaydettiğin öğünler ve analizleri."),
         "performans": ("Sistem performansı", ""),
     }
-    page = st.navigation([chat, today, profile, history, performance], position="top")
+    page = st.navigation([chat, label, today, profile, history, performance], position="top")
     text, sub = texts.get(page.url_path or "sohbet", texts["sohbet"])
     holder["profile"] = page_header(profiles, text, sub, profile)
     page.run()

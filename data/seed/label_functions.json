@@ -1,0 +1,251 @@
+[
+  {
+    "code": "acid",
+    "name": "asit",
+    "aliases": [],
+    "description": "Gıdaya ekşilik verir veya asitliğini artırır.",
+    "source_id": 21
+  },
+  {
+    "code": "acidity_regulator",
+    "name": "asitlik düzenleyici",
+    "aliases": [
+      "asit düzenleyici",
+      "asitliği düzenleyici"
+    ],
+    "description": "Gıdanın asitlik derecesini ayarlar ve sabit tutar; tadı ve dayanıklılığı etkiler.",
+    "source_id": 21
+  },
+  {
+    "code": "anti_caking_agent",
+    "name": "topaklanmayı önleyici",
+    "aliases": [
+      "topaklanma önleyici",
+      "topaklaşmayı önleyici"
+    ],
+    "description": "Toz hâlindeki gıdaların birbirine yapışıp topaklanmasını azaltır.",
+    "source_id": 21
+  },
+  {
+    "code": "anti_foaming_agent",
+    "name": "köpük önleyici",
+    "aliases": [
+      "köpük kesici"
+    ],
+    "description": "Üretim sırasında köpük oluşmasını önler veya azaltır.",
+    "source_id": 21
+  },
+  {
+    "code": "antioxidant",
+    "name": "antioksidan",
+    "aliases": [
+      "antioksidanlar"
+    ],
+    "description": "Gıdayı havadaki oksijenin etkisinden korur; yağın acımasını ve renk değişimini geciktirir.",
+    "source_id": 21
+  },
+  {
+    "code": "bulking_agent",
+    "name": "hacim arttırıcı",
+    "aliases": [
+      "hacim artırıcı",
+      "hacim verici"
+    ],
+    "description": "Gıdanın hacmini artırır, enerjisine önemli bir katkısı olmaz.",
+    "source_id": 21
+  },
+  {
+    "code": "carrier",
+    "name": "taşıyıcı",
+    "aliases": [],
+    "description": "Başka bir katkıyı veya besin ögesini çözmek ya da seyreltmek için kullanılır; böylece gıdaya eklenmesi kolaylaşır.",
+    "source_id": 21
+  },
+  {
+    "code": "colour",
+    "name": "renklendirici",
+    "aliases": [
+      "renk verici",
+      "gıda boyası"
+    ],
+    "description": "Gıdaya renk verir veya işlem sırasında kaybolan rengi geri kazandırır.",
+    "source_id": 21
+  },
+  {
+    "code": "emulsifier",
+    "name": "emülgatör",
+    "aliases": [
+      "emülsifiyer",
+      "emülsifier",
+      "emulgator",
+      "emülgatör madde",
+      "emülsiyon yapıcı",
+      "emülsifiye edici"
+    ],
+    "description": "Normalde ayrışan yağ ile suyun karışık kalmasını sağlar. Çikolata, margarin, dondurma ve bisküvide sık kullanılır.",
+    "source_id": 21
+  },
+  {
+    "code": "emulsifying_salts",
+    "name": "eritme tuzu",
+    "aliases": [
+      "emülsifiye edici tuz",
+      "eritici tuz"
+    ],
+    "description": "Eritme peynirinde proteini dağıtarak yağın eşit dağılmasını, peynirin pürüzsüz olmasını sağlar.",
+    "source_id": 21
+  },
+  {
+    "code": "firming_agent",
+    "name": "sertleştirici",
+    "aliases": [
+      "sıkılaştırıcı"
+    ],
+    "description": "Meyve ve sebzenin diri kalmasını sağlar veya jeli güçlendirir.",
+    "source_id": 21
+  },
+  {
+    "code": "flavour_enhancer",
+    "name": "aroma arttırıcı",
+    "aliases": [
+      "aroma artırıcı",
+      "lezzet arttırıcı",
+      "lezzet artırıcı",
+      "tat arttırıcı",
+      "tat artırıcı"
+    ],
+    "description": "Gıdada zaten bulunan tadı veya kokuyu güçlendirir.",
+    "source_id": 21
+  },
+  {
+    "code": "flour_treatment_agent",
+    "name": "un işlem maddesi",
+    "aliases": [
+      "un işleme maddesi",
+      "un geliştirici"
+    ],
+    "description": "Una veya hamura eklenir, pişme kalitesini iyileştirir. Un içerdiği anlamına gelmez.",
+    "source_id": 21
+  },
+  {
+    "code": "foaming_agent",
+    "name": "köpürtücü",
+    "aliases": [
+      "köpük oluşturucu"
+    ],
+    "description": "Gazın gıda içinde eşit dağılmasını, köpüklü bir yapı oluşmasını sağlar.",
+    "source_id": 21
+  },
+  {
+    "code": "gelling_agent",
+    "name": "jelleştirici",
+    "aliases": [
+      "jelleştirici ajan",
+      "jelleştirici madde",
+      "jel oluşturucu"
+    ],
+    "description": "Jel oluşturarak gıdaya kıvam ve şekil verir. Reçel ve jölede sık kullanılır.",
+    "source_id": 21
+  },
+  {
+    "code": "glazing_agent",
+    "name": "parlatıcı",
+    "aliases": [
+      "parlatıcı madde",
+      "kaplama maddesi"
+    ],
+    "description": "Yüzeye sürülür; parlak görünüm veya koruyucu bir tabaka sağlar.",
+    "source_id": 21
+  },
+  {
+    "code": "humectant",
+    "name": "nem verici",
+    "aliases": [
+      "nem tutucu",
+      "nemlendirici"
+    ],
+    "description": "Gıdanın kurumasını önler, yumuşak kalmasını sağlar.",
+    "source_id": 21
+  },
+  {
+    "code": "packaging_gas",
+    "name": "ambalaj gazı",
+    "aliases": [
+      "ambalajlama gazı",
+      "koruyucu gaz",
+      "koruyucu atmosfer"
+    ],
+    "description": "Gıdayı bozulmaya karşı korumak için pakete doldurulan gazdır.",
+    "source_id": 21
+  },
+  {
+    "code": "preservative",
+    "name": "koruyucu",
+    "aliases": [
+      "koruyucu madde"
+    ],
+    "description": "Küf ve bakteri gibi mikropların gıdayı bozmasını geciktirir, raf ömrünü uzatır.",
+    "source_id": 21
+  },
+  {
+    "code": "propellent_gas",
+    "name": "itici gaz",
+    "aliases": [
+      "püskürtücü gaz"
+    ],
+    "description": "Sprey kutularında gıdayı dışarı iten gazdır.",
+    "source_id": 21
+  },
+  {
+    "code": "raising_agent",
+    "name": "kabartıcı",
+    "aliases": [
+      "kabartma maddesi"
+    ],
+    "description": "Gaz çıkararak hamurun kabarmasını sağlar.",
+    "source_id": 21
+  },
+  {
+    "code": "sequestrant",
+    "name": "metal bağlayıcı",
+    "aliases": [
+      "kelat yapıcı",
+      "metal tutucu"
+    ],
+    "description": "Metal iyonlarını bağlar; rengin ve tadın bozulmasını azaltır.",
+    "source_id": 21
+  },
+  {
+    "code": "stabiliser",
+    "name": "stabilizör",
+    "aliases": [
+      "stabilizatör",
+      "stabilizer",
+      "stabilizan",
+      "kararlılık sağlayıcı",
+      "dengeleyici"
+    ],
+    "description": "Gıdanın yapısını ve karışımını korur; ayrışmasını veya renginin değişmesini geciktirir.",
+    "source_id": 21
+  },
+  {
+    "code": "sweetener",
+    "name": "tatlandırıcı",
+    "aliases": [
+      "yapay tatlandırıcı"
+    ],
+    "description": "Şeker yerine veya şekerle birlikte tatlılık verir.",
+    "source_id": 21
+  },
+  {
+    "code": "thickener",
+    "name": "kıvam arttırıcı",
+    "aliases": [
+      "kıvam artırıcı",
+      "kıvam verici",
+      "koyulaştırıcı"
+    ],
+    "description": "Gıdayı koyulaştırır. Sos, çorba ve puding gibi ürünlerde kullanılır.",
+    "source_id": 21
+  }
+]

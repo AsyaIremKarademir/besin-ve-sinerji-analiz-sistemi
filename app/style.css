@@ -103,6 +103,24 @@
 .bs-conditions .item small { color: var(--mute); display: block; font-size: 0.8125rem; line-height: 1.4; }
 .bs-conditions .item a { color: inherit; }
 
+.bs-verdict { background: var(--pith); border-left: 8px solid var(--mute); padding: 1rem 1.25rem; }
+.bs-verdict h2 { color: inherit; font-size: 1.75rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1.15; margin: 0; padding: 0; }
+.bs-verdict p { margin: 0.35rem 0 0; }
+.bs-verdict.unsuitable { background: var(--alert); border-color: var(--alert); color: #fff; }
+.bs-verdict.caution { border-color: var(--peel); }
+.bs-verdict.ok { border-color: var(--leaf); }
+.bs-found { margin-top: 1.5rem; }
+.bs-found h3 { align-items: baseline; border-bottom: 3px solid var(--mute); display: flex; font-size: 1.125rem; font-weight: 800; justify-content: space-between; margin: 0; padding: 0 0 0.35rem; }
+.bs-found h3 span { color: var(--mute); font-size: 0.875rem; font-weight: 400; }
+.bs-found.unsuitable h3 { border-color: var(--alert); }
+.bs-found.caution h3 { border-color: var(--peel); }
+.bs-found.ok h3 { border-color: var(--leaf); }
+.bs-found .item { border-bottom: 1px solid var(--rule); padding: 0.6rem 0; }
+.bs-found .item p { line-height: 1.4; margin: 0.2rem 0 0; }
+.bs-found .item .why { font-weight: 600; }
+.bs-found.unsuitable .why, .bs-found.caution .why { color: var(--warn); }
+.bs-found .item small { color: var(--mute); font-size: 0.8125rem; font-weight: 400; }
+
 .bs-macros { margin-top: 0.8rem; }
 .bs-macros .bar { display: flex; gap: 2px; height: 16px; }
 .bs-macros .bar i { flex: 1 1 0; }

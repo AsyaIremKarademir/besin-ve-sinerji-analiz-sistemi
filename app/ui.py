@@ -26,6 +26,7 @@ from besin_sinerji.response.format import (
 )
 from besin_sinerji.response.generator import contributions
 from besin_sinerji.rules.engine import RuleMatch
+from besin_sinerji.rules.label import CAUTION, OK, STATUS_LABELS, UNKNOWN, UNREADABLE, UNSPECIFIED, UNSUITABLE, LabelAnalysis, LabelFinding
 
 COMPONENT_LABELS = {
     "nonheme_iron": "bitkisel demir",
@@ -44,6 +45,14 @@ COMPONENT_LABELS = {
 }
 LINK_LABELS = {"supportive": "destekler", "reducing": "azaltır", "conditional": "koşullu"}
 CARD_NUTRIENTS = 8
+VERDICT_TEXTS = {
+    UNSUITABLE: "Bu üründe profiline uymayan içerikler var.",
+    CAUTION: "Bu üründe dikkat etmen gereken içerikler var.",
+    UNKNOWN: "Tanıdığımız içeriklerde uyarı çıkmadı, ama hakkında bilgimiz olmayan içerikler var.",
+    UNSPECIFIED: "Bir uyarı çıkmadı, ama bazı içeriklerin hangi madde olduğu etikette yazmıyor.",
+    OK: "Kayıtlarımızda profilin için bir uyarı çıkmadı.",
+    UNREADABLE: "Yazdıklarında tanıdığımız bir içerik bulamadık. Listeyi paketteki gibi, virgülleriyle yaz.",
+}
 MAIN_SOURCE_SHARE = 0.25
 
 BOWL = b64encode((Path(__file__).resolve().parent / "bowl.svg").read_bytes()).decode()
@@ -336,6 +345,42 @@ def condition_panel(conditions: Sequence[Condition], sources: Mapping[int, Sourc
         '<p class="fine">Öğünlerin bu kurallarla karşılaştırılır. Uyarı çıkmaması gıdanın senin için kesin güvenli '
         "olduğunu göstermez; paketli ürünlerde etiketi de kontrol et.</p></aside>"
     )
+
+
+def label_verdict(result: LabelAnalysis) -> str:
+    extra = ""
+    if result.verdict in (UNSUITABLE, CAUTION) and result.unknown:
+        extra += f"<p>Ayrıca {len(result.unknown)} içerik hakkında bilgimiz yok.</p>"
+    if result.unchecked_nutrients:
+        extra += f"<p>Paketteki besin tablosundan şunlara da bak: {escape(join(list(result.unchecked_nutrients)))}.</p>"
+    return (
+        f'<div class="bs-verdict {result.verdict}"><h2>{escape(result.verdict_label)}</h2>'
+        f"<p>{escape(VERDICT_TEXTS[result.verdict])}</p>{extra}</div>"
+    )
+
+
+def _label_item(finding: LabelFinding) -> str:
+    reasons = ""
+    for r in finding.reasons:
+        cites = ", ".join(str(i) for i in r.source_ids)
+        note = f" <small>(kaynak {escape(cites)})</small>" if cites else ""
+        reasons += f"<p class=\"why\">{escape(capitalize(r.message))}{note}</p>"
+    return (
+        f'<div class="item"><b>{escape(capitalize(finding.entry.name))}</b><p>{escape(finding.description)}</p>{reasons}'
+        "</div>"
+    )
+
+
+def label_findings(result: LabelAnalysis) -> str:
+    blocks = ""
+    for status in (UNSUITABLE, CAUTION, UNKNOWN, UNSPECIFIED, OK):
+        items = [f for f in result.findings if f.status == status]
+        if items:
+            blocks += (
+                f'<section class="bs-found {status}"><h3>{escape(STATUS_LABELS[status])}<span>{len(items)} içerik</span></h3>'
+                f'{"".join(_label_item(f) for f in items)}</section>'
+            )
+    return blocks
 
 
 def percent_text(value: float | None) -> str:

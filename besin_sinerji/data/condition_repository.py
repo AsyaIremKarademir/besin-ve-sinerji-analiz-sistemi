@@ -18,6 +18,11 @@ def label_tag_names(conn: sqlite3.Connection) -> dict[str, str]:
     return {r["code"]: r["name"] for r in conn.execute("SELECT code, name FROM LabelTag")}
 
 
+def label_tag_sources(conn: sqlite3.Connection) -> dict[str, int]:
+    rows = conn.execute("SELECT code, source_id FROM LabelTag WHERE source_id IS NOT NULL")
+    return {r["code"]: r["source_id"] for r in rows}
+
+
 def upsert_threshold(conn: sqlite3.Connection, threshold: LabelThreshold) -> None:
     conn.execute(
         "INSERT INTO LabelThreshold (code, name, high_above, portion_high_above, low_max, source_id) "
