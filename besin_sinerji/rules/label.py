@@ -35,6 +35,15 @@ STATUS_LABELS = {
     EXPLAINED: "Yapay zekâ açıkladı, doğrulanmadı",
     UNREADABLE: "İçindekiler listesi okunamadı",
 }
+VERDICT_TEXTS = {
+    UNSUITABLE: "Bu üründe profiline uymayan içerikler var.",
+    CAUTION: "Bu üründe dikkat etmen gereken içerikler var.",
+    UNKNOWN: "Tanıdığımız içeriklerde uyarı çıkmadı, ama hakkında bilgimiz olmayan içerikler var.",
+    EXPLAINED: "Bir uyarı çıkmadı, ama bazı içerikleri yapay zekâ açıkladı ve bu bilgiler doğrulanmadı.",
+    UNSPECIFIED: "Bir uyarı çıkmadı, ama bazı içeriklerin hangi madde olduğu etikette yazmıyor.",
+    OK: "Kayıtlarımızda profilin için bir uyarı çıkmadı.",
+    UNREADABLE: "Yazdıklarında tanıdığımız bir içerik bulamadık. Listeyi paketteki gibi, virgülleriyle yaz.",
+}
 NUTRIENT_LABELS = {
     "salt_high": "tuz",
     "sugars_high": "şeker",

@@ -1,0 +1,200 @@
+import sqlite3
+from collections.abc import Iterator
+from typing import Annotated, Literal
+
+from fastapi import Depends, FastAPI, File, HTTPException, Request, UploadFile
+from fastapi.exceptions import RequestValidationError
+from fastapi.responses import JSONResponse
+from pydantic import BaseModel, ConfigDict, Field
+
+from besin_sinerji import service
+from besin_sinerji.api.access import key_matches
+from besin_sinerji.api.payloads import label_payload, options_payload, profile_payload
+from besin_sinerji.assistant.label_explainer import (
+    DAILY_REQUEST_LIMIT,
+    ExplainerError,
+    LabelExplainer,
+    LimitReachedError,
+    prepare_terms,
+)
+from besin_sinerji.assistant.label_reader import MAX_PHOTO_BYTES, UNREADABLE_MARK, LabelReader, PhotoError
+from besin_sinerji.config import Settings
+from besin_sinerji.data import condition_repository, label_repository, profile_repository, rule_repository
+from besin_sinerji.data.db import get_connection
+from besin_sinerji.data.errors import NotFoundError
+from besin_sinerji.profile.validation import validate_profile
+from besin_sinerji.rules.label import analyze_label
+
+KEY_HEADER = "X-Api-Key"
+LABEL_MAX_LENGTH = 3000
+MAX_BODY_BYTES = MAX_PHOTO_BYTES + 64 * 1024
+
+
+class AllergyInput(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    allergen: str = Field(max_length=40)
+    kind: Literal["allergy", "intolerance"] = "allergy"
+    note: str | None = Field(default=None, max_length=200)
+
+
+class ProfileInput(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    display_name: str | None = Field(default=None, max_length=80)
+    age: int
+    sex: str = Field(max_length=20)
+    life_stage: str = Field(default="none", max_length=20)
+    height_cm: float
+    weight_kg: float
+    activity_level: str = Field(max_length=20)
+    diet_pattern: str = Field(default="omnivore", max_length=20)
+    goal: str = Field(default="general", max_length=20)
+    health_context: str | None = Field(default=None, max_length=2000)
+    conditions: list[str] = Field(default_factory=list, max_length=60)
+    allergies: list[AllergyInput] = Field(default_factory=list, max_length=40)
+
+
+class LabelInput(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    profile_id: int
+    text: str = Field(max_length=LABEL_MAX_LENGTH)
+
+
+def _error(status: int, message: str, **extra: object) -> JSONResponse:
+    return JSONResponse({"detail": message, **extra}, status_code=status)
+
+
+def create_app(
+    settings: Settings,
+    access_key: str,
+    reader: LabelReader | None = None,
+    explainer: LabelExplainer | None = None,
+) -> FastAPI:
+    if not access_key:
+        raise ValueError("API için erişim anahtarı gerekli")
+    with get_connection(settings.db_path) as conn:
+        service.prepare_database(conn)
+        tag_names = condition_repository.label_tag_names(conn)
+    reader = reader or LabelReader.from_settings(settings)
+    explainer = explainer or LabelExplainer.from_settings(settings, tag_names)
+    app = FastAPI(title="Besin ve Sinerji API", docs_url=None, redoc_url=None, openapi_url=None)
+
+    def database() -> Iterator[sqlite3.Connection]:
+        with get_connection(settings.db_path) as conn:
+            yield conn
+
+    Database = Annotated[sqlite3.Connection, Depends(database, scope="function")]
+
+    def reserve() -> bool:
+        with get_connection(settings.db_path) as conn:
+            return label_repository.reserve_request(conn, service.today(), DAILY_REQUEST_LIMIT)
+
+    def requests_left() -> int:
+        with get_connection(settings.db_path) as conn:
+            return max(0, DAILY_REQUEST_LIMIT - label_repository.requests_on(conn, service.today()))
+
+    def analysis(conn: sqlite3.Connection, data: LabelInput) -> dict:
+        text = data.text.strip()
+        if not text:
+            raise HTTPException(422, "Önce içindekiler listesini yaz.")
+        profile = profile_repository.get_profile(conn, data.profile_id)
+        result = analyze_label(conn, text, profile)
+        sources = [s for s in rule_repository.list_sources(conn) if s.source_id in result.source_ids]
+        return label_payload(result, profile, condition_repository.list_conditions(conn), sources)
+
+    def stored_profile(conn: sqlite3.Connection, data: ProfileInput, user_id: int | None = None) -> dict:
+        unknown = set(data.conditions) - {c.code for c in condition_repository.list_conditions(conn)}
+        checked = validate_profile(data.model_dump())
+        errors = dict(checked.errors)
+        if unknown:
+            errors["conditions"] = "Listede olmayan bir sağlık durumu seçildi."
+        if errors:
+            raise HTTPException(422, {"message": " ".join(errors.values()), "fields": errors})
+        saved = service.save_profile(conn, checked.profile, user_id)
+        return {"profile": profile_payload(saved), "warnings": list(checked.warnings)}
+
+    @app.middleware("http")
+    async def guard(request: Request, call_next):
+        if not key_matches(access_key, request.headers.get(KEY_HEADER)):
+            return _error(401, "Bağlantı anahtarı yanlış veya eksik.")
+        if request.method in ("POST", "PUT", "PATCH"):
+            length = request.headers.get("content-length", "")
+            if not length.isdigit():
+                return _error(411, "İsteğin boyutu belirtilmemiş.")
+            if int(length) > MAX_BODY_BYTES:
+                return _error(413, "Gönderilen dosya çok büyük. 15 MB'tan küçük bir fotoğraf yükle.")
+        return await call_next(request)
+
+    @app.exception_handler(NotFoundError)
+    async def not_found(request: Request, exc: NotFoundError) -> JSONResponse:
+        return _error(404, "Profil bulunamadı. Silinmiş olabilir.")
+
+    @app.exception_handler(ExplainerError)
+    async def assistant_failed(request: Request, exc: ExplainerError) -> JSONResponse:
+        status = 422 if isinstance(exc, PhotoError) else 429 if isinstance(exc, LimitReachedError) else 503
+        return _error(status, str(exc), requests_left=requests_left())
+
+    @app.exception_handler(RequestValidationError)
+    async def invalid_request(request: Request, exc: RequestValidationError) -> JSONResponse:
+        fields = sorted({str(e["loc"][-1]) for e in exc.errors() if e.get("loc")})
+        return _error(422, "Gönderilen bilgiler eksik veya hatalı.", fields=fields)
+
+    @app.exception_handler(HTTPException)
+    async def http_error(request: Request, exc: HTTPException) -> JSONResponse:
+        if isinstance(exc.detail, dict):
+            return _error(exc.status_code, exc.detail["message"], fields=exc.detail["fields"])
+        return _error(exc.status_code, str(exc.detail))
+
+    @app.get("/status")
+    def status() -> dict:
+        return {
+            "ok": True,
+            "ai_available": reader is not None,
+            "requests_left": requests_left(),
+            "daily_limit": DAILY_REQUEST_LIMIT,
+        }
+
+    @app.get("/options")
+    def options(conn: Database) -> dict:
+        return options_payload(condition_repository.list_conditions(conn))
+
+    @app.get("/profiles")
+    def profiles(conn: Database) -> list[dict]:
+        return [profile_payload(p) for p in profile_repository.list_profiles(conn)]
+
+    @app.post("/profiles", status_code=201)
+    def create_profile(data: ProfileInput, conn: Database) -> dict:
+        return stored_profile(conn, data)
+
+    @app.put("/profiles/{profile_id}")
+    def update_profile(profile_id: int, data: ProfileInput, conn: Database) -> dict:
+        profile_repository.get_profile(conn, profile_id)
+        return stored_profile(conn, data, profile_id)
+
+    @app.post("/label/read")
+    def read_label(photo: Annotated[UploadFile, File()]) -> dict:
+        if reader is None:
+            raise HTTPException(503, "Fotoğraf okumak için bilgisayarda Gemini anahtarı tanımlı olmalı.")
+        text = reader.read(photo.file.read(MAX_PHOTO_BYTES + 1), reserve)[:LABEL_MAX_LENGTH]
+        return {"text": text, "has_unreadable": UNREADABLE_MARK in text, "requests_left": requests_left()}
+
+    @app.post("/label/check")
+    def check_label(data: LabelInput, conn: Database) -> dict:
+        return analysis(conn, data)
+
+    @app.post("/label/explain")
+    def explain_label(data: LabelInput) -> dict:
+        if explainer is None:
+            raise HTTPException(503, "Açıklama almak için bilgisayarda Gemini anahtarı tanımlı olmalı.")
+        with get_connection(settings.db_path) as conn:
+            terms = prepare_terms(analysis(conn, data)["unasked"])
+        if terms:
+            found = explainer.explain(terms, reserve)
+            with get_connection(settings.db_path) as conn:
+                label_repository.save_explanations(conn, found)
+        with get_connection(settings.db_path) as conn:
+            return {**analysis(conn, data), "requests_left": requests_left()}
+
+    return app

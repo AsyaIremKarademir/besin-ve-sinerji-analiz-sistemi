@@ -6,3 +6,6 @@ streamlit>=1.40,<2.0      # Sunum katmanı: profil formu, sohbet arayüzü
 python-dotenv>=1.0,<2.0   # .env dosyasından gizli ayarları okuma (NFR-3)
 google-genai>=3.9,<4.0
 pillow>=10.0,<13.0        # Etiket fotoğrafını okumaya hazırlama
+fastapi>=0.115,<1.0       # Mobil uygulamanın bağlandığı API
+uvicorn>=0.30,<1.0        # API sunucusu
+python-multipart>=0.0.18  # Fotoğraf yükleme

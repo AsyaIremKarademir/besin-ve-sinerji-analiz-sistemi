@@ -26,7 +26,7 @@ from besin_sinerji.response.format import (
 )
 from besin_sinerji.response.generator import contributions
 from besin_sinerji.rules.engine import RuleMatch
-from besin_sinerji.rules.label import CAUTION, EXPLAINED, OK, STATUS_LABELS, UNKNOWN, UNREADABLE, UNSPECIFIED, UNSUITABLE, LabelAnalysis, LabelFinding
+from besin_sinerji.rules.label import CAUTION, EXPLAINED, OK, STATUS_LABELS, UNKNOWN, UNSPECIFIED, UNSUITABLE, VERDICT_TEXTS, LabelAnalysis, LabelFinding
 
 COMPONENT_LABELS = {
     "nonheme_iron": "bitkisel demir",
@@ -45,15 +45,6 @@ COMPONENT_LABELS = {
 }
 LINK_LABELS = {"supportive": "destekler", "reducing": "azaltır", "conditional": "koşullu"}
 CARD_NUTRIENTS = 8
-VERDICT_TEXTS = {
-    UNSUITABLE: "Bu üründe profiline uymayan içerikler var.",
-    CAUTION: "Bu üründe dikkat etmen gereken içerikler var.",
-    UNKNOWN: "Tanıdığımız içeriklerde uyarı çıkmadı, ama hakkında bilgimiz olmayan içerikler var.",
-    EXPLAINED: "Bir uyarı çıkmadı, ama bazı içerikleri yapay zekâ açıkladı ve bu bilgiler doğrulanmadı.",
-    UNSPECIFIED: "Bir uyarı çıkmadı, ama bazı içeriklerin hangi madde olduğu etikette yazmıyor.",
-    OK: "Kayıtlarımızda profilin için bir uyarı çıkmadı.",
-    UNREADABLE: "Yazdıklarında tanıdığımız bir içerik bulamadık. Listeyi paketteki gibi, virgülleriyle yaz.",
-}
 MAIN_SOURCE_SHARE = 0.25
 
 BOWL = b64encode((Path(__file__).resolve().parent / "bowl.svg").read_bytes()).decode()
