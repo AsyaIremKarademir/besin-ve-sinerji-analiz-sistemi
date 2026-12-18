@@ -11,6 +11,10 @@ const light = {
   lentil: '#e0632a',
   leaf: '#2e7d43',
   warn: '#a8400f',
+  peel: '#f2b705',
+  track: '#ece6d8',
+  alert: '#a8400f',
+  hatch: '#fbe3d6',
 };
 
 const dark: typeof light = {
@@ -24,6 +28,10 @@ const dark: typeof light = {
   lentil: '#e0632a',
   leaf: '#58a86c',
   warn: '#ff9a66',
+  peel: '#f2b705',
+  track: '#3b3526',
+  alert: '#a8400f',
+  hatch: '#4d2a18',
 };
 
 export type Palette = typeof light;

@@ -1,7 +1,7 @@
 import * as SecureStore from 'expo-secure-store';
 import { createContext, type ReactNode, use, useEffect, useState } from 'react';
 
-import { errorText, getOptions, getProfiles, saveProfile } from './client';
+import { deleteProfile, errorText, getOptions, getProfiles, saveProfile } from './client';
 import type { Connection } from './connection';
 import { useConnection } from './connection-context';
 import type { Options, Profile, ProfileInput, SavedProfile } from './types';
@@ -19,6 +19,7 @@ type ProfileState = {
   reload: () => void;
   select: (id: number) => void;
   save: (input: ProfileInput, id?: number) => Promise<SavedProfile>;
+  remove: (id: number) => Promise<void>;
 };
 
 const ProfileContext = createContext<ProfileState | null>(null);
@@ -72,6 +73,12 @@ export function ProfileProvider({ children }: { children: ReactNode }) {
     return saved;
   };
 
+  const remove = async (id: number) => {
+    if (!connection) throw new Error('Bağlantı yok');
+    await deleteProfile(connection, id);
+    setLoaded((old) => (old?.profiles ? { ...old, profiles: old.profiles.filter((p) => p.id !== id) } : old));
+  };
+
   return (
     <ProfileContext
       value={{
@@ -83,6 +90,7 @@ export function ProfileProvider({ children }: { children: ReactNode }) {
         reload: () => setRound((r) => r + 1),
         select,
         save,
+        remove,
       }}>
       {children}
     </ProfileContext>

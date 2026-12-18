@@ -1,13 +1,26 @@
 import { File } from 'expo-file-system';
 
 import type { Connection } from './connection';
-import type { LabelResult, Options, Profile, ProfileInput, ReadResult, SavedProfile } from './types';
+import type {
+  DayData,
+  HistoryEntry,
+  LabelResult,
+  MealReply,
+  Options,
+  Profile,
+  ProfileDetails,
+  ProfileInput,
+  ReadResult,
+  SavedProfile,
+} from './types';
 
 export type Status = {
   ok: boolean;
   ai_available: boolean;
   requests_left: number;
   daily_limit: number;
+  chat_ai: boolean;
+  save_history: boolean;
 };
 
 export class ApiError extends Error {
@@ -105,4 +118,51 @@ export function explainLabel(connection: Connection, profileId: number, text: st
     },
     READ_TIMEOUT_MS,
   );
+}
+
+const CHAT_TIMEOUT_MS = 90000;
+
+export function sendMeal(connection: Connection, profileId: number, text: string, save: boolean): Promise<MealReply> {
+  return call<MealReply>(
+    connection,
+    '/meals/chat',
+    {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ profile_id: profileId, text, save }),
+    },
+    CHAT_TIMEOUT_MS,
+  );
+}
+
+export function clearChat(connection: Connection, profileId: number): Promise<unknown> {
+  return call(connection, `/meals/chat/${profileId}`, { method: 'DELETE' });
+}
+
+export function getToday(connection: Connection, profileId: number): Promise<DayData> {
+  return call<DayData>(connection, `/profiles/${profileId}/today`);
+}
+
+export function getHistory(connection: Connection, profileId: number): Promise<HistoryEntry[]> {
+  return call<HistoryEntry[]>(connection, `/profiles/${profileId}/history`);
+}
+
+export function deleteHistory(connection: Connection, profileId: number): Promise<{ deleted: number }> {
+  return call<{ deleted: number }>(connection, `/profiles/${profileId}/history`, { method: 'DELETE' });
+}
+
+export function deleteMeal(connection: Connection, profileId: number, mealId: number): Promise<unknown> {
+  return call(connection, `/profiles/${profileId}/history/${mealId}`, { method: 'DELETE' });
+}
+
+export function exportProfile(connection: Connection, profileId: number): Promise<unknown> {
+  return call(connection, `/profiles/${profileId}/export`);
+}
+
+export function getDetails(connection: Connection, profileId: number): Promise<ProfileDetails> {
+  return call<ProfileDetails>(connection, `/profiles/${profileId}/details`);
+}
+
+export function deleteProfile(connection: Connection, profileId: number): Promise<unknown> {
+  return call(connection, `/profiles/${profileId}`, { method: 'DELETE' });
 }

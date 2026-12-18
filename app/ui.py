@@ -24,28 +24,22 @@ from besin_sinerji.response.format import (
     number,
     pct,
 )
-from besin_sinerji.response.generator import contributions
+from besin_sinerji.response.view import (
+    LINK_LABELS,
+    day_nutrients,
+    day_note_lines,
+    gauge_state,
+    has_partial,
+    nutrient_view,
+    pair_sides,
+    rule_texts,
+    split_warnings,
+    suggestion_cover,
+    top_nutrients,
+)
 from besin_sinerji.rules.engine import RuleMatch
 from besin_sinerji.rules.label import CAUTION, EXPLAINED, OK, STATUS_LABELS, UNKNOWN, UNSPECIFIED, UNSUITABLE, VERDICT_TEXTS, LabelAnalysis, LabelFinding
 
-COMPONENT_LABELS = {
-    "nonheme_iron": "bitkisel demir",
-    "heme_iron": "hayvansal demir",
-    "vitamin_c": "C vitamini",
-    "vitamin_d": "D vitamini",
-    "polyphenol": "polifenol",
-    "phytate": "fitat",
-    "oxalate": "oksalat",
-    "calcium": "kalsiyum",
-    "zinc": "çinko",
-    "copper": "bakır",
-    "curcumin": "kurkumin",
-    "piperine": "piperin",
-    "fat": "yağ",
-}
-LINK_LABELS = {"supportive": "destekler", "reducing": "azaltır", "conditional": "koşullu"}
-CARD_NUTRIENTS = 8
-MAIN_SOURCE_SHARE = 0.25
 
 BOWL = b64encode((Path(__file__).resolve().parent / "bowl.svg").read_bytes()).decode()
 
@@ -79,19 +73,14 @@ def meter(percent: float | None, tone: str = "") -> str:
 
 
 def nutrient_row(c: NutrientComparison) -> str:
-    limit = c.code == "sodium" and c.percent_of_upper is not None
-    percent = c.percent_of_upper if limit else c.percent_of_target
-    name = f"{c.name}, üst sınır" if limit else c.name
-    if c.amount is None:
-        return f'<div class="bs-row is-missing"><b>{escape(name)}</b><span>veri yok</span>{meter(None)}<em>–</em></div>'
-    tone = "warn" if limit else "full" if percent is not None and percent >= 100 else ""
-    value = amount(c.amount, c.unit) + ("*" if c.is_partial else "")
-    share = "–" if percent is None else pct(percent)
-    return f'<div class="bs-row"><b>{escape(name)}</b><span>{escape(value)}</span>{meter(percent, tone)}<em>{share}</em></div>'
-
-
-def ranked(nutrients: Iterable[NutrientComparison]) -> list[NutrientComparison]:
-    return sorted(nutrients, key=lambda c: (c.percent_of_target is None, -(c.percent_of_target or 0)))
+    view = nutrient_view(c)
+    name = escape(view["name"])
+    if view["missing"]:
+        return f'<div class="bs-row is-missing"><b>{name}</b><span>veri yok</span>{meter(None)}<em>–</em></div>'
+    return (
+        f'<div class="bs-row"><b>{name}</b><span>{escape(view["value"])}</span>'
+        f'{meter(view["percent"], view["tone"])}<em>{view["percent_text"]}</em></div>'
+    )
 
 
 def macro_bar(macros: Sequence[MacroShare], detailed: bool = False) -> str:
@@ -105,32 +94,22 @@ def macro_bar(macros: Sequence[MacroShare], detailed: bool = False) -> str:
     return f'<div class="bs-macros"><div class="bar">{parts}</div><div class="names">{labels}</div></div>'
 
 
-def _foods(match: RuleMatch, component: str, meal: MealNutrients) -> list[str]:
-    if component in match.tag_foods:
-        return list(match.tag_foods[component])
-    found = contributions(meal, component)
-    return [label for label, value in found if value >= found[0][1] * MAIN_SOURCE_SHARE]
-
-
-def _side(foods: list[str], component: str, same: bool) -> str:
-    label = COMPONENT_LABELS.get(component, component)
-    names = capitalize(join(foods))
-    main, note = (capitalize(label), names) if same or not foods else (names, label)
+def _side(side: tuple[str, str]) -> str:
+    main, note = side
     return f"<div><b>{escape(main)}</b><small>{escape(note)}</small></div>"
 
 
 def pair(match: RuleMatch, meal: MealNutrients) -> str:
     rule = match.rule
-    first, second = (_foods(match, c, meal) for c in (rule.component_a, rule.component_b))
-    same = sorted(first) == sorted(second)
+    first, second = pair_sides(match, meal)
     text = escape(rule.effect_text)
     if rule.suggestion_text:
         text += f" {escape(rule.suggestion_text)}"
     evidence = capitalize(EVIDENCE_LABELS.get(rule.evidence_level, rule.evidence_level))
     cites = ", ".join(str(i) for i in sorted(rule.source_ids))
     return (
-        f'<div class="bs-pair {rule.direction}"><div class="ends">{_side(first, rule.component_a, same)}'
-        f'<span class="link">{LINK_LABELS.get(rule.direction, "")}</span>{_side(second, rule.component_b, same)}</div>'
+        f'<div class="bs-pair {rule.direction}"><div class="ends">{_side(first)}'
+        f'<span class="link">{LINK_LABELS.get(rule.direction, "")}</span>{_side(second)}</div>'
         f"<p>{text} <small>{escape(evidence)}, kaynak {escape(cites)}</small></p></div>"
     )
 
@@ -149,21 +128,12 @@ def _hint_block(hints: Sequence[str]) -> str:
 
 
 def _warning_blocks(warnings: Iterable[Mapping], extra: Sequence[str] = ()) -> str:
-    alerts: list[str] = []
-    hints: list[str] = []
-    for w in warnings:
-        cites = ", ".join(str(i) for i in w.get("source_ids") or ())
-        text = w["message"] + (f" (kaynak {cites})" if cites else "")
-        (hints if w["kind"] == "condition" and w["severity"] == "low" else alerts).append(text)
-    return _alert_block([*alerts, *extra]) + _hint_block(hints)
+    alerts, hints = split_warnings(warnings, extra)
+    return _alert_block(alerts) + _hint_block(hints)
 
 
 def _top_nutrients(nutrients: Iterable[NutrientComparison]) -> str:
-    top = [
-        c
-        for c in ranked(nutrients)
-        if c.percent_of_target is not None and c.code not in ("sodium", "carbohydrate", "fat")
-    ][:CARD_NUTRIENTS]
+    top = top_nutrients(nutrients)
     if not top:
         return ""
     return (
@@ -173,7 +143,7 @@ def _top_nutrients(nutrients: Iterable[NutrientComparison]) -> str:
 
 
 def partial_note(nutrients: Iterable[NutrientComparison]) -> str:
-    if not any(c.is_partial for c in nutrients):
+    if not has_partial(nutrients):
         return ""
     return '<p class="fine">* Bazı gıdalarda veri eksik, gerçek değer daha yüksek olabilir.</p>'
 
@@ -191,10 +161,6 @@ def _card(meal_time: str, count: int, total_g: float, energy: EnergyComparison |
     )
 
 
-def _rule_texts(matches: Iterable[RuleMatch]) -> list[str]:
-    return [" ".join(t for t in (m.rule.effect_text, m.rule.suggestion_text) if t) for m in matches]
-
-
 def meal_card(analysis: MealAnalysis) -> str:
     meal, comparison, rules = analysis.meal, analysis.comparison, analysis.rules
     statuses = {i.food_name: i.portion_status for i in analysis.parse.items if i.food_id is not None}
@@ -209,10 +175,10 @@ def meal_card(analysis: MealAnalysis) -> str:
             f'<div class="bs-row food"><b>{escape(capitalize(item.label))}</b><span>{approx}{number(item.amount_g, 0)} g</span>'
             f'{meter(part, "food")}<em>{energy_text}</em></div>'
         )
-    warnings = _warning_blocks(map(asdict, analysis.checks.warnings), _rule_texts(rules.by_direction("caution")))
+    warnings = _warning_blocks(map(asdict, analysis.checks.warnings), rule_texts(rules.by_direction("caution")))
     pairs = "".join(pair(m, meal) for d in LINK_LABELS for m in rules.by_direction(d))
     favors = [w.message for w in analysis.checks.favors]
-    context = "".join(f"<p>{escape(t)}</p>" for t in [*_rule_texts(rules.by_direction("context")), *favors])
+    context = "".join(f"<p>{escape(t)}</p>" for t in [*rule_texts(rules.by_direction("context")), *favors])
     body = warnings + f'<div class="foods">{foods}</div>' + macro_bar(comparison.macros)
     body += _top_nutrients(comparison.nutrients.values())
     body += f"<h4>Tabağındaki eşleşmeler</h4>{pairs}" if pairs else ""
@@ -242,9 +208,7 @@ def day_label(advice: DailyAdvice, full: bool = False) -> str:
     meals = f"{advice.meal_count} öğün" if advice.meal_count else "Henüz öğün yok"
     rows = ""
     shown = []
-    for c in advice.comparison.nutrients.values():
-        if c.code in ("carbohydrate", "fat") or (c.target_amount is None and c.percent_of_upper is None):
-            continue
+    for c in day_nutrients(advice):
         if advice.meal_count:
             shown.append(c)
             rows += nutrient_row(c)
@@ -264,12 +228,7 @@ def energy_gauge(energy: EnergyComparison, left: tuple[float, float] | None, mac
     kcal = energy.kcal or 0
     top = max(energy.kcal_max * 1.12, kcal * 1.05)
     start, end, now = (v / top * 100 for v in (energy.kcal_min, energy.kcal_max, kcal))
-    if kcal > energy.kcal_max:
-        state = "Tahmini ihtiyacını aştın."
-    elif left is not None and left[0] > 0:
-        state = f"İhtiyaç aralığına girmek için en az {number(left[0], 0)} kcal kaldı."
-    else:
-        state = "Tahmini ihtiyaç aralığındasın."
+    state = gauge_state(energy, left)
     return (
         f'<section class="bs-gauge"><div class="say"><strong>{number(kcal, 0)}<small>kcal</small></strong><p>{state}</p></div>'
         f'<div class="plot"><div class="track"><i class="need" style="left:{start:.1f}%;width:{end - start:.1f}%"></i>'
@@ -279,7 +238,7 @@ def energy_gauge(energy: EnergyComparison, left: tuple[float, float] | None, mac
 
 
 def _suggestion(s: FoodSuggestion) -> str:
-    cover = "eksiğin tamamı" if s.covers_remaining else f"hedefin {pct(s.percent_of_target)} kadarı"
+    cover = suggestion_cover(s)
     energy = "" if s.kcal is None else f", {number(s.kcal, 0)} kcal"
     extra = f"<small>Ayrıca {escape(join(list(s.also_covers)))}</small>" if s.also_covers else ""
     mark = " (tahmini)" if s.estimated else ""
@@ -305,10 +264,7 @@ def suggestion_blocks(advice: DailyAdvice) -> str:
 
 
 def day_notes(advice: DailyAdvice) -> str:
-    lines = []
-    if advice.met:
-        lines.append(f"Bugün hedefini karşıladığın besin ögeleri: {join(list(advice.met))}.")
-    lines += list(advice.notes)
+    lines = day_note_lines(advice)
     return '<div class="bs-notes">' + "".join(f"<p>{escape(line)}</p>" for line in lines) + "</div>"
 
 

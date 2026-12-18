@@ -30,6 +30,7 @@ from besin_sinerji.profile.validation import (
     validate_profile,
 )
 from besin_sinerji.response.format import MEAL_TIME_LABELS, number
+from besin_sinerji.response.view import details_text, fallback_text
 from besin_sinerji.rules.checks import ALLERGEN_LABELS
 from besin_sinerji.rules.conditions import PREGNANCY, active_codes, conditions_in_note
 from besin_sinerji.rules.label import analyze_label
@@ -334,23 +335,6 @@ def show_message(message: dict, index: int) -> None:
                 st.markdown(message["details"])
         if message.get("saved"):
             st.caption("Bu analiz geçmişine kaydedildi.")
-
-
-def fallback_text(text: str, analysis: MealAnalysis) -> str:
-    parts = [text.split("\n\n", 1)[0]] if text.startswith("_") else []
-    clarify = analysis.response.section("clarify")
-    if clarify is not None:
-        parts += [f"**{clarify.title}**", "\n".join(f"- {line}" for line in clarify.lines)]
-    return "\n\n".join(parts) or "Yazdıklarını şöyle hesapladım:"
-
-
-def details_text(analysis: MealAnalysis) -> str:
-    response = analysis.response
-    notes = response.section("notes")
-    parts = ["\n".join(f"- {line}" for line in notes.lines)] if notes else []
-    if response.sources:
-        parts.append("**Kaynaklar**\n" + "\n".join(f"- {s.citation}" for s in response.sources))
-    return "\n\n".join(parts)
 
 
 def ask(profile: UserProfile, text: str, assistant: NutritionAssistant | None) -> dict:

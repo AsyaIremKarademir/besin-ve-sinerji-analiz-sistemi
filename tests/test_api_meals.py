@@ -1,0 +1,168 @@
+from __future__ import annotations
+
+import dataclasses
+
+import pytest
+from fastapi.testclient import TestClient
+
+from besin_sinerji import service
+from besin_sinerji.api.server import KEY_HEADER, create_app
+from besin_sinerji.config import load_settings
+from besin_sinerji.data.db import get_connection
+from besin_sinerji.data.profile_repository import get_profile
+
+KEY = "deneme-anahtari"
+LENTIL = "Öğlen 1 kase mercimek çorbası, yarım limon ve 1 dilim tam buğday ekmeği"
+PROFILE = {
+    "age": 30,
+    "sex": "female",
+    "height_cm": 165,
+    "weight_kg": 60,
+    "activity_level": "low_active",
+    "conditions": ["hypertension"],
+    "allergies": [{"allergen": "tree_nut"}],
+}
+
+
+@pytest.fixture
+def settings(tmp_path):
+    base = load_settings(env_file=tmp_path / "olmayan.env")
+    return dataclasses.replace(base, db_path=tmp_path / "deneme.db", gemini_api_key=None)
+
+
+@pytest.fixture
+def client(settings):
+    return TestClient(create_app(settings, KEY), headers={KEY_HEADER: KEY})
+
+
+@pytest.fixture
+def profile_id(client):
+    return client.post("/profiles", json=PROFILE).json()["profile"]["id"]
+
+
+def _chat(client, profile_id, text, save=False):
+    answer = client.post("/meals/chat", json={"profile_id": profile_id, "text": text, "save": save})
+    assert answer.status_code == 200
+    return answer.json()
+
+
+def test_status_tells_chat_and_history_settings(client):
+    body = client.get("/status").json()
+    assert body["chat_ai"] is False
+    assert body["save_history"] is False
+
+
+def test_meal_card_matches_the_analysis(client, settings, profile_id):
+    message = _chat(client, profile_id, LENTIL)
+    with get_connection(settings.db_path) as conn:
+        analysis = service.analyze_meal(conn, LENTIL, get_profile(conn, profile_id)).analysis
+    card = message["card"]
+    assert [f["name"].lower() for f in card["foods"]] == [i.label.lower() for i in analysis.meal.items]
+    assert card["kcal"] == pytest.approx(analysis.comparison.energy.kcal)
+    assert card["meal_time"] == "Öğle yemeği"
+    assert any(p["direction"] == "supportive" for p in card["pairs"])
+    assert len(card["top"]) <= 8
+    assert message["saved"] is False
+    assert {r["name"] for r in message["breakdown"]} <= {r["name"] for r in message["nutrients"]}
+
+
+def test_allergy_warning_reaches_the_phone(client, profile_id):
+    alerts = _chat(client, profile_id, "1 kase aşure")["card"]["alerts"]
+    assert any("sert kabuklu" in a for a in alerts)
+
+
+def test_unclear_meal_asks_instead_of_guessing(client, profile_id):
+    message = _chat(client, profile_id, "bir tabak yemek yedim")
+    assert message["card"] is None
+    assert "Netleştirmem gerekenler" in message["text"]
+
+
+def test_empty_and_too_long_meal_text(client, profile_id):
+    assert client.post("/meals/chat", json={"profile_id": profile_id, "text": " "}).status_code == 422
+    assert client.post("/meals/chat", json={"profile_id": profile_id, "text": "a" * 1001}).status_code == 422
+
+
+def test_unsaved_meals_count_for_today_only_in_this_session(client, profile_id):
+    empty = client.get(f"/profiles/{profile_id}/today").json()
+    assert empty["meal_count"] == 0 and empty["gauge"] is None
+    assert all(r["percent"] == 0 for r in empty["nutrients"])
+    _chat(client, profile_id, LENTIL)
+    day = client.get(f"/profiles/{profile_id}/today").json()
+    assert day["meal_count"] == 1
+    assert day["gauge"]["kcal"] > 0
+    assert day["gaps"] and all(g["foods"] for g in day["gaps"])
+    assert client.get(f"/profiles/{profile_id}/history").json() == []
+
+
+def test_saved_meal_goes_to_history_and_is_not_counted_twice(client, profile_id):
+    assert _chat(client, profile_id, LENTIL, save=True)["saved"] is True
+    assert client.get(f"/profiles/{profile_id}/today").json()["meal_count"] == 1
+    entries = client.get(f"/profiles/{profile_id}/history").json()
+    assert len(entries) == 1
+    assert entries[0]["text"] == LENTIL
+    assert entries[0]["card"]["foods"]
+    assert "Kaynaklar" in entries[0]["details"]
+
+
+def test_history_delete_and_export(client, profile_id):
+    for _ in range(2):
+        _chat(client, profile_id, LENTIL, save=True)
+    entries = client.get(f"/profiles/{profile_id}/history").json()
+    assert client.delete(f"/profiles/{profile_id}/history/{entries[0]['id']}").json() == {"ok": True}
+    assert client.delete(f"/profiles/{profile_id}/history/{entries[0]['id']}").status_code == 404
+    exported = client.get(f"/profiles/{profile_id}/export").json()
+    assert exported["profile"]["user_id"] == profile_id
+    assert len(exported["meals"]) == 1
+    assert client.delete(f"/profiles/{profile_id}/history").json() == {"deleted": 1}
+
+
+def test_meal_of_another_profile_cannot_be_deleted(client, profile_id):
+    _chat(client, profile_id, LENTIL, save=True)
+    meal_id = client.get(f"/profiles/{profile_id}/history").json()[0]["id"]
+    other = client.post("/profiles", json=PROFILE).json()["profile"]["id"]
+    assert client.delete(f"/profiles/{other}/history/{meal_id}").status_code == 404
+    assert len(client.get(f"/profiles/{profile_id}/history").json()) == 1
+
+
+def test_profile_details(client, profile_id):
+    body = client.get(f"/profiles/{profile_id}/details").json()
+    assert body["energy"]["kcal_min"] < body["energy"]["kcal_max"]
+    assert [c["name"] for c in body["conditions"]["items"]] == ["Yüksek tansiyon"]
+    assert body["conditions"]["items"][0]["sources"]
+    assert "kesin güvenli" in body["conditions"]["note"]
+
+
+def test_pregnancy_shows_in_condition_panel(client):
+    pid = client.post("/profiles", json={**PROFILE, "conditions": [], "life_stage": "pregnant"}).json()["profile"]["id"]
+    names = [c["name"] for c in client.get(f"/profiles/{pid}/details").json()["conditions"]["items"]]
+    assert names and all(names)
+
+
+def test_deleting_profile_removes_everything(client, profile_id):
+    _chat(client, profile_id, LENTIL, save=True)
+    assert client.delete(f"/profiles/{profile_id}").json() == {"ok": True}
+    for path in ("today", "history", "details", "export"):
+        assert client.get(f"/profiles/{profile_id}/{path}").status_code == 404
+    assert client.delete(f"/profiles/{profile_id}").status_code == 404
+
+
+def test_clear_chat(client, profile_id):
+    _chat(client, profile_id, LENTIL)
+    assert client.delete(f"/meals/chat/{profile_id}").json() == {"ok": True}
+    assert client.get(f"/profiles/{profile_id}/today").json()["meal_count"] == 1
+
+
+@pytest.mark.parametrize(
+    "method, path",
+    [
+        ("post", "/meals/chat"),
+        ("delete", "/meals/chat/1"),
+        ("get", "/profiles/1/today"),
+        ("get", "/profiles/1/history"),
+        ("delete", "/profiles/1/history"),
+        ("get", "/profiles/1/export"),
+        ("delete", "/profiles/1"),
+    ],
+)
+def test_new_routes_need_the_key(settings, method, path):
+    assert getattr(TestClient(create_app(settings, KEY)), method)(path).status_code == 401

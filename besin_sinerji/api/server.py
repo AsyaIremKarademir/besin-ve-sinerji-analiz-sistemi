@@ -9,7 +9,16 @@ from pydantic import BaseModel, ConfigDict, Field
 
 from besin_sinerji import service
 from besin_sinerji.api.access import key_matches
+from besin_sinerji.api.meals import (
+    ChatStore,
+    conditions_payload,
+    day_payload,
+    energy_payload,
+    history_payload,
+    reply_message,
+)
 from besin_sinerji.api.payloads import label_payload, options_payload, profile_payload
+from besin_sinerji.assistant.agent import NutritionAssistant, answer
 from besin_sinerji.assistant.label_explainer import (
     DAILY_REQUEST_LIMIT,
     ExplainerError,
@@ -22,7 +31,10 @@ from besin_sinerji.config import Settings
 from besin_sinerji.data import condition_repository, label_repository, profile_repository, rule_repository
 from besin_sinerji.data.db import get_connection
 from besin_sinerji.data.errors import NotFoundError
+from besin_sinerji.data.schema import MEAL_TEXT_MAX_LENGTH
+from besin_sinerji.profile.energy import estimate_energy
 from besin_sinerji.profile.validation import validate_profile
+from besin_sinerji.rules.conditions import active_codes
 from besin_sinerji.rules.label import analyze_label
 
 KEY_HEADER = "X-Api-Key"
@@ -56,6 +68,14 @@ class ProfileInput(BaseModel):
     allergies: list[AllergyInput] = Field(default_factory=list, max_length=40)
 
 
+class MealInput(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    profile_id: int
+    text: str = Field(max_length=MEAL_TEXT_MAX_LENGTH)
+    save: bool = False
+
+
 class LabelInput(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
@@ -72,6 +92,7 @@ def create_app(
     access_key: str,
     reader: LabelReader | None = None,
     explainer: LabelExplainer | None = None,
+    assistant: NutritionAssistant | None = None,
 ) -> FastAPI:
     if not access_key:
         raise ValueError("API için erişim anahtarı gerekli")
@@ -80,6 +101,8 @@ def create_app(
         tag_names = condition_repository.label_tag_names(conn)
     reader = reader or LabelReader.from_settings(settings)
     explainer = explainer or LabelExplainer.from_settings(settings, tag_names)
+    assistant = assistant or NutritionAssistant.from_settings(settings)
+    chats = ChatStore()
     app = FastAPI(title="Besin ve Sinerji API", docs_url=None, redoc_url=None, openapi_url=None)
 
     def reserve() -> bool:
@@ -127,7 +150,7 @@ def create_app(
 
     @app.exception_handler(NotFoundError)
     async def not_found(request: Request, exc: NotFoundError) -> JSONResponse:
-        return _error(404, "Profil bulunamadı. Silinmiş olabilir.")
+        return _error(404, f"{exc.entity} bulunamadı. Silinmiş olabilir.")
 
     @app.exception_handler(ExplainerError)
     async def assistant_failed(request: Request, exc: ExplainerError) -> JSONResponse:
@@ -152,6 +175,8 @@ def create_app(
             "ai_available": reader is not None,
             "requests_left": requests_left(),
             "daily_limit": DAILY_REQUEST_LIMIT,
+            "chat_ai": assistant is not None,
+            "save_history": settings.save_history,
         }
 
     @app.get("/options")
@@ -200,5 +225,79 @@ def create_app(
                 label_repository.save_explanations(conn, found)
         with get_connection(settings.db_path) as conn:
             return {**analysis(conn, data), "requests_left": requests_left()}
+
+    @app.get("/profiles/{profile_id}/details")
+    def profile_details(profile_id: int) -> dict:
+        with get_connection(settings.db_path) as conn:
+            profile = profile_repository.get_profile(conn, profile_id)
+            codes = active_codes(profile)
+            conditions = [c for c in condition_repository.list_conditions(conn) if c.code in codes]
+            sources = {s.source_id: s for s in rule_repository.list_sources(conn)}
+        return {"energy": energy_payload(estimate_energy(profile)), "conditions": conditions_payload(conditions, sources)}
+
+    @app.delete("/profiles/{profile_id}")
+    def delete_profile(profile_id: int) -> dict:
+        with get_connection(settings.db_path) as conn:
+            service.delete_user(conn, profile_id)
+        chats.forget(profile_id)
+        return {"ok": True}
+
+    @app.post("/meals/chat")
+    def chat(data: MealInput) -> dict:
+        text = data.text.strip()
+        if not text:
+            raise HTTPException(422, "Önce yediklerini yaz.")
+        session = chats.get(data.profile_id)
+        with session.lock:
+            with get_connection(settings.db_path) as conn:
+                profile = profile_repository.get_profile(conn, data.profile_id)
+                try:
+                    reply = answer(
+                        conn, profile, text, assistant, session.history, data.save, session.items, session.meals
+                    )
+                except ValueError as exc:
+                    return {"text": str(exc), "card": None, "saved": False}
+            if not reply.fallback:
+                session.history[:] = reply.history
+            latest = reply.latest
+            if latest is not None and latest.analysis.meal.items and not latest.saved:
+                session.items.extend(service.meal_items(latest.analysis))
+                session.meals += 1
+        return reply_message(reply)
+
+    @app.delete("/meals/chat/{profile_id}")
+    def clear_chat(profile_id: int) -> dict:
+        chats.clear_chat(profile_id)
+        return {"ok": True}
+
+    @app.get("/profiles/{profile_id}/today")
+    def today(profile_id: int) -> dict:
+        session = chats.get(profile_id)
+        with get_connection(settings.db_path) as conn:
+            profile = profile_repository.get_profile(conn, profile_id)
+            return day_payload(service.day_advice(conn, profile, list(session.items), session.meals))
+
+    @app.get("/profiles/{profile_id}/history")
+    def history(profile_id: int) -> list[dict]:
+        with get_connection(settings.db_path) as conn:
+            profile_repository.get_profile(conn, profile_id)
+            return history_payload(service.history(conn, profile_id))
+
+    @app.delete("/profiles/{profile_id}/history")
+    def delete_history(profile_id: int) -> dict:
+        with get_connection(settings.db_path) as conn:
+            profile_repository.get_profile(conn, profile_id)
+            return {"deleted": service.delete_history(conn, profile_id)}
+
+    @app.delete("/profiles/{profile_id}/history/{meal_id}")
+    def delete_meal(profile_id: int, meal_id: int) -> dict:
+        with get_connection(settings.db_path) as conn:
+            service.delete_meal(conn, profile_id, meal_id)
+        return {"ok": True}
+
+    @app.get("/profiles/{profile_id}/export")
+    def export(profile_id: int) -> dict:
+        with get_connection(settings.db_path) as conn:
+            return service.export_data(conn, profile_id)
 
     return app

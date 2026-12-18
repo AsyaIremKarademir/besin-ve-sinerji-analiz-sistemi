@@ -70,3 +70,98 @@ export type LabelResult = {
   safety_note: string;
   requests_left?: number;
 };
+
+export type NutrientRow = {
+  name: string;
+  value: string;
+  percent: number | null;
+  percent_text: string;
+  tone: '' | 'warn' | 'full';
+  missing: boolean;
+};
+
+export type Macro = { code: string; name: string; percent: number; position: string | null };
+
+export type Pair = {
+  direction: string;
+  link: string;
+  first: { main: string; note: string };
+  second: { main: string; note: string };
+  text: string;
+  evidence: string;
+  source_ids: number[];
+};
+
+export type MealCardData = {
+  meal_time: string;
+  food_count: number;
+  total_g: number;
+  kcal: number | null;
+  percent_of_need: number | null;
+  foods: { name: string; grams: number; estimated: boolean; kcal: number | null; share: number | null }[];
+  alerts: string[];
+  hints: string[];
+  macros: Macro[];
+  top: NutrientRow[];
+  partial: boolean;
+  pairs: Pair[];
+  context: string[];
+};
+
+export type MealReply = {
+  text: string;
+  card: MealCardData | null;
+  saved: boolean;
+  breakdown?: {
+    name: string;
+    unit: string;
+    total: number;
+    percent: number | null;
+    foods: { name: string; value: number | null }[];
+  }[];
+  nutrients?: {
+    name: string;
+    amount: number | null;
+    unit: string;
+    target: number | null;
+    percent: number | null;
+    data: string;
+  }[];
+  details?: string;
+};
+
+export type DayData = {
+  meal_count: number;
+  kcal: number;
+  need: { min: number; max: number } | null;
+  gauge: { kcal: number; state: string } | null;
+  macros: Macro[];
+  nutrients: NutrientRow[];
+  partial: boolean;
+  gaps: {
+    name: string;
+    text: string;
+    percent: number;
+    foods: { name: string; portion: string; percent: number; gain: string; also: string | null }[];
+  }[];
+  all_met: boolean;
+  notes: string[];
+};
+
+export type HistoryEntry = {
+  id: number;
+  day: string;
+  time: string;
+  meal_time: string;
+  text: string;
+  card: MealCardData | null;
+  details: string | null;
+};
+
+export type ProfileDetails = {
+  energy: { kcal_min: number; kcal_max: number; bmr: number; notes: string[] };
+  conditions: {
+    items: { name: string; summary: string; sources: { title: string; url: string | null }[] }[];
+    note: string | null;
+  };
+};
