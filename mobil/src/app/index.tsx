@@ -5,6 +5,7 @@ import { ActivityIndicator, ScrollView, StyleSheet, Text, View } from 'react-nat
 import { errorText, getStatus, type Status } from '@/api/client';
 import type { Connection } from '@/api/connection';
 import { useConnection } from '@/api/connection-context';
+import { useProfiles } from '@/api/profile-context';
 import { ProfileCard } from '@/profile-card';
 import { usePalette } from '@/theme';
 import { Button, Notice } from '@/ui';
@@ -14,6 +15,7 @@ type Result = { connection: Connection; round: number; status?: Status; error?: 
 export default function Home() {
   const p = usePalette();
   const { connection, loading } = useConnection();
+  const { profile } = useProfiles();
   const [round, setRound] = useState(0);
   const [result, setResult] = useState<Result | null>(null);
 
@@ -43,6 +45,8 @@ export default function Home() {
         Paketteki içindekiler listesinin fotoğrafını çek, neyin ne olduğunu ve sana uyup uymadığını gör.
       </Text>
 
+      {profile ? <Button title="Etiketi tara" onPress={() => router.push('/tara')} /> : null}
+
       <ProfileCard />
 
       {checking ? <ActivityIndicator color={p.ink} /> : null}
@@ -59,8 +63,6 @@ export default function Home() {
         <Button title="Bağlantıyı yenile" kind="secondary" busy={checking} onPress={() => setRound((r) => r + 1)} />
         <Button title="Bağlantıyı değiştir" kind="secondary" onPress={() => router.push('/baglanti')} />
       </View>
-
-      <Text style={[styles.footnote, { color: p.mute }]}>Tarama ve sonuç ekranları sonraki adımlarda eklenecek.</Text>
     </ScrollView>
   );
 }
@@ -71,5 +73,4 @@ const styles = StyleSheet.create({
   title: { fontSize: 28, fontWeight: '800' },
   lead: { fontSize: 16, lineHeight: 23 },
   actions: { gap: 10 },
-  footnote: { fontSize: 13, lineHeight: 18 },
 });

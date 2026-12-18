@@ -1,3 +1,4 @@
+import logging
 import sqlite3
 from typing import Annotated, Literal
 
@@ -25,6 +26,7 @@ from besin_sinerji.profile.validation import validate_profile
 from besin_sinerji.rules.label import analyze_label
 
 KEY_HEADER = "X-Api-Key"
+log = logging.getLogger("uvicorn.error")
 LABEL_MAX_LENGTH = 3000
 MAX_BODY_BYTES = MAX_PHOTO_BYTES + 64 * 1024
 
@@ -111,12 +113,15 @@ def create_app(
     @app.middleware("http")
     async def guard(request: Request, call_next):
         if not key_matches(access_key, request.headers.get(KEY_HEADER)):
+            log.warning("Anahtarsız istek reddedildi: %s %s", request.method, request.url.path)
             return _error(401, "Bağlantı anahtarı yanlış veya eksik.")
         if request.method in ("POST", "PUT", "PATCH"):
             length = request.headers.get("content-length", "")
             if not length.isdigit():
+                log.warning("Boyutu belirtilmemiş istek reddedildi: %s %s", request.method, request.url.path)
                 return _error(411, "İsteğin boyutu belirtilmemiş.")
             if int(length) > MAX_BODY_BYTES:
+                log.warning("Çok büyük istek reddedildi: %s %s, %s bayt", request.method, request.url.path, length)
                 return _error(413, "Gönderilen dosya çok büyük. 15 MB'tan küçük bir fotoğraf yükle.")
         return await call_next(request)
 
@@ -174,6 +179,7 @@ def create_app(
     def read_label(photo: Annotated[UploadFile, File()]) -> dict:
         if reader is None:
             raise HTTPException(503, "Fotoğraf okumak için bilgisayarda Gemini anahtarı tanımlı olmalı.")
+        log.warning("Fotoğraf geldi: %s, %s", photo.content_type, photo.size)
         text = reader.read(photo.file.read(MAX_PHOTO_BYTES + 1), reserve)[:LABEL_MAX_LENGTH]
         return {"text": text, "has_unreadable": UNREADABLE_MARK in text, "requests_left": requests_left()}
 

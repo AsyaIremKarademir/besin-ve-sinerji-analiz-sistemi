@@ -21,6 +21,8 @@ export default function RootLayout() {
           <Stack.Screen name="index" options={{ title: 'Besin ve Sinerji' }} />
           <Stack.Screen name="baglanti" options={{ title: 'Bilgisayara bağlan' }} />
           <Stack.Screen name="profil" options={{ title: 'Profil' }} />
+          <Stack.Screen name="tara" options={{ title: 'Etiketi tara' }} />
+          <Stack.Screen name="sonuc" options={{ title: 'Sonuç' }} />
         </Stack>
       </ProfileProvider>
     </ConnectionProvider>

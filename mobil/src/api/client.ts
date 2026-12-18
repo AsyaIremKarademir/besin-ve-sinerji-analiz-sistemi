@@ -1,5 +1,7 @@
+import { File } from 'expo-file-system';
+
 import type { Connection } from './connection';
-import type { Options, Profile, ProfileInput, SavedProfile } from './types';
+import type { LabelResult, Options, Profile, ProfileInput, ReadResult, SavedProfile } from './types';
 
 export type Status = {
   ok: boolean;
@@ -21,6 +23,8 @@ const TIMEOUT_MS = 10000;
 const UNREACHABLE =
   "Bilgisayara ulaşılamadı. API açık mı, telefonla bilgisayar aynı Wi-Fi'da mı, adres doğru mu kontrol et.";
 
+const SLOW = 'Bilgisayar zamanında cevap vermedi. Biraz sonra tekrar dene.';
+
 export async function call<T>(
   connection: Connection,
   path: string,
@@ -36,7 +40,9 @@ export async function call<T>(
       signal: controller.signal,
       headers: { ...init.headers, 'X-Api-Key': connection.key },
     });
-  } catch {
+  } catch (e) {
+    console.warn(`İstek başarısız: ${init.method ?? 'GET'} ${path}`, String(e));
+    if (controller.signal.aborted) throw new ApiError(SLOW, 0);
     throw new ApiError(UNREACHABLE, 0);
   } finally {
     clearTimeout(timer);
@@ -70,4 +76,33 @@ export function saveProfile(connection: Connection, input: ProfileInput, id?: nu
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(input),
   });
+}
+
+const READ_TIMEOUT_MS = 120000;
+
+export function readLabel(connection: Connection, photoUri: string): Promise<ReadResult> {
+  const form = new FormData();
+  form.append('photo', new File(photoUri));
+  return call<ReadResult>(connection, '/label/read', { method: 'POST', body: form }, READ_TIMEOUT_MS);
+}
+
+export function checkLabel(connection: Connection, profileId: number, text: string): Promise<LabelResult> {
+  return call<LabelResult>(connection, '/label/check', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ profile_id: profileId, text }),
+  });
+}
+
+export function explainLabel(connection: Connection, profileId: number, text: string): Promise<LabelResult> {
+  return call<LabelResult>(
+    connection,
+    '/label/explain',
+    {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ profile_id: profileId, text }),
+    },
+    READ_TIMEOUT_MS,
+  );
 }
