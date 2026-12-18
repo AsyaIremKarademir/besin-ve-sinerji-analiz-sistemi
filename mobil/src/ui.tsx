@@ -61,7 +61,107 @@ export function Notice({ children, tone = 'info' }: { children: ReactNode; tone?
   );
 }
 
+export type ChipOption = { code: string; name: string; detail?: string };
+
+export function Chips({
+  options,
+  selected,
+  onToggle,
+  label,
+}: {
+  options: ChipOption[];
+  selected: string[];
+  onToggle: (code: string) => void;
+  label: string;
+}) {
+  const p = usePalette();
+  return (
+    <View accessibilityLabel={label} style={styles.chips}>
+      {options.map((o) => {
+        const on = selected.includes(o.code);
+        return (
+          <Pressable
+            key={o.code}
+            accessibilityRole="checkbox"
+            accessibilityState={{ checked: on }}
+            accessibilityHint={o.detail}
+            onPress={() => onToggle(o.code)}
+            style={[styles.chip, { borderColor: on ? p.ink : p.rule, backgroundColor: on ? p.lemon : p.ground }]}>
+            <Text style={[styles.chipText, { color: on ? p.onLemon : p.ink }]}>
+              {on ? '✓ ' : ''}
+              {o.name}
+            </Text>
+          </Pressable>
+        );
+      })}
+    </View>
+  );
+}
+
+export function Choice({
+  options,
+  value,
+  onChange,
+  label,
+}: {
+  options: ChipOption[];
+  value: string;
+  onChange: (code: string) => void;
+  label: string;
+}) {
+  const p = usePalette();
+  return (
+    <View accessibilityRole="radiogroup" accessibilityLabel={label} style={styles.chips}>
+      {options.map((o) => {
+        const on = o.code === value;
+        return (
+          <Pressable
+            key={o.code}
+            accessibilityRole="radio"
+            accessibilityState={{ checked: on }}
+            onPress={() => onChange(o.code)}
+            style={[
+              styles.chip,
+              o.detail ? styles.wideChip : null,
+              { borderColor: on ? p.ink : p.rule, backgroundColor: on ? p.lemon : p.ground },
+            ]}>
+            <Text style={[styles.chipText, { color: on ? p.onLemon : p.ink }]}>{o.name}</Text>
+            {o.detail ? <Text style={[styles.chipDetail, { color: on ? p.onLemon : p.mute }]}>{o.detail}</Text> : null}
+          </Pressable>
+        );
+      })}
+    </View>
+  );
+}
+
+export function Section({ title, hint, children }: { title: string; hint?: string; children: ReactNode }) {
+  const p = usePalette();
+  return (
+    <View style={styles.section}>
+      <Text accessibilityRole="header" style={[styles.sectionTitle, { color: p.ink }]}>
+        {title}
+      </Text>
+      {hint ? <Text style={[styles.hint, { color: p.mute }]}>{hint}</Text> : null}
+      {children}
+    </View>
+  );
+}
+
 const styles = StyleSheet.create({
+  chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
+  chip: {
+    minHeight: 44,
+    borderWidth: 1.5,
+    borderRadius: 22,
+    paddingHorizontal: 14,
+    paddingVertical: 10,
+    justifyContent: 'center',
+  },
+  wideChip: { width: '100%', borderRadius: 10 },
+  chipText: { fontSize: 15, fontWeight: '600' },
+  chipDetail: { fontSize: 13, marginTop: 2 },
+  section: { gap: 10 },
+  sectionTitle: { fontSize: 18, fontWeight: '800' },
   button: { minHeight: 48, borderRadius: 8, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 18 },
   buttonText: { fontSize: 16, fontWeight: '700' },
   field: { gap: 6 },

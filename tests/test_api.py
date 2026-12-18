@@ -195,3 +195,36 @@ def test_unknown_ingredient_is_explained_once(settings):
     assert [f["explained_by_ai"] for f in body["findings"]] == [False, True]
     client.post("/label/explain", json=data)
     assert len(explainer.asked) == 1
+
+
+
+def test_real_server_answers_parallel_requests(settings, profile_id):
+    import socket
+    import threading
+    import time
+    from concurrent.futures import ThreadPoolExecutor
+
+    import httpx
+    import uvicorn
+
+    with socket.socket() as probe:
+        probe.bind(("127.0.0.1", 0))
+        port = probe.getsockname()[1]
+    server = uvicorn.Server(uvicorn.Config(create_app(settings, KEY), host="127.0.0.1", port=port, log_level="critical"))
+    thread = threading.Thread(target=server.run, daemon=True)
+    thread.start()
+    try:
+        while not server.started:
+            time.sleep(0.05)
+        calls = [("/profiles", None), ("/options", None), ("/label/check", {"profile_id": profile_id, "text": LABEL})] * 8
+        with httpx.Client(base_url=f"http://127.0.0.1:{port}", headers={KEY_HEADER: KEY}) as http:
+            def send(call):
+                path, body = call
+                return (http.post(path, json=body) if body else http.get(path)).status_code
+
+            with ThreadPoolExecutor(8) as pool:
+                codes = list(pool.map(send, calls))
+    finally:
+        server.should_exit = True
+        thread.join(10)
+    assert codes == [200] * len(calls)

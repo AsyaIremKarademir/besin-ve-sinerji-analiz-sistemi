@@ -5,6 +5,7 @@ import { ActivityIndicator, ScrollView, StyleSheet, Text, View } from 'react-nat
 import { errorText, getStatus, type Status } from '@/api/client';
 import type { Connection } from '@/api/connection';
 import { useConnection } from '@/api/connection-context';
+import { ProfileCard } from '@/profile-card';
 import { usePalette } from '@/theme';
 import { Button, Notice } from '@/ui';
 
@@ -42,10 +43,12 @@ export default function Home() {
         Paketteki içindekiler listesinin fotoğrafını çek, neyin ne olduğunu ve sana uyup uymadığını gör.
       </Text>
 
+      <ProfileCard />
+
       {checking ? <ActivityIndicator color={p.ink} /> : null}
       {status ? (
         <Notice tone="good">
-          Bilgisayara bağlandı. {status.ai_available
+          {status.ai_available
             ? `Bugün kalan fotoğraf okuma hakkın: ${status.requests_left}/${status.daily_limit}.`
             : 'Bilgisayarda Gemini anahtarı tanımlı değil, fotoğraf okunamaz; listeyi yazarak kontrol edebilirsin.'}
         </Notice>
@@ -57,9 +60,7 @@ export default function Home() {
         <Button title="Bağlantıyı değiştir" kind="secondary" onPress={() => router.push('/baglanti')} />
       </View>
 
-      <Text style={[styles.footnote, { color: p.mute }]}>
-        Profil, tarama ve sonuç ekranları sonraki adımlarda eklenecek.
-      </Text>
+      <Text style={[styles.footnote, { color: p.mute }]}>Tarama ve sonuç ekranları sonraki adımlarda eklenecek.</Text>
     </ScrollView>
   );
 }

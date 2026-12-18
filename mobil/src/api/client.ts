@@ -1,4 +1,5 @@
 import type { Connection } from './connection';
+import type { Options, Profile, ProfileInput, SavedProfile } from './types';
 
 export type Status = {
   ok: boolean;
@@ -53,4 +54,20 @@ export function errorText(error: unknown): string {
 
 export function getStatus(connection: Connection): Promise<Status> {
   return call<Status>(connection, '/status');
+}
+
+export function getOptions(connection: Connection): Promise<Options> {
+  return call<Options>(connection, '/options');
+}
+
+export function getProfiles(connection: Connection): Promise<Profile[]> {
+  return call<Profile[]>(connection, '/profiles');
+}
+
+export function saveProfile(connection: Connection, input: ProfileInput, id?: number): Promise<SavedProfile> {
+  return call<SavedProfile>(connection, id === undefined ? '/profiles' : `/profiles/${id}`, {
+    method: id === undefined ? 'POST' : 'PUT',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(input),
+  });
 }

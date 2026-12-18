@@ -1,8 +1,7 @@
 import sqlite3
-from collections.abc import Iterator
 from typing import Annotated, Literal
 
-from fastapi import Depends, FastAPI, File, HTTPException, Request, UploadFile
+from fastapi import FastAPI, File, HTTPException, Request, UploadFile
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel, ConfigDict, Field
@@ -81,12 +80,6 @@ def create_app(
     explainer = explainer or LabelExplainer.from_settings(settings, tag_names)
     app = FastAPI(title="Besin ve Sinerji API", docs_url=None, redoc_url=None, openapi_url=None)
 
-    def database() -> Iterator[sqlite3.Connection]:
-        with get_connection(settings.db_path) as conn:
-            yield conn
-
-    Database = Annotated[sqlite3.Connection, Depends(database, scope="function")]
-
     def reserve() -> bool:
         with get_connection(settings.db_path) as conn:
             return label_repository.reserve_request(conn, service.today(), DAILY_REQUEST_LIMIT)
@@ -157,21 +150,25 @@ def create_app(
         }
 
     @app.get("/options")
-    def options(conn: Database) -> dict:
-        return options_payload(condition_repository.list_conditions(conn))
+    def options() -> dict:
+        with get_connection(settings.db_path) as conn:
+            return options_payload(condition_repository.list_conditions(conn))
 
     @app.get("/profiles")
-    def profiles(conn: Database) -> list[dict]:
-        return [profile_payload(p) for p in profile_repository.list_profiles(conn)]
+    def profiles() -> list[dict]:
+        with get_connection(settings.db_path) as conn:
+            return [profile_payload(p) for p in profile_repository.list_profiles(conn)]
 
     @app.post("/profiles", status_code=201)
-    def create_profile(data: ProfileInput, conn: Database) -> dict:
-        return stored_profile(conn, data)
+    def create_profile(data: ProfileInput) -> dict:
+        with get_connection(settings.db_path) as conn:
+            return stored_profile(conn, data)
 
     @app.put("/profiles/{profile_id}")
-    def update_profile(profile_id: int, data: ProfileInput, conn: Database) -> dict:
-        profile_repository.get_profile(conn, profile_id)
-        return stored_profile(conn, data, profile_id)
+    def update_profile(profile_id: int, data: ProfileInput) -> dict:
+        with get_connection(settings.db_path) as conn:
+            profile_repository.get_profile(conn, profile_id)
+            return stored_profile(conn, data, profile_id)
 
     @app.post("/label/read")
     def read_label(photo: Annotated[UploadFile, File()]) -> dict:
@@ -181,8 +178,9 @@ def create_app(
         return {"text": text, "has_unreadable": UNREADABLE_MARK in text, "requests_left": requests_left()}
 
     @app.post("/label/check")
-    def check_label(data: LabelInput, conn: Database) -> dict:
-        return analysis(conn, data)
+    def check_label(data: LabelInput) -> dict:
+        with get_connection(settings.db_path) as conn:
+            return analysis(conn, data)
 
     @app.post("/label/explain")
     def explain_label(data: LabelInput) -> dict:
