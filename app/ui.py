@@ -1,10 +1,8 @@
 from __future__ import annotations
 
-from base64 import b64encode
 from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import asdict
 from html import escape
-from pathlib import Path
 
 from besin_sinerji.analysis import MealAnalysis
 from besin_sinerji.data.models import Condition, Source
@@ -41,9 +39,6 @@ from besin_sinerji.rules.engine import RuleMatch
 from besin_sinerji.rules.label import CAUTION, EXPLAINED, OK, STATUS_LABELS, UNKNOWN, UNSPECIFIED, UNSUITABLE, VERDICT_TEXTS, LabelAnalysis, LabelFinding
 
 
-BOWL = b64encode((Path(__file__).resolve().parent / "bowl.svg").read_bytes()).decode()
-
-
 def title(text: str, sub: str = "") -> str:
     note = f"<p>{escape(sub)}</p>" if sub else ""
     return f'<header class="bs-title"><h1>{escape(text)}</h1>{note}</header>'
@@ -56,15 +51,6 @@ def heading(text: str, sub: str = "") -> str:
 
 def footer(text: str) -> str:
     return f'<footer class="bs-footer">{escape(text)}</footer>'
-
-
-def welcome() -> str:
-    return (
-        '<section class="bs-welcome"><div><h2>Mercimek çorbasına limon sıkmak boşuna değil.</h2>'
-        "<p>Limondaki C vitamini, mercimekteki demirin emilimini artırabilir. Yediklerini yaz; aldığın besinleri "
-        "ve tabağındaki bu tür eşleşmeleri çıkaralım.</p></div>"
-        f'<img class="bowl" alt="Limonlu mercimek çorbası" src="data:image/svg+xml;base64,{BOWL}"></section>'
-    )
 
 
 def meter(percent: float | None, tone: str = "") -> str:

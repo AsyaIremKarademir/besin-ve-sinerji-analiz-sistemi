@@ -39,12 +39,6 @@
 .bs-footer { border-top: 1px solid var(--rule); color: var(--mute); font-size: 0.875rem; margin-top: 2.5rem; padding-top: 0.8rem; }
 .fine { color: var(--mute); font-size: 0.8125rem; line-height: 1.4; margin: 0.6rem 0 0; }
 
-.bs-welcome { align-items: end; background: var(--lemon); color: var(--on-lemon); display: grid; gap: 1rem; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); overflow: hidden; padding: 1.75rem 0 0 1.75rem; }
-.bs-welcome > div { align-self: center; padding-bottom: 1.75rem; }
-.bs-welcome h2 { color: var(--on-lemon); font-size: 2rem; font-weight: 800; letter-spacing: -0.025em; line-height: 1.08; margin: 0; padding: 0; }
-.bs-welcome p { font-size: 1.0625rem; line-height: 1.45; margin: 0.8rem 0 0; }
-.bs-welcome .bowl { display: block; width: 100%; }
-
 .bs-meter { background: var(--track); display: block; height: 8px; overflow: hidden; }
 .bs-meter i { background: var(--ink); display: block; height: 100%; }
 .bs-meter.full i, .bs-meter.good i { background: var(--leaf); }
@@ -61,7 +55,7 @@
 .bs-row.plain { grid-template-columns: minmax(0, 1fr) auto; }
 .bs-row.food span:not(.bs-meter) { text-align: right; }
 
-.bs-label { background: var(--ground); border: 3px solid var(--ink); padding: 0.7rem 0.9rem 0.9rem; }
+.bs-label { background: var(--ground); border: 3px solid var(--ink); border-radius: 20px; padding: 0.9rem 1.1rem 1.1rem; }
 .bs-label h3 { font-size: 1.85rem; font-weight: 900; letter-spacing: -0.03em; line-height: 1; margin: 0; padding: 0 0 0.35rem; }
 .bs-label .serving { border-top: 1px solid var(--ink); border-bottom: 11px solid var(--ink); display: flex; font-weight: 600; justify-content: space-between; margin: 0; padding: 0.35rem 0 0.4rem; }
 .bs-label .energy { align-items: end; border-bottom: 6px solid var(--ink); display: flex; justify-content: space-between; gap: 0.5rem; padding: 0.4rem 0 0.35rem; }
@@ -79,7 +73,7 @@
 .st-key-day_label .bs-row { font-size: 0.875rem; padding: 0.24rem 0; }
 
 [class*="st-key-msg_user"] { margin-top: 1.25rem; }
-[class*="st-key-msg_user"] [data-testid="stMarkdownContainer"] p { background: var(--pith); border-radius: 4px; font-size: 1.0625rem; font-weight: 600; line-height: 1.45; margin-left: auto; max-width: 46ch; padding: 0.7rem 1rem; width: fit-content; }
+[class*="st-key-msg_user"] [data-testid="stMarkdownContainer"] p { background: var(--pith); border-radius: 18px; font-size: 1.0625rem; font-weight: 600; line-height: 1.45; margin-left: auto; max-width: 46ch; padding: 0.7rem 1rem; width: fit-content; }
 [class*="st-key-msg_bot"] [data-testid="stMarkdownContainer"] { max-width: 70ch; }
 
 .bs-card { border-top: 3px solid var(--ink); border-bottom: 1px solid var(--ink); padding: 0.8rem 0 1.1rem; }
@@ -200,7 +194,7 @@
 .stApp :is([data-baseweb="input"], [data-baseweb="base-input"], [data-baseweb="textarea"], [data-baseweb="select"] > div, [data-testid="stNumberInputContainer"] button) { background-color: var(--ground); }
 [data-testid="stAlertContainer"] { background: var(--pith); border-left: 0; color: var(--ink); }
 [data-testid="stAlertContainer"] code { background: var(--ground); color: var(--ink); }
-[data-testid="stChatInput"] > div { background: var(--ground); border: 2px solid var(--ink); border-radius: 4px; }
+[data-testid="stChatInput"] > div { background: var(--ground); border: 2px solid var(--ink); border-radius: 18px; }
 [data-testid="stChatInput"] [data-baseweb] { background: transparent; }
 [data-testid="stBottom"] > div { background: var(--ground); border-top: 1px solid var(--rule); }
 
@@ -209,10 +203,6 @@
   [data-testid="stBottomBlockContainer"] { padding-inline: 1rem; }
   .bs-title h1 { font-size: 2rem; }
   :has(> [data-testid="stHeaderLogo"])::after { font-size: 1.05rem; }
-  .bs-welcome { grid-template-columns: minmax(0, 1fr); padding: 1.25rem 1.25rem 0; }
-  .bs-welcome > div { padding-bottom: 0; }
-  .bs-welcome h2 { color: var(--on-lemon); font-size: 1.6rem; }
-  .bs-welcome .bowl { margin-inline: auto; max-width: 260px; }
   .bs-gauge { grid-template-columns: minmax(0, 1fr); padding: 1.25rem; }
   .bs-row.food { grid-template-columns: minmax(0, 1fr) 4.2rem 4.6rem; }
   .bs-row.food .bs-meter { display: none; }

@@ -7,6 +7,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 import streamlit as st
 
+import facts
 import ui
 from besin_sinerji import evaluation, service
 from besin_sinerji.analysis import MealAnalysis
@@ -382,7 +383,7 @@ def day_advice(profile: UserProfile) -> DailyAdvice:
 
 def chat_tab(profile: UserProfile | None) -> None:
     if profile is None:
-        st.html(ui.welcome())
+        facts.show()
         st.info("Öğün analizi için önce **Profil** sayfasından bir profil oluştur.")
         return
 
@@ -397,7 +398,7 @@ def chat_tab(profile: UserProfile | None) -> None:
     talk, side = st.columns([1.9, 1], gap="large")
     with talk:
         if not messages and not text:
-            st.html(ui.welcome())
+            facts.show()
             first = st.chat_input("Örneğin: 1 kase mercimek çorbası ve 1 dilim ekmek", max_chars=MEAL_TEXT_MAX_LENGTH, key="first_meal")
             st.html(ui.heading("Bir örnekle dene", "Miktarı yazman yeterli: kase, dilim, adet, bardak ya da gram."))
             for index, example in enumerate(EXAMPLES):

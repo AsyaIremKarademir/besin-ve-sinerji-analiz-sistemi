@@ -4,8 +4,8 @@ toolbarMode = "viewer"
 [theme]
 font = "Archivo:https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400..900&display=swap"
 headingFont = "Archivo:https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400..900&display=swap"
-baseRadius = "4px"
-buttonRadius = "4px"
+baseRadius = "14px"
+buttonRadius = "14px"
 showWidgetBorder = true
 
 [theme.light]
