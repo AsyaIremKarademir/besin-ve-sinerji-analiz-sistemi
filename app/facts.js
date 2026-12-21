@@ -1,5 +1,140 @@
 const SVG = "http://www.w3.org/2000/svg"
 const state = { at: null, paused: false }
+const NET = { nodes: null, frame: 0, last: 0 }
+const VIOLET = [139, 92, 246]
+const CYAN = [103, 232, 249]
+
+function netNodes() {
+  const count = 110
+  const golden = Math.PI * (3 - Math.sqrt(5))
+  return Array.from({ length: count }, (_, i) => {
+    const shell = i % 5 === 0 ? 0.45 + Math.random() * 0.4 : 0.92 + Math.random() * 0.12
+    const y = 1 - (i / (count - 1)) * 2
+    const ring = Math.sqrt(1 - y * y)
+    const angle = golden * i
+    return {
+      x: Math.cos(angle) * ring * shell,
+      y: y * shell,
+      z: Math.sin(angle) * ring * shell,
+      hub: Math.random() < 0.08,
+      phase: Math.random() * Math.PI * 2,
+    }
+  })
+}
+
+function hexColor(text) {
+  const hex = text.trim().replace("#", "")
+  if (hex.length !== 6) return CYAN
+  return [0, 2, 4].map((i) => parseInt(hex.slice(i, i + 2), 16))
+}
+
+function mix(a, b, k) {
+  return a.map((v, i) => Math.round(v + (b[i] - v) * k))
+}
+
+function rgba(c, a) {
+  return `rgba(${c[0]}, ${c[1]}, ${c[2]}, ${a})`
+}
+
+function paintNet(canvas, t) {
+  const w = canvas.clientWidth
+  const h = canvas.clientHeight
+  if (!w || !h) return
+  const ratio = Math.min(window.devicePixelRatio || 1, 1.5)
+  if (canvas.width !== Math.round(w * ratio)) {
+    canvas.width = Math.round(w * ratio)
+    canvas.height = Math.round(h * ratio)
+  }
+  if (!canvas.tone) canvas.tone = hexColor(getComputedStyle(canvas).getPropertyValue("--shade"))
+  const ctx = canvas.getContext("2d")
+  ctx.setTransform(ratio, 0, 0, ratio, 0, 0)
+  ctx.clearRect(0, 0, w, h)
+  const radius = Math.min(w, h) * 0.45
+  const cx = w / 2
+  const cy = h / 2
+  const yaw = t * 0.25
+  const pitch = 0.35 + Math.sin(t * 0.2) * 0.12
+  const cyw = Math.cos(yaw)
+  const syw = Math.sin(yaw)
+  const cp = Math.cos(pitch)
+  const sp = Math.sin(pitch)
+  const points = NET.nodes.map((n) => {
+    const breathe = 1 + Math.sin(t * 0.9 + n.phase) * 0.025
+    const x = n.x * breathe
+    const y = n.y * breathe
+    const z = n.z * breathe
+    const rx = x * cyw - z * syw
+    const rz = x * syw + z * cyw
+    const ry = y * cp - rz * sp
+    const fz = y * sp + rz * cp
+    const scale = 2.6 / (2.6 + fz)
+    return { x, y, z, sx: cx + rx * radius * scale, sy: cy + ry * radius * scale, depth: 0.35 + (1 - (fz + 1) / 2) * 0.65 }
+  })
+  const near = mix(canvas.tone, CYAN, 0.55)
+  const far = mix(canvas.tone, VIOLET, 0.5)
+
+  const halo = ctx.createRadialGradient(cx, cy, radius * 0.1, cx, cy, radius * 1.35)
+  halo.addColorStop(0, rgba(canvas.tone, 0.38))
+  halo.addColorStop(1, rgba(canvas.tone, 0))
+  ctx.fillStyle = halo
+  ctx.fillRect(0, 0, w, h)
+
+  ctx.globalCompositeOperation = "lighter"
+  ctx.lineWidth = 1
+  for (let i = 0; i < points.length; i += 1) {
+    const a = points[i]
+    for (let j = i + 1; j < points.length; j += 1) {
+      const b = points[j]
+      const dx = a.x - b.x
+      const dy = a.y - b.y
+      const dz = a.z - b.z
+      const d = Math.sqrt(dx * dx + dy * dy + dz * dz)
+      if (d > 0.42) continue
+      const k = (a.depth + b.depth) / 2
+      ctx.strokeStyle = rgba(mix(far, near, k), Math.min(1, (1 - d / 0.42) * k * 1.1))
+      ctx.beginPath()
+      ctx.moveTo(a.sx, a.sy)
+      ctx.lineTo(b.sx, b.sy)
+      ctx.stroke()
+    }
+  }
+  NET.nodes.forEach((n, i) => {
+    const p = points[i]
+    const color = mix(far, near, p.depth)
+    const r = (n.hub ? 3 : 1.8) * (0.6 + p.depth * 0.6)
+    if (n.hub) {
+      const glow = ctx.createRadialGradient(p.sx, p.sy, 0, p.sx, p.sy, r * 6)
+      glow.addColorStop(0, rgba(color, 0.55 * p.depth))
+      glow.addColorStop(1, rgba(color, 0))
+      ctx.fillStyle = glow
+      ctx.beginPath()
+      ctx.arc(p.sx, p.sy, r * 6, 0, Math.PI * 2)
+      ctx.fill()
+    }
+    ctx.fillStyle = n.hub ? `rgba(240, 253, 255, ${p.depth})` : rgba(color, 0.9 * p.depth)
+    ctx.beginPath()
+    ctx.arc(p.sx, p.sy, r, 0, Math.PI * 2)
+    ctx.fill()
+  })
+  ctx.globalCompositeOperation = "source-over"
+}
+
+function runNet(root, still) {
+  if (!NET.nodes) NET.nodes = netNodes()
+  const draw = (t) => root.querySelectorAll("canvas.net").forEach((c) => paintNet(c, t))
+  const loop = (now) => {
+    NET.frame = requestAnimationFrame(loop)
+    if (now - NET.last < 1000 / 40) return
+    NET.last = now
+    draw(now / 1000)
+  }
+  cancelAnimationFrame(NET.frame)
+  if (still.matches || document.hidden) {
+    requestAnimationFrame(() => draw(0))
+    return
+  }
+  NET.frame = requestAnimationFrame(loop)
+}
 
 function node(tag, className, text) {
   const el = document.createElement(tag)
@@ -50,6 +185,7 @@ function slide(fact, label) {
 
   const scene = node("div", `scene ${fact.art.length > 1 ? "two" : "one"}`)
   scene.setAttribute("aria-hidden", "true")
+  scene.append(node("canvas", "net"))
   if (fact.art[1]) scene.append(picture(fact.art[1], "side"))
   scene.append(picture(fact.art[0], "main"))
 
@@ -125,8 +261,13 @@ export default function ({ data, parentElement }) {
   if (state.at === null) state.at = Math.floor(Math.random() * data.length)
   show(0)
   setPaused(state.paused)
+  const replay = () => runNet(root, still)
+  on(document, "visibilitychange", replay)
+  on(still, "change", replay)
+  replay()
 
   root.stop = () => {
+    cancelAnimationFrame(NET.frame)
     listeners.abort()
     root.stop = null
   }

@@ -135,6 +135,11 @@ def partial_note(nutrients: Iterable[NutrientComparison]) -> str:
     return '<p class="fine">* Bazı gıdalarda veri eksik, gerçek değer daha yüksek olabilir.</p>'
 
 
+def ring(percent: float) -> str:
+    filled = max(0.0, min(percent, 100.0))
+    return f'<span class="dial" style="--p:{filled:.1f}"></span>'
+
+
 def _card(meal_time: str, count: int, total_g: float, energy: EnergyComparison | None, body: str) -> str:
     when = MEAL_TIME_LABELS.get(meal_time, "Öğün")
     figure = share = ""
@@ -142,6 +147,7 @@ def _card(meal_time: str, count: int, total_g: float, energy: EnergyComparison |
         figure = f"<strong>{number(energy.kcal, 0)}<small>kcal</small></strong>"
     if energy is not None and energy.percent_of_mid is not None:
         share = f", günlük ihtiyacının yaklaşık {pct(energy.percent_of_mid)} kadarı"
+        figure = f'<div class="bs-ring">{ring(energy.percent_of_mid)}{figure}</div>'
     return (
         f'<article class="bs-card"><div class="head"><div><h3>{escape(when)}</h3>'
         f"<p>{count} gıda, {number(total_g, 0)} g{share}</p></div>{figure}</div>{body}</article>"

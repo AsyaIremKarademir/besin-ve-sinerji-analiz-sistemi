@@ -10,6 +10,7 @@ from datetime import date
 import streamlit as st
 
 import facts
+import scene
 import ui
 from besin_sinerji import evaluation, service, weekly, weekly_pdf
 from besin_sinerji.analysis import MealAnalysis
@@ -830,6 +831,7 @@ def main() -> None:
     }
     page = st.navigation([chat, label, today, week, profile, history, performance], position="top")
     text, sub = texts.get(page.url_path or "sohbet", texts["sohbet"])
+    scene.show(page.url_path or "sohbet")
     holder["profile"] = page_header(profiles, text, sub, profile)
     page.run()
     st.html(ui.footer(DISCLAIMER))

@@ -9,24 +9,24 @@ buttonRadius = "14px"
 showWidgetBorder = true
 
 [theme.light]
-primaryColor = "#104752"
-backgroundColor = "#ffffff"
-secondaryBackgroundColor = "#eaf3f4"
-textColor = "#10262b"
-linkColor = "#a8400f"
-borderColor = "#c4d6d9"
-dataframeBorderColor = "#c4d6d9"
-dataframeHeaderBackgroundColor = "#eaf3f4"
+primaryColor = "#8b5cf6"
+backgroundColor = "#080b18"
+secondaryBackgroundColor = "#11152b"
+textColor = "#f8fafc"
+linkColor = "#67e8f9"
+borderColor = "#262c52"
+dataframeBorderColor = "#262c52"
+dataframeHeaderBackgroundColor = "#11152b"
 
 [theme.dark]
-primaryColor = "#2f8a9c"
-backgroundColor = "#0b1d21"
-secondaryBackgroundColor = "#14303a"
-textColor = "#e8f3f4"
-linkColor = "#ff9a66"
-borderColor = "#2e5560"
-dataframeBorderColor = "#2e5560"
-dataframeHeaderBackgroundColor = "#14303a"
+primaryColor = "#8b5cf6"
+backgroundColor = "#080b18"
+secondaryBackgroundColor = "#11152b"
+textColor = "#f8fafc"
+linkColor = "#67e8f9"
+borderColor = "#262c52"
+dataframeBorderColor = "#262c52"
+dataframeHeaderBackgroundColor = "#11152b"
 
 [server]
 maxUploadSize = 15
