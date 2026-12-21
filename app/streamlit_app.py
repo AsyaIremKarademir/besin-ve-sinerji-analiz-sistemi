@@ -5,17 +5,19 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
+from datetime import date
+
 import streamlit as st
 
 import facts
 import ui
-from besin_sinerji import evaluation, service
+from besin_sinerji import evaluation, service, weekly, weekly_pdf
 from besin_sinerji.analysis import MealAnalysis
 from besin_sinerji.assistant.agent import NutritionAssistant, answer
 from besin_sinerji.assistant.label_explainer import DAILY_REQUEST_LIMIT, ExplainerError, LabelExplainer, prepare_terms
 from besin_sinerji.assistant.label_reader import UNREADABLE_MARK, LabelReader
 from besin_sinerji.config import load_settings
-from besin_sinerji.data import condition_repository, label_repository, profile_repository, rule_repository
+from besin_sinerji.data import condition_repository, label_repository, meal_repository, profile_repository, rule_repository
 from besin_sinerji.data.db import MEMORY_DB, connect, get_connection
 from besin_sinerji.data.models import Condition, UserProfile
 from besin_sinerji.data.schema import ALLERGENS, HEALTH_CONTEXT_MAX_LENGTH, MEAL_TEXT_MAX_LENGTH
@@ -131,7 +133,7 @@ def unsaved_day(user_id: int) -> dict:
     days = st.session_state.setdefault("unsaved_day", {})
     current = days.get(user_id)
     if current is None or current["day"] != service.today():
-        current = days[user_id] = {"day": service.today(), "items": [], "meals": 0}
+        current = days[user_id] = {"day": service.today(), "items": [], "meals": 0, "logged": []}
     return current
 
 
@@ -364,6 +366,7 @@ def ask(profile: UserProfile, text: str, assistant: NutritionAssistant | None) -
     if not latest.saved:
         day["items"].extend(service.meal_items(latest.analysis))
         day["meals"] += 1
+        day.setdefault("logged", []).append(weekly.from_analysis(latest.analysis, text))
     return {
         "role": "assistant",
         "content": fallback_text(result.text, latest.analysis) if result.fallback else result.text,
@@ -381,6 +384,25 @@ def day_advice(profile: UserProfile) -> DailyAdvice:
         return service.day_advice(conn, profile, day["items"], day["meals"])
 
 
+def session_meals(profile: UserProfile) -> list[weekly.LoggedMeal]:
+    return list(unsaved_day(profile.user_id).get("logged", []))
+
+
+def today_meals(profile: UserProfile) -> list[weekly.LoggedMeal]:
+    day = date.today()
+    with connection() as conn:
+        saved = weekly.saved_meals(conn, profile.user_id, day, day)
+    return saved + session_meals(profile)
+
+
+def meal_log_note(meals: list[weekly.LoggedMeal]) -> str:
+    if any(not m.saved for m in meals):
+        return "Kaydedilmeyen öğünler yalnızca bu oturumda görünür. Haftalık listede kalmaları için profil menüsünden geçmişe kaydetmeyi aç."
+    if not st.session_state.get("save_history"):
+        return "Öğünlerinin haftalık listede tutulması için profil menüsünden geçmişe kaydetmeyi aç."
+    return ""
+
+
 def chat_tab(profile: UserProfile | None) -> None:
     if profile is None:
         facts.show()
@@ -395,7 +417,7 @@ def chat_tab(profile: UserProfile | None) -> None:
     if messages or pending:
         text = st.chat_input("Başka ne yedin?", max_chars=MEAL_TEXT_MAX_LENGTH, key="next_meal") or pending
 
-    talk, side = st.columns([1.9, 1], gap="large")
+    talk, log, side = st.columns([1.55, 1, 1], gap="medium")
     with talk:
         if not messages and not text:
             facts.show()
@@ -420,8 +442,71 @@ def chat_tab(profile: UserProfile | None) -> None:
             messages.clear()
             llm_history_for(profile.user_id).clear()
             st.rerun()
+    with log, st.container(key="meal_log"):
+        meals = today_meals(profile)
+        st.html(ui.meal_log(weekly.by_slot(meals), meal_log_note(meals)))
     with side, st.container(key="day_label"):
         st.html(ui.day_label(day_advice(profile)))
+
+
+def week_label(start: date) -> str:
+    end = start.toordinal() + 6
+    text = f"{start.strftime('%d.%m.%Y')} – {date.fromordinal(end).strftime('%d.%m.%Y')}"
+    current = weekly.week_start(date.today())
+    if start == current:
+        return f"Bu hafta ({text})"
+    if start.toordinal() == current.toordinal() - 7:
+        return f"Geçen hafta ({text})"
+    return text
+
+
+def week_tab(profile: UserProfile | None) -> None:
+    if profile is None:
+        st.info("Haftalık listeyi görmek için bir profil seç veya oluştur.")
+        return
+    current = weekly.week_start(date.today())
+    with connection() as conn:
+        starts = {date.fromisoformat(d) for d in meal_repository.week_starts(conn, profile.user_id)}
+    options = sorted(starts | {current}, reverse=True)
+    pick, _ = st.columns([1.3, 2])
+    start = pick.selectbox("Hafta", options, format_func=week_label)
+    end = date.fromordinal(start.toordinal() + 6)
+    with connection() as conn:
+        meals = weekly.saved_meals(conn, profile.user_id, start, end) + session_meals(profile)
+        report = weekly.week_report(conn, profile, start, meals)
+
+    if start == current:
+        st.caption("Hafta henüz bitmedi; liste her öğünle güncellenir. Pazar gecesi tamamlanan hafta geçmiş haftalar arasında kalır.")
+    if not st.session_state.get("save_history"):
+        st.warning("Geçmişe kaydetme kapalı: yeni öğünlerin haftalık listede kalıcı olarak tutulması için profil menüsünden aç.")
+
+    st.html(ui.week_summary(report))
+    file_name = f"haftalik_rapor_{start.isoformat()}"
+    actions = st.container(horizontal=True)
+    actions.download_button(
+        "PDF olarak indir",
+        data=weekly_pdf.build_pdf(report, profile_label(profile), DISCLAIMER),
+        file_name=f"{file_name}.pdf",
+        mime="application/pdf",
+        type="primary",
+        disabled=not report.meal_count,
+    )
+    actions.download_button(
+        "Tablo olarak indir (CSV)",
+        data=weekly_pdf.build_csv(report),
+        file_name=f"{file_name}.csv",
+        mime="text/csv",
+        disabled=not report.meal_count,
+    )
+    st.html(ui.heading("Haftanın öğünleri", "Öğün zamanı yazılmayanlar saatine göre yerleştirildi."))
+    st.html(ui.week_table(report, service.today()))
+    st.html(
+        ui.heading(
+            "Haftalık vitamin ve mineral alımı",
+            "Günlük ortalama, öğün kaydı olan günlere göre hesaplanır ve günlük hedefinle karşılaştırılır.",
+        )
+    )
+    st.html(ui.week_nutrients(report))
 
 
 def fill_label_example() -> None:
@@ -731,6 +816,7 @@ def main() -> None:
     label = st.Page(lambda: label_tab(holder["profile"]), title="Etiket kontrolü", url_path="etiket")
     today = st.Page(lambda: today_tab(holder["profile"]), title="Bugün", url_path="bugun")
     profile = st.Page(lambda: profile_tab(holder["profile"]), title="Profil", url_path="profil")
+    week = st.Page(lambda: week_tab(holder["profile"]), title="Haftalık", url_path="hafta")
     history = st.Page(lambda: history_tab(holder["profile"]), title="Geçmiş", url_path="gecmis")
     performance = st.Page(performance_tab, title="Sistem performansı", url_path="performans")
     texts = {
@@ -738,10 +824,11 @@ def main() -> None:
         "etiket": ("Bu ürün sana uygun mu?", "Paketteki içindekiler listesini fotoğrafla veya yazarak ekle, neyin ne olduğunu ve sana uyup uymadığını gör."),
         "bugun": ("Bugün", "Analiz edilen öğünlerin toplamı. Geçmişe kaydedilmeyenler yalnızca bu oturumda hesaba katılır."),
         "profil": ("Profil", "Enerji tahmini ve sana uygun referans değerler bu bilgilere göre seçilir."),
+        "hafta": ("Haftalık", "Haftanın öğünleri ve aldığın vitamin, mineral değerleri. PDF olarak indirip paylaşabilirsin."),
         "gecmis": ("Geçmiş", "Kaydettiğin öğünler ve analizleri."),
         "performans": ("Sistem performansı", ""),
     }
-    page = st.navigation([chat, label, today, profile, history, performance], position="top")
+    page = st.navigation([chat, label, today, week, profile, history, performance], position="top")
     text, sub = texts.get(page.url_path or "sohbet", texts["sohbet"])
     holder["profile"] = page_header(profiles, text, sub, profile)
     page.run()

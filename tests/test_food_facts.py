@@ -4,12 +4,13 @@ import re
 import pytest
 
 from besin_sinerji.config import PROJECT_ROOT, SEED_DIR
+from besin_sinerji.facts import DRAWINGS_FILE, drawings, slides
 
 
 CONTENT = json.loads((SEED_DIR / "food_facts.json").read_text(encoding="utf-8"))
 FACTS = CONTENT["facts"]
 FOODS = {f["name"]: f["nutrients"] for f in json.loads((SEED_DIR / "foods.json").read_text(encoding="utf-8"))}
-SPRITE = (PROJECT_ROOT / "app" / "foods.svg").read_text(encoding="utf-8")
+SPRITE = DRAWINGS_FILE.read_text(encoding="utf-8")
 CSS = (PROJECT_ROOT / "app" / "facts.css").read_text(encoding="utf-8")
 
 
@@ -46,3 +47,11 @@ def test_values_match_the_food_table(fact):
         assert FOODS[food][nutrient] is not None
     for food, nutrient, value in fact.get("checks", []):
         assert FOODS[food][nutrient] == pytest.approx(value)
+
+
+def test_slides_are_ready_to_show():
+    for fact, slide in zip(FACTS, slides(), strict=True):
+        assert (slide["figure"] is not None) == ("figure" in fact)
+        assert set(slide["art"]) <= set(drawings())
+        if slide["compare"]:
+            assert max(row["share"] for row in slide["compare"]) == 100

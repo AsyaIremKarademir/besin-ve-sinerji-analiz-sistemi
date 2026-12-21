@@ -166,3 +166,10 @@ def test_clear_chat(client, profile_id):
 )
 def test_new_routes_need_the_key(settings, method, path):
     assert getattr(TestClient(create_app(settings, KEY)), method)(path).status_code == 401
+
+
+def test_food_facts_reach_the_phone_with_their_drawings(client):
+    body = client.get("/facts").json()
+    assert len(body["slides"]) == 100
+    assert {name for s in body["slides"] for name in s["art"]} == set(body["drawings"])
+    assert all(d.startswith("<svg") for d in body["drawings"].values())

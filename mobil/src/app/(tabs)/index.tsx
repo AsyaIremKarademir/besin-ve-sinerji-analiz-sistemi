@@ -16,6 +16,7 @@ import { type ChatMessage, useChat } from '@/api/chat-context';
 import type { MealReply } from '@/api/types';
 import { useProfiles } from '@/api/profile-context';
 import { Expander, format } from '@/components/bits';
+import { FoodFacts } from '@/components/food-facts';
 import { Markdown } from '@/components/markdown';
 import { MealCard } from '@/components/meal-card';
 import { NoProfile } from '@/components/no-profile';
@@ -58,13 +59,7 @@ export default function MealTab() {
         onContentSizeChange={() => messages.length && scroll.current?.scrollToEnd({ animated: true })}>
         {!messages.length ? (
           <>
-            <View style={[styles.welcome, { backgroundColor: p.pith, borderColor: p.rule }]}>
-              <Text style={[styles.welcomeTitle, { color: p.ink }]}>Mercimek çorbasına limon sıkmak boşuna değil.</Text>
-              <Text style={[styles.body, { color: p.ink }]}>
-                Limondaki C vitamini, mercimekteki demirin emilimini artırabilir. Yediklerini yaz; aldığın besinleri ve
-                tabağındaki bu tür eşleşmeleri çıkaralım.
-              </Text>
-            </View>
+            <FoodFacts />
             <Text style={[styles.sectionTitle, { color: p.ink }]}>Bir örnekle dene</Text>
             <Text style={[styles.small, { color: p.mute }]}>
               Miktarı yazman yeterli: kase, dilim, adet, bardak ya da gram.
@@ -208,8 +203,6 @@ function ReplyExtras({ reply }: { reply: MealReply }) {
 const styles = StyleSheet.create({
   fill: { flex: 1 },
   page: { padding: 16, gap: 14, paddingBottom: 24 },
-  welcome: { borderWidth: 1.5, borderRadius: 12, padding: 16, gap: 8 },
-  welcomeTitle: { fontSize: 20, fontWeight: '800' },
   sectionTitle: { fontSize: 18, fontWeight: '800' },
   body: { fontSize: 16, lineHeight: 23 },
   small: { fontSize: 13, lineHeight: 18 },

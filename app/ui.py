@@ -36,6 +36,7 @@ from besin_sinerji.response.view import (
     top_nutrients,
 )
 from besin_sinerji.rules.engine import RuleMatch
+from besin_sinerji.weekly import MEAL_SLOTS, SLOT_LABELS, LoggedFood, LoggedMeal, WeekReport
 from besin_sinerji.rules.label import CAUTION, EXPLAINED, OK, STATUS_LABELS, UNKNOWN, UNSPECIFIED, UNSUITABLE, VERDICT_TEXTS, LabelAnalysis, LabelFinding
 
 
@@ -358,3 +359,82 @@ def day_heading(day: str) -> str:
 
 def quote(text: str) -> str:
     return f'<p class="bs-quote">{escape(text)}</p>'
+
+
+def _food_line(food: LoggedFood) -> str:
+    grams = "" if food.amount_g is None else f"<span>{number(food.amount_g, 0)} g</span>"
+    return f'<div class="bs-row plain"><b>{escape(capitalize(food.label))}</b>{grams}</div>'
+
+
+def meal_log(slots: Mapping[str, Sequence[LoggedMeal]], note: str = "") -> str:
+    count = sum(len(m) for m in slots.values())
+    kcal = sum(m.kcal or 0 for meals in slots.values() for m in meals)
+    body = ""
+    for slot in MEAL_SLOTS:
+        meals = slots.get(slot, ())
+        total = sum(m.kcal or 0 for m in meals)
+        figure = f"<em>{number(total, 0)} kcal</em>" if meals else "<em></em>"
+        foods = "".join(_food_line(f) for m in meals for f in m.foods) or '<p class="empty">Henüz eklenmedi</p>'
+        body += f'<section class="slot"><h4><span>{SLOT_LABELS[slot]}</span>{figure}</h4>{foods}</section>'
+    extra = f'<p class="fine">{escape(note)}</p>' if note else ""
+    meals_text = f"{count} öğün" if count else "Henüz öğün yok"
+    return (
+        f'<aside class="bs-label bs-log"><h3>Öğünlerim</h3><p class="serving"><span>Bugün</span><span>{meals_text}</span></p>'
+        f'<div class="energy"><div><b>Toplam</b><small>bütün öğünler</small></div><strong>{number(kcal, 0)}</strong></div>'
+        f"{body}{extra}</aside>"
+    )
+
+
+def week_summary(report: WeekReport) -> str:
+    need = ""
+    if report.kcal_range:
+        low, high = report.kcal_range
+        need = f"<small>ihtiyaç {number(low, 0)}–{number(high, 0)}</small>"
+    cells = (
+        ("Öğün", number(report.meal_count, 0), f"<small>{report.logged_days} gün kayıt</small>"),
+        ("Haftalık enerji", f"{number(report.kcal_total, 0)}<i>kcal</i>", ""),
+        ("Günlük ortalama", f"{number(report.kcal_average, 0)}<i>kcal</i>", need),
+    )
+    return '<div class="bs-week-stats">' + "".join(
+        f"<div><span>{label}</span><strong>{value}</strong>{small}</div>" for label, value, small in cells
+    ) + "</div>"
+
+
+def week_table(report: WeekReport, today: str) -> str:
+    head = "<th>Gün</th>" + "".join(f"<th>{SLOT_LABELS[s]}</th>" for s in MEAL_SLOTS) + '<th class="num">Enerji</th>'
+    rows = ""
+    for day in report.days:
+        cells = ""
+        for slot in MEAL_SLOTS:
+            meals = day.slots[slot]
+            foods = "".join(
+                f"<li>{escape(capitalize(f.label))}{'' if f.amount_g is None else f' <small>{number(f.amount_g, 0)} g</small>'}</li>"
+                for m in meals
+                for f in m.foods
+            )
+            cells += f"<td><ul>{foods}</ul></td>" if foods else '<td class="none">–</td>'
+        kcal = f"{number(day.kcal, 0)} kcal" if day.meal_count else "–"
+        mark = ' class="today"' if day.day.isoformat() == today else ""
+        rows += (
+            f"<tr{mark}><th><b>{day.name}</b><small>{day.day.strftime('%d.%m')}</small></th>{cells}"
+            f'<td class="num">{kcal}</td></tr>'
+        )
+    return f'<div class="bs-week-wrap"><table class="bs-week"><thead><tr>{head}</tr></thead><tbody>{rows}</tbody></table></div>'
+
+
+def week_nutrients(report: WeekReport) -> str:
+    if not report.logged_days:
+        return '<p class="fine">Bu hafta kayıtlı öğün yok.</p>'
+    rows = ""
+    for n in report.nutrients:
+        tone = "full" if n.percent >= 100 else "warn" if n.percent < 50 else ""
+        star = "*" if n.is_partial else ""
+        rows += (
+            f'<div class="bs-row week"><b>{escape(n.name)}</b><span>{amount(n.total, n.unit)}{star}</span>'
+            f"<span>{amount(n.daily_average, n.unit)}</span>{meter(n.percent, tone)}<em>{pct(n.percent)}</em></div>"
+        )
+    head = '<div class="bs-row week head"><b></b><span>Haftalık toplam</span><span>Günlük ort.</span><span></span><em>Hedefe göre</em></div>'
+    note = ""
+    if any(n.is_partial for n in report.nutrients):
+        note = '<p class="fine">* Bazı gıdalarda veri eksik, gerçek değer daha yüksek olabilir.</p>'
+    return f'<div class="bs-week-nutrients">{head}{rows}</div>{note}'

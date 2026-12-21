@@ -119,6 +119,24 @@ def list_meals_on(conn: sqlite3.Connection, user_id: int, day: str) -> list[Meal
     return [get_meal(conn, r["meal_id"]) for r in rows]
 
 
+def list_meals_between(conn: sqlite3.Connection, user_id: int, first: str, last: str) -> list[Meal]:
+    rows = conn.execute(
+        "SELECT meal_id FROM Meal WHERE user_id = ? AND date(created_at, 'localtime') BETWEEN ? AND ? "
+        "ORDER BY created_at, meal_id",
+        (user_id, first, last),
+    )
+    return [get_meal(conn, r["meal_id"]) for r in rows]
+
+
+def week_starts(conn: sqlite3.Connection, user_id: int) -> list[str]:
+    rows = conn.execute(
+        "SELECT DISTINCT date(created_at, 'localtime', 'weekday 0', '-6 days') AS start FROM Meal "
+        "WHERE user_id = ? ORDER BY start DESC",
+        (user_id,),
+    )
+    return [r["start"] for r in rows]
+
+
 def delete_meal(conn: sqlite3.Connection, meal_id: int) -> None:
     cur = conn.execute("DELETE FROM Meal WHERE meal_id = ?", (meal_id,))
     if cur.rowcount == 0:

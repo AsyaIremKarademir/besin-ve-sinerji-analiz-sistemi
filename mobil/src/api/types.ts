@@ -165,3 +165,18 @@ export type ProfileDetails = {
     note: string | null;
   };
 };
+
+export type FactTone = 'lemon' | 'lentil' | 'leaf' | 'plum' | 'cream' | 'sky' | 'rose';
+
+export type Fact = {
+  tone: FactTone;
+  art: string[];
+  title: string;
+  text: string;
+  figure: { value: string; unit: string; label: string; food: string } | null;
+  compare: { food: string; amount: string; share: number }[] | null;
+  source: string;
+  url: string;
+};
+
+export type FactsData = { slides: Fact[]; drawings: Record<string, string> };

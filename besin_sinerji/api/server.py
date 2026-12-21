@@ -7,7 +7,7 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel, ConfigDict, Field
 
-from besin_sinerji import service
+from besin_sinerji import facts, service
 from besin_sinerji.api.access import key_matches
 from besin_sinerji.api.meals import (
     ChatStore,
@@ -183,6 +183,10 @@ def create_app(
     def options() -> dict:
         with get_connection(settings.db_path) as conn:
             return options_payload(condition_repository.list_conditions(conn))
+
+    @app.get("/facts")
+    def food_facts() -> dict:
+        return {"slides": facts.slides(), "drawings": facts.drawings()}
 
     @app.get("/profiles")
     def profiles() -> list[dict]:

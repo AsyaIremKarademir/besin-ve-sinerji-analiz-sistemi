@@ -3,6 +3,7 @@ import { File } from 'expo-file-system';
 import type { Connection } from './connection';
 import type {
   DayData,
+  FactsData,
   HistoryEntry,
   LabelResult,
   MealReply,
@@ -73,6 +74,10 @@ export function errorText(error: unknown): string {
 
 export function getStatus(connection: Connection): Promise<Status> {
   return call<Status>(connection, '/status');
+}
+
+export function getFacts(connection: Connection): Promise<FactsData> {
+  return call<FactsData>(connection, '/facts');
 }
 
 export function getOptions(connection: Connection): Promise<Options> {
