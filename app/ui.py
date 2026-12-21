@@ -137,7 +137,7 @@ def partial_note(nutrients: Iterable[NutrientComparison]) -> str:
 
 def ring(percent: float) -> str:
     filled = max(0.0, min(percent, 100.0))
-    return f'<span class="dial" style="--p:{filled:.1f}"></span>'
+    return f'<span class="dial" style="--p:{filled:.1f}"><b>{pct(percent)}</b></span>'
 
 
 def _card(meal_time: str, count: int, total_g: float, energy: EnergyComparison | None, body: str) -> str:
@@ -208,9 +208,10 @@ def day_label(advice: DailyAdvice, full: bool = False) -> str:
         else:
             rows += f'<div class="bs-row"><b>{escape(c.name)}</b><span></span>{meter(0)}<em>%0</em></div>'
     note = partial_note(shown)
-    energy_html = (
-        f'<div class="energy"><div><b>Enerji</b><small>günlük ihtiyaç {need}</small></div><strong>{number(kcal or 0, 0)}</strong></div>'
-    )
+    figure = f"<strong>{number(kcal or 0, 0)}</strong>"
+    if energy is not None and advice.meal_count and energy.percent_of_mid is not None:
+        figure = f'<div class="bs-ring">{ring(energy.percent_of_mid)}{figure}</div>'
+    energy_html = f'<div class="energy"><div><b>Enerji</b><small>günlük ihtiyaç {need}</small></div>{figure}</div>'
     return (
         f'<aside class="bs-label{" full" if full else ""}"><h3>Besin değerleri</h3><p class="serving"><span>Bugün</span><span>{meals}</span></p>'
         f'{"" if full else energy_html}<p class="col">Günlük hedefe göre</p>{rows}{note}</aside>'
@@ -248,7 +249,7 @@ def gap_block(gap: NutrientGap, foods: Sequence[FoodSuggestion]) -> str:
     return (
         f'<section class="bs-gap"><div class="top"><h3>{escape(gap.name)}</h3>'
         f"<p>{escape(amount(gap.amount, gap.unit))} aldın, {escape(amount(gap.remaining, gap.unit))} eksik.{partial}</p>"
-        f"<strong>{pct(gap.percent_of_target)}</strong></div>{body}</section>"
+        f'<div class="bs-ring">{ring(gap.percent_of_target)}</div></div>{body}</section>'
     )
 
 
