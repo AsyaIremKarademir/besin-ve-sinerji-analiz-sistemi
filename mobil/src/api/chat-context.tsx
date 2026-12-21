@@ -77,6 +77,7 @@ export function ChatProvider({ children }: { children: ReactNode }) {
   const clear = async (profileId: number) => {
     setByProfile((all) => ({ ...all, [profileId]: [] }));
     if (connection) await clearChat(connection, profileId).catch(() => undefined);
+    setChanges((c) => c + 1);
   };
 
   return (

@@ -21,6 +21,7 @@ from besin_sinerji.response.format import (
     join,
     number,
 )
+from besin_sinerji.response.advice import half_portion
 from besin_sinerji.response.view import (
     LINK_LABELS,
     day_note_lines,
@@ -66,7 +67,10 @@ class ChatStore:
             return session
 
     def clear_chat(self, profile_id: int) -> None:
-        self.get(profile_id).history.clear()
+        session = self.get(profile_id)
+        session.history.clear()
+        session.items.clear()
+        session.meals = 0
 
     def forget(self, profile_id: int) -> None:
         with self._lock:
@@ -248,6 +252,7 @@ def day_payload(advice: DailyAdvice) -> dict:
                         + ("" if s.kcal is None else f", {number(s.kcal, 0)} kcal"),
                         "percent": s.percent_of_target,
                         "gain": f"{amount(s.amount, s.unit)}{' (tahmini)' if s.estimated else ''}, {suggestion_cover(s)}",
+                        "half": half_portion(s),
                         "also": f"Ayrıca {join(list(s.also_covers))}" if s.also_covers else None,
                     }
                     for s in advice.suggestions[gap.code]

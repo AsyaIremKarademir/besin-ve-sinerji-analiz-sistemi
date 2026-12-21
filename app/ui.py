@@ -22,6 +22,7 @@ from besin_sinerji.response.format import (
     number,
     pct,
 )
+from besin_sinerji.response.advice import half_portion
 from besin_sinerji.response.view import (
     LINK_LABELS,
     day_nutrients,
@@ -234,7 +235,8 @@ def energy_gauge(energy: EnergyComparison, left: tuple[float, float] | None, mac
 def _suggestion(s: FoodSuggestion) -> str:
     cover = suggestion_cover(s)
     energy = "" if s.kcal is None else f", {number(s.kcal, 0)} kcal"
-    extra = f"<small>Ayrıca {escape(join(list(s.also_covers)))}</small>" if s.also_covers else ""
+    extra = f"<small>{escape(half_portion(s))}</small>"
+    extra += f"<small>Ayrıca {escape(join(list(s.also_covers)))}</small>" if s.also_covers else ""
     mark = " (tahmini)" if s.estimated else ""
     return (
         f"<li><b>{escape(capitalize(s.name))}</b><span>{escape(s.portion.label)}, {number(s.portion.grams, 0)} g{energy}</span>"

@@ -23,7 +23,6 @@ INTENDED_AMBIGUOUS_ALIASES = {
     "nane",
     "peynir",
     "pilav",
-    "tavuk",
     "çekirdek",
 }
 

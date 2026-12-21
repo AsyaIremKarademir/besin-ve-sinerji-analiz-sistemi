@@ -271,7 +271,12 @@ def create_app(
 
     @app.delete("/meals/chat/{profile_id}")
     def clear_chat(profile_id: int) -> dict:
-        chats.clear_chat(profile_id)
+        session = chats.get(profile_id)
+        with session.lock:
+            with get_connection(settings.db_path) as conn:
+                profile_repository.get_profile(conn, profile_id)
+                service.reset_day(conn, profile_id)
+            chats.clear_chat(profile_id)
         return {"ok": True}
 
     @app.get("/profiles/{profile_id}/today")

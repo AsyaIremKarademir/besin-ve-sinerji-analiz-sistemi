@@ -119,6 +119,20 @@ def list_meals_on(conn: sqlite3.Connection, user_id: int, day: str) -> list[Meal
     return [get_meal(conn, r["meal_id"]) for r in rows]
 
 
+def reset_day(conn: sqlite3.Connection, user_id: int, day: str) -> None:
+    last = conn.execute("SELECT COALESCE(MAX(meal_id), 0) FROM Meal WHERE user_id = ?", (user_id,)).fetchone()[0]
+    conn.execute(
+        "INSERT INTO DayReset (user_id, day, last_meal_id) VALUES (?, ?, ?) "
+        "ON CONFLICT(user_id) DO UPDATE SET day = excluded.day, last_meal_id = excluded.last_meal_id",
+        (user_id, day, last),
+    )
+
+
+def reset_point(conn: sqlite3.Connection, user_id: int, day: str) -> int:
+    row = conn.execute("SELECT last_meal_id FROM DayReset WHERE user_id = ? AND day = ?", (user_id, day)).fetchone()
+    return row[0] if row else 0
+
+
 def list_meals_between(conn: sqlite3.Connection, user_id: int, first: str, last: str) -> list[Meal]:
     rows = conn.execute(
         "SELECT meal_id FROM Meal WHERE user_id = ? AND date(created_at, 'localtime') BETWEEN ? AND ? "

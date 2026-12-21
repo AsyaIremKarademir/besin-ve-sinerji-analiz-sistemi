@@ -142,7 +142,7 @@ export type DayData = {
     name: string;
     text: string;
     percent: number;
-    foods: { name: string; portion: string; percent: number; gain: string; also: string | null }[];
+    foods: { name: string; portion: string; percent: number; gain: string; half: string; also: string | null }[];
   }[];
   all_met: boolean;
   notes: string[];

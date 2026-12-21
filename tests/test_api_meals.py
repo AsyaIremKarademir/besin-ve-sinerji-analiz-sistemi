@@ -146,9 +146,22 @@ def test_deleting_profile_removes_everything(client, profile_id):
     assert client.delete(f"/profiles/{profile_id}").status_code == 404
 
 
-def test_clear_chat(client, profile_id):
+def test_chat_adds_meals_until_cleared(client, profile_id):
     _chat(client, profile_id, LENTIL)
+    _chat(client, profile_id, LENTIL)
+    assert client.get(f"/profiles/{profile_id}/today").json()["meal_count"] == 2
     assert client.delete(f"/meals/chat/{profile_id}").json() == {"ok": True}
+    assert client.get(f"/profiles/{profile_id}/today").json()["meal_count"] == 0
+    _chat(client, profile_id, LENTIL)
+    assert client.get(f"/profiles/{profile_id}/today").json()["meal_count"] == 1
+
+
+def test_clear_chat_resets_saved_meals_but_keeps_history(client, profile_id):
+    _chat(client, profile_id, LENTIL, save=True)
+    client.delete(f"/meals/chat/{profile_id}")
+    assert client.get(f"/profiles/{profile_id}/today").json()["meal_count"] == 0
+    assert len(client.get(f"/profiles/{profile_id}/history").json()) == 1
+    _chat(client, profile_id, LENTIL, save=True)
     assert client.get(f"/profiles/{profile_id}/today").json()["meal_count"] == 1
 
 

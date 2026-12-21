@@ -158,6 +158,8 @@ def profile_menu(profiles: list[UserProfile], profile_page) -> UserProfile | Non
             help="Açık olduğunda yazdığın öğünler ve analiz sonuçları bu cihazdaki veri tabanında saklanır. "
             "Geçmişini istediğin zaman dışa aktarabilir veya silebilirsin.",
         )
+        if profiles and st.button("Yeni profil ekle", icon=":material/person_add:", width="stretch"):
+            choice = None
     if choice != current:
         st.session_state["user_id"] = choice
         if choice is None:
@@ -290,9 +292,13 @@ def profile_tab(profile: UserProfile | None) -> None:
     for warning in st.session_state.pop("profile_warnings", []):
         st.warning(warning)
     if profile is None:
+        st.html(ui.heading("Yeni profil", "Her profilin öğünleri, değerleri ve geçmişi ayrı tutulur. Profiller arasında sağ üstteki menüden geçebilirsin."))
         profile_form(None)
         return
     note_hint(profile)
+    if st.button("Yeni profil ekle", icon=":material/person_add:"):
+        st.session_state["user_id"] = None
+        st.rerun()
     form, panel = st.columns([1.9, 1], gap="large")
     with form:
         profile_form(profile)
@@ -393,7 +399,8 @@ def today_meals(profile: UserProfile) -> list[weekly.LoggedMeal]:
     day = date.today()
     with connection() as conn:
         saved = weekly.saved_meals(conn, profile.user_id, day, day)
-    return saved + session_meals(profile)
+        after = meal_repository.reset_point(conn, profile.user_id, day.isoformat())
+    return [m for m in saved if (m.meal_id or 0) > after] + session_meals(profile)
 
 
 def meal_log_note(meals: list[weekly.LoggedMeal]) -> str:
@@ -402,6 +409,14 @@ def meal_log_note(meals: list[weekly.LoggedMeal]) -> str:
     if not st.session_state.get("save_history"):
         return "Öğünlerinin haftalık listede tutulması için profil menüsünden geçmişe kaydetmeyi aç."
     return ""
+
+
+def clear_chat(profile: UserProfile) -> None:
+    messages_for(profile.user_id).clear()
+    llm_history_for(profile.user_id).clear()
+    st.session_state.get("unsaved_day", {}).pop(profile.user_id, None)
+    with connection() as conn:
+        service.reset_day(conn, profile.user_id)
 
 
 def chat_tab(profile: UserProfile | None) -> None:
@@ -439,9 +454,8 @@ def chat_tab(profile: UserProfile | None) -> None:
             show_message(messages[-1], len(messages) - 1)
             messages.append(ask(profile, text, assistant))
             show_message(messages[-1], len(messages) - 1)
-        if messages and st.button("Sohbeti temizle"):
-            messages.clear()
-            llm_history_for(profile.user_id).clear()
+        if messages and st.button("Sohbeti temizle", help="Sohbet silinince bugünkü değerler de sıfırlanır. Geçmişe kaydedilen öğünler geçmişte ve haftalık listede kalır."):
+            clear_chat(profile)
             st.rerun()
     with log, st.container(key="meal_log"):
         meals = today_meals(profile)

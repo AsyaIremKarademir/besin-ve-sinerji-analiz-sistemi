@@ -16,11 +16,21 @@ def gap_line(gap: NutrientGap) -> str:
     return line
 
 
+def half_portion(s: FoodSuggestion) -> str:
+    unit = s.portion.label.split(" ", 1)[-1]
+    energy = "" if s.kcal is None else f", {number(s.kcal / 2, 0)} kcal"
+    return (
+        f"Yarım {unit} ({number(s.portion.grams / 2, 0)} g{energy}): "
+        f"{amount(s.amount / 2, s.unit)}, hedefin {pct(s.percent_of_target / 2)} kadarı"
+    )
+
+
 def suggestion_text(s: FoodSuggestion) -> str:
     text = f"**{s.name}** ({s.portion.label}, {number(s.portion.grams, 0)} g): {amount(s.amount, s.unit)}"
     text += ", kalan ihtiyacının tamamı" if s.covers_remaining else f", günlük hedefe göre {pct(s.percent_of_target)}"
     if s.kcal is not None:
         text += f", {number(s.kcal, 0)} kcal"
+    text += f"; yarım {s.portion.label.split(' ', 1)[-1]} yersen {amount(s.amount / 2, s.unit)}"
     if s.also_covers:
         text += f"; ayrıca {join(list(s.also_covers))} katkısı var"
     if s.estimated:

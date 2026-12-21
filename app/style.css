@@ -267,7 +267,7 @@ body {
 .bs-gap li span { color: var(--mute); display: block; }
 .bs-gap li .bs-meter { margin: 0.45rem 0 0.35rem; }
 .bs-gap li .gain { color: var(--cyan); font-weight: 600; }
-.bs-gap li small { color: var(--mute); font-size: 0.8125rem; }
+.bs-gap li small { color: var(--mute); display: block; font-size: 0.8125rem; }
 .bs-notes p { color: var(--mute); font-size: 0.9375rem; margin: 0 0 0.5rem; }
 
 .bs-day { align-items: center; color: var(--snow); display: flex; font-size: 1.05rem; font-weight: 750; gap: 0.6rem; margin-top: 1.5rem; padding-bottom: 0.5rem; }

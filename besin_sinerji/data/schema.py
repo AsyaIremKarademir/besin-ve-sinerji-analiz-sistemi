@@ -211,6 +211,12 @@ CREATE INDEX IF NOT EXISTS idx_meal_user_created ON Meal(user_id, created_at);
 CREATE INDEX IF NOT EXISTS idx_meal_item_meal ON MealItem(meal_id);
 CREATE INDEX IF NOT EXISTS idx_meal_item_food ON MealItem(food_id);
 CREATE INDEX IF NOT EXISTS idx_analysis_result_meal ON AnalysisResult(meal_id);
+
+CREATE TABLE IF NOT EXISTS DayReset (
+    user_id         INTEGER PRIMARY KEY REFERENCES UserProfile(user_id) ON DELETE CASCADE,
+    day             TEXT    NOT NULL,
+    last_meal_id    INTEGER NOT NULL DEFAULT 0
+) STRICT;
 """
 
 RULE_TABLES = f"""

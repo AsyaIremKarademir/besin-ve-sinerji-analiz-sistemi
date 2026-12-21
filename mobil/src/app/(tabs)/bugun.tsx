@@ -117,6 +117,7 @@ function Day({ day }: { day: DayData }) {
                     <Text style={[styles.small, { color: p.mute }]}>{f.portion}</Text>
                     <Meter percent={f.percent} color={p.leaf} />
                     <Text style={[styles.small, { color: p.ink }]}>{f.gain}</Text>
+                    <Text style={[styles.small, { color: p.mute }]}>{f.half}</Text>
                     {f.also ? <Text style={[styles.small, { color: p.mute }]}>{f.also}</Text> : null}
                   </View>
                 ))

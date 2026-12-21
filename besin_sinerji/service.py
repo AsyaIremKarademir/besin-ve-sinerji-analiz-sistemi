@@ -125,8 +125,14 @@ def meal_items(analysis: MealAnalysis) -> list[MealItem]:
 
 
 def saved_items_on(conn: sqlite3.Connection, user_id: int, day: str | None = None) -> tuple[list[MealItem], int]:
-    meals = meal_repository.list_meals_on(conn, user_id, day or today())
+    day = day or today()
+    after = meal_repository.reset_point(conn, user_id, day)
+    meals = [m for m in meal_repository.list_meals_on(conn, user_id, day) if m.meal_id > after]
     return [i for m in meals for i in m.items], len(meals)
+
+
+def reset_day(conn: sqlite3.Connection, user_id: int) -> None:
+    meal_repository.reset_day(conn, user_id, today())
 
 
 def day_advice(
