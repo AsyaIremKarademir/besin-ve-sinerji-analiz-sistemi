@@ -7802,7 +7802,8 @@
     "aliases": [
       "kuşbaşı et",
       "dana kuşbaşı",
-      "haşlama et"
+      "haşlama et",
+      "et"
     ],
     "portions": {
       "porsiyon": 120
@@ -9870,10 +9871,13 @@
     "fdc_id": "173227",
     "aliases": [
       "siyah çay",
-      "demli çay"
+      "demli çay",
+      "şekersiz çay"
     ],
     "portions": {
       "çay bardağı": 100,
+      "bardak": 100,
+      "fincan": 150,
       "su bardağı": 200,
       "kupa": 240
     },
@@ -10064,7 +10068,8 @@
     "fdc_id": "171890",
     "aliases": [
       "kahve",
-      "americano"
+      "americano",
+      "şekersiz kahve"
     ],
     "portions": {
       "fincan": 150,
@@ -10186,7 +10191,8 @@
     "fdc_id": "173647",
     "aliases": [
       "içme suyu",
-      "musluk suyu"
+      "musluk suyu",
+      "suyu"
     ],
     "portions": {
       "su bardağı": 200,
@@ -12307,6 +12313,1180 @@
       "vitamin_k": 6.6,
       "vitamin_b12": 0.78,
       "folate": 65.0
+    }
+  },
+  {
+    "name": "kakao",
+    "category": "diger",
+    "usda_description": "Cocoa, dry powder, unsweetened",
+    "fdc_id": "169593",
+    "aliases": [
+      "kakao tozu",
+      "toz kakao"
+    ],
+    "portions": {
+      "yemek kaşığı": 5,
+      "tatlı kaşığı": 3
+    },
+    "tags": {},
+    "allergens": {},
+    "source_version": "USDA FoodData Central, SR Legacy (2018-04)",
+    "status": "measured",
+    "nutrients": {
+      "energy": 228.0,
+      "protein": 19.6,
+      "carbohydrate": 57.9,
+      "fat": 13.7,
+      "fiber": 37.0,
+      "iron": 13.86,
+      "calcium": 128.0,
+      "zinc": 6.81,
+      "magnesium": 499.0,
+      "potassium": 1524.0,
+      "sodium": 21.0,
+      "copper": 3.788,
+      "vitamin_c": 0.0,
+      "vitamin_a": 0.0,
+      "vitamin_d": 0.0,
+      "vitamin_e": 0.1,
+      "vitamin_k": 2.5,
+      "vitamin_b12": 0.0,
+      "folate": 32.0
+    }
+  },
+  {
+    "name": "donut",
+    "category": "tatli",
+    "usda_description": "Doughnuts, yeast-leavened, glazed, enriched (includes honey buns)",
+    "fdc_id": "172758",
+    "aliases": [
+      "donat",
+      "şekerli donut"
+    ],
+    "portions": {
+      "adet": 60
+    },
+    "tags": {},
+    "allergens": {
+      "gluten": "contains",
+      "milk": "contains",
+      "lactose": "contains",
+      "egg": "contains"
+    },
+    "source_version": "USDA FoodData Central, SR Legacy (2018-04)",
+    "status": "measured",
+    "nutrients": {
+      "energy": 421.0,
+      "protein": 6.14,
+      "carbohydrate": 47.93,
+      "fat": 22.7,
+      "fiber": 2.1,
+      "iron": 2.38,
+      "calcium": 101.0,
+      "zinc": 0.61,
+      "magnesium": 17.0,
+      "potassium": 102.0,
+      "sodium": 316.0,
+      "copper": 0.088,
+      "vitamin_c": 1.2,
+      "vitamin_a": 5.0,
+      "vitamin_d": 0.1,
+      "vitamin_e": 1.43,
+      "vitamin_k": 11.5,
+      "vitamin_b12": 0.11,
+      "folate": 155.0
+    }
+  },
+  {
+    "name": "pankek",
+    "category": "tatli",
+    "usda_description": "Pancakes, plain, prepared from recipe",
+    "fdc_id": "175009",
+    "aliases": [
+      "pancake"
+    ],
+    "portions": {
+      "adet": 38,
+      "porsiyon": 114
+    },
+    "tags": {},
+    "allergens": {
+      "gluten": "contains",
+      "milk": "contains",
+      "lactose": "contains",
+      "egg": "contains"
+    },
+    "source_version": "USDA FoodData Central, SR Legacy (2018-04)",
+    "status": "measured",
+    "nutrients": {
+      "energy": 227.0,
+      "protein": 6.4,
+      "carbohydrate": 28.3,
+      "fat": 9.7,
+      "fiber": null,
+      "iron": 1.8,
+      "calcium": 219.0,
+      "zinc": 0.56,
+      "magnesium": 16.0,
+      "potassium": 132.0,
+      "sodium": 439.0,
+      "copper": 0.049,
+      "vitamin_c": 0.3,
+      "vitamin_a": 54.0,
+      "vitamin_d": null,
+      "vitamin_e": null,
+      "vitamin_k": null,
+      "vitamin_b12": 0.22,
+      "folate": 56.0
+    }
+  },
+  {
+    "name": "waffle",
+    "category": "tatli",
+    "usda_description": "Waffles, plain, prepared from recipe",
+    "fdc_id": "175039",
+    "aliases": [
+      "vafıl"
+    ],
+    "portions": {
+      "adet": 75,
+      "porsiyon": 75
+    },
+    "tags": {},
+    "allergens": {
+      "gluten": "contains",
+      "milk": "contains",
+      "lactose": "contains",
+      "egg": "contains"
+    },
+    "source_version": "USDA FoodData Central, SR Legacy (2018-04)",
+    "status": "measured",
+    "nutrients": {
+      "energy": 291.0,
+      "protein": 7.9,
+      "carbohydrate": 32.9,
+      "fat": 14.1,
+      "fiber": null,
+      "iron": 2.31,
+      "calcium": 255.0,
+      "zinc": 0.68,
+      "magnesium": 19.0,
+      "potassium": 159.0,
+      "sodium": 511.0,
+      "copper": 0.062,
+      "vitamin_c": 0.4,
+      "vitamin_a": 65.0,
+      "vitamin_d": null,
+      "vitamin_e": null,
+      "vitamin_k": null,
+      "vitamin_b12": 0.25,
+      "folate": 68.0
+    }
+  },
+  {
+    "name": "brownie",
+    "category": "tatli",
+    "usda_description": "Cookies, brownies, commercially prepared",
+    "fdc_id": "172713",
+    "aliases": [
+      "browni",
+      "brovni"
+    ],
+    "portions": {
+      "adet": 56,
+      "dilim": 56
+    },
+    "tags": {},
+    "allergens": {
+      "gluten": "contains",
+      "egg": "contains",
+      "milk": "may_contain",
+      "tree_nut": "may_contain"
+    },
+    "source_version": "USDA FoodData Central, SR Legacy (2018-04)",
+    "status": "measured",
+    "nutrients": {
+      "energy": 405.0,
+      "protein": 4.8,
+      "carbohydrate": 63.9,
+      "fat": 16.3,
+      "fiber": 2.1,
+      "iron": 2.25,
+      "calcium": 29.0,
+      "zinc": 0.72,
+      "magnesium": 31.0,
+      "potassium": 149.0,
+      "sodium": 286.0,
+      "copper": 0.224,
+      "vitamin_c": 0.0,
+      "vitamin_a": 20.0,
+      "vitamin_d": 0.0,
+      "vitamin_e": 0.15,
+      "vitamin_k": 6.5,
+      "vitamin_b12": 0.07,
+      "folate": 72.0
+    }
+  },
+  {
+    "name": "ekler",
+    "category": "tatli",
+    "usda_description": "Cream puff, eclair, custard or cream filled, iced",
+    "fdc_id": "167534",
+    "aliases": [
+      "ekler pasta"
+    ],
+    "portions": {
+      "adet": 60
+    },
+    "tags": {},
+    "allergens": {
+      "gluten": "contains",
+      "milk": "contains",
+      "lactose": "contains",
+      "egg": "contains"
+    },
+    "source_version": "USDA FoodData Central, SR Legacy (2018-04)",
+    "status": "measured",
+    "nutrients": {
+      "energy": 334.0,
+      "protein": 4.41,
+      "carbohydrate": 37.43,
+      "fat": 18.52,
+      "fiber": 0.9,
+      "iron": 0.95,
+      "calcium": 35.0,
+      "zinc": 0.45,
+      "magnesium": 10.0,
+      "potassium": 68.0,
+      "sodium": 265.0,
+      "copper": 0.06,
+      "vitamin_c": 0.0,
+      "vitamin_a": 23.0,
+      "vitamin_d": 0.3,
+      "vitamin_e": 0.95,
+      "vitamin_k": 6.7,
+      "vitamin_b12": 0.17,
+      "folate": 100.0
+    }
+  },
+  {
+    "name": "kakaolu puding",
+    "category": "tatli",
+    "usda_description": "Puddings, chocolate, dry mix, regular, prepared with whole milk",
+    "fdc_id": "169604",
+    "aliases": [
+      "çikolatalı puding",
+      "puding"
+    ],
+    "portions": {
+      "kase": 140,
+      "porsiyon": 140
+    },
+    "tags": {},
+    "allergens": {
+      "milk": "contains",
+      "lactose": "contains"
+    },
+    "source_version": "USDA FoodData Central, SR Legacy (2018-04)",
+    "status": "measured",
+    "nutrients": {
+      "energy": 120.0,
+      "protein": 3.16,
+      "carbohydrate": 19.64,
+      "fat": 3.15,
+      "fiber": 0.8,
+      "iron": 0.34,
+      "calcium": 106.0,
+      "zinc": 0.48,
+      "magnesium": 20.0,
+      "potassium": 150.0,
+      "sodium": 98.0,
+      "copper": 0.111,
+      "vitamin_c": 0.0,
+      "vitamin_a": 39.0,
+      "vitamin_d": 1.1,
+      "vitamin_e": 0.06,
+      "vitamin_k": 0.3,
+      "vitamin_b12": 0.31,
+      "folate": 4.0
+    }
+  },
+  {
+    "name": "vanilyalı puding",
+    "category": "tatli",
+    "usda_description": "Puddings, vanilla, dry mix, regular, prepared with whole milk",
+    "fdc_id": "169610",
+    "aliases": [],
+    "portions": {
+      "kase": 140,
+      "porsiyon": 140
+    },
+    "tags": {},
+    "allergens": {
+      "milk": "contains",
+      "lactose": "contains"
+    },
+    "source_version": "USDA FoodData Central, SR Legacy (2018-04)",
+    "status": "measured",
+    "nutrients": {
+      "energy": 113.0,
+      "protein": 2.8,
+      "carbohydrate": 18.92,
+      "fat": 2.9,
+      "fiber": 0.1,
+      "iron": 0.04,
+      "calcium": 99.0,
+      "zinc": 0.33,
+      "magnesium": 9.0,
+      "potassium": 119.0,
+      "sodium": 156.0,
+      "copper": 0.025,
+      "vitamin_c": 0.0,
+      "vitamin_a": 40.0,
+      "vitamin_d": 1.1,
+      "vitamin_e": 0.06,
+      "vitamin_k": 0.2,
+      "vitamin_b12": 0.31,
+      "folate": 4.0
+    }
+  },
+  {
+    "name": "çikolatalı dondurma",
+    "category": "sut_urunu",
+    "usda_description": "Ice creams, chocolate",
+    "fdc_id": "168809",
+    "aliases": [
+      "kakaolu dondurma"
+    ],
+    "portions": {
+      "top": 65
+    },
+    "tags": {},
+    "allergens": {
+      "milk": "contains",
+      "lactose": "contains"
+    },
+    "source_version": "USDA FoodData Central, SR Legacy (2018-04)",
+    "status": "measured",
+    "nutrients": {
+      "energy": 216.0,
+      "protein": 3.8,
+      "carbohydrate": 28.2,
+      "fat": 11.0,
+      "fiber": 1.2,
+      "iron": 0.93,
+      "calcium": 109.0,
+      "zinc": 0.58,
+      "magnesium": 29.0,
+      "potassium": 249.0,
+      "sodium": 76.0,
+      "copper": 0.135,
+      "vitamin_c": 0.7,
+      "vitamin_a": 118.0,
+      "vitamin_d": 0.2,
+      "vitamin_e": 0.3,
+      "vitamin_k": 0.3,
+      "vitamin_b12": 0.29,
+      "folate": 16.0
+    }
+  },
+  {
+    "name": "çilekli dondurma",
+    "category": "sut_urunu",
+    "usda_description": "Ice creams, strawberry",
+    "fdc_id": "168810",
+    "aliases": [
+      "meyveli dondurma"
+    ],
+    "portions": {
+      "top": 65
+    },
+    "tags": {},
+    "allergens": {
+      "milk": "contains",
+      "lactose": "contains"
+    },
+    "source_version": "USDA FoodData Central, SR Legacy (2018-04)",
+    "status": "measured",
+    "nutrients": {
+      "energy": 192.0,
+      "protein": 3.2,
+      "carbohydrate": 27.6,
+      "fat": 8.4,
+      "fiber": 0.9,
+      "iron": 0.21,
+      "calcium": 120.0,
+      "zinc": 0.34,
+      "magnesium": 14.0,
+      "potassium": 188.0,
+      "sodium": 60.0,
+      "copper": 0.037,
+      "vitamin_c": 7.7,
+      "vitamin_a": 96.0,
+      "vitamin_d": null,
+      "vitamin_e": null,
+      "vitamin_k": null,
+      "vitamin_b12": 0.3,
+      "folate": 12.0
+    }
+  },
+  {
+    "name": "beyaz çikolata",
+    "category": "tatli",
+    "usda_description": "Candies, white chocolate",
+    "fdc_id": "167571",
+    "aliases": [],
+    "portions": {
+      "kare": 6,
+      "tablet": 80
+    },
+    "tags": {},
+    "allergens": {
+      "milk": "contains",
+      "lactose": "contains"
+    },
+    "source_version": "USDA FoodData Central, SR Legacy (2018-04)",
+    "status": "measured",
+    "nutrients": {
+      "energy": 539.0,
+      "protein": 5.87,
+      "carbohydrate": 59.24,
+      "fat": 32.09,
+      "fiber": 0.2,
+      "iron": 0.24,
+      "calcium": 199.0,
+      "zinc": 0.74,
+      "magnesium": 12.0,
+      "potassium": 286.0,
+      "sodium": 90.0,
+      "copper": 0.06,
+      "vitamin_c": 0.5,
+      "vitamin_a": 9.0,
+      "vitamin_d": 0.0,
+      "vitamin_e": 0.96,
+      "vitamin_k": 9.1,
+      "vitamin_b12": 0.56,
+      "folate": 7.0
+    }
+  },
+  {
+    "name": "karamel",
+    "category": "tatli",
+    "usda_description": "Candies, caramels",
+    "fdc_id": "167974",
+    "aliases": [
+      "karamelli şeker"
+    ],
+    "portions": {
+      "adet": 10
+    },
+    "tags": {},
+    "allergens": {
+      "milk": "contains",
+      "lactose": "contains"
+    },
+    "source_version": "USDA FoodData Central, SR Legacy (2018-04)",
+    "status": "measured",
+    "nutrients": {
+      "energy": 382.0,
+      "protein": 4.6,
+      "carbohydrate": 77.0,
+      "fat": 8.1,
+      "fiber": 0.0,
+      "iron": 0.14,
+      "calcium": 138.0,
+      "zinc": 0.44,
+      "magnesium": 17.0,
+      "potassium": 214.0,
+      "sodium": 245.0,
+      "copper": 0.018,
+      "vitamin_c": 0.4,
+      "vitamin_a": 12.0,
+      "vitamin_d": 0.0,
+      "vitamin_e": 0.46,
+      "vitamin_k": 1.8,
+      "vitamin_b12": 0.3,
+      "folate": 4.0
+    }
+  },
+  {
+    "name": "akide şekeri",
+    "category": "tatli",
+    "usda_description": "Candies, hard",
+    "fdc_id": "167990",
+    "aliases": [
+      "bonbon",
+      "sert şeker"
+    ],
+    "portions": {
+      "adet": 5
+    },
+    "tags": {},
+    "allergens": {},
+    "source_version": "USDA FoodData Central, SR Legacy (2018-04)",
+    "status": "measured",
+    "nutrients": {
+      "energy": 394.0,
+      "protein": 0.0,
+      "carbohydrate": 98.0,
+      "fat": 0.2,
+      "fiber": 0.0,
+      "iron": 0.3,
+      "calcium": 3.0,
+      "zinc": 0.01,
+      "magnesium": 3.0,
+      "potassium": 5.0,
+      "sodium": 38.0,
+      "copper": 0.029,
+      "vitamin_c": 0.0,
+      "vitamin_a": 0.0,
+      "vitamin_d": 0.0,
+      "vitamin_e": 0.0,
+      "vitamin_k": 0.0,
+      "vitamin_b12": 0.0,
+      "folate": 0.0
+    }
+  },
+  {
+    "name": "marshmallow",
+    "category": "tatli",
+    "usda_description": "Candies, marshmallows",
+    "fdc_id": "167995",
+    "aliases": [
+      "marşmelov"
+    ],
+    "portions": {
+      "adet": 7
+    },
+    "tags": {},
+    "allergens": {},
+    "source_version": "USDA FoodData Central, SR Legacy (2018-04)",
+    "status": "measured",
+    "nutrients": {
+      "energy": 318.0,
+      "protein": 1.8,
+      "carbohydrate": 81.3,
+      "fat": 0.2,
+      "fiber": 0.1,
+      "iron": 0.23,
+      "calcium": 3.0,
+      "zinc": 0.04,
+      "magnesium": 2.0,
+      "potassium": 5.0,
+      "sodium": 80.0,
+      "copper": 0.097,
+      "vitamin_c": 0.0,
+      "vitamin_a": 0.0,
+      "vitamin_d": 0.0,
+      "vitamin_e": 0.0,
+      "vitamin_k": 0.0,
+      "vitamin_b12": 0.0,
+      "folate": 1.0
+    }
+  },
+  {
+    "name": "şekersiz kola",
+    "category": "icecek",
+    "usda_description": "Beverages, carbonated, low calorie, cola or pepper-type, with aspartame, contains caffeine",
+    "fdc_id": "175099",
+    "aliases": [
+      "diyet kola",
+      "light kola",
+      "kola zero",
+      "kola light",
+      "zero kola"
+    ],
+    "portions": {
+      "kutu": 330,
+      "su bardağı": 200
+    },
+    "tags": {},
+    "allergens": {},
+    "source_version": "USDA FoodData Central, SR Legacy (2018-04)",
+    "status": "measured",
+    "nutrients": {
+      "energy": 2.0,
+      "protein": 0.11,
+      "carbohydrate": 0.29,
+      "fat": 0.03,
+      "fiber": 0.0,
+      "iron": 0.11,
+      "calcium": 3.0,
+      "zinc": 0.01,
+      "magnesium": 1.0,
+      "potassium": 8.0,
+      "sodium": 8.0,
+      "copper": 0.002,
+      "vitamin_c": 0.0,
+      "vitamin_a": 0.0,
+      "vitamin_d": 0.0,
+      "vitamin_e": 0.0,
+      "vitamin_k": 0.0,
+      "vitamin_b12": 0.0,
+      "folate": 0.0
+    }
+  },
+  {
+    "name": "portakallı gazoz",
+    "category": "icecek",
+    "usda_description": "Beverages, carbonated, orange",
+    "fdc_id": "174854",
+    "aliases": [
+      "fanta",
+      "portakallı gazlı içecek"
+    ],
+    "portions": {
+      "kutu": 330,
+      "su bardağı": 200
+    },
+    "tags": {},
+    "allergens": {},
+    "source_version": "USDA FoodData Central, SR Legacy (2018-04)",
+    "status": "measured",
+    "nutrients": {
+      "energy": 48.0,
+      "protein": 0.0,
+      "carbohydrate": 12.3,
+      "fat": 0.0,
+      "fiber": 0.0,
+      "iron": 0.06,
+      "calcium": 5.0,
+      "zinc": 0.1,
+      "magnesium": 1.0,
+      "potassium": 2.0,
+      "sodium": 12.0,
+      "copper": 0.015,
+      "vitamin_c": 0.0,
+      "vitamin_a": 0.0,
+      "vitamin_d": null,
+      "vitamin_e": null,
+      "vitamin_k": null,
+      "vitamin_b12": 0.0,
+      "folate": 0.0
+    }
+  },
+  {
+    "name": "enerji içeceği",
+    "category": "icecek",
+    "usda_description": "Beverages, Energy drink, RED BULL",
+    "fdc_id": "173210",
+    "aliases": [
+      "red bull",
+      "enerji içecegi"
+    ],
+    "portions": {
+      "kutu": 250,
+      "su bardağı": 200
+    },
+    "tags": {},
+    "allergens": {},
+    "source_version": "USDA FoodData Central, SR Legacy (2018-04)",
+    "status": "measured",
+    "nutrients": {
+      "energy": 43.0,
+      "protein": 0.46,
+      "carbohydrate": 10.23,
+      "fat": 0.0,
+      "fiber": 0.0,
+      "iron": 0.06,
+      "calcium": 6.0,
+      "zinc": 0.01,
+      "magnesium": 19.0,
+      "potassium": 3.0,
+      "sodium": 39.0,
+      "copper": 0.002,
+      "vitamin_c": 0.0,
+      "vitamin_a": 0.0,
+      "vitamin_d": 0.0,
+      "vitamin_e": 0.0,
+      "vitamin_k": 0.0,
+      "vitamin_b12": 1.97,
+      "folate": 0.0
+    }
+  },
+  {
+    "name": "soğuk çay",
+    "category": "icecek",
+    "usda_description": "Beverages, tea, black, ready-to-drink, lemon, sweetened",
+    "fdc_id": "171888",
+    "aliases": [
+      "ice tea",
+      "icetea",
+      "limonlu soğuk çay",
+      "buzlu çay"
+    ],
+    "portions": {
+      "kutu": 330,
+      "su bardağı": 200
+    },
+    "tags": {},
+    "allergens": {},
+    "source_version": "USDA FoodData Central, SR Legacy (2018-04)",
+    "status": "measured",
+    "nutrients": {
+      "energy": 45.0,
+      "protein": 0.0,
+      "carbohydrate": 10.8,
+      "fat": 0.22,
+      "fiber": 0.0,
+      "iron": 0.0,
+      "calcium": 4.0,
+      "zinc": 0.01,
+      "magnesium": 1.0,
+      "potassium": 14.0,
+      "sodium": 3.0,
+      "copper": 0.006,
+      "vitamin_c": 0.0,
+      "vitamin_a": 0.0,
+      "vitamin_d": 0.0,
+      "vitamin_e": 0.0,
+      "vitamin_k": 0.0,
+      "vitamin_b12": 0.0,
+      "folate": 0.0
+    }
+  },
+  {
+    "name": "karışık kuruyemiş",
+    "category": "kuruyemis_tohum",
+    "usda_description": "Nuts, mixed nuts, dry roasted, with peanuts, without salt added",
+    "fdc_id": "170585",
+    "aliases": [
+      "kuruyemiş",
+      "karışık çerez",
+      "çerez"
+    ],
+    "portions": {
+      "avuç": 30,
+      "çay bardağı": 65
+    },
+    "tags": {
+      "nonheme_iron": 1
+    },
+    "allergens": {
+      "peanut": "contains",
+      "tree_nut": "contains"
+    },
+    "source_version": "USDA FoodData Central, SR Legacy (2018-04)",
+    "status": "measured",
+    "nutrients": {
+      "energy": 607.0,
+      "protein": 19.5,
+      "carbohydrate": 22.42,
+      "fat": 53.5,
+      "fiber": 6.4,
+      "iron": 3.73,
+      "calcium": 87.0,
+      "zinc": 4.06,
+      "magnesium": 227.0,
+      "potassium": 643.0,
+      "sodium": 4.0,
+      "copper": 1.52,
+      "vitamin_c": 0.8,
+      "vitamin_a": 0.0,
+      "vitamin_d": 0.0,
+      "vitamin_e": 6.13,
+      "vitamin_k": 12.0,
+      "vitamin_b12": 0.0,
+      "folate": 60.0
+    }
+  },
+  {
+    "name": "granola bar",
+    "category": "diger",
+    "usda_description": "Snacks, granola bars, hard, plain",
+    "fdc_id": "167542",
+    "aliases": [
+      "yulaf bar",
+      "tahıl barı",
+      "müsli bar"
+    ],
+    "portions": {
+      "adet": 25
+    },
+    "tags": {},
+    "allergens": {
+      "gluten": "may_contain",
+      "tree_nut": "may_contain"
+    },
+    "source_version": "USDA FoodData Central, SR Legacy (2018-04)",
+    "status": "measured",
+    "nutrients": {
+      "energy": 471.0,
+      "protein": 10.1,
+      "carbohydrate": 64.4,
+      "fat": 19.8,
+      "fiber": 5.3,
+      "iron": 2.95,
+      "calcium": 61.0,
+      "zinc": 2.03,
+      "magnesium": 97.0,
+      "potassium": 336.0,
+      "sodium": 294.0,
+      "copper": 0.392,
+      "vitamin_c": 0.9,
+      "vitamin_a": 2.0,
+      "vitamin_d": 0.0,
+      "vitamin_e": 2.09,
+      "vitamin_k": 14.6,
+      "vitamin_b12": 0.0,
+      "folate": 23.0
+    }
+  },
+  {
+    "name": "çubuk kraker",
+    "category": "tahil",
+    "usda_description": "Snacks, pretzels, hard, plain, salted",
+    "fdc_id": "167555",
+    "aliases": [
+      "tuzlu çubuk"
+    ],
+    "portions": {
+      "avuç": 30,
+      "paket": 40
+    },
+    "tags": {
+      "nonheme_iron": 1
+    },
+    "allergens": {
+      "gluten": "contains"
+    },
+    "source_version": "USDA FoodData Central, SR Legacy (2018-04)",
+    "status": "measured",
+    "nutrients": {
+      "energy": 384.0,
+      "protein": 10.04,
+      "carbohydrate": 80.39,
+      "fat": 2.93,
+      "fiber": 3.4,
+      "iron": 4.58,
+      "calcium": 27.0,
+      "zinc": 1.04,
+      "magnesium": 29.0,
+      "potassium": 223.0,
+      "sodium": 1240.0,
+      "copper": 0.156,
+      "vitamin_c": 2.1,
+      "vitamin_a": 0.0,
+      "vitamin_d": 0.0,
+      "vitamin_e": 0.47,
+      "vitamin_k": 2.8,
+      "vitamin_b12": 0.0,
+      "folate": 166.0
+    }
+  },
+  {
+    "name": "tavuk nugget",
+    "category": "et_balik_yumurta",
+    "usda_description": "Chicken, nuggets, dark and white meat, precooked, frozen, not reheated",
+    "fdc_id": "172111",
+    "aliases": [
+      "nugget",
+      "piliç nugget"
+    ],
+    "portions": {
+      "adet": 16,
+      "porsiyon": 96
+    },
+    "tags": {},
+    "allergens": {
+      "gluten": "contains"
+    },
+    "source_version": "USDA FoodData Central, SR Legacy (2018-04)",
+    "status": "measured",
+    "nutrients": {
+      "energy": 268.0,
+      "protein": 12.02,
+      "carbohydrate": 16.09,
+      "fat": 17.31,
+      "fiber": 1.6,
+      "iron": 0.95,
+      "calcium": 47.0,
+      "zinc": 0.78,
+      "magnesium": 25.0,
+      "potassium": 206.0,
+      "sodium": 540.0,
+      "copper": 0.1,
+      "vitamin_c": 0.4,
+      "vitamin_a": 16.0,
+      "vitamin_d": 0.3,
+      "vitamin_e": 1.92,
+      "vitamin_k": 10.0,
+      "vitamin_b12": 0.23,
+      "folate": 35.0
+    }
+  },
+  {
+    "name": "haşlanmış işkembe",
+    "category": "et_balik_yumurta",
+    "usda_description": "Beef, variety meats and by-products, tripe, cooked, simmered",
+    "fdc_id": "174769",
+    "aliases": [
+      "işkembe"
+    ],
+    "portions": {
+      "porsiyon": 120
+    },
+    "tags": {},
+    "allergens": {},
+    "source_version": "USDA FoodData Central, SR Legacy (2018-04)",
+    "status": "measured",
+    "nutrients": {
+      "energy": 94.0,
+      "protein": 11.71,
+      "carbohydrate": 1.99,
+      "fat": 4.05,
+      "fiber": 0.0,
+      "iron": 0.66,
+      "calcium": 81.0,
+      "zinc": 1.71,
+      "magnesium": 15.0,
+      "potassium": 42.0,
+      "sodium": 68.0,
+      "copper": 0.0,
+      "vitamin_c": 0.0,
+      "vitamin_a": 0.0,
+      "vitamin_d": null,
+      "vitamin_e": 0.14,
+      "vitamin_k": 0.0,
+      "vitamin_b12": 0.72,
+      "folate": 3.0
+    }
+  },
+  {
+    "name": "hindi füme",
+    "category": "et_balik_yumurta",
+    "usda_description": "Turkey breast, sliced, prepackaged",
+    "fdc_id": "172941",
+    "aliases": [
+      "füme hindi",
+      "hindi jambon"
+    ],
+    "portions": {
+      "dilim": 20
+    },
+    "tags": {},
+    "allergens": {},
+    "source_version": "USDA FoodData Central, SR Legacy (2018-04)",
+    "status": "measured",
+    "nutrients": {
+      "energy": 106.0,
+      "protein": 14.81,
+      "carbohydrate": 2.2,
+      "fat": 3.77,
+      "fiber": 0.0,
+      "iron": 0.42,
+      "calcium": 14.0,
+      "zinc": 0.94,
+      "magnesium": 19.0,
+      "potassium": 371.0,
+      "sodium": 898.0,
+      "copper": 0.024,
+      "vitamin_c": 0.0,
+      "vitamin_a": 0.0,
+      "vitamin_d": 0.2,
+      "vitamin_e": 0.13,
+      "vitamin_k": 0.0,
+      "vitamin_b12": 0.37,
+      "folate": 4.0
+    }
+  },
+  {
+    "name": "mısır ekmeği",
+    "category": "tahil",
+    "usda_description": "Bread, cornbread, prepared from recipe, made with low fat (2%) milk",
+    "fdc_id": "174910",
+    "aliases": [],
+    "portions": {
+      "dilim": 60
+    },
+    "tags": {
+      "nonheme_iron": 1
+    },
+    "allergens": {
+      "milk": "contains",
+      "lactose": "contains",
+      "egg": "contains",
+      "gluten": "may_contain"
+    },
+    "source_version": "USDA FoodData Central, SR Legacy (2018-04)",
+    "status": "measured",
+    "nutrients": {
+      "energy": 266.0,
+      "protein": 6.7,
+      "carbohydrate": 43.5,
+      "fat": 7.1,
+      "fiber": null,
+      "iron": 2.5,
+      "calcium": 249.0,
+      "zinc": 0.6,
+      "magnesium": 25.0,
+      "potassium": 147.0,
+      "sodium": 658.0,
+      "copper": 0.051,
+      "vitamin_c": 0.3,
+      "vitamin_a": null,
+      "vitamin_d": null,
+      "vitamin_e": null,
+      "vitamin_k": null,
+      "vitamin_b12": 0.15,
+      "folate": 118.0
+    }
+  },
+  {
+    "name": "falafel",
+    "category": "baklagil",
+    "usda_description": "Falafel, home-prepared",
+    "fdc_id": "172455",
+    "aliases": [],
+    "portions": {
+      "adet": 17,
+      "porsiyon": 100
+    },
+    "tags": {
+      "nonheme_iron": 1
+    },
+    "allergens": {
+      "gluten": "may_contain"
+    },
+    "source_version": "USDA FoodData Central, SR Legacy (2018-04)",
+    "status": "measured",
+    "nutrients": {
+      "energy": 333.0,
+      "protein": 13.31,
+      "carbohydrate": 31.84,
+      "fat": 17.8,
+      "fiber": null,
+      "iron": 3.42,
+      "calcium": 54.0,
+      "zinc": 1.5,
+      "magnesium": 82.0,
+      "potassium": 585.0,
+      "sodium": 294.0,
+      "copper": 0.258,
+      "vitamin_c": 1.6,
+      "vitamin_a": 1.0,
+      "vitamin_d": 0.0,
+      "vitamin_e": null,
+      "vitamin_k": null,
+      "vitamin_b12": 0.0,
+      "folate": 104.0
+    }
+  },
+  {
+    "name": "bıldırcın yumurtası",
+    "category": "et_balik_yumurta",
+    "usda_description": "Egg, quail, whole, fresh, raw",
+    "fdc_id": "172191",
+    "aliases": [],
+    "portions": {
+      "adet": 9
+    },
+    "tags": {},
+    "allergens": {
+      "egg": "contains"
+    },
+    "source_version": "USDA FoodData Central, SR Legacy (2018-04)",
+    "status": "measured",
+    "nutrients": {
+      "energy": 158.0,
+      "protein": 13.05,
+      "carbohydrate": 0.41,
+      "fat": 11.09,
+      "fiber": 0.0,
+      "iron": 3.65,
+      "calcium": 64.0,
+      "zinc": 1.47,
+      "magnesium": 13.0,
+      "potassium": 132.0,
+      "sodium": 141.0,
+      "copper": 0.062,
+      "vitamin_c": 0.0,
+      "vitamin_a": 156.0,
+      "vitamin_d": 1.4,
+      "vitamin_e": 1.08,
+      "vitamin_k": 0.3,
+      "vitamin_b12": 1.58,
+      "folate": 66.0
+    }
+  },
+  {
+    "name": "kuru domates",
+    "category": "sebze",
+    "usda_description": "Tomatoes, sun-dried",
+    "fdc_id": "168567",
+    "aliases": [
+      "kurutulmuş domates"
+    ],
+    "portions": {
+      "adet": 2,
+      "yemek kaşığı": 4
+    },
+    "tags": {},
+    "allergens": {},
+    "source_version": "USDA FoodData Central, SR Legacy (2018-04)",
+    "status": "measured",
+    "nutrients": {
+      "energy": 258.0,
+      "protein": 14.11,
+      "carbohydrate": 55.76,
+      "fat": 2.97,
+      "fiber": 12.3,
+      "iron": 9.09,
+      "calcium": 110.0,
+      "zinc": 1.99,
+      "magnesium": 194.0,
+      "potassium": 3427.0,
+      "sodium": 107.0,
+      "copper": 1.423,
+      "vitamin_c": 39.2,
+      "vitamin_a": 44.0,
+      "vitamin_d": 0.0,
+      "vitamin_e": 0.01,
+      "vitamin_k": 43.0,
+      "vitamin_b12": 0.0,
+      "folate": 68.0
+    }
+  },
+  {
+    "name": "yulaf lapası",
+    "category": "tahil",
+    "usda_description": "Cereals, oats, regular and quick, unenriched, cooked with water (includes boiling and microwaving), without salt",
+    "fdc_id": "173905",
+    "aliases": [
+      "pişmiş yulaf"
+    ],
+    "portions": {
+      "kase": 240,
+      "porsiyon": 240
+    },
+    "tags": {
+      "nonheme_iron": 1
+    },
+    "allergens": {
+      "gluten": "may_contain"
+    },
+    "source_version": "USDA FoodData Central, SR Legacy (2018-04)",
+    "status": "measured",
+    "nutrients": {
+      "energy": 71.0,
+      "protein": 2.54,
+      "carbohydrate": 12.0,
+      "fat": 1.52,
+      "fiber": 1.7,
+      "iron": 0.9,
+      "calcium": 9.0,
+      "zinc": 1.0,
+      "magnesium": 27.0,
+      "potassium": 70.0,
+      "sodium": 4.0,
+      "copper": 0.074,
+      "vitamin_c": 0.0,
+      "vitamin_a": 0.0,
+      "vitamin_d": 0.0,
+      "vitamin_e": 0.08,
+      "vitamin_k": 0.3,
+      "vitamin_b12": 0.0,
+      "folate": 6.0
     }
   }
 ]

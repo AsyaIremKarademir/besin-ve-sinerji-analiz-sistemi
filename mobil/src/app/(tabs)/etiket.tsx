@@ -5,9 +5,15 @@ import { ScrollView, StyleSheet, Text } from 'react-native';
 import { errorText, getStatus, type Status } from '@/api/client';
 import { useConnection } from '@/api/connection-context';
 import { useProfiles } from '@/api/profile-context';
+import { Disclaimer } from '@/components/disclaimer';
 import { NoProfile } from '@/components/no-profile';
+import { NoteHint } from '@/components/note-hint';
 import { usePalette } from '@/theme';
 import { Button, Notice } from '@/ui';
+
+const EXAMPLE =
+  'Buğday unu, şeker, bitkisel yağ (palm, ayçiçek), yağsız süt tozu, emülgatör (soya lesitini, E471), ' +
+  'kabartıcı (sodyum bikarbonat), tuz, aroma verici. Eser miktarda fındık ve yer fıstığı içerebilir.';
 
 export default function LabelTab() {
   const p = usePalette();
@@ -40,9 +46,21 @@ export default function LabelTab() {
     <ScrollView contentContainerStyle={styles.page}>
       <Text style={[styles.title, { color: p.ink }]}>Bu ürün sana uygun mu?</Text>
       <Text style={[styles.lead, { color: p.mute }]}>
-        Paketteki içindekiler listesinin fotoğrafını çek, neyin ne olduğunu ve sana uyup uymadığını gör.
+        Paketteki içindekiler listesini fotoğrafla veya yazarak ekle, neyin ne olduğunu ve sana uyup uymadığını gör.
       </Text>
+      <NoteHint />
+      {!profile.conditions.length && !profile.allergies.length && profile.life_stage === 'none' ? (
+        <Notice>
+          Profilinde hastalık veya alerji seçili değil. İçeriklerin ne olduğunu görürsün, ama sana özel uyarı çıkması
+          için Profil sekmesinden seçim yapmalısın.
+        </Notice>
+      ) : null}
       <Button title="Etiketi tara" onPress={() => router.push('/tara')} />
+      <Button
+        title="Örnek bir ürünle dene"
+        kind="secondary"
+        onPress={() => router.push({ pathname: '/sonuc', params: { text: EXAMPLE } })}
+      />
       {status ? (
         <Notice>
           {status.ai_available
@@ -51,6 +69,7 @@ export default function LabelTab() {
         </Notice>
       ) : null}
       {error ? <Notice tone="error">{error}</Notice> : null}
+      <Disclaimer />
     </ScrollView>
   );
 }

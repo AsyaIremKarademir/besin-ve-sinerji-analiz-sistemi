@@ -137,7 +137,7 @@ export default function ScanScreen() {
             placeholder="Fotoğrafı okut ya da paketteki yazıyı buraya yaz"
             placeholderTextColor={p.mute}
             accessibilityLabel="İçindekiler listesi"
-            style={[styles.input, { color: p.ink, borderColor: p.rule, backgroundColor: p.ground }]}
+            style={[styles.input, { color: p.ink, borderColor: p.rule, backgroundColor: p.card }]}
           />
         </View>
         <Button title="Kontrol et" onPress={check} />
@@ -156,5 +156,5 @@ const styles = StyleSheet.create({
   small: { fontSize: 13, lineHeight: 18 },
   field: { gap: 6 },
   label: { fontSize: 15, fontWeight: '600' },
-  input: { minHeight: 160, borderWidth: 1.5, borderRadius: 8, padding: 12, fontSize: 16, textAlignVertical: 'top' },
+  input: { minHeight: 160, borderWidth: 1.5, borderRadius: 14, padding: 12, fontSize: 16, textAlignVertical: 'top' },
 });

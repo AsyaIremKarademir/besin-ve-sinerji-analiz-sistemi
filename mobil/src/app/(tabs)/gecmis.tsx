@@ -10,6 +10,7 @@ import { useConnection } from '@/api/connection-context';
 import { useProfiles } from '@/api/profile-context';
 import type { HistoryEntry } from '@/api/types';
 import { Expander } from '@/components/bits';
+import { Disclaimer } from '@/components/disclaimer';
 import { Markdown } from '@/components/markdown';
 import { MealCard } from '@/components/meal-card';
 import { NoProfile } from '@/components/no-profile';
@@ -120,12 +121,12 @@ export default function HistoryTab() {
         return (
           <View key={entry.id} style={styles.entry}>
             {heading ? (
-              <Text accessibilityRole="header" style={[styles.day, { color: p.ink, borderBottomColor: p.ink }]}>
+              <Text accessibilityRole="header" style={[styles.day, { color: p.ink, borderBottomColor: p.rule }]}>
                 {heading}
               </Text>
             ) : null}
             <Expander title={`${entry.time}  ${entry.meal_time}  ${preview(entry.text)}`}>
-              <Text style={[styles.quote, { color: p.ink, borderLeftColor: p.peel }]}>{entry.text}</Text>
+              <Text style={[styles.quote, { color: p.ink, borderLeftColor: p.violet }]}>{entry.text}</Text>
               {entry.card ? (
                 <MealCard card={entry.card} />
               ) : (
@@ -144,6 +145,7 @@ export default function HistoryTab() {
         );
       })}
       {entries.length ? <Button title="Bütün geçmişi sil" kind="secondary" onPress={removeAll} /> : null}
+      <Disclaimer />
     </ScrollView>
   );
 }

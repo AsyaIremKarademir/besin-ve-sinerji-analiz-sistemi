@@ -8,6 +8,7 @@ from pathlib import Path
 from besin_sinerji.config import SEED_DIR
 from besin_sinerji.data import (
     condition_repository,
+    family_repository,
     food_repository,
     label_repository,
     recipe_repository,
@@ -18,6 +19,7 @@ from besin_sinerji.data.errors import NotFoundError
 from besin_sinerji.data.models import (
     Condition,
     ConditionRule,
+    FoodFamily,
     FoodLabelTag,
     InteractionRule,
     LabelFunction,
@@ -66,6 +68,8 @@ RULE_REQUIRED_KEYS = {
 }
 RECIPE_REQUIRED_KEYS = {"name", "category", "aliases", "portions", "ingredients"}
 RECIPE_OPTIONAL_KEYS = {"yield_g", "note"}
+FAMILY_KEYS = {"name", "terms", "base", "portions_from", "filling_from", "filling_categories"}
+TERM_DEFAULT_KEYS = {"term", "food"}
 LABEL_TAG_KEYS = {"code", "name", "kind", "source_id"}
 THRESHOLD_KEYS = {"code", "name", "unit", "per", "high_above", "portion_high_above", "low_max", "source_id"}
 CONDITION_KEYS = {"code", "name", "kind", "aliases", "summary", "rules"}
@@ -94,6 +98,8 @@ SEED_FILES = (
     "foods.json",
     "turkomp_foods.json",
     "recipes.json",
+    "food_families.json",
+    "food_defaults.json",
     "dri.json",
     "rules.json",
     "label_tags.json",
@@ -310,6 +316,60 @@ def seed_recipes(conn: sqlite3.Connection, path: Path | None = None) -> int:
     return len(records)
 
 
+def _catalog_id(conn: sqlite3.Connection, name: str, where: str) -> int:
+    try:
+        return food_repository.get_food_by_name(conn, name).food_id
+    except NotFoundError as exc:
+        raise SeedError(f"{where}: katalogda olmayan gıda {name!r}") from exc
+
+
+def _filling_share(conn: sqlite3.Connection, source: dict, where: str) -> float:
+    try:
+        recipe = recipe_repository.get_recipe(conn, _catalog_id(conn, source["recipe"], where))
+    except NotFoundError as exc:
+        raise SeedError(f"{where}: {source['recipe']!r} bir tarif değil") from exc
+    grams = {i.name: i.grams for i in recipe.ingredients}
+    unknown = set(source["ingredients"]) - grams.keys()
+    if unknown or not source["ingredients"]:
+        raise SeedError(f"{where}: {recipe.name!r} tarifinde olmayan malzemeler {sorted(unknown)}")
+    return round(sum(grams[name] for name in source["ingredients"]) / recipe.total_ingredient_g, 3)
+
+
+def seed_food_families(conn: sqlite3.Connection, path: Path | None = None) -> int:
+    path = path or SEED_DIR / "food_families.json"
+    families = []
+    for i, record in enumerate(load_json(path), start=1):
+        where = f"{path.name} kayıt {i}"
+        _check_keys(record, FAMILY_KEYS, set(), where)
+        filling = record["filling_from"]
+        base_id = _catalog_id(conn, record["base"], where)
+        families.append(
+            FoodFamily(
+                name=record["name"],
+                terms=tuple(record["terms"]),
+                base_food_id=base_id,
+                portion_food_id=_catalog_id(conn, record["portions_from"], where) if record["portions_from"] else base_id,
+                filling_share=_filling_share(conn, filling, where) if filling else None,
+                share_source=filling["recipe"] if filling else None,
+                filling_categories=frozenset(record["filling_categories"]),
+            )
+        )
+    return family_repository.replace_families(conn, families)
+
+
+def seed_food_defaults(conn: sqlite3.Connection, path: Path | None = None) -> int:
+    path = path or SEED_DIR / "food_defaults.json"
+    defaults = {}
+    for i, record in enumerate(load_json(path), start=1):
+        where = f"{path.name} kayıt {i}"
+        _check_keys(record, TERM_DEFAULT_KEYS, set(), where)
+        food_id = _catalog_id(conn, record["food"], where)
+        if food_id not in {f.food_id for f in food_repository.find_foods(conn, record["term"])}:
+            raise SeedError(f"{where}: {record['food']!r}, {record['term']!r} adıyla bulunamıyor")
+        defaults[record["term"]] = food_id
+    return family_repository.replace_term_defaults(conn, defaults)
+
+
 def seed_references(conn: sqlite3.Connection, path: Path | None = None) -> int:
     path = path or SEED_DIR / "dri.json"
     records = load_json(path)
@@ -486,6 +546,8 @@ def seed_all(conn: sqlite3.Connection) -> dict[str, int]:
         "USDA gıdası": seed_foods(conn),
         "TürKomp gıdası": seed_turkomp_foods(conn),
         "tarif": seed_recipes(conn),
+        "yemek ailesi": seed_food_families(conn),
+        "varsayılan gıda": seed_food_defaults(conn),
         "referans değeri": seed_references(conn),
         "etkileşim kuralı": seed_rules(conn),
         "etiket özelliği": seed_label_tags(conn),

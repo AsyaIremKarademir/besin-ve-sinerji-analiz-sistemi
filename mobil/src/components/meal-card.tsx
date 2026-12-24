@@ -1,16 +1,16 @@
 import { StyleSheet, Text, View } from 'react-native';
 
 import type { MealCardData, Pair } from '@/api/types';
-import { usePalette } from '@/theme';
+import { FILL, usePalette } from '@/theme';
 
-import { format, MacroBar, Meter, NutrientLine, SubTitle } from './bits';
+import { format, MacroBar, Meter, NutrientLine, Ring, SubTitle } from './bits';
 
 export function MealCard({ card }: { card: MealCardData }) {
   const p = usePalette();
   const share =
     card.percent_of_need !== null ? `, günlük ihtiyacının yaklaşık %${format(card.percent_of_need)} kadarı` : '';
   return (
-    <View style={[styles.card, { borderColor: p.ink, backgroundColor: p.ground }]}>
+    <View style={[styles.card, { borderColor: p.rule, backgroundColor: p.card, backgroundImage: FILL.card }]}>
       <View style={styles.head}>
         <View style={styles.headText}>
           <Text style={[styles.title, { color: p.ink }]}>{card.meal_time}</Text>
@@ -18,6 +18,7 @@ export function MealCard({ card }: { card: MealCardData }) {
             {card.food_count} gıda, {format(card.total_g)} g{share}
           </Text>
         </View>
+        {card.percent_of_need !== null ? <Ring percent={card.percent_of_need} /> : null}
         {card.kcal !== null ? (
           <Text style={[styles.kcal, { color: p.ink }]}>
             {format(card.kcal)}
@@ -27,7 +28,7 @@ export function MealCard({ card }: { card: MealCardData }) {
       </View>
 
       {card.alerts.length ? (
-        <View style={[styles.alert, { backgroundColor: p.alert }]}>
+        <View style={[styles.alert, { borderColor: p.rose, backgroundColor: '#5c1a40', backgroundImage: FILL.alert }]}>
           <Text style={[styles.boxTitle, styles.white]}>Dikkat</Text>
           {card.alerts.map((a, i) => (
             <Text key={i} style={[styles.body, styles.white]}>
@@ -37,7 +38,7 @@ export function MealCard({ card }: { card: MealCardData }) {
         </View>
       ) : null}
       {card.hints.length ? (
-        <View style={[styles.hint, { backgroundColor: p.pith, borderLeftColor: p.peel }]}>
+        <View style={[styles.hint, { backgroundColor: p.pith, borderLeftColor: p.blue }]}>
           <Text style={[styles.boxTitle, { color: p.ink }]}>Göz önünde bulundur</Text>
           {card.hints.map((h, i) => (
             <Text key={i} style={[styles.body, { color: p.ink }]}>
@@ -62,7 +63,7 @@ export function MealCard({ card }: { card: MealCardData }) {
                 </Text>
               ) : null}
             </View>
-            {f.share !== null ? <Meter percent={f.share} color={p.peel} /> : null}
+            {f.share !== null ? <Meter percent={f.share} fill={FILL.food} /> : null}
           </View>
         ))}
       </View>
@@ -108,9 +109,9 @@ export function MealCard({ card }: { card: MealCardData }) {
 
 function PairView({ pair }: { pair: Pair }) {
   const p = usePalette();
-  const color = pair.direction === 'supportive' ? p.leaf : p.warn;
+  const color = pair.direction === 'supportive' ? p.cyan : p.warn;
   return (
-    <View style={[styles.pair, { borderColor: p.rule }]}>
+    <View style={[styles.pair, { borderColor: p.rule, borderLeftColor: color, backgroundColor: p.card }]}>
       <View style={styles.ends}>
         <View style={styles.end}>
           <Text style={[styles.endMain, { color: p.ink }]}>{pair.first.main}</Text>
@@ -133,8 +134,8 @@ function PairView({ pair }: { pair: Pair }) {
 }
 
 const styles = StyleSheet.create({
-  card: { borderWidth: 2, borderRadius: 12, padding: 14, gap: 14 },
-  head: { flexDirection: 'row', alignItems: 'flex-start', gap: 10 },
+  card: { borderWidth: 1, borderRadius: 20, padding: 16, gap: 14 },
+  head: { flexDirection: 'row', alignItems: 'center', gap: 10 },
   headText: { flex: 1, gap: 2 },
   title: { fontSize: 20, fontWeight: '800' },
   kcal: { fontSize: 26, fontWeight: '800' },
@@ -142,15 +143,15 @@ const styles = StyleSheet.create({
   small: { fontSize: 13, lineHeight: 18 },
   body: { fontSize: 15, lineHeight: 21 },
   white: { color: '#ffffff' },
-  alert: { borderRadius: 8, padding: 12, gap: 4 },
-  hint: { borderLeftWidth: 6, borderRadius: 6, padding: 12, gap: 4 },
+  alert: { borderWidth: 1, borderRadius: 14, padding: 12, gap: 4 },
+  hint: { borderLeftWidth: 4, borderRadius: 12, padding: 12, gap: 4 },
   boxTitle: { fontSize: 15, fontWeight: '800' },
   list: { gap: 10 },
   food: { gap: 5 },
   foodTop: { flexDirection: 'row', alignItems: 'baseline', gap: 8 },
   foodName: { flex: 1, fontSize: 15, fontWeight: '600' },
   foodKcal: { fontSize: 14, fontWeight: '700' },
-  pair: { borderWidth: 1.5, borderRadius: 8, padding: 10, gap: 8 },
+  pair: { borderWidth: 1, borderLeftWidth: 3, borderRadius: 14, padding: 12, gap: 8 },
   ends: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   end: { flex: 1 },
   endMain: { fontSize: 15, fontWeight: '700' },

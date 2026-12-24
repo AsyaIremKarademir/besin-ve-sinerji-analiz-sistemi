@@ -3,7 +3,7 @@ import { ActivityIndicator, StyleSheet, Text, View } from 'react-native';
 
 import { useProfiles } from '@/api/profile-context';
 import { profileName } from '@/profile-form';
-import { usePalette } from '@/theme';
+import { FILL, usePalette } from '@/theme';
 import { Button, Choice, Notice } from '@/ui';
 
 export function ProfileCard() {
@@ -43,7 +43,7 @@ export function ProfileCard() {
       : null;
 
   return (
-    <View style={[styles.card, styles.box, { borderColor: p.rule, backgroundColor: p.pith }]}>
+    <View style={[styles.card, styles.box, { borderColor: p.rule, backgroundColor: p.card, backgroundImage: FILL.card }]}>
       <Text style={[styles.caption, { color: p.mute }]}>Kontrol edilecek profil</Text>
       <Text style={[styles.name, { color: p.ink }]}>{profileName(profile)}</Text>
       <Line label="Sağlık durumu" value={conditions.join(', ') || 'Seçilmedi'} />
@@ -83,7 +83,7 @@ function Line({ label, value }: { label: string; value: string }) {
 
 const styles = StyleSheet.create({
   card: { gap: 12 },
-  box: { borderWidth: 1.5, borderRadius: 12, padding: 16 },
+  box: { borderWidth: 1, borderRadius: 20, padding: 16 },
   caption: { fontSize: 13, fontWeight: '600' },
   name: { fontSize: 22, fontWeight: '800' },
   line: { fontSize: 15, lineHeight: 21 },

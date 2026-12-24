@@ -7,9 +7,11 @@ import { errorText, getToday } from '@/api/client';
 import { useConnection } from '@/api/connection-context';
 import { useProfiles } from '@/api/profile-context';
 import type { DayData } from '@/api/types';
-import { format, MacroBar, Meter, NutrientLine } from '@/components/bits';
+import { format, MacroBar, Meter, NutrientLine, Panel, Ring } from '@/components/bits';
+import { Disclaimer } from '@/components/disclaimer';
+import { MealLog } from '@/components/meal-log';
 import { NoProfile } from '@/components/no-profile';
-import { usePalette } from '@/theme';
+import { FILL, usePalette } from '@/theme';
 import { Notice } from '@/ui';
 
 type Loaded = { key: string; day?: DayData; error?: string };
@@ -48,6 +50,7 @@ export default function TodayTab() {
       {!loaded ? <ActivityIndicator color={p.ink} /> : null}
       {loaded?.error ? <Notice tone="error">{loaded.error}</Notice> : null}
       {day ? <Day day={day} /> : null}
+      <Disclaimer />
     </ScrollView>
   );
 }
@@ -67,14 +70,12 @@ function Day({ day }: { day: DayData }) {
       {day.gauge && day.need ? <Gauge kcal={day.gauge.kcal} state={day.gauge.state} need={day.need} /> : null}
       {day.gauge ? <MacroBar macros={day.macros} detailed /> : null}
 
-      <View style={[styles.label, { borderColor: p.ink }]}>
-        <Text style={[styles.labelTitle, { color: p.ink }]}>Besin değerleri</Text>
-        <View style={[styles.serving, { borderColor: p.ink }]}>
-          <Text style={[styles.small, styles.bold, { color: p.ink }]}>Bugün</Text>
-          <Text style={[styles.small, { color: p.ink }]}>
-            {day.meal_count ? `${day.meal_count} öğün` : 'Henüz öğün yok'}
-          </Text>
-        </View>
+      <MealLog log={day.log} />
+
+      <Panel
+        title="Besin değerleri"
+        left="Bugün"
+        right={day.meal_count ? `${day.meal_count} öğün` : 'Henüz öğün yok'}>
         {!day.gauge ? (
           <View style={styles.energy}>
             <View>
@@ -93,7 +94,7 @@ function Day({ day }: { day: DayData }) {
             * Bazı gıdalarda veri eksik, gerçek değer daha yüksek olabilir.
           </Text>
         ) : null}
-      </View>
+      </Panel>
 
       {day.gaps.length ? (
         <View style={styles.list}>
@@ -102,20 +103,20 @@ function Day({ day }: { day: DayData }) {
             En çok eksik kalan besin ögeleri ve birer porsiyonunun katkısı
           </Text>
           {day.gaps.map((gap) => (
-            <View key={gap.name} style={[styles.gap, { borderColor: p.rule }]}>
+            <View key={gap.name} style={[styles.gap, { borderColor: p.rule, backgroundColor: p.card, backgroundImage: FILL.card }]}>
               <View style={styles.gapTop}>
                 <View style={styles.fill}>
                   <Text style={[styles.gapName, { color: p.ink }]}>{gap.name}</Text>
                   <Text style={[styles.small, { color: p.mute }]}>{gap.text}</Text>
                 </View>
-                <Text style={[styles.gapPercent, { color: p.ink }]}>%{format(gap.percent)}</Text>
+                <Ring percent={gap.percent} color={p.warn} />
               </View>
               {gap.foods.length ? (
                 gap.foods.map((f) => (
                   <View key={f.name} style={styles.food}>
                     <Text style={[styles.body, styles.bold, { color: p.ink }]}>{f.name}</Text>
                     <Text style={[styles.small, { color: p.mute }]}>{f.portion}</Text>
-                    <Meter percent={f.percent} color={p.leaf} />
+                    <Meter percent={f.percent} fill={FILL.good} />
                     <Text style={[styles.small, { color: p.ink }]}>{f.gain}</Text>
                     <Text style={[styles.small, { color: p.mute }]}>{f.half}</Text>
                     {f.also ? <Text style={[styles.small, { color: p.mute }]}>{f.also}</Text> : null}
@@ -163,10 +164,10 @@ function Gauge({ kcal, state, need }: { kcal: number; state: string; need: { min
         <View
           style={[
             styles.need,
-            { left: `${start}%`, width: `${end - start}%`, backgroundColor: p.hatch, borderColor: p.lentil },
+            { left: `${start}%`, width: `${end - start}%`, backgroundColor: '#33236b', borderColor: p.violet },
           ]}
         />
-        <View style={[styles.now, { width: `${now}%`, backgroundColor: p.ink }]} />
+        <View style={[styles.now, { width: `${now}%`, backgroundImage: FILL.spectrum }]} />
       </View>
       <Text style={[styles.small, { color: p.mute }]}>
         ihtiyaç {format(need.min)}–{format(need.max)} kcal
@@ -184,20 +185,16 @@ const styles = StyleSheet.create({
   right: { textAlign: 'right' },
   big: { fontSize: 26, fontWeight: '800' },
   heading: { fontSize: 18, fontWeight: '800' },
-  label: { borderWidth: 2, borderRadius: 4, padding: 12, gap: 10 },
-  labelTitle: { fontSize: 24, fontWeight: '900' },
-  serving: { flexDirection: 'row', justifyContent: 'space-between', borderBottomWidth: 6, paddingBottom: 4 },
   energy: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
   list: { gap: 10 },
-  gap: { borderWidth: 1.5, borderRadius: 10, padding: 12, gap: 10 },
+  gap: { borderWidth: 1, borderRadius: 20, padding: 16, gap: 10 },
   gapTop: { flexDirection: 'row', gap: 10, alignItems: 'flex-start' },
   gapName: { fontSize: 17, fontWeight: '800' },
-  gapPercent: { fontSize: 20, fontWeight: '800' },
   food: { gap: 4 },
   gauge: { gap: 8 },
   gaugeKcal: { fontSize: 36, fontWeight: '900' },
   unit: { fontSize: 16, fontWeight: '600' },
-  track: { height: 24, borderRadius: 6, overflow: 'hidden' },
+  track: { height: 24, borderRadius: 12, overflow: 'hidden' },
   need: { position: 'absolute', top: 0, bottom: 0, borderWidth: 2 },
   now: { position: 'absolute', left: 0, top: 8, bottom: 8, borderRadius: 4 },
 });

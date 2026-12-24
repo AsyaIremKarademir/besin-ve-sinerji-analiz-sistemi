@@ -2,6 +2,10 @@ from __future__ import annotations
 
 import secrets
 import socket
+import threading
+import time
+from collections import deque
+from collections.abc import Callable
 from pathlib import Path
 
 from besin_sinerji.config import PROJECT_ROOT
@@ -24,6 +28,28 @@ def load_access_key(path: Path = KEY_FILE) -> str:
 
 def key_matches(expected: str, given: str | None) -> bool:
     return bool(given) and secrets.compare_digest(expected.encode(), given.strip().encode())
+
+
+class RateLimiter:
+    def __init__(self, limit: int, seconds: float = 60.0, clock: Callable[[], float] = time.monotonic) -> None:
+        self.limit = limit
+        self.seconds = seconds
+        self._clock = clock
+        self._calls: dict[int, deque[float]] = {}
+        self._lock = threading.Lock()
+
+    def allow(self, key: int) -> bool:
+        now = self._clock()
+        with self._lock:
+            for other in [k for k, calls in self._calls.items() if calls[-1] <= now - self.seconds]:
+                del self._calls[other]
+            calls = self._calls.setdefault(key, deque())
+            while calls and calls[0] <= now - self.seconds:
+                calls.popleft()
+            if len(calls) >= self.limit:
+                return False
+            calls.append(now)
+            return True
 
 
 def network_address() -> str:

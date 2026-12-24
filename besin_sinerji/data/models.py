@@ -41,6 +41,17 @@ class Food:
 
 
 @dataclass(frozen=True)
+class FoodFamily:
+    name: str
+    terms: tuple[str, ...]
+    base_food_id: int
+    portion_food_id: int
+    filling_share: float | None = None
+    share_source: str | None = None
+    filling_categories: frozenset[str] = frozenset()
+
+
+@dataclass(frozen=True)
 class NutrientValue:
     code: str
     name: str

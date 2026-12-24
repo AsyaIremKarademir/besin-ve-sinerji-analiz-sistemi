@@ -113,7 +113,8 @@
     "category": "yemek",
     "aliases": [
       "tavuk çorbası",
-      "tavuk suyu çorbası"
+      "tavuk suyu çorbası",
+      "tavuklu çorba"
     ],
     "portions": {
       "kase": 250,
@@ -838,7 +839,32 @@
     "name": "mantı",
     "category": "yemek",
     "aliases": [
-      "yoğurtlu mantı"
+      "sade mantı",
+      "yoğurtsuz mantı",
+      "kıymalı mantı",
+      "etli mantı",
+      "ev mantısı",
+      "kayseri mantısı"
+    ],
+    "portions": {
+      "porsiyon": 170,
+      "tabak": 170
+    },
+    "ingredients": {
+      "çiğ mantı": 300,
+      "tereyağı": 25,
+      "pul biber": 3,
+      "tuz": 3
+    },
+    "note": "Yoğurtsuz; bir tabaktaki mantı miktarı yoğurtlu mantıyla aynıdır. Mantı TürKomp'tan (çiğ, Kayseri); haşlamada çekilen su hesaba katılmamıştır."
+  },
+  {
+    "name": "yoğurtlu mantı",
+    "category": "yemek",
+    "aliases": [
+      "kıymalı yoğurtlu mantı",
+      "yoğurtlu ev mantısı",
+      "yoğurtlu kayseri mantısı"
     ],
     "portions": {
       "porsiyon": 300,
@@ -928,7 +954,8 @@
     ],
     "portions": {
       "dilim": 150,
-      "porsiyon": 150
+      "porsiyon": 150,
+      "adet": 150
     },
     "ingredients": {
       "böreklik yufka": 400,
@@ -2054,7 +2081,8 @@
     ],
     "portions": {
       "dilim": 150,
-      "porsiyon": 150
+      "porsiyon": 150,
+      "adet": 150
     },
     "ingredients": {
       "böreklik yufka": 400,
@@ -2078,7 +2106,8 @@
     ],
     "portions": {
       "dilim": 150,
-      "porsiyon": 150
+      "porsiyon": 150,
+      "adet": 150
     },
     "ingredients": {
       "patates": 500,
@@ -2168,5 +2197,2488 @@
       "kabartma tozu": 5
     },
     "note": "Şerbet suyunun tamamının emildiği varsayılmıştır; buharlaşma hesaba katılmamıştır."
+  },
+  {
+    "name": "sade poğaça",
+    "category": "yemek",
+    "aliases": [
+      "düz poğaça"
+    ],
+    "portions": {
+      "adet": 70
+    },
+    "ingredients": {
+      "beyaz un": 550,
+      "margarin": 125,
+      "yoğurt": 125,
+      "ayçiçek yağı": 100,
+      "çiğ yumurta": 50,
+      "kabartma tozu": 10,
+      "tuz": 8
+    }
+  },
+  {
+    "name": "çikolatalı poğaça",
+    "category": "yemek",
+    "aliases": [
+      "çikolatalı çörek"
+    ],
+    "portions": {
+      "adet": 75
+    },
+    "ingredients": {
+      "beyaz un": 550,
+      "sütlü çikolata": 200,
+      "margarin": 125,
+      "yoğurt": 125,
+      "ayçiçek yağı": 100,
+      "çiğ yumurta": 50,
+      "toz şeker": 40,
+      "kabartma tozu": 10,
+      "tuz": 4
+    }
+  },
+  {
+    "name": "zeytinli poğaça",
+    "category": "yemek",
+    "aliases": [],
+    "portions": {
+      "adet": 70
+    },
+    "ingredients": {
+      "beyaz un": 550,
+      "siyah zeytin": 180,
+      "margarin": 125,
+      "yoğurt": 125,
+      "ayçiçek yağı": 100,
+      "çiğ yumurta": 50,
+      "kabartma tozu": 10,
+      "tuz": 5
+    }
+  },
+  {
+    "name": "patatesli poğaça",
+    "category": "yemek",
+    "aliases": [],
+    "portions": {
+      "adet": 75
+    },
+    "ingredients": {
+      "beyaz un": 550,
+      "patates": 250,
+      "margarin": 125,
+      "yoğurt": 125,
+      "ayçiçek yağı": 100,
+      "çiğ yumurta": 50,
+      "kabartma tozu": 10,
+      "tuz": 9
+    }
+  },
+  {
+    "name": "kıymalı poğaça",
+    "category": "yemek",
+    "aliases": [],
+    "portions": {
+      "adet": 75
+    },
+    "ingredients": {
+      "beyaz un": 550,
+      "dana kıyma": 200,
+      "margarin": 125,
+      "yoğurt": 125,
+      "ayçiçek yağı": 100,
+      "soğan": 60,
+      "çiğ yumurta": 50,
+      "kabartma tozu": 10,
+      "tuz": 8
+    }
+  },
+  {
+    "name": "kaşarlı poğaça",
+    "category": "yemek",
+    "aliases": [],
+    "portions": {
+      "adet": 70
+    },
+    "ingredients": {
+      "beyaz un": 550,
+      "kaşar peyniri": 200,
+      "margarin": 125,
+      "yoğurt": 125,
+      "ayçiçek yağı": 100,
+      "çiğ yumurta": 50,
+      "kabartma tozu": 10,
+      "tuz": 5
+    }
+  },
+  {
+    "name": "dereotlu poğaça",
+    "category": "yemek",
+    "aliases": [
+      "dereotlu peynirli poğaça"
+    ],
+    "portions": {
+      "adet": 70
+    },
+    "ingredients": {
+      "beyaz un": 550,
+      "beyaz peynir": 150,
+      "margarin": 125,
+      "yoğurt": 125,
+      "ayçiçek yağı": 100,
+      "çiğ yumurta": 50,
+      "dereotu": 40,
+      "kabartma tozu": 10,
+      "tuz": 7
+    }
+  },
+  {
+    "name": "sade börek",
+    "category": "yemek",
+    "aliases": [
+      "kürt böreği",
+      "boş börek"
+    ],
+    "portions": {
+      "dilim": 120,
+      "porsiyon": 120,
+      "adet": 120
+    },
+    "ingredients": {
+      "böreklik yufka": 400,
+      "süt": 150,
+      "ayçiçek yağı": 60,
+      "çiğ yumurta": 100,
+      "tuz": 4
+    }
+  },
+  {
+    "name": "peynirli börek",
+    "category": "yemek",
+    "aliases": [
+      "peynirli tepsi böreği",
+      "peynirli kol böreği",
+      "peynirli ev böreği"
+    ],
+    "portions": {
+      "dilim": 150,
+      "porsiyon": 150,
+      "adet": 150
+    },
+    "ingredients": {
+      "böreklik yufka": 400,
+      "beyaz peynir": 250,
+      "süt": 150,
+      "çiğ yumurta": 100,
+      "ayçiçek yağı": 60,
+      "maydanoz": 20
+    }
+  },
+  {
+    "name": "ıspanaklı börek",
+    "category": "yemek",
+    "aliases": [
+      "ıspanaklı kol böreği",
+      "ıspanaklı tepsi böreği",
+      "ıspanaklı peynirli börek"
+    ],
+    "portions": {
+      "dilim": 150,
+      "porsiyon": 150,
+      "adet": 150
+    },
+    "ingredients": {
+      "böreklik yufka": 400,
+      "ıspanak": 400,
+      "süt": 150,
+      "beyaz peynir": 100,
+      "soğan": 100,
+      "çiğ yumurta": 100,
+      "ayçiçek yağı": 60,
+      "tuz": 5
+    }
+  },
+  {
+    "name": "çiğ börek",
+    "category": "yemek",
+    "aliases": [
+      "çibörek",
+      "çi börek"
+    ],
+    "portions": {
+      "adet": 100,
+      "porsiyon": 200
+    },
+    "ingredients": {
+      "beyaz un": 400,
+      "dana kıyma": 250,
+      "su": 220,
+      "ayçiçek yağı": 100,
+      "soğan": 100,
+      "tuz": 9,
+      "karabiber": 1
+    }
+  },
+  {
+    "name": "paçanga böreği",
+    "category": "yemek",
+    "aliases": [
+      "pastırmalı börek"
+    ],
+    "portions": {
+      "adet": 60,
+      "porsiyon": 120
+    },
+    "ingredients": {
+      "yufka": 200,
+      "kaşar peyniri": 120,
+      "pastırma": 100,
+      "ayçiçek yağı": 60,
+      "domates": 60,
+      "yeşil biber": 30
+    }
+  },
+  {
+    "name": "sade gözleme",
+    "category": "yemek",
+    "aliases": [],
+    "portions": {
+      "adet": 170
+    },
+    "ingredients": {
+      "böreklik yufka": 300,
+      "tereyağı": 30
+    }
+  },
+  {
+    "name": "peynirli gözleme",
+    "category": "yemek",
+    "aliases": [],
+    "portions": {
+      "adet": 200
+    },
+    "ingredients": {
+      "böreklik yufka": 300,
+      "beyaz peynir": 200,
+      "tereyağı": 30,
+      "maydanoz": 20
+    }
+  },
+  {
+    "name": "kıymalı gözleme",
+    "category": "yemek",
+    "aliases": [
+      "etli gözleme"
+    ],
+    "portions": {
+      "adet": 200
+    },
+    "ingredients": {
+      "böreklik yufka": 300,
+      "dana kıyma": 200,
+      "soğan": 80,
+      "tereyağı": 30,
+      "tuz": 4
+    }
+  },
+  {
+    "name": "kuşbaşılı pide",
+    "category": "yemek",
+    "aliases": [],
+    "portions": {
+      "adet": 320,
+      "dilim": 80
+    },
+    "ingredients": {
+      "beyaz un": 300,
+      "haşlanmış dana eti": 220,
+      "su": 180,
+      "domates": 100,
+      "yeşil biber": 50,
+      "tereyağı": 20,
+      "tuz": 6
+    }
+  },
+  {
+    "name": "yumurtalı ekmek",
+    "category": "yemek",
+    "aliases": [
+      "ekmek balığı",
+      "yumurtalı ekmek kızartması"
+    ],
+    "portions": {
+      "dilim": 50,
+      "adet": 50
+    },
+    "ingredients": {
+      "beyaz ekmek": 250,
+      "çiğ yumurta": 150,
+      "süt": 60,
+      "ayçiçek yağı": 40,
+      "tuz": 2
+    }
+  },
+  {
+    "name": "zeytinli açma",
+    "category": "yemek",
+    "aliases": [],
+    "portions": {
+      "adet": 95
+    },
+    "ingredients": {
+      "beyaz un": 500,
+      "süt": 150,
+      "margarin": 125,
+      "siyah zeytin": 120,
+      "su": 100,
+      "ayçiçek yağı": 60,
+      "çiğ yumurta": 50,
+      "kuru maya": 10,
+      "tuz": 6
+    }
+  },
+  {
+    "name": "paskalya çöreği",
+    "category": "yemek",
+    "aliases": [
+      "çörek",
+      "tatlı çörek"
+    ],
+    "portions": {
+      "adet": 80,
+      "dilim": 50
+    },
+    "ingredients": {
+      "beyaz un": 500,
+      "süt": 200,
+      "toz şeker": 120,
+      "tereyağı": 100,
+      "çiğ yumurta": 100,
+      "kuru maya": 10,
+      "tuz": 3
+    }
+  },
+  {
+    "name": "krep",
+    "category": "yemek",
+    "aliases": [
+      "sade krep"
+    ],
+    "portions": {
+      "adet": 60,
+      "porsiyon": 120
+    },
+    "ingredients": {
+      "süt": 400,
+      "beyaz un": 180,
+      "çiğ yumurta": 100,
+      "ayçiçek yağı": 20,
+      "tuz": 3
+    }
+  },
+  {
+    "name": "çikolatalı krep",
+    "category": "yemek",
+    "aliases": [
+      "nutellalı krep"
+    ],
+    "portions": {
+      "adet": 80,
+      "porsiyon": 160
+    },
+    "ingredients": {
+      "süt": 400,
+      "beyaz un": 180,
+      "fındık kreması": 180,
+      "çiğ yumurta": 100,
+      "ayçiçek yağı": 20,
+      "tuz": 2
+    }
+  },
+  {
+    "name": "peynirli tepsi tostu",
+    "category": "yemek",
+    "aliases": [
+      "ayvalık tostu"
+    ],
+    "portions": {
+      "adet": 220
+    },
+    "ingredients": {
+      "beyaz ekmek": 110,
+      "kaşar peyniri": 35,
+      "sucuk": 25,
+      "domates": 20,
+      "salatalık turşusu": 15,
+      "mayonez": 7,
+      "ketçap": 8
+    }
+  },
+  {
+    "name": "peynirli sandviç",
+    "category": "yemek",
+    "aliases": [
+      "beyaz peynirli sandviç",
+      "sandviç"
+    ],
+    "portions": {
+      "adet": 150
+    },
+    "ingredients": {
+      "beyaz ekmek": 80,
+      "beyaz peynir": 40,
+      "domates": 20,
+      "marul": 10
+    }
+  },
+  {
+    "name": "tavuklu sandviç",
+    "category": "yemek",
+    "aliases": [],
+    "portions": {
+      "adet": 170
+    },
+    "ingredients": {
+      "beyaz ekmek": 80,
+      "tavuk göğsü": 55,
+      "domates": 15,
+      "marul": 10,
+      "mayonez": 10
+    }
+  },
+  {
+    "name": "ton balıklı sandviç",
+    "category": "yemek",
+    "aliases": [
+      "ton balıklı ekmek"
+    ],
+    "portions": {
+      "adet": 170
+    },
+    "ingredients": {
+      "beyaz ekmek": 80,
+      "ton balığı": 55,
+      "domates": 15,
+      "marul": 10,
+      "mayonez": 10
+    }
+  },
+  {
+    "name": "mantarlı omlet",
+    "category": "yemek",
+    "aliases": [],
+    "portions": {
+      "porsiyon": 200
+    },
+    "ingredients": {
+      "çiğ yumurta": 130,
+      "kültür mantarı": 60,
+      "tereyağı": 9,
+      "tuz": 1
+    }
+  },
+  {
+    "name": "sebzeli omlet",
+    "category": "yemek",
+    "aliases": [],
+    "portions": {
+      "porsiyon": 200
+    },
+    "ingredients": {
+      "çiğ yumurta": 120,
+      "domates": 30,
+      "yeşil biber": 25,
+      "taze soğan": 15,
+      "zeytinyağı": 9,
+      "tuz": 1
+    }
+  },
+  {
+    "name": "kaşarlı omlet",
+    "category": "yemek",
+    "aliases": [],
+    "portions": {
+      "porsiyon": 200
+    },
+    "ingredients": {
+      "çiğ yumurta": 150,
+      "kaşar peyniri": 40,
+      "tereyağı": 9,
+      "tuz": 1
+    }
+  },
+  {
+    "name": "patatesli yumurta",
+    "category": "yemek",
+    "aliases": [],
+    "portions": {
+      "porsiyon": 220
+    },
+    "ingredients": {
+      "patates": 300,
+      "çiğ yumurta": 150,
+      "ayçiçek yağı": 25,
+      "tuz": 4
+    }
+  },
+  {
+    "name": "kıymalı yumurta",
+    "category": "yemek",
+    "aliases": [],
+    "portions": {
+      "porsiyon": 200
+    },
+    "ingredients": {
+      "çiğ yumurta": 150,
+      "dana kıyma": 120,
+      "soğan": 40,
+      "tereyağı": 10,
+      "tuz": 3
+    }
+  },
+  {
+    "name": "pastırmalı yumurta",
+    "category": "yemek",
+    "aliases": [],
+    "portions": {
+      "porsiyon": 150
+    },
+    "ingredients": {
+      "çiğ yumurta": 150,
+      "pastırma": 50,
+      "tereyağı": 10
+    }
+  },
+  {
+    "name": "peynirli menemen",
+    "category": "yemek",
+    "aliases": [
+      "kaşarlı menemen"
+    ],
+    "portions": {
+      "porsiyon": 200,
+      "tava": 400
+    },
+    "ingredients": {
+      "domates": 300,
+      "çiğ yumurta": 200,
+      "yeşil biber": 120,
+      "beyaz peynir": 80,
+      "zeytinyağı": 20,
+      "tuz": 2
+    }
+  },
+  {
+    "name": "tahin pekmez",
+    "category": "yemek",
+    "aliases": [],
+    "portions": {
+      "yemek kaşığı": 20,
+      "porsiyon": 40
+    },
+    "ingredients": {
+      "tahin": 100,
+      "üzüm pekmezi": 100
+    }
+  },
+  {
+    "name": "bal kaymak",
+    "category": "yemek",
+    "aliases": [
+      "kaymaklı bal"
+    ],
+    "portions": {
+      "yemek kaşığı": 18,
+      "porsiyon": 50
+    },
+    "ingredients": {
+      "bal": 100,
+      "kaymak": 100
+    }
+  },
+  {
+    "name": "işkembe çorbası",
+    "category": "yemek",
+    "aliases": [],
+    "portions": {
+      "kase": 250,
+      "porsiyon": 250,
+      "çorba kasesi": 250
+    },
+    "ingredients": {
+      "su": 900,
+      "haşlanmış işkembe": 300,
+      "yoğurt": 60,
+      "beyaz un": 30,
+      "tereyağı": 30,
+      "yumurta sarısı": 20,
+      "sarımsak": 10,
+      "tuz": 8,
+      "sirke": 10
+    }
+  },
+  {
+    "name": "şehriye çorbası",
+    "category": "yemek",
+    "aliases": [
+      "domatesli şehriye çorbası",
+      "tel şehriye çorbası"
+    ],
+    "portions": {
+      "kase": 250,
+      "porsiyon": 250,
+      "çorba kasesi": 250
+    },
+    "ingredients": {
+      "su": 1000,
+      "makarna": 200,
+      "domates": 150,
+      "tereyağı": 20,
+      "domates salçası": 15,
+      "tuz": 7
+    }
+  },
+  {
+    "name": "yeşil mercimek çorbası",
+    "category": "yemek",
+    "aliases": [],
+    "portions": {
+      "kase": 250,
+      "porsiyon": 250,
+      "çorba kasesi": 250
+    },
+    "ingredients": {
+      "su": 900,
+      "mercimek": 350,
+      "yumurtalı erişte": 100,
+      "soğan": 80,
+      "tereyağı": 25,
+      "domates salçası": 20,
+      "tuz": 8,
+      "kuru nane": 2
+    }
+  },
+  {
+    "name": "patates çorbası",
+    "category": "yemek",
+    "aliases": [],
+    "portions": {
+      "kase": 250,
+      "porsiyon": 250,
+      "çorba kasesi": 250
+    },
+    "ingredients": {
+      "su": 800,
+      "patates": 400,
+      "süt": 150,
+      "soğan": 80,
+      "havuç": 50,
+      "tereyağı": 20,
+      "tuz": 7
+    }
+  },
+  {
+    "name": "balkabağı çorbası",
+    "category": "yemek",
+    "aliases": [
+      "bal kabağı çorbası",
+      "kabak çorbası"
+    ],
+    "portions": {
+      "kase": 250,
+      "porsiyon": 250,
+      "çorba kasesi": 250
+    },
+    "ingredients": {
+      "bal kabağı": 600,
+      "su": 600,
+      "krema": 60,
+      "soğan": 80,
+      "patates": 100,
+      "tereyağı": 15,
+      "tuz": 6
+    }
+  },
+  {
+    "name": "havuç çorbası",
+    "category": "yemek",
+    "aliases": [],
+    "portions": {
+      "kase": 250,
+      "porsiyon": 250,
+      "çorba kasesi": 250
+    },
+    "ingredients": {
+      "su": 700,
+      "havuç": 450,
+      "patates": 100,
+      "soğan": 80,
+      "krema": 50,
+      "tereyağı": 15,
+      "tuz": 6
+    }
+  },
+  {
+    "name": "ıspanak çorbası",
+    "category": "yemek",
+    "aliases": [],
+    "portions": {
+      "kase": 250,
+      "porsiyon": 250,
+      "çorba kasesi": 250
+    },
+    "ingredients": {
+      "su": 700,
+      "ıspanak": 350,
+      "süt": 150,
+      "soğan": 80,
+      "beyaz un": 20,
+      "tereyağı": 20,
+      "tuz": 6
+    }
+  },
+  {
+    "name": "balık çorbası",
+    "category": "yemek",
+    "aliases": [],
+    "portions": {
+      "kase": 250,
+      "porsiyon": 250,
+      "çorba kasesi": 250
+    },
+    "ingredients": {
+      "su": 900,
+      "levrek": 250,
+      "patates": 150,
+      "havuç": 80,
+      "soğan": 80,
+      "zeytinyağı": 25,
+      "limon suyu": 20,
+      "tuz": 8
+    }
+  },
+  {
+    "name": "kremalı tavuk çorbası",
+    "category": "yemek",
+    "aliases": [],
+    "portions": {
+      "kase": 250,
+      "porsiyon": 250,
+      "çorba kasesi": 250
+    },
+    "ingredients": {
+      "su": 800,
+      "haşlanmış tavuk": 180,
+      "süt": 150,
+      "beyaz un": 35,
+      "krema": 40,
+      "tereyağı": 25,
+      "tuz": 7
+    }
+  },
+  {
+    "name": "erişte çorbası",
+    "category": "yemek",
+    "aliases": [],
+    "portions": {
+      "kase": 250,
+      "porsiyon": 250,
+      "çorba kasesi": 250
+    },
+    "ingredients": {
+      "su": 1000,
+      "yumurtalı erişte": 220,
+      "yoğurt": 120,
+      "tereyağı": 20,
+      "tuz": 7,
+      "kuru nane": 2
+    }
+  },
+  {
+    "name": "tavuklu pilav",
+    "category": "yemek",
+    "aliases": [
+      "tavuklu pirinç pilavı",
+      "tavuk pilav",
+      "pilav üstü tavuk"
+    ],
+    "portions": {
+      "porsiyon": 200,
+      "tabak": 200
+    },
+    "ingredients": {
+      "pirinç pilavı": 500,
+      "haşlanmış tavuk": 150,
+      "tereyağı": 25,
+      "tuz": 4
+    }
+  },
+  {
+    "name": "nohutlu tavuklu pilav",
+    "category": "yemek",
+    "aliases": [
+      "tavuklu nohutlu pilav"
+    ],
+    "portions": {
+      "porsiyon": 200,
+      "tabak": 200
+    },
+    "ingredients": {
+      "pirinç pilavı": 500,
+      "haşlanmış tavuk": 120,
+      "nohut": 100,
+      "tereyağı": 25,
+      "tuz": 4
+    }
+  },
+  {
+    "name": "şehriyeli pilav",
+    "category": "yemek",
+    "aliases": [
+      "şehriyeli pirinç pilavı"
+    ],
+    "portions": {
+      "porsiyon": 200,
+      "tabak": 200
+    },
+    "ingredients": {
+      "pirinç pilavı": 500,
+      "makarna": 80,
+      "tereyağı": 30,
+      "tuz": 4
+    }
+  },
+  {
+    "name": "sebzeli pilav",
+    "category": "yemek",
+    "aliases": [
+      "sebzeli pirinç pilavı"
+    ],
+    "portions": {
+      "porsiyon": 200,
+      "tabak": 200
+    },
+    "ingredients": {
+      "pirinç pilavı": 500,
+      "havuç": 80,
+      "bezelye": 80,
+      "haşlanmış mısır": 50,
+      "tereyağı": 25,
+      "tuz": 4
+    }
+  },
+  {
+    "name": "etli pilav",
+    "category": "yemek",
+    "aliases": [
+      "etli pirinç pilavı"
+    ],
+    "portions": {
+      "porsiyon": 200,
+      "tabak": 200
+    },
+    "ingredients": {
+      "pirinç pilavı": 500,
+      "haşlanmış dana eti": 180,
+      "tereyağı": 25,
+      "tuz": 5
+    }
+  },
+  {
+    "name": "pilav üstü döner",
+    "category": "yemek",
+    "aliases": [
+      "pilav üstü et döner",
+      "pilavüstü döner"
+    ],
+    "portions": {
+      "porsiyon": 320,
+      "tabak": 320
+    },
+    "ingredients": {
+      "pirinç pilavı": 200,
+      "et döner": 100,
+      "domates": 20
+    }
+  },
+  {
+    "name": "pilav üstü kuru fasulye",
+    "category": "yemek",
+    "aliases": [
+      "kuru fasulye pilav",
+      "kuru pilav"
+    ],
+    "portions": {
+      "porsiyon": 350,
+      "tabak": 350
+    },
+    "ingredients": {
+      "pirinç pilavı": 175,
+      "kuru fasulye": 120,
+      "su": 40,
+      "domates salçası": 6,
+      "ayçiçek yağı": 7,
+      "tuz": 2
+    }
+  },
+  {
+    "name": "sebzeli bulgur pilavı",
+    "category": "yemek",
+    "aliases": [
+      "meyhane pilavı"
+    ],
+    "portions": {
+      "porsiyon": 200,
+      "tabak": 200
+    },
+    "ingredients": {
+      "su": 500,
+      "bulgur (çiğ)": 250,
+      "domates": 150,
+      "kırmızı biber": 80,
+      "yeşil biber": 80,
+      "soğan": 80,
+      "zeytinyağı": 40,
+      "domates salçası": 15,
+      "tuz": 7
+    }
+  },
+  {
+    "name": "mercimekli bulgur pilavı",
+    "category": "yemek",
+    "aliases": [],
+    "portions": {
+      "porsiyon": 200,
+      "tabak": 200
+    },
+    "ingredients": {
+      "su": 400,
+      "bulgur (çiğ)": 200,
+      "mercimek": 250,
+      "soğan": 80,
+      "tereyağı": 30,
+      "tuz": 6
+    }
+  },
+  {
+    "name": "etli bulgur pilavı",
+    "category": "yemek",
+    "aliases": [],
+    "portions": {
+      "porsiyon": 200,
+      "tabak": 200
+    },
+    "ingredients": {
+      "su": 500,
+      "bulgur (çiğ)": 250,
+      "haşlanmış dana eti": 200,
+      "soğan": 80,
+      "tereyağı": 30,
+      "domates salçası": 15,
+      "tuz": 7
+    }
+  },
+  {
+    "name": "kıymalı makarna",
+    "category": "yemek",
+    "aliases": [
+      "bolonez makarna",
+      "bolonez soslu makarna",
+      "spagetti bolonez"
+    ],
+    "portions": {
+      "porsiyon": 250,
+      "tabak": 250
+    },
+    "ingredients": {
+      "makarna": 500,
+      "dana kıyma": 150,
+      "domates": 150,
+      "soğan": 60,
+      "ayçiçek yağı": 20,
+      "domates salçası": 20,
+      "tuz": 5
+    }
+  },
+  {
+    "name": "peynirli makarna",
+    "category": "yemek",
+    "aliases": [
+      "beyaz peynirli makarna"
+    ],
+    "portions": {
+      "porsiyon": 250,
+      "tabak": 250
+    },
+    "ingredients": {
+      "makarna": 500,
+      "beyaz peynir": 120,
+      "tereyağı": 25,
+      "tuz": 2
+    }
+  },
+  {
+    "name": "yoğurtlu makarna",
+    "category": "yemek",
+    "aliases": [
+      "yoğurtlu sarımsaklı makarna"
+    ],
+    "portions": {
+      "porsiyon": 250,
+      "tabak": 250
+    },
+    "ingredients": {
+      "makarna": 500,
+      "yoğurt": 250,
+      "tereyağı": 20,
+      "sarımsak": 6,
+      "tuz": 4,
+      "pul biber": 2
+    }
+  },
+  {
+    "name": "kremalı mantarlı makarna",
+    "category": "yemek",
+    "aliases": [
+      "kremalı makarna"
+    ],
+    "portions": {
+      "porsiyon": 250,
+      "tabak": 250
+    },
+    "ingredients": {
+      "makarna": 500,
+      "krema": 150,
+      "kültür mantarı": 150,
+      "tereyağı": 15,
+      "tuz": 5
+    }
+  },
+  {
+    "name": "tavuklu makarna",
+    "category": "yemek",
+    "aliases": [
+      "kremalı tavuklu makarna"
+    ],
+    "portions": {
+      "porsiyon": 250,
+      "tabak": 250
+    },
+    "ingredients": {
+      "makarna": 500,
+      "tavuk göğsü": 170,
+      "krema": 120,
+      "kültür mantarı": 60,
+      "zeytinyağı": 15,
+      "tuz": 5
+    }
+  },
+  {
+    "name": "ton balıklı makarna",
+    "category": "yemek",
+    "aliases": [],
+    "portions": {
+      "porsiyon": 250,
+      "tabak": 250
+    },
+    "ingredients": {
+      "makarna": 500,
+      "ton balığı": 150,
+      "haşlanmış mısır": 50,
+      "zeytinyağı": 20,
+      "tuz": 3
+    }
+  },
+  {
+    "name": "pesto soslu makarna",
+    "category": "yemek",
+    "aliases": [
+      "pestolu makarna"
+    ],
+    "portions": {
+      "porsiyon": 250,
+      "tabak": 250
+    },
+    "ingredients": {
+      "makarna": 500,
+      "zeytinyağı": 45,
+      "fesleğen": 40,
+      "parmesan": 35,
+      "çam fıstığı": 15,
+      "sarımsak": 5,
+      "tuz": 3
+    }
+  },
+  {
+    "name": "tavuk döner",
+    "category": "yemek",
+    "aliases": [
+      "piliç döner",
+      "tavuk döner porsiyon"
+    ],
+    "portions": {
+      "porsiyon": 120
+    },
+    "ingredients": {
+      "tavuk but": 500,
+      "yoğurt": 25,
+      "ayçiçek yağı": 20,
+      "domates salçası": 8,
+      "tuz": 6
+    }
+  },
+  {
+    "name": "tavuk döner dürüm",
+    "category": "yemek",
+    "aliases": [
+      "tavuk döner ekmek arası",
+      "tavuk döner ekmek"
+    ],
+    "portions": {
+      "adet": 250
+    },
+    "ingredients": {
+      "tavuk but": 95,
+      "lavaş": 80,
+      "domates": 30,
+      "marul": 20,
+      "soğan": 10,
+      "mayonez": 8,
+      "ayçiçek yağı": 5,
+      "tuz": 1
+    }
+  },
+  {
+    "name": "et döner dürüm",
+    "category": "yemek",
+    "aliases": [
+      "döner dürüm",
+      "et döner ekmek arası",
+      "döner ekmek",
+      "yarım ekmek döner"
+    ],
+    "portions": {
+      "adet": 240
+    },
+    "ingredients": {
+      "et döner": 90,
+      "lavaş": 80,
+      "domates": 35,
+      "marul": 20,
+      "soğan": 15
+    }
+  },
+  {
+    "name": "ekmek arası köfte",
+    "category": "yemek",
+    "aliases": [
+      "köfte ekmek",
+      "yarım ekmek köfte"
+    ],
+    "portions": {
+      "adet": 280
+    },
+    "ingredients": {
+      "beyaz ekmek": 125,
+      "dana kıyma": 100,
+      "domates": 30,
+      "soğan": 20,
+      "galeta unu": 4,
+      "tuz": 1
+    }
+  },
+  {
+    "name": "balık ekmek",
+    "category": "yemek",
+    "aliases": [
+      "ekmek arası balık"
+    ],
+    "portions": {
+      "adet": 280
+    },
+    "ingredients": {
+      "beyaz ekmek": 125,
+      "uskumru": 110,
+      "soğan": 20,
+      "marul": 15,
+      "limon suyu": 8,
+      "tuz": 1
+    }
+  },
+  {
+    "name": "kumru",
+    "category": "yemek",
+    "aliases": [
+      "izmir kumrusu"
+    ],
+    "portions": {
+      "adet": 200
+    },
+    "ingredients": {
+      "beyaz ekmek": 110,
+      "kaşar peyniri": 30,
+      "sucuk": 25,
+      "dana salam": 15,
+      "domates": 20
+    }
+  },
+  {
+    "name": "sosisli sandviç",
+    "category": "yemek",
+    "aliases": [
+      "sosisli",
+      "hot dog"
+    ],
+    "portions": {
+      "adet": 130
+    },
+    "ingredients": {
+      "beyaz ekmek": 60,
+      "piliç sosis": 45,
+      "ketçap": 12,
+      "mayonez": 8,
+      "salatalık turşusu": 5
+    }
+  },
+  {
+    "name": "ali nazik",
+    "category": "yemek",
+    "aliases": [
+      "ali nazik kebabı"
+    ],
+    "portions": {
+      "porsiyon": 300
+    },
+    "ingredients": {
+      "haşlanmış patlıcan": 400,
+      "kuzu kıyma": 300,
+      "yoğurt": 250,
+      "tereyağı": 25,
+      "sarımsak": 8,
+      "tuz": 6
+    }
+  },
+  {
+    "name": "beyti kebap",
+    "category": "yemek",
+    "aliases": [
+      "beyti",
+      "beyti sarma"
+    ],
+    "portions": {
+      "porsiyon": 320
+    },
+    "ingredients": {
+      "kuzu kıyma": 300,
+      "yoğurt": 150,
+      "lavaş": 120,
+      "domates salçası": 20,
+      "tereyağı": 20,
+      "su": 40,
+      "tuz": 6
+    }
+  },
+  {
+    "name": "kuzu tandır",
+    "category": "yemek",
+    "aliases": [
+      "tandır kebabı",
+      "tandır"
+    ],
+    "portions": {
+      "porsiyon": 150
+    },
+    "ingredients": {
+      "kuzu but": 500,
+      "tereyağı": 10,
+      "tuz": 5
+    }
+  },
+  {
+    "name": "et haşlama",
+    "category": "yemek",
+    "aliases": [
+      "etli haşlama",
+      "kuzu haşlama"
+    ],
+    "portions": {
+      "porsiyon": 300,
+      "tabak": 300,
+      "kase": 300
+    },
+    "ingredients": {
+      "su": 500,
+      "haşlanmış dana eti": 350,
+      "patates": 200,
+      "havuç": 120,
+      "soğan": 60,
+      "limon suyu": 15,
+      "tuz": 7
+    }
+  },
+  {
+    "name": "saç kavurma",
+    "category": "yemek",
+    "aliases": [
+      "sac kavurma",
+      "et saç kavurma"
+    ],
+    "portions": {
+      "porsiyon": 200
+    },
+    "ingredients": {
+      "haşlanmış dana eti": 400,
+      "domates": 100,
+      "yeşil biber": 100,
+      "soğan": 100,
+      "ayçiçek yağı": 25,
+      "tuz": 6
+    }
+  },
+  {
+    "name": "kremalı mantarlı tavuk",
+    "category": "yemek",
+    "aliases": [
+      "mantarlı tavuk",
+      "kremalı tavuk"
+    ],
+    "portions": {
+      "porsiyon": 250,
+      "tabak": 250
+    },
+    "ingredients": {
+      "tavuk göğsü": 400,
+      "kültür mantarı": 200,
+      "krema": 150,
+      "soğan": 60,
+      "tereyağı": 15,
+      "tuz": 6
+    }
+  },
+  {
+    "name": "köri soslu tavuk",
+    "category": "yemek",
+    "aliases": [
+      "körili tavuk"
+    ],
+    "portions": {
+      "porsiyon": 250,
+      "tabak": 250
+    },
+    "ingredients": {
+      "tavuk göğsü": 400,
+      "krema": 150,
+      "süt": 80,
+      "soğan": 60,
+      "ayçiçek yağı": 15,
+      "tuz": 6,
+      "zerdeçal": 3
+    }
+  },
+  {
+    "name": "tavuk şinitzel",
+    "category": "yemek",
+    "aliases": [
+      "şinitzel",
+      "tavuk schnitzel",
+      "pane tavuk"
+    ],
+    "portions": {
+      "porsiyon": 170,
+      "adet": 170
+    },
+    "ingredients": {
+      "tavuk göğsü": 400,
+      "galeta unu": 60,
+      "ayçiçek yağı": 50,
+      "çiğ yumurta": 50,
+      "beyaz un": 25,
+      "tuz": 5
+    }
+  },
+  {
+    "name": "sebzeli tavuk",
+    "category": "yemek",
+    "aliases": [
+      "tavuklu sebze",
+      "tavuk güveç"
+    ],
+    "portions": {
+      "porsiyon": 250,
+      "tabak": 250
+    },
+    "ingredients": {
+      "tavuk but": 350,
+      "patates": 200,
+      "domates": 150,
+      "havuç": 80,
+      "yeşil biber": 80,
+      "soğan": 80,
+      "zeytinyağı": 25,
+      "tuz": 7
+    }
+  },
+  {
+    "name": "kıymalı ıspanak",
+    "category": "yemek",
+    "aliases": [
+      "kıymalı ıspanak yemeği"
+    ],
+    "portions": {
+      "porsiyon": 200,
+      "tabak": 200
+    },
+    "ingredients": {
+      "ıspanak": 500,
+      "dana kıyma": 130,
+      "su": 120,
+      "soğan": 80,
+      "pirinç pilavı": 50,
+      "ayçiçek yağı": 20,
+      "domates salçası": 15,
+      "tuz": 6
+    }
+  },
+  {
+    "name": "kıymalı patates",
+    "category": "yemek",
+    "aliases": [
+      "kıymalı patates yemeği",
+      "kıymalı patates oturtma",
+      "patates oturtma"
+    ],
+    "portions": {
+      "porsiyon": 250,
+      "tabak": 250
+    },
+    "ingredients": {
+      "patates": 600,
+      "dana kıyma": 200,
+      "su": 200,
+      "domates": 100,
+      "soğan": 80,
+      "ayçiçek yağı": 40,
+      "domates salçası": 20,
+      "tuz": 7
+    }
+  },
+  {
+    "name": "etli patates",
+    "category": "yemek",
+    "aliases": [
+      "etli patates yemeği"
+    ],
+    "portions": {
+      "porsiyon": 250,
+      "tabak": 250
+    },
+    "ingredients": {
+      "patates": 500,
+      "su": 250,
+      "haşlanmış dana eti": 200,
+      "soğan": 100,
+      "ayçiçek yağı": 25,
+      "domates salçası": 25,
+      "tuz": 7
+    }
+  },
+  {
+    "name": "etli taze fasulye",
+    "category": "yemek",
+    "aliases": [
+      "kıymalı taze fasulye"
+    ],
+    "portions": {
+      "porsiyon": 250,
+      "tabak": 250
+    },
+    "ingredients": {
+      "taze fasulye": 500,
+      "su": 200,
+      "haşlanmış dana eti": 180,
+      "domates": 150,
+      "soğan": 100,
+      "ayçiçek yağı": 25,
+      "domates salçası": 15,
+      "tuz": 7
+    }
+  },
+  {
+    "name": "etli bezelye",
+    "category": "yemek",
+    "aliases": [
+      "kıymalı bezelye"
+    ],
+    "portions": {
+      "porsiyon": 250,
+      "tabak": 250
+    },
+    "ingredients": {
+      "bezelye": 500,
+      "su": 250,
+      "haşlanmış dana eti": 180,
+      "havuç": 100,
+      "soğan": 100,
+      "ayçiçek yağı": 25,
+      "domates salçası": 20,
+      "tuz": 7
+    }
+  },
+  {
+    "name": "etli bamya",
+    "category": "yemek",
+    "aliases": [],
+    "portions": {
+      "porsiyon": 250,
+      "tabak": 250
+    },
+    "ingredients": {
+      "bamya": 500,
+      "su": 200,
+      "haşlanmış dana eti": 180,
+      "domates": 150,
+      "soğan": 100,
+      "ayçiçek yağı": 25,
+      "limon suyu": 20,
+      "tuz": 7
+    }
+  },
+  {
+    "name": "kıymalı karnabahar",
+    "category": "yemek",
+    "aliases": [
+      "karnabahar yemeği"
+    ],
+    "portions": {
+      "porsiyon": 250,
+      "tabak": 250
+    },
+    "ingredients": {
+      "karnabahar": 600,
+      "su": 150,
+      "dana kıyma": 150,
+      "soğan": 80,
+      "ayçiçek yağı": 25,
+      "domates salçası": 20,
+      "tuz": 7
+    }
+  },
+  {
+    "name": "etsiz kuru fasulye",
+    "category": "yemek",
+    "aliases": [
+      "zeytinyağlı kuru fasulye"
+    ],
+    "portions": {
+      "porsiyon": 250,
+      "tabak": 250
+    },
+    "ingredients": {
+      "kuru fasulye": 600,
+      "su": 300,
+      "soğan": 100,
+      "domates salçası": 30,
+      "ayçiçek yağı": 35,
+      "tuz": 8
+    }
+  },
+  {
+    "name": "yeşil mercimek yemeği",
+    "category": "yemek",
+    "aliases": [
+      "mercimek yemeği"
+    ],
+    "portions": {
+      "porsiyon": 250,
+      "tabak": 250
+    },
+    "ingredients": {
+      "mercimek": 500,
+      "su": 300,
+      "soğan": 100,
+      "yumurtalı erişte": 50,
+      "ayçiçek yağı": 30,
+      "domates salçası": 25,
+      "tuz": 7
+    }
+  },
+  {
+    "name": "zeytinyağlı kereviz",
+    "category": "yemek",
+    "aliases": [
+      "kereviz yemeği"
+    ],
+    "portions": {
+      "porsiyon": 200,
+      "tabak": 200
+    },
+    "ingredients": {
+      "kereviz": 500,
+      "su": 150,
+      "havuç": 100,
+      "patates": 100,
+      "portakal suyu": 60,
+      "zeytinyağı": 50,
+      "limon suyu": 20,
+      "tuz": 6
+    }
+  },
+  {
+    "name": "semizotu yemeği",
+    "category": "yemek",
+    "aliases": [
+      "zeytinyağlı semizotu"
+    ],
+    "portions": {
+      "porsiyon": 200,
+      "tabak": 200
+    },
+    "ingredients": {
+      "semizotu": 500,
+      "domates": 150,
+      "su": 100,
+      "soğan": 80,
+      "pirinç pilavı": 50,
+      "zeytinyağı": 35,
+      "tuz": 6
+    }
+  },
+  {
+    "name": "etli türlü",
+    "category": "yemek",
+    "aliases": [],
+    "portions": {
+      "porsiyon": 250,
+      "tabak": 250
+    },
+    "ingredients": {
+      "haşlanmış dana eti": 200,
+      "patlıcan": 200,
+      "patates": 200,
+      "domates": 200,
+      "su": 200,
+      "sakız kabağı": 150,
+      "taze fasulye": 100,
+      "yeşil biber": 80,
+      "soğan": 80,
+      "ayçiçek yağı": 30,
+      "tuz": 8
+    }
+  },
+  {
+    "name": "karnıbahar kızartması",
+    "category": "yemek",
+    "aliases": [
+      "karnabahar kızartması",
+      "kızarmış karnabahar"
+    ],
+    "portions": {
+      "porsiyon": 150
+    },
+    "ingredients": {
+      "haşlanmış karnabahar": 400,
+      "çiğ yumurta": 100,
+      "beyaz un": 50,
+      "ayçiçek yağı": 60,
+      "tuz": 4
+    }
+  },
+  {
+    "name": "kabak kızartması",
+    "category": "yemek",
+    "aliases": [
+      "kızarmış kabak"
+    ],
+    "portions": {
+      "porsiyon": 150
+    },
+    "ingredients": {
+      "sakız kabağı": 500,
+      "ayçiçek yağı": 60,
+      "beyaz un": 40,
+      "tuz": 3
+    }
+  },
+  {
+    "name": "karışık kızartma",
+    "category": "yemek",
+    "aliases": [
+      "kızartma",
+      "sebze kızartması"
+    ],
+    "portions": {
+      "porsiyon": 200
+    },
+    "ingredients": {
+      "patates": 300,
+      "patlıcan": 250,
+      "sakız kabağı": 150,
+      "yeşil biber": 100,
+      "ayçiçek yağı": 110,
+      "tuz": 5
+    }
+  },
+  {
+    "name": "fırın sebze",
+    "category": "yemek",
+    "aliases": [
+      "fırında sebze",
+      "sebze yemeği"
+    ],
+    "portions": {
+      "porsiyon": 200,
+      "tabak": 200
+    },
+    "ingredients": {
+      "patates": 200,
+      "sakız kabağı": 200,
+      "havuç": 100,
+      "kırmızı biber": 100,
+      "patlıcan": 100,
+      "soğan": 60,
+      "zeytinyağı": 40,
+      "tuz": 5
+    }
+  },
+  {
+    "name": "bulgurlu köfte",
+    "category": "yemek",
+    "aliases": [
+      "fellah köftesi"
+    ],
+    "portions": {
+      "porsiyon": 200,
+      "adet": 10
+    },
+    "ingredients": {
+      "bulgur (çiğ)": 250,
+      "su": 300,
+      "irmik": 80,
+      "domates": 100,
+      "zeytinyağı": 40,
+      "domates salçası": 30,
+      "sarımsak": 10,
+      "tuz": 7
+    }
+  },
+  {
+    "name": "mevsim salatası",
+    "category": "yemek",
+    "aliases": [
+      "mevsim salata",
+      "salata",
+      "karışık salata"
+    ],
+    "portions": {
+      "porsiyon": 150,
+      "kase": 150,
+      "tabak": 150
+    },
+    "ingredients": {
+      "marul": 150,
+      "domates": 150,
+      "salatalık": 100,
+      "havuç": 60,
+      "kırmızı lahana": 40,
+      "zeytinyağı": 25,
+      "limon suyu": 15,
+      "tuz": 3
+    }
+  },
+  {
+    "name": "yeşil salata",
+    "category": "yemek",
+    "aliases": [
+      "göbek salata"
+    ],
+    "portions": {
+      "porsiyon": 120,
+      "kase": 120,
+      "tabak": 120
+    },
+    "ingredients": {
+      "marul": 250,
+      "maydanoz": 20,
+      "taze soğan": 20,
+      "zeytinyağı": 20,
+      "limon suyu": 15,
+      "tuz": 2
+    }
+  },
+  {
+    "name": "roka salatası",
+    "category": "yemek",
+    "aliases": [],
+    "portions": {
+      "porsiyon": 120,
+      "kase": 120
+    },
+    "ingredients": {
+      "roka": 150,
+      "domates": 100,
+      "zeytinyağı": 20,
+      "limon suyu": 10,
+      "tuz": 2
+    }
+  },
+  {
+    "name": "tavuklu salata",
+    "category": "yemek",
+    "aliases": [
+      "ızgara tavuklu salata"
+    ],
+    "portions": {
+      "porsiyon": 300,
+      "kase": 300,
+      "tabak": 300
+    },
+    "ingredients": {
+      "marul": 150,
+      "tavuk göğsü": 100,
+      "domates": 80,
+      "salatalık": 60,
+      "haşlanmış mısır": 25,
+      "zeytinyağı": 15,
+      "limon suyu": 10,
+      "tuz": 2
+    }
+  },
+  {
+    "name": "sezar salata",
+    "category": "yemek",
+    "aliases": [
+      "tavuklu sezar salata"
+    ],
+    "portions": {
+      "porsiyon": 300,
+      "kase": 300,
+      "tabak": 300
+    },
+    "ingredients": {
+      "marul": 150,
+      "tavuk göğsü": 90,
+      "kızarmış ekmek": 25,
+      "mayonez": 20,
+      "parmesan": 12,
+      "limon suyu": 8,
+      "tuz": 1
+    }
+  },
+  {
+    "name": "ton balıklı salata",
+    "category": "yemek",
+    "aliases": [],
+    "portions": {
+      "porsiyon": 280,
+      "kase": 280,
+      "tabak": 280
+    },
+    "ingredients": {
+      "marul": 140,
+      "ton balığı": 80,
+      "domates": 80,
+      "haşlanmış mısır": 30,
+      "zeytinyağı": 12,
+      "limon suyu": 10,
+      "tuz": 1
+    }
+  },
+  {
+    "name": "peynirli salata",
+    "category": "yemek",
+    "aliases": [
+      "beyaz peynirli salata"
+    ],
+    "portions": {
+      "porsiyon": 200,
+      "kase": 200,
+      "tabak": 200
+    },
+    "ingredients": {
+      "domates": 150,
+      "marul": 120,
+      "salatalık": 100,
+      "beyaz peynir": 90,
+      "zeytinyağı": 20,
+      "limon suyu": 10
+    }
+  },
+  {
+    "name": "havuç tarator",
+    "category": "yemek",
+    "aliases": [
+      "yoğurtlu havuç"
+    ],
+    "portions": {
+      "porsiyon": 120,
+      "kase": 180,
+      "yemek kaşığı": 25
+    },
+    "ingredients": {
+      "havuç": 300,
+      "süzme yoğurt": 250,
+      "zeytinyağı": 25,
+      "sarımsak": 6,
+      "tuz": 3
+    }
+  },
+  {
+    "name": "yoğurtlu patlıcan",
+    "category": "yemek",
+    "aliases": [
+      "patlıcanlı yoğurtlu meze"
+    ],
+    "portions": {
+      "porsiyon": 150,
+      "kase": 200
+    },
+    "ingredients": {
+      "haşlanmış patlıcan": 400,
+      "yoğurt": 250,
+      "zeytinyağı": 20,
+      "sarımsak": 6,
+      "tuz": 4
+    }
+  },
+  {
+    "name": "makarna salatası",
+    "category": "yemek",
+    "aliases": [],
+    "portions": {
+      "porsiyon": 180,
+      "kase": 200
+    },
+    "ingredients": {
+      "makarna": 400,
+      "yoğurt": 150,
+      "mayonez": 60,
+      "haşlanmış mısır": 60,
+      "salatalık turşusu": 50,
+      "havuç": 40,
+      "tuz": 3
+    }
+  },
+  {
+    "name": "rus salatası",
+    "category": "yemek",
+    "aliases": [
+      "amerikan salatası"
+    ],
+    "portions": {
+      "porsiyon": 150,
+      "yemek kaşığı": 25
+    },
+    "ingredients": {
+      "patates": 300,
+      "mayonez": 120,
+      "bezelye": 100,
+      "havuç": 100,
+      "salatalık turşusu": 60,
+      "yoğurt": 60,
+      "tuz": 3
+    }
+  },
+  {
+    "name": "kahvaltılık sos",
+    "category": "yemek",
+    "aliases": [
+      "domates sosu"
+    ],
+    "portions": {
+      "yemek kaşığı": 20,
+      "porsiyon": 60
+    },
+    "ingredients": {
+      "domates": 400,
+      "kırmızı biber": 80,
+      "zeytinyağı": 30,
+      "sarımsak": 6,
+      "tuz": 4
+    }
+  },
+  {
+    "name": "kakaolu kek",
+    "category": "tatli",
+    "aliases": [
+      "kakaolu ıslak kek",
+      "ıslak kek"
+    ],
+    "portions": {
+      "dilim": 70
+    },
+    "ingredients": {
+      "beyaz un": 240,
+      "toz şeker": 250,
+      "çiğ yumurta": 150,
+      "süt": 300,
+      "ayçiçek yağı": 150,
+      "kakao": 40,
+      "kabartma tozu": 10
+    }
+  },
+  {
+    "name": "cevizli kek",
+    "category": "tatli",
+    "aliases": [
+      "ev keki",
+      "cevizli tarçınlı kek"
+    ],
+    "portions": {
+      "dilim": 60
+    },
+    "ingredients": {
+      "beyaz un": 240,
+      "toz şeker": 200,
+      "çiğ yumurta": 150,
+      "yoğurt": 150,
+      "ayçiçek yağı": 120,
+      "ceviz": 100,
+      "kabartma tozu": 10
+    }
+  },
+  {
+    "name": "havuçlu kek",
+    "category": "tatli",
+    "aliases": [
+      "havuçlu tarçınlı kek",
+      "havuçlu cevizli kek"
+    ],
+    "portions": {
+      "dilim": 65
+    },
+    "ingredients": {
+      "beyaz un": 240,
+      "havuç": 250,
+      "toz şeker": 200,
+      "çiğ yumurta": 150,
+      "ayçiçek yağı": 120,
+      "ceviz": 60,
+      "kabartma tozu": 10,
+      "tarçın": 4
+    }
+  },
+  {
+    "name": "limonlu kek",
+    "category": "tatli",
+    "aliases": [],
+    "portions": {
+      "dilim": 60
+    },
+    "ingredients": {
+      "beyaz un": 240,
+      "toz şeker": 200,
+      "çiğ yumurta": 150,
+      "yoğurt": 150,
+      "ayçiçek yağı": 120,
+      "limon suyu": 40,
+      "kabartma tozu": 10
+    }
+  },
+  {
+    "name": "üzümlü kek",
+    "category": "tatli",
+    "aliases": [],
+    "portions": {
+      "dilim": 60
+    },
+    "ingredients": {
+      "beyaz un": 240,
+      "toz şeker": 180,
+      "çiğ yumurta": 150,
+      "yoğurt": 150,
+      "ayçiçek yağı": 120,
+      "kuru üzüm": 100,
+      "kabartma tozu": 10
+    }
+  },
+  {
+    "name": "muzlu kek",
+    "category": "tatli",
+    "aliases": [
+      "muzlu ekmek"
+    ],
+    "portions": {
+      "dilim": 65
+    },
+    "ingredients": {
+      "beyaz un": 240,
+      "muz": 250,
+      "toz şeker": 170,
+      "çiğ yumurta": 100,
+      "ayçiçek yağı": 100,
+      "yoğurt": 80,
+      "kabartma tozu": 10
+    }
+  },
+  {
+    "name": "mozaik pasta",
+    "category": "tatli",
+    "aliases": [],
+    "portions": {
+      "dilim": 70
+    },
+    "ingredients": {
+      "bisküvi": 400,
+      "süt": 150,
+      "toz şeker": 120,
+      "tereyağı": 125,
+      "kakao": 35
+    }
+  },
+  {
+    "name": "un kurabiyesi",
+    "category": "tatli",
+    "aliases": [
+      "sade kurabiye"
+    ],
+    "portions": {
+      "adet": 20
+    },
+    "ingredients": {
+      "beyaz un": 300,
+      "tuzsuz tereyağı": 200,
+      "pudra şekeri": 90
+    }
+  },
+  {
+    "name": "elmalı kurabiye",
+    "category": "tatli",
+    "aliases": [],
+    "portions": {
+      "adet": 40
+    },
+    "ingredients": {
+      "beyaz un": 400,
+      "elma": 350,
+      "tuzsuz tereyağı": 180,
+      "pudra şekeri": 100,
+      "yoğurt": 80,
+      "toz şeker": 50,
+      "kabartma tozu": 10,
+      "tarçın": 3
+    }
+  },
+  {
+    "name": "tuzlu kurabiye",
+    "category": "tatli",
+    "aliases": [
+      "tuzlu kuru pasta",
+      "kuru pasta"
+    ],
+    "portions": {
+      "adet": 15
+    },
+    "ingredients": {
+      "beyaz un": 400,
+      "margarin": 200,
+      "yoğurt": 60,
+      "yumurta sarısı": 20,
+      "susam": 20,
+      "kabartma tozu": 10,
+      "tuz": 8
+    }
+  },
+  {
+    "name": "kakaolu kurabiye",
+    "category": "tatli",
+    "aliases": [
+      "ıslak kurabiye",
+      "browni kurabiye"
+    ],
+    "portions": {
+      "adet": 35
+    },
+    "ingredients": {
+      "beyaz un": 350,
+      "su": 300,
+      "toz şeker": 300,
+      "margarin": 180,
+      "kakao": 40,
+      "çiğ yumurta": 50,
+      "kabartma tozu": 10
+    }
+  },
+  {
+    "name": "yaş pasta",
+    "category": "tatli",
+    "aliases": [
+      "pasta",
+      "doğum günü pastası",
+      "meyveli pasta"
+    ],
+    "portions": {
+      "dilim": 120
+    },
+    "ingredients": {
+      "kek": 500,
+      "krema": 300,
+      "çilek": 150,
+      "süt": 150,
+      "toz şeker": 60
+    }
+  },
+  {
+    "name": "çikolatalı pasta",
+    "category": "tatli",
+    "aliases": [
+      "çikolatalı yaş pasta"
+    ],
+    "portions": {
+      "dilim": 120
+    },
+    "ingredients": {
+      "çikolatalı kek": 500,
+      "krema": 250,
+      "bitter çikolata": 120,
+      "süt": 150,
+      "toz şeker": 30
+    }
+  },
+  {
+    "name": "trileçe",
+    "category": "tatli",
+    "aliases": [],
+    "portions": {
+      "dilim": 150,
+      "porsiyon": 150
+    },
+    "ingredients": {
+      "süt": 600,
+      "kek": 400,
+      "krema": 200,
+      "toz şeker": 120
+    }
+  },
+  {
+    "name": "profiterol",
+    "category": "tatli",
+    "aliases": [],
+    "portions": {
+      "porsiyon": 150,
+      "kase": 150
+    },
+    "ingredients": {
+      "süt": 400,
+      "ekler": 300,
+      "toz şeker": 60,
+      "bitter çikolata": 80,
+      "mısır nişastası": 20
+    }
+  },
+  {
+    "name": "supangle",
+    "category": "tatli",
+    "aliases": [
+      "sup"
+    ],
+    "portions": {
+      "kase": 150,
+      "porsiyon": 150
+    },
+    "ingredients": {
+      "süt": 1000,
+      "toz şeker": 150,
+      "bitter çikolata": 80,
+      "kakao": 30,
+      "beyaz un": 30,
+      "mısır nişastası": 20,
+      "tereyağı": 20
+    }
+  },
+  {
+    "name": "magnolia",
+    "category": "tatli",
+    "aliases": [
+      "muzlu magnolia"
+    ],
+    "portions": {
+      "kase": 180,
+      "porsiyon": 180
+    },
+    "ingredients": {
+      "süt": 600,
+      "krema": 200,
+      "muz": 200,
+      "bisküvi": 150,
+      "toz şeker": 100,
+      "mısır nişastası": 30,
+      "yumurta sarısı": 20
+    }
+  },
+  {
+    "name": "lokma",
+    "category": "tatli",
+    "aliases": [
+      "izmir lokması"
+    ],
+    "portions": {
+      "adet": 15,
+      "porsiyon": 100
+    },
+    "ingredients": {
+      "beyaz un": 400,
+      "su": 500,
+      "toz şeker": 400,
+      "ayçiçek yağı": 90,
+      "kuru maya": 10,
+      "limon suyu": 5,
+      "tuz": 3
+    }
+  },
+  {
+    "name": "tulumba",
+    "category": "tatli",
+    "aliases": [
+      "tulumba tatlısı"
+    ],
+    "portions": {
+      "adet": 25,
+      "porsiyon": 100
+    },
+    "ingredients": {
+      "su": 550,
+      "toz şeker": 450,
+      "beyaz un": 300,
+      "çiğ yumurta": 150,
+      "ayçiçek yağı": 100,
+      "irmik": 20,
+      "tereyağı": 30,
+      "limon suyu": 5
+    }
+  },
+  {
+    "name": "cevizli baklava",
+    "category": "tatli",
+    "aliases": [
+      "ev baklavası"
+    ],
+    "portions": {
+      "dilim": 45,
+      "porsiyon": 135
+    },
+    "ingredients": {
+      "yufka": 500,
+      "toz şeker": 500,
+      "ceviz": 350,
+      "tereyağı": 250,
+      "su": 350,
+      "limon suyu": 10
+    }
+  },
+  {
+    "name": "irmik tatlısı muhallebili",
+    "category": "tatli",
+    "aliases": [
+      "sütlü irmik tatlısı"
+    ],
+    "portions": {
+      "kase": 180,
+      "porsiyon": 180,
+      "dilim": 120
+    },
+    "ingredients": {
+      "süt": 1000,
+      "toz şeker": 140,
+      "irmik": 110,
+      "tereyağı": 15
+    }
+  },
+  {
+    "name": "sütlü kahve",
+    "category": "icecek",
+    "aliases": [
+      "sütlü neskafe",
+      "latte",
+      "cafe latte",
+      "caffe latte"
+    ],
+    "portions": {
+      "kupa": 240,
+      "su bardağı": 200,
+      "bardak": 240,
+      "fincan": 150
+    },
+    "ingredients": {
+      "süt": 180,
+      "espresso": 60
+    }
+  },
+  {
+    "name": "cappuccino",
+    "category": "icecek",
+    "aliases": [
+      "kapuçino",
+      "kapuçino kahve"
+    ],
+    "portions": {
+      "kupa": 180,
+      "fincan": 150,
+      "su bardağı": 200
+    },
+    "ingredients": {
+      "süt": 120,
+      "espresso": 60
+    }
+  },
+  {
+    "name": "sıcak çikolata",
+    "category": "icecek",
+    "aliases": [
+      "kakaolu süt",
+      "sıcak kakao"
+    ],
+    "portions": {
+      "kupa": 240,
+      "su bardağı": 200,
+      "fincan": 150
+    },
+    "ingredients": {
+      "süt": 200,
+      "toz şeker": 15,
+      "kakao": 8
+    }
+  },
+  {
+    "name": "çikolatalı süt",
+    "category": "icecek",
+    "aliases": [],
+    "portions": {
+      "kutu": 200,
+      "su bardağı": 200
+    },
+    "ingredients": {
+      "süt": 200,
+      "toz şeker": 12,
+      "kakao": 5
+    }
+  },
+  {
+    "name": "muzlu süt",
+    "category": "icecek",
+    "aliases": [],
+    "portions": {
+      "su bardağı": 200,
+      "kupa": 240
+    },
+    "ingredients": {
+      "süt": 200,
+      "muz": 60,
+      "toz şeker": 5
+    }
+  },
+  {
+    "name": "şekerli çay",
+    "category": "icecek",
+    "aliases": [],
+    "portions": {
+      "çay bardağı": 105,
+      "bardak": 105,
+      "su bardağı": 205,
+      "kupa": 245
+    },
+    "ingredients": {
+      "çay": 100,
+      "toz şeker": 5
+    }
   }
 ]

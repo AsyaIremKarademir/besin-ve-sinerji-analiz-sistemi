@@ -132,7 +132,7 @@ function ProfileForm({ options, initial, id }: { options: Options; initial: Form
           </Section>
         ) : null}
 
-        <Section title="Vücut bilgileri" hint="Web’deki öğün analizinde günlük ihtiyacını hesaplamak için kullanılır.">
+        <Section title="Vücut bilgileri" hint="Günlük enerji ve besin ihtiyacını hesaplamak için kullanılır.">
           <View style={styles.row}>
             <View style={styles.cell}>
               <Field
@@ -182,7 +182,7 @@ function ProfileForm({ options, initial, id }: { options: Options; initial: Form
           onChangeText={(v) => set('health_context', v)}
           multiline
           maxLength={2000}
-          style={[styles.note, { color: p.ink, borderColor: p.rule, backgroundColor: p.ground }]}
+          style={[styles.note, { color: p.ink, borderColor: p.rule, backgroundColor: p.card }]}
           hint="Listede olmayan bir durumu buraya yazabilirsin. Not tek başına uyarı üretmez."
         />
 
@@ -201,6 +201,6 @@ const styles = StyleSheet.create({
   page: { padding: 20, gap: 22, paddingBottom: 40 },
   row: { flexDirection: 'row', gap: 10 },
   cell: { flex: 1 },
-  note: { minHeight: 90, borderWidth: 1.5, borderRadius: 8, padding: 12, fontSize: 16, textAlignVertical: 'top' },
+  note: { minHeight: 90, borderWidth: 1.5, borderRadius: 14, padding: 12, fontSize: 16, textAlignVertical: 'top' },
   footnote: { fontSize: 13, lineHeight: 18 },
 });

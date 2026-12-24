@@ -99,6 +99,21 @@ def week_start(day: date) -> date:
     return day - timedelta(days=day.weekday())
 
 
+def week_label(start: date, today: date) -> str:
+    text = f"{start.strftime('%d.%m.%Y')} – {(start + timedelta(days=6)).strftime('%d.%m.%Y')}"
+    current = week_start(today)
+    if start == current:
+        return f"Bu hafta ({text})"
+    if start == current - timedelta(days=7):
+        return f"Geçen hafta ({text})"
+    return text
+
+
+def week_options(conn: sqlite3.Connection, user_id: int, today: date) -> list[date]:
+    starts = {date.fromisoformat(d) for d in meal_repository.week_starts(conn, user_id)}
+    return sorted(starts | {week_start(today)}, reverse=True)
+
+
 def meal_slot(meal_time: str, hour: int) -> str:
     if meal_time in MEAL_SLOTS:
         return meal_time
@@ -152,6 +167,13 @@ def saved_meals(conn: sqlite3.Connection, user_id: int, first: date, last: date)
         analysis = meal_repository.get_latest_analysis(conn, meal.meal_id)
         result.append(from_saved(meal, None if analysis is None else analysis.nutrient_summary))
     return result
+
+
+def day_meals(
+    conn: sqlite3.Connection, user_id: int, day: date, unsaved: Iterable[LoggedMeal] = ()
+) -> list[LoggedMeal]:
+    after = meal_repository.reset_point(conn, user_id, day.isoformat())
+    return [m for m in saved_meals(conn, user_id, day, day) if (m.meal_id or 0) > after] + list(unsaved)
 
 
 def by_slot(meals: Iterable[LoggedMeal]) -> dict[str, tuple[LoggedMeal, ...]]:

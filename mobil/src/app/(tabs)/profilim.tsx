@@ -6,7 +6,9 @@ import { errorText, getDetails, getStatus, type Status } from '@/api/client';
 import { useConnection } from '@/api/connection-context';
 import { useProfiles } from '@/api/profile-context';
 import type { ProfileDetails } from '@/api/types';
-import { format } from '@/components/bits';
+import { format, Panel } from '@/components/bits';
+import { Disclaimer } from '@/components/disclaimer';
+import { NoteHint } from '@/components/note-hint';
 import { ProfileCard } from '@/profile-card';
 import { profileName } from '@/profile-form';
 import { usePalette } from '@/theme';
@@ -67,15 +69,11 @@ export default function ProfileTab() {
   return (
     <ScrollView contentContainerStyle={styles.page}>
       {message ? <Notice>{message}</Notice> : null}
+      <NoteHint />
       <ProfileCard />
 
       {details ? (
-        <View style={[styles.label, { borderColor: p.ink }]}>
-          <Text style={[styles.labelTitle, { color: p.ink }]}>Enerji ihtiyacın</Text>
-          <View style={[styles.serving, { borderColor: p.ink }]}>
-            <Text style={[styles.small, styles.bold, { color: p.ink }]}>Günlük tahmin</Text>
-            <Text style={[styles.small, { color: p.ink }]}>Mifflin-St Jeor</Text>
-          </View>
+        <Panel title="Enerji ihtiyacın" left="Günlük tahmin" right="Mifflin-St Jeor">
           <Text style={[styles.range, { color: p.ink }]}>
             {format(details.energy.kcal_min)}–{format(details.energy.kcal_max)}
             <Text style={styles.unit}> kcal</Text>
@@ -89,12 +87,11 @@ export default function ProfileTab() {
               {n}
             </Text>
           ))}
-        </View>
+        </Panel>
       ) : null}
 
       {details?.conditions.items.length ? (
-        <View style={[styles.label, { borderColor: p.ink }]}>
-          <Text style={[styles.labelTitle, { color: p.ink }]}>Sağlık uyarıların</Text>
+        <Panel title="Sağlık uyarıların" left="Seçtiğin durumlar" right={`${details.conditions.items.length}`}>
           {details.conditions.items.map((c) => (
             <View key={c.name} style={styles.condition}>
               <Text style={[styles.body, styles.bold, { color: p.ink }]}>{c.name}</Text>
@@ -106,7 +103,7 @@ export default function ProfileTab() {
                     key={s.title}
                     accessibilityRole={s.url ? 'link' : 'text'}
                     onPress={s.url ? () => Linking.openURL(s.url!) : undefined}
-                    style={s.url ? [styles.underline, { color: p.ink }] : undefined}>
+                    style={s.url ? [styles.underline, { color: p.cyan }] : undefined}>
                     {s.title}
                     {i < c.sources.length - 1 ? ', ' : ''}
                   </Text>
@@ -117,7 +114,7 @@ export default function ProfileTab() {
           {details.conditions.note ? (
             <Text style={[styles.small, { color: p.mute }]}>{details.conditions.note}</Text>
           ) : null}
-        </View>
+        </Panel>
       ) : null}
 
       {loaded?.error ? <Notice tone="error">{loaded.error}</Notice> : null}
@@ -142,15 +139,13 @@ export default function ProfileTab() {
           <Button title="Profili sil" kind="secondary" onPress={confirmDelete} />
         </View>
       ) : null}
+      <Disclaimer />
     </ScrollView>
   );
 }
 
 const styles = StyleSheet.create({
   page: { padding: 16, gap: 16, paddingBottom: 32 },
-  label: { borderWidth: 2, borderRadius: 4, padding: 12, gap: 8 },
-  labelTitle: { fontSize: 22, fontWeight: '900' },
-  serving: { flexDirection: 'row', justifyContent: 'space-between', borderBottomWidth: 6, paddingBottom: 4 },
   range: { fontSize: 30, fontWeight: '900' },
   unit: { fontSize: 15, fontWeight: '600' },
   line: { flexDirection: 'row', justifyContent: 'space-between' },

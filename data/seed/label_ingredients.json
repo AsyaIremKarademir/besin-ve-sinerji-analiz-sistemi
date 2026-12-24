@@ -61,7 +61,10 @@
   },
   {
     "name": "buğday ruşeymi",
-    "aliases": [],
+    "aliases": [
+      "ruşeym",
+      "buğday embriyosu"
+    ],
     "tags": [
       "gluten",
       "fodmap"
@@ -701,7 +704,10 @@
   },
   {
     "name": "peynir mayası",
-    "aliases": [],
+    "aliases": [
+      "mikrobiyal peynir mayası",
+      "mikrobiyal maya"
+    ],
     "tags": [],
     "description": "Sütü pıhtılaştırıp peynire dönüştüren enzim. Hayvansal, bitkisel veya mikrobiyal olabilir."
   },
@@ -745,7 +751,11 @@
   },
   {
     "name": "biberiye",
-    "aliases": [],
+    "aliases": [
+      "biberiye ekstraktı",
+      "rozmarin",
+      "rozmarin ekstraktı"
+    ],
     "tags": [],
     "description": "İğne yapraklı aromatik bitki."
   },
@@ -845,7 +855,9 @@
   },
   {
     "name": "pirinç içeceği",
-    "aliases": [],
+    "aliases": [
+      "pirinç sütü"
+    ],
     "tags": [],
     "description": "Pirinçten yapılan bitkisel içecek; hayvansal süt değildir."
   },
@@ -1394,7 +1406,9 @@
   {
     "name": "albümin",
     "aliases": [
-      "yumurta albümini"
+      "yumurta albümini",
+      "yumurta proteini",
+      "yumurta akı proteini"
     ],
     "tags": [
       "egg",
@@ -2058,7 +2072,8 @@
       "esmer şeker",
       "kamış şekeri",
       "pudra şekeri",
-      "küp şeker"
+      "küp şeker",
+      "kristal şeker"
     ],
     "tags": [
       "added_sugar",
@@ -3854,7 +3869,9 @@
       "laktik asit bakteri kültürü",
       "laktik asit bakterisi",
       "mikroorganizma",
-      "mikroorganizmalar"
+      "mikroorganizmalar",
+      "canlı kültür",
+      "canlı kültürler"
     ],
     "tags": [],
     "description": "Yoğurt ve peynir gibi ürünleri mayalayan yararlı bakteriler."
@@ -4158,7 +4175,12 @@
       "kollajen",
       "hidrolize kolajen",
       "kolajen kılıf",
-      "kollajen kılıf"
+      "kollajen kılıf",
+      "kolajen peptit",
+      "kolajen peptitleri",
+      "kollajen peptit",
+      "kollajen peptitleri",
+      "hidrolize kolajen peptit"
     ],
     "tags": [
       "protein_rich"
@@ -4373,7 +4395,9 @@
     "name": "keçiboynuzu",
     "aliases": [
       "keçiboynuzu unu",
-      "harnup"
+      "harnup",
+      "karob",
+      "karob tozu"
     ],
     "tags": [
       "fructose"
@@ -5269,7 +5293,9 @@
   },
   {
     "name": "bakla proteini",
-    "aliases": [],
+    "aliases": [
+      "fava proteini"
+    ],
     "tags": [
       "fava",
       "protein_rich"
@@ -5624,7 +5650,10 @@
       "akide şekeri",
       "jelibon",
       "draje",
-      "jöle şekerleme"
+      "jöle şekerleme",
+      "jöle",
+      "pastil",
+      "pastiller"
     ],
     "tags": [
       "added_sugar",
@@ -7590,5 +7619,212 @@
       "fructose"
     ],
     "description": "Şekerden yapılan, ürünün üstünü kaplayan tabaka."
+  },
+  {
+    "name": "protein",
+    "aliases": [
+      "proteinler",
+      "protein karışımı",
+      "protein kaynağı"
+    ],
+    "tags": [
+      "gluten_possible",
+      "soy_possible",
+      "milk_possible",
+      "egg_possible",
+      "protein_rich"
+    ],
+    "description": "Kaynağı yazmayan protein; süt, soya, buğday veya yumurtadan olabilir. Kaynağı yazıyorsa (ör. süt proteini) o kaynağa göre değerlendirilir."
+  },
+  {
+    "name": "hayvansal protein",
+    "aliases": [
+      "hayvansal proteinler"
+    ],
+    "tags": [
+      "milk_possible",
+      "egg_possible",
+      "fish_possible",
+      "protein_rich"
+    ],
+    "description": "Hayvandan elde edilen ama kaynağı yazmayan protein; süt, yumurta, et veya balıktan olabilir."
+  },
+  {
+    "name": "et proteini",
+    "aliases": [
+      "sığır proteini",
+      "dana proteini",
+      "sığır eti proteini",
+      "hidrolize sığır proteini"
+    ],
+    "tags": [
+      "red_meat",
+      "protein_rich"
+    ],
+    "description": "Etten, çoğunlukla sığır etinden ayrılan protein."
+  },
+  {
+    "name": "balık proteini",
+    "aliases": [
+      "hidrolize balık proteini",
+      "balık proteini izolatı"
+    ],
+    "tags": [
+      "fish",
+      "protein_rich"
+    ],
+    "description": "Balıktan ayrılan protein."
+  },
+  {
+    "name": "kenevir proteini",
+    "aliases": [
+      "kenevir tohumu proteini",
+      "kenevir protein tozu"
+    ],
+    "tags": [
+      "protein_rich"
+    ],
+    "description": "Kenevir tohumundan ayrılan bitkisel protein."
+  },
+  {
+    "name": "ayçiçeği proteini",
+    "aliases": [
+      "ayçiçek proteini",
+      "ayçiçeği çekirdeği proteini"
+    ],
+    "tags": [
+      "protein_rich"
+    ],
+    "description": "Ayçiçeği çekirdeğinden ayrılan bitkisel protein."
+  },
+  {
+    "name": "kabak çekirdeği proteini",
+    "aliases": [
+      "kabak proteini"
+    ],
+    "tags": [
+      "protein_rich"
+    ],
+    "description": "Kabak çekirdeğinden ayrılan bitkisel protein."
+  },
+  {
+    "name": "mısır proteini",
+    "aliases": [
+      "mısır gluteni",
+      "zein"
+    ],
+    "tags": [
+      "protein_rich"
+    ],
+    "description": "Mısırdan ayrılan protein; adındaki glutene rağmen buğday gluteni değildir."
+  },
+  {
+    "name": "yulaf proteini",
+    "aliases": [
+      "yulaf protein konsantresi"
+    ],
+    "tags": [
+      "gluten",
+      "protein_rich"
+    ],
+    "description": "Yulaftan ayrılan protein."
+  },
+  {
+    "name": "mikoprotein",
+    "aliases": [
+      "mantar proteini"
+    ],
+    "tags": [
+      "protein_rich"
+    ],
+    "description": "Bir küf mantarının (Fusarium venenatum) mayalanmasıyla üretilen protein; et yerine geçen ürünlerde kullanılır."
+  },
+  {
+    "name": "bitkisel içecek",
+    "aliases": [
+      "bitkisel süt",
+      "bitki bazlı içecek"
+    ],
+    "tags": [
+      "soy_possible",
+      "gluten_possible"
+    ],
+    "description": "Kaynağı yazmayan bitkisel içecek; soya, yulaf, badem veya pirinçten olabilir. Hayvansal süt değildir."
+  },
+  {
+    "name": "karbonhidrat",
+    "aliases": [
+      "karbonhidratlar"
+    ],
+    "tags": [],
+    "description": "Besin ögesi adıdır; içerik değil, besin değeri tablosunda yer alır."
+  },
+  {
+    "name": "doymuş yağ",
+    "aliases": [
+      "doymuş yağlar",
+      "doymuş yağ asitleri"
+    ],
+    "tags": [
+      "saturated_fat"
+    ],
+    "description": "Besin ögesi adıdır; besin değeri tablosunda ürünün doymuş yağ miktarını gösterir."
+  },
+  {
+    "name": "trans yağ",
+    "aliases": [
+      "trans yağlar",
+      "trans yağ asitleri"
+    ],
+    "tags": [
+      "hydrogenated_fat"
+    ],
+    "description": "Besin ögesi adıdır; çoğunlukla kısmen hidrojenize yağlardan gelir."
+  },
+  {
+    "name": "doymamış yağ",
+    "aliases": [
+      "doymamış yağlar",
+      "tekli doymamış yağ",
+      "çoklu doymamış yağ",
+      "tekli doymamış yağ asitleri",
+      "çoklu doymamış yağ asitleri"
+    ],
+    "tags": [],
+    "description": "Besin ögesi adıdır; besin değeri tablosunda yer alır."
+  },
+  {
+    "name": "kolesterol",
+    "aliases": [],
+    "tags": [],
+    "description": "Besin ögesi adıdır; yalnızca hayvansal gıdalarda bulunur ve besin değeri tablosunda yer alır."
+  },
+  {
+    "name": "şeker alkolleri",
+    "aliases": [
+      "polioller",
+      "poliol",
+      "şeker alkolü"
+    ],
+    "tags": [
+      "fodmap"
+    ],
+    "description": "Sorbitol, maltitol, ksilitol gibi tatlandırıcıların genel adı; fazlası ishal yapabilir."
+  },
+  {
+    "name": "melatonin",
+    "aliases": [],
+    "tags": [],
+    "description": "Uyku düzeniyle ilgili bir hormon; takviyelerde kullanılır. Düzenli ilaç kullanıyorsan hekimine sor."
+  },
+  {
+    "name": "pişmaniye",
+    "aliases": [],
+    "tags": [
+      "added_sugar",
+      "fructose",
+      "gluten"
+    ],
+    "description": "Şeker ve kavrulmuş undan yapılan tel tel tatlı."
   }
 ]

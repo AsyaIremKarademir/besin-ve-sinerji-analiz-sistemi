@@ -8,15 +8,17 @@ import { useProfiles } from '@/api/profile-context';
 import type { Finding, LabelResult } from '@/api/types';
 import { profileName } from '@/profile-form';
 import { type Palette, usePalette } from '@/theme';
+import { Disclaimer } from '@/components/disclaimer';
 import { Button, Notice } from '@/ui';
 
 const STATUS_ORDER = ['unsuitable', 'caution', 'unknown', 'explained', 'unspecified', 'ok'];
 const COLLAPSED = new Set(['ok']);
 
 function statusColor(p: Palette, status: string): string {
-  if (status === 'unsuitable') return p.warn;
-  if (status === 'caution') return p.lentil;
+  if (status === 'unsuitable') return p.rose;
+  if (status === 'caution') return p.amber;
   if (status === 'ok') return p.leaf;
+  if (status === 'explained') return p.violet;
   return p.mute;
 }
 
@@ -126,6 +128,7 @@ function Result({
 
       {result.sources.length ? <Sources sources={result.sources} /> : null}
       <Text style={[styles.small, { color: p.mute }]}>{result.safety_note}</Text>
+      <Disclaimer />
     </ScrollView>
   );
 }
@@ -195,7 +198,7 @@ function Group({ status, items }: { status: string; items: Finding[] }) {
 function Item({ finding, color }: { finding: Finding; color: string }) {
   const p = usePalette();
   return (
-    <View style={[styles.item, { borderLeftColor: color, backgroundColor: p.pith }]}>
+    <View style={[styles.item, { borderLeftColor: color, backgroundColor: p.card }]}>
       <Text style={[styles.itemName, { color: p.ink }]}>
         {finding.name}
         {finding.trace ? <Text style={[styles.small, { color: p.mute }]}> · eser miktarda</Text> : null}
@@ -247,12 +250,12 @@ function Sources({ sources }: { sources: LabelResult['sources'] }) {
 const styles = StyleSheet.create({
   fill: { flex: 1 },
   page: { padding: 20, gap: 16, paddingBottom: 40 },
-  verdict: { borderWidth: 2, borderLeftWidth: 8, borderRadius: 10, padding: 16, gap: 6 },
+  verdict: { borderWidth: 2, borderLeftWidth: 8, borderRadius: 18, padding: 16, gap: 6 },
   caption: { fontSize: 13, fontWeight: '600' },
   verdictTitle: { fontSize: 26, fontWeight: '800' },
   body: { fontSize: 16, lineHeight: 23 },
   small: { fontSize: 13, lineHeight: 18 },
-  box: { borderWidth: 1.5, borderRadius: 10, padding: 14, gap: 10 },
+  box: { borderWidth: 1, borderRadius: 18, padding: 14, gap: 10 },
   group: { gap: 10 },
   groupHead: {
     minHeight: 44,
@@ -263,7 +266,7 @@ const styles = StyleSheet.create({
     paddingBottom: 6,
   },
   groupTitle: { fontSize: 18, fontWeight: '800' },
-  item: { borderLeftWidth: 4, borderRadius: 6, padding: 12, gap: 6 },
+  item: { borderLeftWidth: 4, borderRadius: 12, padding: 12, gap: 6 },
   itemName: { fontSize: 17, fontWeight: '700' },
   reason: { fontSize: 15, lineHeight: 21, fontWeight: '600' },
   link: { textDecorationLine: 'underline' },

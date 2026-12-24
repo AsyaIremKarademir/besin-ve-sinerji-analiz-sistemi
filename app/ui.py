@@ -157,7 +157,7 @@ def _card(meal_time: str, count: int, total_g: float, energy: EnergyComparison |
 
 def meal_card(analysis: MealAnalysis) -> str:
     meal, comparison, rules = analysis.meal, analysis.comparison, analysis.rules
-    statuses = {i.food_name: i.portion_status for i in analysis.parse.items if i.food_id is not None}
+    statuses = {i.display_name: i.portion_status for i in analysis.parse.items if i.food_id is not None}
     kcal = comparison.energy.kcal if comparison.energy else None
     foods = ""
     for item in meal.items:

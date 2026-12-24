@@ -41,7 +41,22 @@
       "limonata",
       "ketçap",
       "keçiboynuzu pekmezi",
-      "boza"
+      "boza",
+      "donut",
+      "brownie",
+      "ekler",
+      "kakaolu puding",
+      "vanilyalı puding",
+      "çikolatalı dondurma",
+      "çilekli dondurma",
+      "beyaz çikolata",
+      "karamel",
+      "akide şekeri",
+      "marshmallow",
+      "portakallı gazoz",
+      "enerji içeceği",
+      "soğuk çay",
+      "granola bar"
     ],
     "may_contain": [
       "müsli",
@@ -136,7 +151,22 @@
       "dut pestili",
       "limon",
       "limon suyu",
-      "hindistan cevizi suyu"
+      "hindistan cevizi suyu",
+      "donut",
+      "brownie",
+      "ekler",
+      "kakaolu puding",
+      "vanilyalı puding",
+      "çikolatalı dondurma",
+      "çilekli dondurma",
+      "beyaz çikolata",
+      "karamel",
+      "akide şekeri",
+      "marshmallow",
+      "portakallı gazoz",
+      "enerji içeceği",
+      "soğuk çay",
+      "granola bar"
     ],
     "may_contain": [
       "müsli",
@@ -187,7 +217,11 @@
       "çikolatalı kek",
       "damla çikolatalı kurabiye",
       "çikolatalı gofret",
-      "fındık kreması"
+      "fındık kreması",
+      "ekler",
+      "çikolatalı dondurma",
+      "çilekli dondurma",
+      "beyaz çikolata"
     ],
     "may_contain": [
       "piliç sosis",
@@ -210,7 +244,8 @@
   {
     "tag": "phosphate",
     "contains": [
-      "kola"
+      "kola",
+      "şekersiz kola"
     ],
     "may_contain": [
       "sucuk",
@@ -240,7 +275,8 @@
       "badem",
       "antep fıstığı",
       "kaju",
-      "çam fıstığı"
+      "çam fıstığı",
+      "karışık kuruyemiş"
     ],
     "may_contain": []
   },
@@ -269,7 +305,12 @@
       "çikolatalı kek",
       "damla çikolatalı kurabiye",
       "çikolatalı gofret",
-      "fındık kreması"
+      "fındık kreması",
+      "kakao",
+      "brownie",
+      "kakaolu puding",
+      "çikolatalı dondurma",
+      "karışık kuruyemiş"
     ],
     "may_contain": []
   },
@@ -303,7 +344,8 @@
       "dana ciğeri",
       "kuzu ciğeri",
       "dana yüreği",
-      "böbrek"
+      "böbrek",
+      "haşlanmış işkembe"
     ],
     "may_contain": []
   },
@@ -322,7 +364,8 @@
       "sucuk",
       "pastırma",
       "dana salam",
-      "piliç sosis"
+      "piliç sosis",
+      "hindi füme"
     ],
     "may_contain": []
   },
@@ -448,7 +491,17 @@
       "kenevir tohumu",
       "tahin helvası",
       "pizza",
-      "krem peynir"
+      "krem peynir",
+      "kakaolu puding",
+      "vanilyalı puding",
+      "çikolatalı dondurma",
+      "çilekli dondurma",
+      "karışık kuruyemiş",
+      "tavuk nugget",
+      "haşlanmış işkembe",
+      "hindi füme",
+      "falafel",
+      "bıldırcın yumurtası"
     ],
     "may_contain": []
   },
@@ -476,7 +529,8 @@
       "limonata",
       "sirke",
       "balsamik sirke",
-      "pizza"
+      "pizza",
+      "kuru domates"
     ],
     "may_contain": []
   },
@@ -490,7 +544,11 @@
       "çikolatalı kek",
       "damla çikolatalı kurabiye",
       "çikolatalı gofret",
-      "fındık kreması"
+      "fındık kreması",
+      "kakao",
+      "brownie",
+      "kakaolu puding",
+      "çikolatalı dondurma"
     ],
     "may_contain": []
   },
@@ -511,7 +569,14 @@
       "çikolatalı kek",
       "damla çikolatalı kurabiye",
       "çikolatalı gofret",
-      "fındık kreması"
+      "fındık kreması",
+      "kakao",
+      "brownie",
+      "kakaolu puding",
+      "çikolatalı dondurma",
+      "şekersiz kola",
+      "enerji içeceği",
+      "soğuk çay"
     ],
     "may_contain": []
   },
@@ -661,7 +726,20 @@
       "bal",
       "krem peynir",
       "lor peyniri",
-      "çökelek"
+      "çökelek",
+      "donut",
+      "pankek",
+      "waffle",
+      "brownie",
+      "ekler",
+      "kakaolu puding",
+      "vanilyalı puding",
+      "çikolatalı dondurma",
+      "çilekli dondurma",
+      "çubuk kraker",
+      "tavuk nugget",
+      "mısır ekmeği",
+      "falafel"
     ],
     "may_contain": [
       "zeytinyağlı yaprak sarma",

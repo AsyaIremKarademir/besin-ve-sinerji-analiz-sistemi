@@ -345,7 +345,7 @@ def test_assistant_switches_model_on_deadline_exceeded(conn):
 
 
 def test_resolve_items_offers_candidates_for_inexact_names(index):
-    items, unresolved = resolve_items(index, [{"gida": "peynirli krep", "yazilan": "peynirli krep"}])
+    items, unresolved = resolve_items(index, [{"gida": "peynirli noodle", "yazilan": "peynirli noodle"}])
     assert items == []
     assert "beyaz peynir" in [c["ad"] for c in unresolved[0]["adaylar"]]
 

@@ -62,7 +62,7 @@ FILLERS = frozenset(
     karamelize fermente isil islem gormus gorme pastorizasyon kismen kisimda yenilebilir gidada suda yagda damla
     kodlanmistir uzerine uzerinde uzerindedir paket ambalaj ambalaji kapak buyuk harfle harflerle yazilmistir
     bitkisel fazla cikolatadaki cikolatada maddedeki icerisinde icerisindeki dondurularak desen ozdes
-    preparat preparati preparatlar preperat turev turevi turevleri
+    preparat preparati preparatlar preperat turev turevi turevleri mikrobiyal
     """.split()
 )
 BOUND_HEADS = frozenset({"unu", "sutu"})

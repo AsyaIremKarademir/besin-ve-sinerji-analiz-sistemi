@@ -141,7 +141,7 @@ def test_pregnancy_shows_in_condition_panel(client):
 def test_deleting_profile_removes_everything(client, profile_id):
     _chat(client, profile_id, LENTIL, save=True)
     assert client.delete(f"/profiles/{profile_id}").json() == {"ok": True}
-    for path in ("today", "history", "details", "export"):
+    for path in ("today", "history", "details", "export", "week", "week/pdf"):
         assert client.get(f"/profiles/{profile_id}/{path}").status_code == 404
     assert client.delete(f"/profiles/{profile_id}").status_code == 404
 
@@ -165,6 +165,71 @@ def test_clear_chat_resets_saved_meals_but_keeps_history(client, profile_id):
     assert client.get(f"/profiles/{profile_id}/today").json()["meal_count"] == 1
 
 
+def test_today_lists_saved_and_unsaved_meals_by_slot(client, profile_id):
+    _chat(client, profile_id, LENTIL, save=True)
+    _chat(client, profile_id, "Sabah 1 haşlanmış yumurta")
+    day = client.get(f"/profiles/{profile_id}/today").json()
+    log = day["log"]
+    slots = {s["code"]: s for s in log["slots"]}
+    assert list(slots) == ["breakfast", "lunch", "dinner", "snack"]
+    assert log["meal_count"] == day["meal_count"] == 2
+    assert log["has_unsaved"] is True
+    assert len(slots["lunch"]["foods"]) == 3 and len(slots["breakfast"]["foods"]) == 1
+    assert slots["dinner"]["foods"] == []
+    assert log["kcal"] == pytest.approx(day["kcal"])
+
+
+def test_clear_chat_empties_the_meal_log(client, profile_id):
+    _chat(client, profile_id, LENTIL, save=True)
+    _chat(client, profile_id, LENTIL)
+    client.delete(f"/meals/chat/{profile_id}")
+    assert client.get(f"/profiles/{profile_id}/today").json()["log"]["meal_count"] == 0
+    assert client.get(f"/profiles/{profile_id}/week").json()["meal_count"] == 1
+
+
+def test_empty_week(client, profile_id):
+    week = client.get(f"/profiles/{profile_id}/week").json()
+    assert week["is_current"] and len(week["days"]) == 7
+    assert [w["start"] for w in week["weeks"]] == [week["start"]]
+    assert week["weeks"][0]["label"].startswith("Bu hafta")
+    assert week["meal_count"] == 0
+    assert client.get(f"/profiles/{profile_id}/week/pdf").status_code == 404
+
+
+def test_week_report_and_files(client, profile_id):
+    _chat(client, profile_id, LENTIL, save=True)
+    _chat(client, profile_id, LENTIL)
+    week = client.get(f"/profiles/{profile_id}/week").json()
+    assert week["meal_count"] == 2 and week["logged_days"] == 1
+    today = next(d for d in week["days"] if d["is_today"])
+    assert [s["code"] for s in today["slots"]] == ["lunch"]
+    assert week["kcal_total"] == pytest.approx(today["kcal"])
+    assert week["nutrients"] and all(n["total"] and n["average"] for n in week["nutrients"])
+    pdf = client.get(f"/profiles/{profile_id}/week/pdf", params={"start": week["start"]})
+    assert pdf.content.startswith(b"%PDF")
+    assert pdf.headers["content-type"] == "application/pdf"
+    csv = client.get(f"/profiles/{profile_id}/week/csv", params={"start": week["start"]})
+    assert "Pazartesi" in csv.text or LENTIL in csv.text
+
+
+def test_unknown_week_falls_back_to_the_current_one(client, profile_id):
+    current = client.get(f"/profiles/{profile_id}/week").json()["start"]
+    for start in ("2020-01-06", "9999-12-31"):
+        assert client.get(f"/profiles/{profile_id}/week", params={"start": start}).json()["start"] == current
+    assert client.get(f"/profiles/{profile_id}/week", params={"start": "dün"}).status_code == 422
+    assert client.get(f"/profiles/{profile_id}/week/exe").status_code == 422
+
+
+def test_health_note_hint_reaches_the_phone(client):
+    saved = client.post("/profiles", json={**PROFILE, "health_context": "çölyak hastasıyım"}).json()["profile"]
+    assert saved["note_conditions"] == ["Çölyak hastalığı"]
+    assert client.get("/profiles").json()[0]["note_conditions"] == ["Çölyak hastalığı"]
+
+
+def test_options_carry_the_disclaimer(client):
+    assert "tanı veya tedavi" in client.get("/options").json()["disclaimer"]
+
+
 @pytest.mark.parametrize(
     "method, path",
     [
@@ -172,6 +237,8 @@ def test_clear_chat_resets_saved_meals_but_keeps_history(client, profile_id):
         ("delete", "/meals/chat/1"),
         ("get", "/profiles/1/today"),
         ("get", "/profiles/1/history"),
+        ("get", "/profiles/1/week"),
+        ("get", "/profiles/1/week/pdf"),
         ("delete", "/profiles/1/history"),
         ("get", "/profiles/1/export"),
         ("delete", "/profiles/1"),

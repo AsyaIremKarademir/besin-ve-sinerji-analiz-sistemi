@@ -103,10 +103,10 @@ def test_typo_matches_with_lower_confidence(index):
 
 
 def test_ambiguous_term_asks_for_clarification(index):
-    item = parse_meal(index, "1 porsiyon pilav").items[0]
+    item = parse_meal(index, "1 porsiyon fasulye").items[0]
 
     assert item.food_id is None
-    assert {n for _, n in item.candidates} == {"bulgur", "pirinç pilavı"}
+    assert {n for _, n in item.candidates} == {"kuru fasulye", "taze fasulye"}
     assert item.amount_g is None
     assert item.needs_clarification
     with pytest.raises(ValueError):
@@ -118,14 +118,14 @@ def test_missing_amount_is_not_invented(index):
 
     assert items["çay"].portion_status == "unknown"
     assert items["çay"].amount_g is None
-    assert "biraz" in items["beyaz peynir/kaşar peyniri"].portion_note
+    assert "biraz" in items["beyaz peynir"].portion_note
 
 
 def test_unknown_measure_is_reported(index):
-    item = _items(index, "1 tabak kuru fasulye")["kuru fasulye"]
+    item = _items(index, "1 dilim kuru fasulye")["kuru fasulye"]
 
     assert item.amount_g is None
-    assert "tabak" in item.portion_note
+    assert "dilim" in item.portion_note
 
 
 def test_unrecognized_words_are_listed(index):
@@ -177,8 +177,8 @@ def test_warning_capitalizes_turkish_letters(index):
     "text, expected",
     [
         ("biraz beyaz peynir", "belirsiz"),
-        ("1 tabak kuru fasulye", "'tabak' ölçüsünü grama çeviremedim"),
-        ("1 porsiyon pilav", "Hangisini kastettin"),
+        ("1 dilim kuru fasulye", "'dilim' ölçüsünü grama çeviremedim"),
+        ("1 porsiyon fasulye", "Hangisini kastettin"),
         ("1 kase mercimekk çorbası", "olarak anladım"),
         ("2 elma ve xyzzy", "'xyzzy' ifadesini tanıyamadım"),
     ],

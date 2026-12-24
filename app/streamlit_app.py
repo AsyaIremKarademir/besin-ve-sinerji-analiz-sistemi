@@ -18,7 +18,7 @@ from besin_sinerji.assistant.agent import NutritionAssistant, answer
 from besin_sinerji.assistant.label_explainer import DAILY_REQUEST_LIMIT, ExplainerError, LabelExplainer, prepare_terms
 from besin_sinerji.assistant.label_reader import UNREADABLE_MARK, LabelReader
 from besin_sinerji.config import load_settings
-from besin_sinerji.data import condition_repository, label_repository, meal_repository, profile_repository, rule_repository
+from besin_sinerji.data import condition_repository, label_repository, profile_repository, rule_repository
 from besin_sinerji.data.db import MEMORY_DB, connect, get_connection
 from besin_sinerji.data.models import Condition, UserProfile
 from besin_sinerji.data.schema import ALLERGENS, HEALTH_CONTEXT_MAX_LENGTH, MEAL_TEXT_MAX_LENGTH
@@ -34,17 +34,13 @@ from besin_sinerji.profile.validation import (
     validate_profile,
 )
 from besin_sinerji.response.format import MEAL_TIME_LABELS, number
-from besin_sinerji.response.view import details_text, fallback_text
+from besin_sinerji.response.view import DISCLAIMER, details_text, fallback_text
 from besin_sinerji.rules.checks import ALLERGEN_LABELS
 from besin_sinerji.rules.conditions import PREGNANCY, active_codes, conditions_in_note
 from besin_sinerji.rules.label import analyze_label
 from besin_sinerji.text.matching import FoodIndex
 from besin_sinerji.text.normalize import turkish_lower
 
-DISCLAIMER = (
-    "Bu uygulama genel beslenme bilgisi verir; tanı veya tedavi önerisi değildir. "
-    "Sağlık durumunla ilgili kararlar için hekimine veya diyetisyenine danış."
-)
 EXAMPLES = (
     "Öğlen 1 kase mercimek çorbası, yarım limon ve 1 dilim tam buğday ekmeği",
     "Sabah 1 haşlanmış yumurta, 4 zeytin, 1 dilim beyaz peynir ve 1 çay bardağı çay",
@@ -396,11 +392,8 @@ def session_meals(profile: UserProfile) -> list[weekly.LoggedMeal]:
 
 
 def today_meals(profile: UserProfile) -> list[weekly.LoggedMeal]:
-    day = date.today()
     with connection() as conn:
-        saved = weekly.saved_meals(conn, profile.user_id, day, day)
-        after = meal_repository.reset_point(conn, profile.user_id, day.isoformat())
-    return [m for m in saved if (m.meal_id or 0) > after] + session_meals(profile)
+        return weekly.day_meals(conn, profile.user_id, date.today(), session_meals(profile))
 
 
 def meal_log_note(meals: list[weekly.LoggedMeal]) -> str:
@@ -464,27 +457,15 @@ def chat_tab(profile: UserProfile | None) -> None:
         st.html(ui.day_label(day_advice(profile)))
 
 
-def week_label(start: date) -> str:
-    end = start.toordinal() + 6
-    text = f"{start.strftime('%d.%m.%Y')} – {date.fromordinal(end).strftime('%d.%m.%Y')}"
-    current = weekly.week_start(date.today())
-    if start == current:
-        return f"Bu hafta ({text})"
-    if start.toordinal() == current.toordinal() - 7:
-        return f"Geçen hafta ({text})"
-    return text
-
-
 def week_tab(profile: UserProfile | None) -> None:
     if profile is None:
         st.info("Haftalık listeyi görmek için bir profil seç veya oluştur.")
         return
     current = weekly.week_start(date.today())
     with connection() as conn:
-        starts = {date.fromisoformat(d) for d in meal_repository.week_starts(conn, profile.user_id)}
-    options = sorted(starts | {current}, reverse=True)
+        options = weekly.week_options(conn, profile.user_id, date.today())
     pick, _ = st.columns([1.3, 2])
-    start = pick.selectbox("Hafta", options, format_func=week_label)
+    start = pick.selectbox("Hafta", options, format_func=lambda start: weekly.week_label(start, date.today()))
     end = date.fromordinal(start.toordinal() + 6)
     with connection() as conn:
         meals = weekly.saved_meals(conn, profile.user_id, start, end) + session_meals(profile)

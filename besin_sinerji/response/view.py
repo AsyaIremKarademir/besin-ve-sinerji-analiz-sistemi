@@ -25,6 +25,10 @@ COMPONENT_LABELS = {
     "piperine": "piperin",
     "fat": "yağ",
 }
+DISCLAIMER = (
+    "Bu uygulama genel beslenme bilgisi verir; tanı veya tedavi önerisi değildir. "
+    "Sağlık durumunla ilgili kararlar için hekimine veya diyetisyenine danış."
+)
 LINK_LABELS = {"supportive": "destekler", "reducing": "azaltır", "conditional": "koşullu"}
 CARD_NUTRIENTS = 8
 MAIN_SOURCE_SHARE = 0.25
@@ -127,9 +131,10 @@ def day_note_lines(advice: DailyAdvice) -> list[str]:
 
 def fallback_text(text: str, analysis: MealAnalysis) -> str:
     parts = [text.split("\n\n", 1)[0]] if text.startswith("_") else []
-    clarify = analysis.response.section("clarify")
-    if clarify is not None:
-        parts += [f"**{clarify.title}**", "\n".join(f"- {line}" for line in clarify.lines)]
+    for key in ("clarify", "estimates"):
+        section = analysis.response.section(key)
+        if section is not None:
+            parts += [f"**{section.title}**", "\n".join(f"- {line}" for line in section.lines)]
     return "\n\n".join(parts) or "Yazdıklarını şöyle hesapladım:"
 
 

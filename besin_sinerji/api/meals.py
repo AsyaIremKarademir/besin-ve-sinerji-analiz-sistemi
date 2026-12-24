@@ -3,6 +3,7 @@ from __future__ import annotations
 import threading
 from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import asdict, dataclass, field
+from datetime import date
 
 from besin_sinerji import service
 from besin_sinerji.analysis import MealAnalysis
@@ -38,6 +39,7 @@ from besin_sinerji.response.view import (
     top_nutrients,
 )
 from besin_sinerji.rules.engine import RuleMatch
+from besin_sinerji.weekly import MEAL_SLOTS, SLOT_LABELS, LoggedMeal, WeekReport, by_slot, week_label
 
 CONDITION_NOTE = (
     "Öğünlerin bu kurallarla karşılaştırılır. Uyarı çıkmaması gıdanın senin için kesin güvenli olduğunu göstermez; "
@@ -51,6 +53,7 @@ class ChatSession:
     history: list = field(default_factory=list)
     items: list[MealItem] = field(default_factory=list)
     meals: int = 0
+    logged: list[LoggedMeal] = field(default_factory=list)
     lock: threading.Lock = field(default_factory=threading.Lock)
 
 
@@ -63,7 +66,9 @@ class ChatStore:
         with self._lock:
             session = self._sessions.get(profile_id)
             if session is None or session.day != service.today():
-                session = self._sessions[profile_id] = ChatSession(service.today())
+                today = service.today()
+                self._sessions = {k: s for k, s in self._sessions.items() if s.day == today}
+                session = self._sessions[profile_id] = ChatSession(today)
             return session
 
     def clear_chat(self, profile_id: int) -> None:
@@ -71,6 +76,7 @@ class ChatStore:
         session.history.clear()
         session.items.clear()
         session.meals = 0
+        session.logged.clear()
 
     def forget(self, profile_id: int) -> None:
         with self._lock:
@@ -116,7 +122,7 @@ def _top(nutrients: Iterable[NutrientComparison]) -> tuple[list[dict], bool]:
 
 def meal_card(analysis: MealAnalysis) -> dict:
     meal, comparison, rules = analysis.meal, analysis.comparison, analysis.rules
-    statuses = {i.food_name: i.portion_status for i in analysis.parse.items if i.food_id is not None}
+    statuses = {i.display_name: i.portion_status for i in analysis.parse.items if i.food_id is not None}
     kcal = comparison.energy.kcal if comparison.energy else None
     foods = []
     for item in meal.items:
@@ -270,6 +276,67 @@ def day_payload(advice: DailyAdvice) -> dict:
         "gaps": gaps,
         "all_met": not advice.suggestions,
         "notes": day_note_lines(advice),
+    }
+
+
+def _slots(slots: Mapping[str, Sequence[LoggedMeal]]) -> list[dict]:
+    return [
+        {
+            "code": code,
+            "name": SLOT_LABELS[code],
+            "meal_count": len(slots[code]),
+            "kcal": sum(m.kcal or 0 for m in slots[code]),
+            "foods": [{"name": capitalize(f.label), "grams": f.amount_g} for m in slots[code] for f in m.foods],
+        }
+        for code in MEAL_SLOTS
+    ]
+
+
+def log_payload(meals: Sequence[LoggedMeal]) -> dict:
+    return {
+        "meal_count": len(meals),
+        "kcal": sum(m.kcal or 0 for m in meals),
+        "slots": _slots(by_slot(meals)),
+        "has_unsaved": any(not m.saved for m in meals),
+    }
+
+
+def _nutrient_tone(percent: float) -> str:
+    return "full" if percent >= 100 else "warn" if percent < 50 else ""
+
+
+def week_payload(report: WeekReport, options: Sequence[date], today: date) -> dict:
+    return {
+        "start": report.start.isoformat(),
+        "is_current": report.start <= today <= report.end,
+        "weeks": [{"start": d.isoformat(), "label": week_label(d, today)} for d in options],
+        "meal_count": report.meal_count,
+        "logged_days": report.logged_days,
+        "kcal_total": report.kcal_total,
+        "kcal_average": report.kcal_average,
+        "need": None if report.kcal_range is None else {"min": report.kcal_range[0], "max": report.kcal_range[1]},
+        "days": [
+            {
+                "name": d.name,
+                "date": d.day.strftime("%d.%m"),
+                "is_today": d.day == today,
+                "meal_count": d.meal_count,
+                "kcal": d.kcal,
+                "slots": [s for s in _slots(d.slots) if s["foods"]],
+            }
+            for d in report.days
+        ],
+        "nutrients": [
+            {
+                "name": n.name,
+                "total": amount(n.total, n.unit) + ("*" if n.is_partial else ""),
+                "average": amount(n.daily_average, n.unit),
+                "percent": n.percent,
+                "tone": _nutrient_tone(n.percent),
+            }
+            for n in report.nutrients
+        ],
+        "partial": any(n.is_partial for n in report.nutrients),
     }
 
 

@@ -1,4 +1,4 @@
-import { File } from 'expo-file-system';
+import { File, Paths } from 'expo-file-system';
 
 import type { Connection } from './connection';
 import type {
@@ -13,6 +13,7 @@ import type {
   ProfileInput,
   ReadResult,
   SavedProfile,
+  WeekData,
 } from './types';
 
 export type Status = {
@@ -146,6 +147,34 @@ export function clearChat(connection: Connection, profileId: number): Promise<un
 
 export function getToday(connection: Connection, profileId: number): Promise<DayData> {
   return call<DayData>(connection, `/profiles/${profileId}/today`);
+}
+
+export function getWeek(connection: Connection, profileId: number, start: string | null): Promise<WeekData> {
+  return call<WeekData>(connection, `/profiles/${profileId}/week${start ? `?start=${start}` : ''}`);
+}
+
+const DOWNLOAD_TIMEOUT_MS = 30000;
+
+export async function downloadWeek(
+  connection: Connection,
+  profileId: number,
+  start: string,
+  kind: 'pdf' | 'csv',
+): Promise<File> {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), DOWNLOAD_TIMEOUT_MS);
+  try {
+    return await File.downloadFileAsync(
+      `${connection.address}/profiles/${profileId}/week/${kind}?start=${start}`,
+      new File(Paths.cache, `haftalik_rapor_${start}.${kind}`),
+      { headers: { 'X-Api-Key': connection.key }, idempotent: true, signal: controller.signal },
+    );
+  } catch (e) {
+    console.warn(`Rapor indirilemedi: ${kind}`, String(e));
+    throw new ApiError(controller.signal.aborted ? SLOW : 'Rapor indirilemedi. Bağlantıyı kontrol edip tekrar dene.', 0);
+  } finally {
+    clearTimeout(timer);
+  }
 }
 
 export function getHistory(connection: Connection, profileId: number): Promise<HistoryEntry[]> {

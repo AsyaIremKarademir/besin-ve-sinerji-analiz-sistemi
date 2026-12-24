@@ -24,6 +24,7 @@ from besin_sinerji.response.format import (
 )
 from besin_sinerji.rules.checks import CheckResult
 from besin_sinerji.rules.engine import RuleEvaluation, RuleMatch
+from besin_sinerji.text.estimate import MEASURED
 from besin_sinerji.text.parser import MealParse
 
 SEVERITY_MARKS = {"high": "Önemli", "medium": "Dikkat", "low": "Bilgi"}
@@ -64,7 +65,7 @@ def _cite(source_ids: Iterable[int]) -> str:
 def describe_items(meal: MealNutrients, parse: MealParse | None) -> list[str]:
     statuses = {}
     if parse is not None:
-        statuses = {i.food_name: i.portion_status for i in parse.items if i.food_id is not None}
+        statuses = {i.display_name: i.portion_status for i in parse.items if i.food_id is not None}
     described = []
     for item in meal.items:
         label = PORTION_LABELS.get(statuses.get(item.label, "given"), PORTION_LABELS["given"])
@@ -90,6 +91,26 @@ def alert_lines(checks: CheckResult | None, rules: RuleEvaluation | None) -> lis
 
 def clarification_lines(parse: MealParse | None) -> list[str]:
     return list(parse.warnings) if parse is not None else []
+
+
+def estimate_lines(parse: MealParse | None) -> list[str]:
+    if parse is None:
+        return []
+    counted = [i for i in parse.items if i.food_id is not None and i.amount_g is not None]
+    lines = [capitalize(e) for e in parse.estimates]
+    recipes = list(
+        dict.fromkeys(
+            f"{i.food_name} ({', '.join(i.ingredients)} dahil)" if i.ingredients else i.food_name
+            for i in counted
+            if i.value_basis != MEASURED
+        )
+    )
+    measured = list(dict.fromkeys(i.food_name for i in counted if i.value_basis == MEASURED))
+    if recipes:
+        lines.append(f"Besin değeri ölçüm değil, tarif ya da içerik hesabına dayanan tahmin: {join(recipes)}.")
+    if lines and measured:
+        lines.append(f"Besin değeri ölçülmüş kaynak verisi (USDA/TürKomp): {join(measured)}.")
+    return lines
 
 
 def energy_line(comparison: MealComparison, energy: EnergyEstimate | None) -> str | None:
@@ -208,7 +229,6 @@ def build_response(
     add("clarify", "Netleştirmem gerekenler", clarification_lines(parse))
     if not meal.items:
         return Response(intro_text(meal, parse), tuple(sections), ())
-
     nutrients, missing = nutrient_lines(comparison, meal)
     summary = [energy_line(comparison, energy), highlight_line(comparison)] + macro_lines(comparison)
     add("summary", "Besin özeti", summary)
@@ -216,6 +236,7 @@ def build_response(
         if missing:
             nutrients.append(f"Veri bulunmayan besin ögeleri: {join(missing)}.")
         add("nutrients", "Besin ögeleri", nutrients)
+    add("estimates", "Tahmini hesapladıklarım", estimate_lines(parse))
     if energy is not None and comparison.energy is not None:
         source_ids.update(energy.source_ids)
     for c in comparison.nutrients.values():

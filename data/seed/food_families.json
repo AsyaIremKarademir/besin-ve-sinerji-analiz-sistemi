@@ -1,0 +1,375 @@
+[
+  {
+    "name": "poğaça",
+    "terms": [
+      "poğaça",
+      "çörek",
+      "açma"
+    ],
+    "base": "sade poğaça",
+    "portions_from": null,
+    "filling_from": {
+      "recipe": "peynirli poğaça",
+      "ingredients": [
+        "beyaz peynir"
+      ]
+    },
+    "filling_categories": [
+      "sebze",
+      "et_balik_yumurta",
+      "sut_urunu",
+      "baklagil",
+      "diger",
+      "tatli",
+      "kuruyemis_tohum",
+      "meyve"
+    ]
+  },
+  {
+    "name": "börek",
+    "terms": [
+      "börek"
+    ],
+    "base": "sade börek",
+    "portions_from": "peynirli börek",
+    "filling_from": {
+      "recipe": "kıymalı börek",
+      "ingredients": [
+        "dana kıyma"
+      ]
+    },
+    "filling_categories": [
+      "sebze",
+      "et_balik_yumurta",
+      "sut_urunu",
+      "baklagil",
+      "kuruyemis_tohum"
+    ]
+  },
+  {
+    "name": "gözleme",
+    "terms": [
+      "gözleme"
+    ],
+    "base": "sade gözleme",
+    "portions_from": "peynirli gözleme",
+    "filling_from": {
+      "recipe": "peynirli gözleme",
+      "ingredients": [
+        "beyaz peynir"
+      ]
+    },
+    "filling_categories": [
+      "sebze",
+      "et_balik_yumurta",
+      "sut_urunu",
+      "baklagil",
+      "tatli"
+    ]
+  },
+  {
+    "name": "pide",
+    "terms": [
+      "pide"
+    ],
+    "base": "pide ekmeği",
+    "portions_from": "kaşarlı pide",
+    "filling_from": {
+      "recipe": "kaşarlı pide",
+      "ingredients": [
+        "kaşar peyniri"
+      ]
+    },
+    "filling_categories": [
+      "sebze",
+      "et_balik_yumurta",
+      "sut_urunu",
+      "baklagil"
+    ]
+  },
+  {
+    "name": "tost",
+    "terms": [
+      "tost"
+    ],
+    "base": "beyaz ekmek",
+    "portions_from": "kaşarlı tost",
+    "filling_from": {
+      "recipe": "kaşarlı tost",
+      "ingredients": [
+        "kaşar peyniri"
+      ]
+    },
+    "filling_categories": [
+      "sebze",
+      "et_balik_yumurta",
+      "sut_urunu",
+      "baklagil"
+    ]
+  },
+  {
+    "name": "sandviç",
+    "terms": [
+      "sandviç",
+      "sandöviç",
+      "sandvic"
+    ],
+    "base": "beyaz ekmek",
+    "portions_from": "peynirli sandviç",
+    "filling_from": {
+      "recipe": "peynirli sandviç",
+      "ingredients": [
+        "beyaz peynir",
+        "domates",
+        "marul"
+      ]
+    },
+    "filling_categories": [
+      "sebze",
+      "et_balik_yumurta",
+      "sut_urunu",
+      "baklagil",
+      "diger"
+    ]
+  },
+  {
+    "name": "omlet",
+    "terms": [
+      "omlet"
+    ],
+    "base": "omlet",
+    "portions_from": null,
+    "filling_from": {
+      "recipe": "mantarlı omlet",
+      "ingredients": [
+        "kültür mantarı"
+      ]
+    },
+    "filling_categories": [
+      "sebze",
+      "et_balik_yumurta",
+      "sut_urunu",
+      "baklagil"
+    ]
+  },
+  {
+    "name": "kek",
+    "terms": [
+      "kek",
+      "muffin",
+      "mafin"
+    ],
+    "base": "kek",
+    "portions_from": null,
+    "filling_from": {
+      "recipe": "cevizli kek",
+      "ingredients": [
+        "ceviz"
+      ]
+    },
+    "filling_categories": [
+      "meyve",
+      "kuruyemis_tohum",
+      "sebze"
+    ]
+  },
+  {
+    "name": "kurabiye",
+    "terms": [
+      "kurabiye"
+    ],
+    "base": "un kurabiyesi",
+    "portions_from": null,
+    "filling_from": {
+      "recipe": "cevizli kek",
+      "ingredients": [
+        "ceviz"
+      ]
+    },
+    "filling_categories": [
+      "kuruyemis_tohum",
+      "meyve",
+      "tatli"
+    ]
+  },
+  {
+    "name": "krep",
+    "terms": [
+      "krep"
+    ],
+    "base": "krep",
+    "portions_from": "çikolatalı krep",
+    "filling_from": {
+      "recipe": "çikolatalı krep",
+      "ingredients": [
+        "fındık kreması"
+      ]
+    },
+    "filling_categories": [
+      "meyve",
+      "sut_urunu",
+      "tatli",
+      "kuruyemis_tohum",
+      "et_balik_yumurta"
+    ]
+  },
+  {
+    "name": "pilav",
+    "terms": [
+      "pilav"
+    ],
+    "base": "pirinç pilavı",
+    "portions_from": null,
+    "filling_from": {
+      "recipe": "nohutlu pilav",
+      "ingredients": [
+        "nohut"
+      ]
+    },
+    "filling_categories": [
+      "sebze",
+      "et_balik_yumurta",
+      "sut_urunu",
+      "baklagil",
+      "kuruyemis_tohum"
+    ]
+  },
+  {
+    "name": "bulgur pilavı",
+    "terms": [
+      "bulgur pilavı"
+    ],
+    "base": "bulgur",
+    "portions_from": null,
+    "filling_from": {
+      "recipe": "nohutlu pilav",
+      "ingredients": [
+        "nohut"
+      ]
+    },
+    "filling_categories": [
+      "sebze",
+      "et_balik_yumurta",
+      "sut_urunu",
+      "baklagil"
+    ]
+  },
+  {
+    "name": "makarna",
+    "terms": [
+      "makarna",
+      "spagetti",
+      "erişte"
+    ],
+    "base": "makarna",
+    "portions_from": null,
+    "filling_from": {
+      "recipe": "kıymalı makarna",
+      "ingredients": [
+        "dana kıyma"
+      ]
+    },
+    "filling_categories": [
+      "sebze",
+      "et_balik_yumurta",
+      "sut_urunu",
+      "baklagil"
+    ]
+  },
+  {
+    "name": "salata",
+    "terms": [
+      "salata"
+    ],
+    "base": "mevsim salatası",
+    "portions_from": null,
+    "filling_from": {
+      "recipe": "peynirli salata",
+      "ingredients": [
+        "beyaz peynir"
+      ]
+    },
+    "filling_categories": [
+      "sebze",
+      "et_balik_yumurta",
+      "sut_urunu",
+      "baklagil",
+      "tahil",
+      "kuruyemis_tohum",
+      "meyve"
+    ]
+  },
+  {
+    "name": "çorba",
+    "terms": [
+      "çorba"
+    ],
+    "base": "mercimek çorbası",
+    "portions_from": null,
+    "filling_from": null,
+    "filling_categories": [
+      "sebze",
+      "baklagil"
+    ]
+  },
+  {
+    "name": "kebap",
+    "terms": [
+      "kebap",
+      "kebab"
+    ],
+    "base": "adana kebap",
+    "portions_from": null,
+    "filling_from": null,
+    "filling_categories": []
+  },
+  {
+    "name": "dolma",
+    "terms": [
+      "dolma"
+    ],
+    "base": "etli biber dolması",
+    "portions_from": null,
+    "filling_from": null,
+    "filling_categories": []
+  },
+  {
+    "name": "meyve suyu",
+    "terms": [
+      "suyu",
+      "nektarı"
+    ],
+    "base": "şeftali suyu",
+    "portions_from": null,
+    "filling_from": null,
+    "filling_categories": [
+      "meyve"
+    ]
+  },
+  {
+    "name": "ezme",
+    "terms": [
+      "ezmesi"
+    ],
+    "base": "acılı ezme",
+    "portions_from": null,
+    "filling_from": null,
+    "filling_categories": [
+      "sebze"
+    ]
+  },
+  {
+    "name": "bitki çayı",
+    "terms": [
+      "çayı"
+    ],
+    "base": "bitki çayı",
+    "portions_from": null,
+    "filling_from": null,
+    "filling_categories": [
+      "meyve",
+      "sebze",
+      "baharat"
+    ]
+  }
+]

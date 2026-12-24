@@ -16,11 +16,13 @@ import { type ChatMessage, useChat } from '@/api/chat-context';
 import type { MealReply } from '@/api/types';
 import { useProfiles } from '@/api/profile-context';
 import { Expander, format } from '@/components/bits';
+import { Disclaimer } from '@/components/disclaimer';
 import { FoodFacts } from '@/components/food-facts';
 import { Markdown } from '@/components/markdown';
 import { MealCard } from '@/components/meal-card';
 import { NoProfile } from '@/components/no-profile';
-import { usePalette } from '@/theme';
+import { NoteHint } from '@/components/note-hint';
+import { FILL, usePalette } from '@/theme';
 import { Notice } from '@/ui';
 
 const EXAMPLES = [
@@ -57,6 +59,7 @@ export default function MealTab() {
         contentContainerStyle={styles.page}
         keyboardShouldPersistTaps="handled"
         onContentSizeChange={() => messages.length && scroll.current?.scrollToEnd({ animated: true })}>
+        <NoteHint />
         {!messages.length ? (
           <>
             <FoodFacts />
@@ -69,7 +72,7 @@ export default function MealTab() {
                 key={example}
                 accessibilityRole="button"
                 onPress={() => send(example)}
-                style={({ pressed }) => [styles.example, { borderColor: p.rule, opacity: pressed ? 0.7 : 1 }]}>
+                style={({ pressed }) => [styles.example, { borderColor: p.rule, backgroundColor: p.card, opacity: pressed ? 0.7 : 1 }]}>
                 <Text style={[styles.body, { color: p.ink }]}>{example}</Text>
               </Pressable>
             ))}
@@ -79,6 +82,7 @@ export default function MealTab() {
                 açılır.
               </Text>
             ) : null}
+            <Disclaimer />
           </>
         ) : null}
 
@@ -92,9 +96,14 @@ export default function MealTab() {
           </View>
         ) : null}
         {messages.length && !busy ? (
-          <Pressable accessibilityRole="button" onPress={() => chat.clear(profile.id)} style={styles.clear}>
-            <Text style={[styles.small, styles.underline, { color: p.mute }]}>Sohbeti temizle</Text>
-          </Pressable>
+          <View>
+            <Pressable accessibilityRole="button" onPress={() => chat.clear(profile.id)} style={styles.clear}>
+              <Text style={[styles.small, styles.underline, { color: p.ink }]}>Sohbeti temizle</Text>
+            </Pressable>
+            <Text style={[styles.small, styles.center, { color: p.mute }]}>
+              Bugünkü değerler de sıfırlanır. Geçmişe kaydedilen öğünler geçmişte ve haftalık listede kalır.
+            </Text>
+          </View>
         ) : null}
       </ScrollView>
 
@@ -105,7 +114,7 @@ export default function MealTab() {
             accessibilityLabel="Analizleri geçmişe kaydet"
             value={chat.save}
             onValueChange={chat.setSave}
-            trackColor={{ true: p.leaf, false: p.rule }}
+            trackColor={{ true: p.accent, false: p.rule }}
           />
         </View>
         <View style={styles.inputRow}>
@@ -117,7 +126,7 @@ export default function MealTab() {
             multiline
             maxLength={MAX_LENGTH}
             accessibilityLabel="Yediklerini yaz"
-            style={[styles.input, { color: p.ink, borderColor: p.rule, backgroundColor: p.ground }]}
+            style={[styles.input, { color: p.ink, borderColor: p.rule, backgroundColor: p.card }]}
           />
           <Pressable
             accessibilityRole="button"
@@ -125,7 +134,7 @@ export default function MealTab() {
             accessibilityState={{ disabled: busy || !text.trim() }}
             disabled={busy || !text.trim()}
             onPress={() => send(text)}
-            style={[styles.send, { backgroundColor: busy || !text.trim() ? p.rule : p.lentil }]}>
+            style={[styles.send, { backgroundColor: busy || !text.trim() ? p.rule : p.accent }]}>
             <Text style={styles.sendText}>Gönder</Text>
           </Pressable>
         </View>
@@ -138,8 +147,8 @@ function Message({ message }: { message: ChatMessage }) {
   const p = usePalette();
   if (message.role === 'user') {
     return (
-      <View style={[styles.user, { backgroundColor: p.lemon }]}>
-        <Text style={[styles.body, { color: p.onLemon }]}>{message.text}</Text>
+      <View style={[styles.user, { backgroundColor: p.accent, backgroundImage: FILL.user }]}>
+        <Text style={[styles.body, { color: p.onAccent }]}>{message.text}</Text>
       </View>
     );
   }
@@ -207,8 +216,9 @@ const styles = StyleSheet.create({
   body: { fontSize: 16, lineHeight: 23 },
   small: { fontSize: 13, lineHeight: 18 },
   bold: { fontWeight: '700' },
+  center: { textAlign: 'center' },
   underline: { textDecorationLine: 'underline' },
-  example: { borderWidth: 1.5, borderRadius: 10, padding: 12, minHeight: 44 },
+  example: { borderWidth: 1, borderRadius: 14, padding: 12, minHeight: 44 },
   user: { alignSelf: 'flex-end', maxWidth: '85%', borderRadius: 14, padding: 12 },
   bot: { gap: 12 },
   pending: { flexDirection: 'row', alignItems: 'center', gap: 10 },

@@ -47,6 +47,7 @@ class MealAnalysis:
             for w in self.checks.warnings
         ]
         data["clarifications"] = list(self.parse.warnings)
+        data["estimates"] = list(self.parse.estimates)
         return data
 
 

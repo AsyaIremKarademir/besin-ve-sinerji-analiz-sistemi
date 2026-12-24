@@ -10,6 +10,7 @@ export type Options = {
   goals: Option[];
   allergens: Option[];
   conditions: Condition[];
+  disclaimer: string;
   ranges: { age: [number, number]; height_cm: [number, number]; weight_kg: [number, number] };
 };
 
@@ -30,7 +31,7 @@ export type ProfileInput = {
   allergies: Allergy[];
 };
 
-export type Profile = ProfileInput & { id: number };
+export type Profile = ProfileInput & { id: number; note_conditions: string[] };
 
 export type SavedProfile = { profile: Profile; warnings: string[] };
 
@@ -130,7 +131,32 @@ export type MealReply = {
   details?: string;
 };
 
+export type MealSlot = {
+  code: string;
+  name: string;
+  meal_count: number;
+  kcal: number;
+  foods: { name: string; grams: number | null }[];
+};
+
+export type MealLogData = { meal_count: number; kcal: number; slots: MealSlot[]; has_unsaved: boolean };
+
+export type WeekData = {
+  start: string;
+  is_current: boolean;
+  weeks: { start: string; label: string }[];
+  meal_count: number;
+  logged_days: number;
+  kcal_total: number;
+  kcal_average: number;
+  need: { min: number; max: number } | null;
+  days: { name: string; date: string; is_today: boolean; meal_count: number; kcal: number; slots: MealSlot[] }[];
+  nutrients: { name: string; total: string; average: string; percent: number; tone: '' | 'warn' | 'full' }[];
+  partial: boolean;
+};
+
 export type DayData = {
+  log: MealLogData;
   meal_count: number;
   kcal: number;
   need: { min: number; max: number } | null;

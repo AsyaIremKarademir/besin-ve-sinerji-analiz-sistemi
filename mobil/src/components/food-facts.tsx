@@ -20,6 +20,7 @@ import { scheduleOnRN } from 'react-native-worklets';
 import { getFacts } from '@/api/client';
 import { useConnection } from '@/api/connection-context';
 import type { Fact, FactsData, FactTone } from '@/api/types';
+import { FILL } from '@/theme';
 
 const SHOW_MS = 10000;
 const SLIDE_MS = 550;
@@ -27,23 +28,25 @@ const SWIPE = 45;
 const MAX_FONT_SCALE = 1.3;
 const RING = 2 * Math.PI * 21;
 
-type Tone = { from: string; to: string; ink: string; blob: string; soft: string; track: string; bar: string };
+type Tone = { from: string; to: string; ink: string; blob: string; shade: string; soft: string; track: string; bar: string };
 
-const LIGHT_ON_DARK = {
-  soft: 'rgba(255,255,255,0.14)',
-  track: 'rgba(255,255,255,0.18)',
-  bar: 'rgba(255,255,255,0.55)',
+const NIGHT = {
+  from: '#1f2352',
+  to: '#0b0e20',
+  ink: '#f8fafc',
+  soft: 'rgba(148,163,255,0.16)',
+  track: 'rgba(248,250,252,0.14)',
+  bar: 'rgba(248,250,252,0.48)',
 };
-const DARK_ON_LIGHT = { soft: 'rgba(40,25,10,0.1)', track: 'rgba(40,25,10,0.13)', bar: 'rgba(40,25,10,0.5)' };
 
 const TONES: Record<FactTone, Tone> = {
-  lemon: { from: '#ffe77a', to: '#fbc92c', ink: '#2a2110', blob: '#fff6cd', ...DARK_ON_LIGHT },
-  lentil: { from: '#ffb684', to: '#ee8049', ink: '#2b150a', blob: '#ffdcc0', ...DARK_ON_LIGHT },
-  leaf: { from: '#33805a', to: '#174a33', ink: '#f8f6e3', blob: '#dcebc0', ...LIGHT_ON_DARK },
-  plum: { from: '#75457f', to: '#3c1f48', ink: '#fdf1f4', blob: '#efd3e2', ...LIGHT_ON_DARK },
-  cream: { from: '#fff6df', to: '#f6dca8', ink: '#2b2113', blob: '#ffcfa3', ...DARK_ON_LIGHT },
-  sky: { from: '#dbf1f4', to: '#9dd0dd', ink: '#122a31', blob: '#f8fdfc', ...DARK_ON_LIGHT },
-  rose: { from: '#ffe0d5', to: '#f2ac9b', ink: '#33160f', blob: '#fff4ec', ...DARK_ON_LIGHT },
+  lemon: { ...NIGHT, blob: '#fde68a', shade: 'rgba(245,158,11,0.45)' },
+  lentil: { ...NIGHT, blob: '#fdba74', shade: 'rgba(249,115,22,0.45)' },
+  leaf: { ...NIGHT, blob: '#86efac', shade: 'rgba(34,197,94,0.45)' },
+  plum: { ...NIGHT, blob: '#f0abfc', shade: 'rgba(192,38,211,0.45)' },
+  cream: { ...NIGHT, blob: '#fde7c7', shade: 'rgba(251,146,60,0.45)' },
+  sky: { ...NIGHT, blob: '#a5f3fc', shade: 'rgba(34,211,238,0.45)' },
+  rose: { ...NIGHT, blob: '#fecdd3', shade: 'rgba(251,113,133,0.45)' },
 };
 
 const AnimatedCircle = Animated.createAnimatedComponent(Circle);
@@ -186,7 +189,7 @@ function Carousel({ data }: { data: FactsData }) {
               cx={23}
               cy={23}
               r={21}
-              stroke={tone.ink}
+              stroke="#67e8f9"
               strokeWidth={3}
               strokeLinecap="round"
               strokeDasharray={[RING, RING]}
@@ -322,6 +325,7 @@ function Scene({ art, tone, drawings }: { art: string[]; tone: Tone; drawings: R
           styles.blob,
           {
             backgroundColor: tone.blob,
+            boxShadow: `0 0 44px 6px ${tone.shade}`,
             backgroundImage: `radial-gradient(circle at 34% 26%, #ffffff, ${tone.blob} 62%)`,
           },
         ]}
@@ -353,7 +357,8 @@ function Comparison({ rows, tone }: { rows: NonNullable<Fact['compare']>; tone: 
             <View
               style={[
                 styles.bar,
-                { width: `${Math.max(row.share, 4)}%`, backgroundColor: index ? tone.bar : tone.ink },
+                { width: `${Math.max(row.share, 4)}%` },
+                index ? { backgroundColor: tone.bar } : { backgroundImage: FILL.spectrum },
               ]}
             />
           </View>
@@ -367,7 +372,7 @@ function Comparison({ rows, tone }: { rows: NonNullable<Fact['compare']>; tone: 
 }
 
 const styles = StyleSheet.create({
-  card: { borderRadius: 26, overflow: 'hidden' },
+  card: { borderWidth: 1, borderColor: '#39408a', borderRadius: 26, overflow: 'hidden' },
   panel: { ...StyleSheet.absoluteFill, paddingHorizontal: 20, paddingTop: 14 },
   scene: { height: 134, alignItems: 'center', justifyContent: 'center' },
   blob: {
@@ -377,7 +382,6 @@ const styles = StyleSheet.create({
     borderTopRightRadius: 58,
     borderBottomRightRadius: 64,
     borderBottomLeftRadius: 70,
-    boxShadow: '0 14px 24px -8px rgba(30,15,0,0.28)',
   },
   only: { position: 'absolute', width: 106, height: 106, left: '50%', marginLeft: -53, top: 17 },
   main: { position: 'absolute', width: 94, height: 94, left: '50%', marginLeft: -72, top: 38 },

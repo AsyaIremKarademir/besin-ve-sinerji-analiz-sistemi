@@ -482,6 +482,58 @@ CREATE TABLE IF NOT EXISTS LabelRequestCount (
 ) STRICT;
 """
 
+FOOD_FAMILY_TABLES = f"""
+CREATE TABLE IF NOT EXISTS FoodFamily (
+    family_id       INTEGER PRIMARY KEY,
+    name            TEXT    NOT NULL UNIQUE,
+    base_food_id    INTEGER NOT NULL REFERENCES Food(food_id) ON DELETE CASCADE,
+    portion_food_id INTEGER NOT NULL REFERENCES Food(food_id) ON DELETE CASCADE,
+    filling_share   REAL    CHECK (filling_share IS NULL OR filling_share BETWEEN 0.01 AND 0.9),
+    share_source    TEXT,
+    CHECK ((filling_share IS NULL) = (share_source IS NULL))
+) STRICT;
+
+CREATE TABLE IF NOT EXISTS FoodFamilyTerm (
+    term            TEXT    PRIMARY KEY CHECK (length(trim(term)) > 0),
+    family_id       INTEGER NOT NULL REFERENCES FoodFamily(family_id) ON DELETE CASCADE
+) STRICT;
+
+CREATE TABLE IF NOT EXISTS FoodFamilyFilling (
+    family_id       INTEGER NOT NULL REFERENCES FoodFamily(family_id) ON DELETE CASCADE,
+    category        TEXT    NOT NULL CHECK (category IN ({_sql_list(FOOD_CATEGORIES)})),
+    PRIMARY KEY (family_id, category)
+) STRICT;
+
+CREATE TABLE IF NOT EXISTS FoodTermDefault (
+    term            TEXT    PRIMARY KEY CHECK (length(trim(term)) > 0),
+    food_id         INTEGER NOT NULL REFERENCES Food(food_id) ON DELETE CASCADE
+) STRICT;
+"""
+
+DEVICE_TABLES = """
+CREATE TABLE IF NOT EXISTS Device (
+    device_id       INTEGER PRIMARY KEY AUTOINCREMENT,
+    token_hash      TEXT    NOT NULL UNIQUE,
+    created_day     TEXT    NOT NULL
+) STRICT;
+
+CREATE TABLE IF NOT EXISTS DeviceProfile (
+    user_id         INTEGER PRIMARY KEY REFERENCES UserProfile(user_id) ON DELETE CASCADE,
+    device_id       INTEGER NOT NULL REFERENCES Device(device_id) ON DELETE CASCADE
+) STRICT;
+
+CREATE TABLE IF NOT EXISTS DeviceRequestCount (
+    device_id       INTEGER NOT NULL,
+    kind            TEXT    NOT NULL CHECK (kind IN ('label', 'chat')),
+    day             TEXT    NOT NULL,
+    requests        INTEGER NOT NULL CHECK (requests > 0),
+    PRIMARY KEY (device_id, kind, day)
+) STRICT;
+
+CREATE INDEX IF NOT EXISTS idx_device_day ON Device(created_day);
+CREATE INDEX IF NOT EXISTS idx_device_profile_device ON DeviceProfile(device_id);
+"""
+
 SCHEMA_PARTS: tuple[str, ...] = (
     FOOD_TABLES,
     PROFILE_TABLES,
@@ -489,9 +541,11 @@ SCHEMA_PARTS: tuple[str, ...] = (
     RULE_TABLES,
     FOOD_DETAIL_TABLES,
     RECIPE_TABLES,
+    FOOD_FAMILY_TABLES,
     REFERENCE_TABLES,
     CONDITION_TABLES,
     LABEL_TABLES,
+    DEVICE_TABLES,
 )
 
 

@@ -5,9 +5,10 @@ import re
 from collections.abc import Iterable, Mapping
 
 from besin_sinerji.service import SavedAnalysis
-from besin_sinerji.text.matching import FoodIndex
+from besin_sinerji.text.estimate import SIMILAR, FoodEstimate
+from besin_sinerji.text.matching import FoodIndex, FoodMatch
 from besin_sinerji.text.normalize import fold, normalize_term
-from besin_sinerji.text.parser import MealParse, ParsedItem, parse_meal
+from besin_sinerji.text.parser import MealParse, ParsedItem, build_items, parse_meal
 from besin_sinerji.text.portion import GRAM_UNITS, VAGUE_WORDS, VOLUME_UNITS, Portion, resolve_portion
 
 MEAL_TIMES = ("breakfast", "lunch", "dinner", "snack", "unknown")
@@ -69,9 +70,16 @@ def resolve_items(index: FoodIndex, items: Iterable[Mapping]) -> tuple[list[dict
         data = dict(item)
         name = str(data.get("gida") or data.get("yazilan") or "").strip()
         food_id = resolve_food(index, name)
+        match = None if food_id is not None else index.match_phrase(normalize_term(name).split())
         if food_id is not None:
             data["food_id"] = food_id
-        elif data.get("food_id") is None:
+        elif data.get("food_id") is not None:
+            if data.get("gida"):
+                data["benzer"] = name
+        elif match is not None and not match.is_ambiguous:
+            data["food_id"] = match.food_ids[0]
+            data["eslesme"] = match
+        else:
             candidates = [{"food_id": r["food_id"], "ad": r["ad"]} for r in search_foods(index, name, CANDIDATE_LIMIT)]
             unresolved.append({"yazilan": str(data.get("yazilan") or name), "gida": name, "adaylar": candidates})
             continue
@@ -86,7 +94,7 @@ def build_parse(
     items: Iterable[Mapping],
     unknown: Iterable[str] = (),
 ) -> MealParse:
-    parsed = tuple(_build_item(index, item) for item in items)
+    parsed = tuple(part for item in items for part in _build_item(index, item))
     when = meal_time if meal_time in MEAL_TIMES else "unknown"
     missing = tuple(dict.fromkeys(str(u).strip() for u in unknown if str(u).strip()))
     return MealParse(text.strip(), when, parsed, missing)
@@ -148,7 +156,18 @@ def _complete_portion(
     return quantity, standard, Portion(portion.amount_g, "estimated", note)
 
 
-def _build_item(index: FoodIndex, item: Mapping) -> ParsedItem:
+def _item_match(food_id: int, item: Mapping) -> FoodMatch:
+    match = item.get("eslesme")
+    if isinstance(match, FoodMatch):
+        return match
+    estimate = None
+    if item.get("benzer"):
+        estimate = FoodEstimate(SIMILAR, normalize_term(str(item["benzer"])), food_id, food_id)
+    confidence = estimate.confidence if estimate else 1.0
+    return FoodMatch(0, 0, (food_id,), "llm", confidence, estimate)
+
+
+def _build_item(index: FoodIndex, item: Mapping) -> list[ParsedItem]:
     try:
         food_id = int(item.get("food_id"))
     except (TypeError, ValueError):
@@ -156,34 +175,31 @@ def _build_item(index: FoodIndex, item: Mapping) -> ParsedItem:
     if food_id not in index.names:
         raise ValueError(f"food_id {food_id} veri tabanında yok; önce gida_ara ile geçerli bir gıda seç")
     name = index.names[food_id]
-    portions = index.portions.get(food_id, {})
+    match = _item_match(food_id, item)
+    portion_food = match.estimate.portion_food_id if match.estimate else food_id
+    portions = index.portions.get(portion_food, {})
+    derived = index.measures(portion_food)
     written = str(item.get("yazilan") or name).strip()
     grams = _number(item.get("gram"))
     quantity = _number(item.get("miktar"))
     raw_unit = str(item.get("olcu") or "").strip()
     unit = index.units.get(fold(normalize_term(raw_unit)), raw_unit) if raw_unit else None
-    portion = resolve_portion(quantity, unit, portions)
+    portion = resolve_portion(quantity, unit, portions, None, derived)
     if grams is not None and (portion.amount_g is None or WEIGHT_PATTERN.search(fold(written.lower()))):
         quantity, unit = grams, "g"
         portion = resolve_portion(quantity, unit, portions)
     if portion.amount_g is None:
-        completed = _complete_portion(index, food_id, written, quantity, unit)
+        completed = _complete_portion(index, portion_food, written, quantity, unit)
         if completed is not None:
             quantity, unit, portion = completed
-    return ParsedItem(
+    return build_items(
+        index,
+        match,
+        portion,
         text=written,
-        food_id=food_id,
-        food_name=name,
-        candidates=((food_id, name),),
-        match_method="llm",
-        match_confidence=1.0,
+        written=written,
         quantity=quantity,
         unit=unit,
-        amount_g=portion.amount_g,
-        portion_status=portion.status,
-        portion_note=portion.note,
-        portion_reason=portion.reason,
-        written=written,
         known_units=tuple(sorted(portions)),
     )
 
@@ -193,7 +209,7 @@ def analysis_payload(saved: SavedAnalysis, unresolved: Iterable[dict] = ()) -> d
     payload = {
         "kalemler": [
             {
-                "ad": i.food_name,
+                "ad": i.display_name,
                 "yazilan": i.written,
                 "gram": i.amount_g,
                 "porsiyon": i.portion_status,
@@ -202,6 +218,7 @@ def analysis_payload(saved: SavedAnalysis, unresolved: Iterable[dict] = ()) -> d
             for i in analysis.parse.items
         ],
         "netlestirilecekler": list(analysis.parse.warnings),
+        "tahminler": list(analysis.parse.estimates),
         "rapor": analysis.text,
     }
     unresolved = list(unresolved)

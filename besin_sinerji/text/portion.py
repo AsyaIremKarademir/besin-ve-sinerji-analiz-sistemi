@@ -39,7 +39,23 @@ VOLUME_UNITS = {
     "lt": ("l", 1000.0),
     "litre": ("l", 1000.0),
 }
-UNIT_SYNONYMS = {"tane": "adet", "kasik": "yemek kaşığı"}
+UNIT_SYNONYMS = {
+    "tane": "adet",
+    "tanesi": "adet",
+    "kasik": "yemek kaşığı",
+    "kasigi": "yemek kaşığı",
+    "corba kasigi": "yemek kaşığı",
+    "bardagi": "bardak",
+    "ince belli": "çay bardağı",
+    "ince belli bardak": "çay bardağı",
+    "canak": "kase",
+    "tas": "kase",
+    "kasesi": "kase",
+    "tabagi": "tabak",
+    "fincani": "fincan",
+    "dilimi": "dilim",
+    "porsiyonu": "porsiyon",
+}
 UNIT_ALIASES = {
     "bardak": ("su bardağı",),
     "su bardağı": ("bardak",),
@@ -47,6 +63,15 @@ UNIT_ALIASES = {
     "çorba kasesi": ("kase",),
 }
 COUNT_FALLBACKS = ("adet", "porsiyon")
+SERVING_FALLBACKS = {
+    "tabak": ("porsiyon", "kase"),
+    "kase": ("porsiyon", "tabak"),
+    "porsiyon": ("tabak", "kase"),
+}
+SLICE_AS_PIECE_CATEGORIES = {"yemek", "tatli"}
+PIECE_UNITS = ("adet", "dilim")
+MIN_SERVING_PIECE_G = 30.0
+DERIVED_REASON = "derived"
 
 _NUMBER = re.compile(r"^\d+(?:[.,]\d+)?$")
 _FRACTION = re.compile(r"^(\d+)/(\d+)$")
@@ -89,11 +114,32 @@ def _fmt(value: float) -> str:
     return f"{value:g}".replace(".", ",")
 
 
+def derived_measures(
+    portions: Mapping[str, float], category: str, typical: Mapping[str, float]
+) -> dict[str, tuple[float, str]]:
+    derived: dict[str, tuple[float, str]] = {}
+    for unit, fallbacks in SERVING_FALLBACKS.items():
+        source = next((f for f in fallbacks if f in portions), None)
+        if unit not in portions and source is not None:
+            derived[unit] = (portions[source], f"'{unit}' için ayrı bir ölçü yok; 1 {source} miktarı kullanıldı")
+    if "adet" not in portions and "dilim" in portions and category in SLICE_AS_PIECE_CATEGORIES:
+        derived["adet"] = (portions["dilim"], "'adet' için ayrı bir ölçü yok; 1 dilim miktarı kullanıldı")
+    if "porsiyon" not in portions and "porsiyon" not in derived:
+        piece = next((p for p in PIECE_UNITS if portions.get(p, 0) >= MIN_SERVING_PIECE_G), None)
+        if piece is not None:
+            derived["porsiyon"] = (portions[piece], f"'porsiyon' için ayrı bir ölçü yok; 1 {piece} miktarı kullanıldı")
+    for unit, grams in typical.items():
+        if unit not in portions and unit not in derived:
+            derived[unit] = (grams, f"'{unit}' için bu gıdaya özel ölçü yok; benzer gıdaların tipik ölçüsü kullanıldı")
+    return derived
+
+
 def resolve_portion(
     quantity: float | None,
     unit: str | None,
     portions: Mapping[str, float] | None,
     vague: str | None = None,
+    derived: Mapping[str, tuple[float, str]] | None = None,
 ) -> Portion:
     if vague is not None and quantity is None:
         return Portion(None, "unknown", f"'{vague}' belirsiz bir miktar; gram tahmini yapılmadı.", "vague")
@@ -120,6 +166,9 @@ def resolve_portion(
                     "estimated",
                     f"{_fmt(quantity)} {fallback} olarak alındı; 1 {fallback} ≈ {_fmt(grams)} g varsayımı.",
                 )
+        for fallback in COUNT_FALLBACKS:
+            if fallback in (derived or {}):
+                return _derived_portion(quantity, fallback, derived[fallback])
         return Portion(None, "unknown", _unknown_unit_note(None, portions), "no_count_unit")
     for candidate in (unit, *UNIT_ALIASES.get(unit, ())):
         if candidate in portions:
@@ -128,7 +177,16 @@ def resolve_portion(
             if candidate != unit:
                 note = f"'{unit}' ölçüsü '{candidate}' olarak alındı; {note}"
             return Portion(round(quantity * grams, 1), "estimated", note)
+    for candidate in (unit, *UNIT_ALIASES.get(unit, ())):
+        if candidate in (derived or {}):
+            return _derived_portion(quantity, candidate, derived[candidate])
     return Portion(None, "unknown", _unknown_unit_note(unit, portions), "unknown_unit")
+
+
+def _derived_portion(quantity: float, unit: str, measure: tuple[float, str]) -> Portion:
+    grams, explanation = measure
+    note = f"{explanation}; 1 {unit} ≈ {_fmt(grams)} g varsayımı."
+    return Portion(round(quantity * grams, 1), "estimated", note, DERIVED_REASON)
 
 
 def _unknown_unit_note(unit: str | None, portions: Mapping[str, float]) -> str:

@@ -14,6 +14,7 @@ from besin_sinerji.profile.validation import (
     SEX_LABELS,
 )
 from besin_sinerji.response.format import capitalize
+from besin_sinerji.response.view import DISCLAIMER
 from besin_sinerji.rules.checks import ALLERGEN_LABELS
 from besin_sinerji.rules.conditions import PREGNANCY, active_codes, conditions_in_note
 from besin_sinerji.rules.label import VERDICT_TEXTS, LabelAnalysis, LabelFinding
@@ -54,16 +55,18 @@ def options_payload(conditions: Iterable[Condition]) -> dict:
         "conditions": [
             {"code": c.code, "name": c.name, "kind": c.kind, "summary": c.summary} for c in conditions if c.code != PREGNANCY
         ],
+        "disclaimer": DISCLAIMER,
         "ranges": {"age": AGE_RANGE, "height_cm": HEIGHT_CM_RANGE, "weight_kg": WEIGHT_KG_RANGE},
     }
 
 
-def profile_payload(profile: UserProfile) -> dict:
+def profile_payload(profile: UserProfile, conditions: Iterable[Condition]) -> dict:
     return {
         "id": profile.user_id,
         **{key: getattr(profile, key) for key in PROFILE_KEYS},
         "conditions": list(profile.conditions),
         "allergies": [{"allergen": a.allergen, "kind": a.kind, "note": a.note} for a in profile.allergies],
+        "note_conditions": [c.name for c in conditions_in_note(conditions, profile)],
     }
 
 

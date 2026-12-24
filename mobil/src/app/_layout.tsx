@@ -4,7 +4,7 @@ import { StatusBar } from 'expo-status-bar';
 import { ChatProvider } from '@/api/chat-context';
 import { ConnectionProvider } from '@/api/connection-context';
 import { ProfileProvider } from '@/api/profile-context';
-import { usePalette } from '@/theme';
+import { FILL, usePalette } from '@/theme';
 
 export default function RootLayout() {
   const p = usePalette();
@@ -12,13 +12,13 @@ export default function RootLayout() {
     <ConnectionProvider>
       <ProfileProvider>
         <ChatProvider>
-          <StatusBar style="dark" />
+          <StatusBar style="light" />
           <Stack
             screenOptions={{
-              headerStyle: { backgroundColor: p.lemon },
-              headerTintColor: p.onLemon,
+              headerStyle: { backgroundColor: p.ground },
+              headerTintColor: p.ink,
               headerTitleStyle: { fontWeight: '800' },
-              contentStyle: { backgroundColor: p.ground },
+              contentStyle: { backgroundColor: p.ground, backgroundImage: FILL.page },
             }}>
             <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
             <Stack.Screen name="baglanti" options={{ title: 'Bilgisayara bağlan' }} />
