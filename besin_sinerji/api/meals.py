@@ -66,9 +66,7 @@ class ChatStore:
         with self._lock:
             session = self._sessions.get(profile_id)
             if session is None or session.day != service.today():
-                today = service.today()
-                self._sessions = {k: s for k, s in self._sessions.items() if s.day == today}
-                session = self._sessions[profile_id] = ChatSession(today)
+                session = self._sessions[profile_id] = ChatSession(service.today())
             return session
 
     def clear_chat(self, profile_id: int) -> None:

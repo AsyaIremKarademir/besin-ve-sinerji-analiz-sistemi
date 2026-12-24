@@ -1,9 +1,0 @@
-*
-!requirements-api.txt
-!besin_sinerji
-!data
-data/*
-!data/seed
-**/__pycache__
-**/*.db
-**/.env*

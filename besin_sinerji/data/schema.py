@@ -510,30 +510,6 @@ CREATE TABLE IF NOT EXISTS FoodTermDefault (
 ) STRICT;
 """
 
-DEVICE_TABLES = """
-CREATE TABLE IF NOT EXISTS Device (
-    device_id       INTEGER PRIMARY KEY AUTOINCREMENT,
-    token_hash      TEXT    NOT NULL UNIQUE,
-    created_day     TEXT    NOT NULL
-) STRICT;
-
-CREATE TABLE IF NOT EXISTS DeviceProfile (
-    user_id         INTEGER PRIMARY KEY REFERENCES UserProfile(user_id) ON DELETE CASCADE,
-    device_id       INTEGER NOT NULL REFERENCES Device(device_id) ON DELETE CASCADE
-) STRICT;
-
-CREATE TABLE IF NOT EXISTS DeviceRequestCount (
-    device_id       INTEGER NOT NULL,
-    kind            TEXT    NOT NULL CHECK (kind IN ('label', 'chat')),
-    day             TEXT    NOT NULL,
-    requests        INTEGER NOT NULL CHECK (requests > 0),
-    PRIMARY KEY (device_id, kind, day)
-) STRICT;
-
-CREATE INDEX IF NOT EXISTS idx_device_day ON Device(created_day);
-CREATE INDEX IF NOT EXISTS idx_device_profile_device ON DeviceProfile(device_id);
-"""
-
 SCHEMA_PARTS: tuple[str, ...] = (
     FOOD_TABLES,
     PROFILE_TABLES,
@@ -545,7 +521,6 @@ SCHEMA_PARTS: tuple[str, ...] = (
     REFERENCE_TABLES,
     CONDITION_TABLES,
     LABEL_TABLES,
-    DEVICE_TABLES,
 )
 
 

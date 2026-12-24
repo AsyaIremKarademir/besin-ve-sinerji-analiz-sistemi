@@ -60,7 +60,7 @@ body {
 [data-testid="stTopNavLink"]:hover span { color: var(--snow) !important; }
 [data-testid="stTopNavLink"][aria-current="page"] { background: linear-gradient(135deg, rgba(139, 92, 246, 0.28), rgba(56, 189, 248, 0.16)) !important; box-shadow: inset 0 0 0 1px rgba(167, 139, 250, 0.45), 0 0 22px -6px rgba(139, 92, 246, 0.8); }
 [data-testid="stTopNavLink"][aria-current="page"] span { color: var(--snow) !important; font-weight: 700; }
-[data-testid="stHeaderLogo"] { background: radial-gradient(circle at 35% 30%, #ffffff, #e9e4ff 70%); border-radius: 50%; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.4), 0 0 24px rgba(139, 92, 246, 0.65); height: 2.4rem; max-height: none; padding: 0.2rem; }
+[data-testid="stHeaderLogo"] { border-radius: 29%; box-shadow: 0 0 24px rgba(139, 92, 246, 0.65); height: 2.4rem; max-height: none; }
 
 :has(> [data-testid="stHeaderLogo"]) { align-items: center; color: var(--snow); display: flex; gap: 0.65rem; margin-right: 1.5rem; text-decoration: none; }
 :has(> [data-testid="stHeaderLogo"])::after { background: linear-gradient(90deg, #ffffff, #c4b5fd 60%, var(--cyan)); -webkit-background-clip: text; background-clip: text; color: transparent; content: "Besin ve Sinerji"; font-size: 1.25rem; font-weight: 800; letter-spacing: -0.03em; white-space: nowrap; }
