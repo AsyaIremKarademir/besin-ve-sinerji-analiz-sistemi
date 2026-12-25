@@ -5,9 +5,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from dataclasses import dataclass
-from datetime import date, datetime
-from uuid import uuid4
+from dataclasses import replace
+from datetime import date
 
 import streamlit as st
 
@@ -15,14 +14,13 @@ import facts
 import scene
 import ui
 from besin_sinerji import evaluation, service, weekly, weekly_pdf
-from besin_sinerji.analysis import MealAnalysis
 from besin_sinerji.assistant.agent import NutritionAssistant, answer
 from besin_sinerji.assistant.label_explainer import DAILY_REQUEST_LIMIT, ExplainerError, LabelExplainer, prepare_terms
 from besin_sinerji.assistant.label_reader import UNREADABLE_MARK, LabelReader
 from besin_sinerji.config import load_settings
 from besin_sinerji.data import condition_repository, label_repository, profile_repository, rule_repository
 from besin_sinerji.data.db import MEMORY_DB, connect, get_connection
-from besin_sinerji.data.models import Condition, MealItem, UserProfile
+from besin_sinerji.data.models import Condition, UserProfile
 from besin_sinerji.data.schema import ALLERGENS, HEALTH_CONTEXT_MAX_LENGTH, MEAL_TEXT_MAX_LENGTH
 from besin_sinerji.nutrition.advice import DailyAdvice
 from besin_sinerji.profile.energy import estimate_energy
@@ -59,13 +57,6 @@ LOGO = str(APP_DIR / "logo.svg")
 st.set_page_config(page_title="Besin ve Sinerji Analizi", page_icon=LOGO, layout="wide")
 
 settings = load_settings()
-
-
-@dataclass(frozen=True)
-class UnsavedMeal:
-    text: str
-    analysis: MealAnalysis
-    eaten_at: datetime
 
 
 @st.cache_resource
@@ -135,26 +126,22 @@ def llm_history_for(user_id: int) -> list:
     return st.session_state.setdefault("llm_history", {}).setdefault(user_id, [])
 
 
-def unsaved_meals(user_id: int) -> dict[str, UnsavedMeal]:
-    days = st.session_state.setdefault("unsaved_day", {})
+def chat_meals(user_id: int) -> list[service.DayMeal]:
+    days = st.session_state.setdefault("chat_day", {})
     current = days.get(user_id)
     if current is None or current["day"] != service.today():
-        current = days[user_id] = {"day": service.today(), "meals": {}}
+        current = days[user_id] = {"day": service.today(), "meals": []}
     return current["meals"]
 
 
-def unsaved_items(user_id: int) -> list[MealItem]:
-    return [i for m in unsaved_meals(user_id).values() for i in service.meal_items(m.analysis)]
-
-
 def save_meal(profile: UserProfile, message: dict) -> None:
-    meals = unsaved_meals(profile.user_id)
-    meal = meals.get(message["meal_key"])
-    if meal is None:
+    meals = chat_meals(profile.user_id)
+    meal = next((m for m in meals if m.key == message["meal_key"]), None)
+    if meal is None or meal.saved:
         return
     with connection() as conn:
-        service.store_analysis(conn, meal.text, meal.analysis, profile, True, meal.eaten_at)
-    del meals[message["meal_key"]]
+        saved = service.store_analysis(conn, meal.analysis.parse.raw_text, meal.analysis, profile, True, meal.eaten_at)
+    meals[meals.index(meal)] = replace(meal, meal_id=saved.meal_id)
     message["saved"] = True
     st.toast("Öğün kaydedildi.")
 
@@ -343,7 +330,7 @@ def delete_profile_section(profile: UserProfile) -> None:
             service.delete_user(conn, profile.user_id)
         st.session_state.get("messages", {}).pop(profile.user_id, None)
         st.session_state.get("llm_history", {}).pop(profile.user_id, None)
-        st.session_state.get("unsaved_day", {}).pop(profile.user_id, None)
+        st.session_state.get("chat_day", {}).pop(profile.user_id, None)
         st.session_state["user_id"] = None
         st.toast("Profil ve geçmiş silindi.")
         st.rerun()
@@ -364,9 +351,11 @@ def show_message(profile: UserProfile, message: dict, index: int) -> None:
         if message.get("details"):
             with st.expander("Notlar ve kaynaklar"):
                 st.markdown(message["details"])
-        if message.get("saved"):
+        if message.get("updated"):
+            st.caption("Bu öğün sonraki mesajında güncellendi; güncel hali aşağıda.")
+        elif message.get("saved"):
             st.caption("Öğün kaydedildi. Uygulamayı kapatsan da Öğünlerim listesinde ve Geçmiş sayfasında kalır.")
-        elif message.get("meal_key") in unsaved_meals(profile.user_id):
+        elif any(m.key == message.get("meal_key") and not m.saved for m in chat_meals(profile.user_id)):
             st.button(
                 "Öğünü kaydet",
                 key=f"save_meal_{message['meal_key']}",
@@ -379,7 +368,7 @@ def show_message(profile: UserProfile, message: dict, index: int) -> None:
 
 def ask(profile: UserProfile, text: str, assistant: NutritionAssistant | None) -> dict:
     llm_history = llm_history_for(profile.user_id)
-    waiting = unsaved_meals(profile.user_id)
+    meals = chat_meals(profile.user_id)
     try:
         with st.spinner("Öğünün hesaplanıyor..."):
             with connection() as conn:
@@ -390,8 +379,7 @@ def ask(profile: UserProfile, text: str, assistant: NutritionAssistant | None) -
                     assistant,
                     llm_history,
                     save=st.session_state.get("save_history", False),
-                    day_items=unsaved_items(profile.user_id),
-                    day_meals=len(waiting),
+                    day_meals=meals,
                 )
     except ValueError as exc:
         return {"role": "assistant", "content": str(exc)}
@@ -400,10 +388,11 @@ def ask(profile: UserProfile, text: str, assistant: NutritionAssistant | None) -
     latest = result.latest
     if latest is None or not latest.analysis.meal.items:
         return {"role": "assistant", "content": result.text}
-    meal_key = None
-    if not latest.saved:
-        meal_key = uuid4().hex
-        waiting[meal_key] = UnsavedMeal(text, latest.analysis, datetime.now().astimezone())
+    meal = service.update_day(meals, latest, result.replaced)
+    if result.replaced is not None:
+        for message in messages_for(profile.user_id):
+            if message.get("meal_key") == result.replaced.key:
+                message["updated"] = True
     return {
         "role": "assistant",
         "content": fallback_text(result.text, latest.analysis) if result.fallback else result.text,
@@ -412,18 +401,18 @@ def ask(profile: UserProfile, text: str, assistant: NutritionAssistant | None) -
         "rows": service.nutrient_rows(latest.analysis),
         "details": details_text(latest.analysis),
         "saved": latest.saved,
-        "meal_key": meal_key,
+        "meal_key": meal.key,
+        "replaces": result.replaced is not None,
     }
 
 
 def day_advice(profile: UserProfile) -> DailyAdvice:
-    user_id = profile.user_id
     with connection() as conn:
-        return service.day_advice(conn, profile, unsaved_items(user_id), len(unsaved_meals(user_id)))
+        return service.day_advice(conn, profile, *service.unsaved_items(chat_meals(profile.user_id)))
 
 
 def session_meals(profile: UserProfile) -> list[weekly.LoggedMeal]:
-    return [weekly.from_analysis(m.analysis, m.text, m.eaten_at) for m in unsaved_meals(profile.user_id).values()]
+    return weekly.unsaved_log(chat_meals(profile.user_id))
 
 
 def today_meals(profile: UserProfile) -> list[weekly.LoggedMeal]:
@@ -440,7 +429,7 @@ def meal_log_note(meals: list[weekly.LoggedMeal]) -> str:
 def clear_chat(profile: UserProfile) -> None:
     messages_for(profile.user_id).clear()
     llm_history_for(profile.user_id).clear()
-    st.session_state.get("unsaved_day", {}).pop(profile.user_id, None)
+    st.session_state.get("chat_day", {}).pop(profile.user_id, None)
     with connection() as conn:
         service.reset_day(conn, profile.user_id)
 
@@ -479,6 +468,8 @@ def chat_tab(profile: UserProfile | None) -> None:
             messages.append({"role": "user", "content": text})
             show_message(profile, messages[-1], len(messages) - 1)
             messages.append(ask(profile, text, assistant))
+            if messages[-1].get("replaces"):
+                st.rerun()
             show_message(profile, messages[-1], len(messages) - 1)
         if messages and st.button("Sohbeti temizle", help="Sohbet silinince bugünkü değerler de sıfırlanır. Geçmişe kaydedilen öğünler geçmişte ve haftalık listede kalır."):
             clear_chat(profile)

@@ -14,10 +14,13 @@ from besin_sinerji import service
 from besin_sinerji.analysis import analyze_parse
 from besin_sinerji.assistant.tools import MEAL_TIMES, analysis_payload, build_parse, resolve_items, search_foods
 from besin_sinerji.config import Settings
-from besin_sinerji.data.models import MealItem, UserProfile
+from besin_sinerji.data.models import UserProfile
 from besin_sinerji.response.advice import advice_text
-from besin_sinerji.service import SavedAnalysis
+from besin_sinerji.service import DayMeal, SavedAnalysis
 from besin_sinerji.text.matching import FoodIndex
+from besin_sinerji.text.merge import fills_missing_amount, merge_meals, repeats_whole_meal
+from besin_sinerji.text.normalize import fold, normalize, turkish_lower
+from besin_sinerji.text.parser import ADD_REQUEST, MealParse, parse_meal
 
 logger = logging.getLogger(__name__)
 
@@ -32,6 +35,9 @@ REPLY_DEADLINE_SECONDS = 35
 EMPTY_REPLY = "Bunu tam anlayamadım. Ne yediğini biraz daha açık yazabilir misin?"
 STEP_LIMIT_REPLY = "Bu mesajı işlerken çok fazla adım gerekti. Öğünü biraz daha sade yazıp tekrar dener misin?"
 FALLBACK_NOTE = "Sohbet asistanına şu an ulaşılamadı; öğünü kural tabanlı ayrıştırıcıyla analiz ettim."
+
+NEW_MEAL, ADD_TO_MEAL, CORRECT_MEAL = "yeni_ogun", "ekle", "duzelt"
+ADDING_WORDS = ("ilave", "unuttum", "unutmusum")
 
 PARTIAL_NOTE = "Sohbet asistanı açıklamayı zamanında yazamadı; hesaplanan sonuçları doğrudan gösteriyorum."
 
@@ -62,7 +68,11 @@ Uyman gereken kurallar:
    - Sonra birliktelik kurallarını ve dikkat edilmesi gerekenleri kısaca anlat. Alerji, intolerans ve sağlık uyarılarını asla atlama.
    - Rapordaki kaynak numaralarını [1] biçiminde koru. Raporun tamamını aynen kopyalama; ayrıntılı tablo kullanıcıya ayrıca gösteriliyor.
    - En sonda "Sonraki öğünlerin için öneriler" başlığı altında sonuçtaki "gunluk_durum" alanına dayan: bugün hedefin en gerisinde kalan 2-3 besin ögesini bugün alınan miktar ve günlük hedefle birlikte yaz, her biri için listede verilen gıdalardan 1-2 tanesini porsiyonu ve katkısıyla öner. Örnek: "- **B12 vitamini:** bugün 0,2 µg aldın, hedefin 2,4 µg. Akşam 1 porsiyon somon (150 g) 4,2 µg sağlar." "gunluk_durum" içinde geçmeyen bir gıdayı ya da değeri asla önerme.
-6. Kullanıcı daha önce analiz edilmiş bir öğünü düzeltirse (ör. "aslında iki yumurtaydı") düzeltilmiş haliyle ogun_analiz_et aracını yeniden çağır.
+6. Her ogun_analiz_et çağrısında islem alanını doğru seç:
+   - "yeni_ogun": kullanıcı daha önce anlatmadığı ayrı bir öğün anlatıyor.
+   - "ekle": kullanıcı daha önce analiz edilen öğüne bir şey ekliyor ("75 gram tavuk da ekle", "yanında ayran da vardı") veya sorduğun eksik miktarı yazıyor ("tavuk 75 gramdı"). kalemler alanına YALNIZCA bu mesajda söylenen gıdaları yaz; önceki gıdaları asla tekrar gönderme, sistem onları kendisi korur.
+   - "duzelt": kullanıcı önceki öğündeki bir şeyi düzeltiyor ("aslında iki yumurtaydı", "pilav değil bulgurdu"). kalemler alanına yalnızca değişen gıdaları yeni haliyle yaz; öğünden çıkması gerekenleri cikarilanlar alanına yaz.
+   "ekle" ve "duzelt" işlemlerinde ogun_zamani, değişen öğünün zamanıdır. Sonuçta "guncellenen_ogun" varsa rapor öğünün güncel tamamını anlatır. Bu durumda 5. maddedeki uzun biçimi kullanma: yalnızca eklenen veya değişen gıdayı, onun getirdiği yeni uyarıları ve öğünün yeni toplam enerjisini 2-4 cümleyle yaz; önceki gıdaları ve bütün besin ögelerini baştan sayma.
 7. Beslenmeyle ilgili genel sorulara kısa ve genel bilgi verebilirsin; sayısal bir değer gerekiyorsa yalnızca araç sonuçlarını kullan. Bir gıdanın veri tabanında olup olmadığını merak edersen gida_ara aracını kullan.
 8. Tıbbi tanı ya da tedavi önerisi verme; gerektiğinde hekime veya diyetisyene danışmasını öner.
 9. Kullanıcı bugün neyin eksik kaldığını, sonraki öğünde ne yemesi gerektiğini veya ne önerdiğini sorarsa gunluk_durum aracını çağır ve aynı biçimde öner. Bu araç bugün analiz edilen bütün öğünleri birlikte değerlendirir.
@@ -91,6 +101,11 @@ FUNCTIONS = [
         parameters_json_schema={
             "type": "object",
             "properties": {
+                "islem": {
+                    "type": "string",
+                    "enum": [NEW_MEAL, ADD_TO_MEAL, CORRECT_MEAL],
+                    "description": "Ayrı bir öğün mü, önceki öğüne ekleme mi, önceki öğünü düzeltme mi",
+                },
                 "ogun_zamani": {"type": "string", "enum": list(MEAL_TIMES)},
                 "kalemler": {
                     "type": "array",
@@ -112,8 +127,13 @@ FUNCTIONS = [
                     "items": {"type": "string"},
                     "description": "Veri tabanında karşılığı bulunamayan gıda ifadeleri",
                 },
+                "cikarilanlar": {
+                    "type": "array",
+                    "items": {"type": "string"},
+                    "description": "Yalnızca önceki öğünden çıkarılacak gıdaların adları, ör. 'pirinç pilavı'",
+                },
             },
-            "required": ["ogun_zamani", "kalemler"],
+            "required": ["islem", "ogun_zamani", "kalemler"],
         },
     ),
 ]
@@ -125,10 +145,56 @@ class AssistantReply:
     analyses: list[SavedAnalysis] = field(default_factory=list)
     history: list[types.Content] = field(default_factory=list)
     fallback: bool = False
+    replaced: DayMeal | None = None
 
     @property
     def latest(self) -> SavedAnalysis | None:
         return self.analyses[-1] if self.analyses else None
+
+
+@dataclass
+class _Day:
+    meals: list[DayMeal]
+    replaced: DayMeal | None = None
+
+
+def _pick_meal(meals: Sequence[DayMeal], meal_time: str, correct: bool = False) -> DayMeal | None:
+    if not meals:
+        return None
+    if meal_time == "unknown":
+        return meals[-1]
+    for wanted in (meal_time, "unknown"):
+        found = next((m for m in reversed(meals) if m.analysis.parse.meal_time == wanted), None)
+        if found is not None:
+            return found
+    return meals[-1] if correct else None
+
+
+def _day_text(conn: sqlite3.Connection, profile: UserProfile, analyses: Sequence[SavedAnalysis], day: _Day) -> str:
+    replaced = day.replaced if analyses else None
+    items, count = service.unsaved_items(m for m in day.meals if m is not replaced)
+    if analyses and not analyses[-1].saved:
+        items += service.meal_items(analyses[-1].analysis)
+        count += 1
+    skip = replaced.meal_id if replaced else None
+    return advice_text(service.day_advice(conn, profile, items, count, skip))
+
+
+def _apply_change(index: FoodIndex, day: _Day, change: MealParse, action: str, removed: Sequence[str] = ()) -> MealParse:
+    correct = action == CORRECT_MEAL
+    target = _pick_meal(day.meals, change.meal_time, correct)
+    mentioned = {i.food_id for i in parse_meal(index, change.raw_text).items if i.food_id is not None}
+    if target is not None and action not in (ADD_TO_MEAL, CORRECT_MEAL):
+        if not repeats_whole_meal(target.analysis.parse, change, mentioned):
+            target = None
+    day.replaced = target
+    if target is None:
+        return change
+    merged = merge_meals(target.analysis.parse, change, mentioned, removed, correct)
+    if not merged.items:
+        day.replaced = None
+        raise ValueError("Bu değişiklikle öğünde hiç gıda kalmıyor; öğün değiştirilmedi. Kullanıcıya öğünü Geçmiş sayfasından silebileceğini söyle.")
+    return merged
 
 
 class NutritionAssistant:
@@ -184,11 +250,10 @@ class NutritionAssistant:
         text: str,
         history: Sequence[types.Content] = (),
         save: bool = False,
-        day_items: Sequence[MealItem] = (),
-        day_meals: int = 0,
+        day_meals: Sequence[DayMeal] = (),
     ) -> AssistantReply:
         index = FoodIndex.from_connection(conn)
-        day = (list(day_items), day_meals)
+        day = _Day(service.existing_meals(conn, day_meals))
         contents = list(history) + [types.Content(role="user", parts=[types.Part.from_text(text=text)])]
         analyses: list[SavedAnalysis] = []
         models = list(self.models)
@@ -200,9 +265,9 @@ class NutritionAssistant:
                 if not analyses:
                     raise
                 logger.warning("Gemini açıklaması alınamadı: %s", type(exc).__name__)
-                body = f"_{PARTIAL_NOTE}_\n\n{analyses[-1].analysis.text}\n\n{self._day_text(conn, profile, analyses, day)}"
-                analyses[-1] = service.store_analysis(conn, text, analyses[-1].analysis, profile, save)
-                return AssistantReply(body, analyses, list(history), fallback=True)
+                body = f"_{PARTIAL_NOTE}_\n\n{analyses[-1].analysis.text}\n\n{_day_text(conn, profile, analyses, day)}"
+                analyses[-1] = service.store_day_meal(conn, analyses[-1].analysis, profile, save, day.replaced)
+                return AssistantReply(body, analyses, list(history), fallback=True, replaced=day.replaced)
             if response.candidates and response.candidates[0].content is not None:
                 contents.append(response.candidates[0].content)
             calls = response.function_calls or []
@@ -211,8 +276,8 @@ class NutritionAssistant:
                 if not answer:
                     answer = analyses[-1].analysis.text if analyses else EMPTY_REPLY
                 if analyses:
-                    analyses[-1] = service.store_analysis(conn, text, analyses[-1].analysis, profile, save)
-                return AssistantReply(answer, analyses, contents)
+                    analyses[-1] = service.store_day_meal(conn, analyses[-1].analysis, profile, save, day.replaced)
+                return AssistantReply(answer, analyses, contents, replaced=day.replaced)
             parts = [
                 types.Part.from_function_response(
                     name=call.name, response=self._run(conn, profile, index, call, text, analyses, day), id=call.id
@@ -221,8 +286,8 @@ class NutritionAssistant:
             ]
             contents.append(types.Content(role="user", parts=parts))
         if analyses:
-            analyses[-1] = service.store_analysis(conn, text, analyses[-1].analysis, profile, save)
-        return AssistantReply(STEP_LIMIT_REPLY, analyses, contents)
+            analyses[-1] = service.store_day_meal(conn, analyses[-1].analysis, profile, save, day.replaced)
+        return AssistantReply(STEP_LIMIT_REPLY, analyses, contents, replaced=day.replaced)
 
     def _run(
         self,
@@ -232,7 +297,7 @@ class NutritionAssistant:
         call: types.FunctionCall,
         text: str,
         analyses: list[SavedAnalysis],
-        day: tuple[list[MealItem], int],
+        day: _Day,
     ) -> dict:
         args = dict(call.args or {})
         try:
@@ -243,29 +308,33 @@ class NutritionAssistant:
                 items, unresolved = resolve_items(index, args.get("kalemler") or [])
                 unknown = list(args.get("bilinmeyenler") or []) + [u["yazilan"] for u in unresolved]
                 parse = build_parse(index, text, args.get("ogun_zamani"), items, unknown)
+                removed = [str(r) for r in args.get("cikarilanlar") or []]
+                target = day.replaced
+                try:
+                    parse = _apply_change(index, day, parse, str(args.get("islem") or NEW_MEAL), removed)
+                except ValueError:
+                    day.replaced = target
+                    raise
                 current = SavedAnalysis(analyze_parse(conn, parse, profile))
                 analyses.append(current)
                 payload = analysis_payload(current, unresolved)
-                payload["gunluk_durum"] = self._day_text(conn, profile, analyses, day)
+                if day.replaced is not None:
+                    payload["guncellenen_ogun"] = True
+                payload["gunluk_durum"] = _day_text(conn, profile, analyses, day)
                 return payload
             if call.name == "gunluk_durum":
-                return {"gunluk_durum": self._day_text(conn, profile, analyses, day)}
+                return {"gunluk_durum": _day_text(conn, profile, analyses, day)}
         except ValueError as exc:
             return {"hata": str(exc)}
         return {"hata": f"Bilinmeyen araç: {call.name}"}
 
-    @staticmethod
-    def _day_text(
-        conn: sqlite3.Connection,
-        profile: UserProfile,
-        analyses: list[SavedAnalysis],
-        day: tuple[list[MealItem], int],
-    ) -> str:
-        items, count = day
-        if analyses:
-            items = items + service.meal_items(analyses[-1].analysis)
-            count += 1
-        return advice_text(service.day_advice(conn, profile, items, count))
+
+def _change_in_text(text: str, change: MealParse, meals: Sequence[DayMeal]) -> str:
+    target = _pick_meal(meals, change.meal_time)
+    if target is None:
+        return NEW_MEAL
+    adding = ADD_REQUEST.search(turkish_lower(text)) or any(word.startswith(ADDING_WORDS) for word in fold(normalize(text)).split())
+    return ADD_TO_MEAL if adding or fills_missing_amount(target.analysis.parse, change) else NEW_MEAL
 
 
 def answer(
@@ -275,13 +344,12 @@ def answer(
     assistant: NutritionAssistant | None,
     history: Sequence[types.Content] = (),
     save: bool = False,
-    day_items: Sequence[MealItem] = (),
-    day_meals: int = 0,
+    day_meals: Sequence[DayMeal] = (),
 ) -> AssistantReply:
     note = None
     if assistant is not None:
         try:
-            return assistant.reply(conn, profile, text, history, save, day_items, day_meals)
+            return assistant.reply(conn, profile, text, history, save, day_meals)
         except ValueError:
             raise
         except errors.APIError as exc:
@@ -290,10 +358,13 @@ def answer(
         except Exception:
             logger.exception("Gemini isteği başarısız oldu")
             note = FALLBACK_NOTE
-    saved = service.analyze_meal(conn, text, profile, save)
+    day = _Day(service.existing_meals(conn, day_meals))
+    index = FoodIndex.from_connection(conn)
+    parse = parse_meal(index, text)
+    if any(i.food_id is not None for i in parse.items):
+        parse = _apply_change(index, day, parse, _change_in_text(text, parse, day.meals))
+    saved = service.store_day_meal(conn, analyze_parse(conn, parse, profile), profile, save, day.replaced)
     body = saved.analysis.text
     if saved.analysis.meal.items:
-        extra = list(day_items) + ([] if saved.saved else service.meal_items(saved.analysis))
-        advice = service.day_advice(conn, profile, extra, day_meals + (0 if saved.saved else 1))
-        body += "\n\n" + advice_text(advice)
-    return AssistantReply(f"_{note}_\n\n{body}" if note else body, [saved], list(history), fallback=True)
+        body += "\n\n" + _day_text(conn, profile, [saved], day)
+    return AssistantReply(f"_{note}_\n\n{body}" if note else body, [saved], list(history), fallback=True, replaced=day.replaced)

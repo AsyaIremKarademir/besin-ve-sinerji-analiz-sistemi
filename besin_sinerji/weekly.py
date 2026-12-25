@@ -11,6 +11,7 @@ from besin_sinerji.data.models import Meal, MealItem, UserProfile
 from besin_sinerji.nutrition.calculation import calculate_meal
 from besin_sinerji.nutrition.comparison import compare_meal
 from besin_sinerji.profile.energy import estimate_energy
+from besin_sinerji.service import DayMeal
 
 MEAL_SLOTS = ("breakfast", "lunch", "dinner", "snack")
 SLOT_LABELS = {"breakfast": "Kahvaltı", "lunch": "Öğle", "dinner": "Akşam", "snack": "Ara öğün"}
@@ -158,6 +159,10 @@ def from_analysis(analysis: MealAnalysis, text: str, moment: datetime | None = N
         kcal=None if energy is None else energy.kcal,
         items=tuple(i.to_meal_item() for i in parsed),
     )
+
+
+def unsaved_log(meals: Iterable[DayMeal]) -> list[LoggedMeal]:
+    return [from_analysis(m.analysis, m.analysis.parse.raw_text, m.eaten_at) for m in meals if not m.saved]
 
 
 def saved_meals(conn: sqlite3.Connection, user_id: int, first: date, last: date) -> list[LoggedMeal]:

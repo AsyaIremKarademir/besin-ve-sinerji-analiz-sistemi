@@ -38,6 +38,8 @@ STOPWORDS = {
 RANGE = re.compile(r"\b(\d{1,2})\s*[-–]\s*(\d{1,2})\b(?![.,/]\d)")
 JOINED_MODIFIERS = re.compile(r"(\w+l[ıiuü]) ve (?=\w+l[ıiuü]\b)")
 
+ADD_REQUEST = re.compile(r"\b(?:ekler(?=\s+mi)|ekle(?!r(?!m))\w*)(?:\s+mi\w*)?")
+
 
 @dataclass(frozen=True)
 class ParsedItem:
@@ -176,7 +178,7 @@ def parse_meal(source: sqlite3.Connection | FoodIndex, text: str) -> MealParse:
     index = source if isinstance(source, FoodIndex) else FoodIndex.from_connection(source)
     items: list[ParsedItem] = []
     unrecognized: list[str] = []
-    for segment in split_segments(_simplify(text)):
+    for segment in split_segments(ADD_REQUEST.sub(" ", _simplify(text))):
         drafts, unknown = _scan(index, _reorder_modifiers(index, segment.split()))
         items.extend(part for d in drafts for part in _build(index, d))
         unrecognized.extend(unknown)

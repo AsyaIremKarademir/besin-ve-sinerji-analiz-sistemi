@@ -8,7 +8,7 @@ from datetime import date
 from besin_sinerji import service
 from besin_sinerji.analysis import MealAnalysis
 from besin_sinerji.assistant.agent import AssistantReply
-from besin_sinerji.data.models import Condition, MealItem, Source
+from besin_sinerji.data.models import Condition, Source
 from besin_sinerji.nutrition.advice import DailyAdvice
 from besin_sinerji.nutrition.comparison import EnergyComparison, MacroShare, NutrientComparison
 from besin_sinerji.profile.energy import EnergyEstimate
@@ -39,7 +39,7 @@ from besin_sinerji.response.view import (
     top_nutrients,
 )
 from besin_sinerji.rules.engine import RuleMatch
-from besin_sinerji.weekly import MEAL_SLOTS, SLOT_LABELS, LoggedMeal, WeekReport, by_slot, week_label
+from besin_sinerji.weekly import MEAL_SLOTS, SLOT_LABELS, LoggedMeal, WeekReport, by_slot, unsaved_log, week_label
 
 CONDITION_NOTE = (
     "Öğünlerin bu kurallarla karşılaştırılır. Uyarı çıkmaması gıdanın senin için kesin güvenli olduğunu göstermez; "
@@ -51,10 +51,12 @@ CONDITION_NOTE = (
 class ChatSession:
     day: str
     history: list = field(default_factory=list)
-    items: list[MealItem] = field(default_factory=list)
-    meals: int = 0
-    logged: list[LoggedMeal] = field(default_factory=list)
+    meals: list[service.DayMeal] = field(default_factory=list)
     lock: threading.Lock = field(default_factory=threading.Lock)
+
+    @property
+    def logged(self) -> list[LoggedMeal]:
+        return unsaved_log(self.meals)
 
 
 class ChatStore:
@@ -72,9 +74,7 @@ class ChatStore:
     def clear_chat(self, profile_id: int) -> None:
         session = self.get(profile_id)
         session.history.clear()
-        session.items.clear()
-        session.meals = 0
-        session.logged.clear()
+        session.meals.clear()
 
     def forget(self, profile_id: int) -> None:
         with self._lock:

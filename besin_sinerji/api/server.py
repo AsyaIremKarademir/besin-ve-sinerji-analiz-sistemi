@@ -144,7 +144,7 @@ def create_app(
         session = chats.get(profile.user_id)
         options = weekly.week_options(conn, profile.user_id, date.today())
         chosen = start if start in options else weekly.week_start(date.today())
-        meals = weekly.saved_meals(conn, profile.user_id, chosen, chosen + timedelta(days=6)) + list(session.logged)
+        meals = weekly.saved_meals(conn, profile.user_id, chosen, chosen + timedelta(days=6)) + session.logged
         return weekly.week_report(conn, profile, chosen, meals), options
 
     @app.middleware("http")
@@ -271,18 +271,14 @@ def create_app(
             with get_connection(settings.db_path) as conn:
                 profile = profile_repository.get_profile(conn, data.profile_id)
                 try:
-                    reply = answer(
-                        conn, profile, text, assistant, session.history, data.save, session.items, session.meals
-                    )
+                    reply = answer(conn, profile, text, assistant, session.history, data.save, session.meals)
                 except ValueError as exc:
                     return {"text": str(exc), "card": None, "saved": False}
             if not reply.fallback:
                 session.history[:] = reply.history
             latest = reply.latest
-            if latest is not None and latest.analysis.meal.items and not latest.saved:
-                session.items.extend(service.meal_items(latest.analysis))
-                session.meals += 1
-                session.logged.append(weekly.from_analysis(latest.analysis, text))
+            if latest is not None and latest.analysis.meal.items:
+                service.update_day(session.meals, latest, reply.replaced)
         return reply_message(reply)
 
     @app.delete("/meals/chat/{profile_id}")
@@ -300,8 +296,8 @@ def create_app(
         session = chats.get(profile_id)
         with get_connection(settings.db_path) as conn:
             profile = profile_repository.get_profile(conn, profile_id)
-            advice = service.day_advice(conn, profile, list(session.items), session.meals)
-            meals = weekly.day_meals(conn, profile_id, date.today(), list(session.logged))
+            advice = service.day_advice(conn, profile, *service.unsaved_items(session.meals))
+            meals = weekly.day_meals(conn, profile_id, date.today(), session.logged)
             return {**day_payload(advice), "log": log_payload(meals)}
 
     @app.get("/profiles/{profile_id}/week")

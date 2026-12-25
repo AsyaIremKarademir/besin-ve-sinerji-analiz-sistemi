@@ -102,6 +102,10 @@ def get_meal(conn: sqlite3.Connection, meal_id: int) -> Meal:
     )
 
 
+def meal_exists(conn: sqlite3.Connection, meal_id: int) -> bool:
+    return conn.execute("SELECT 1 FROM Meal WHERE meal_id = ?", (meal_id,)).fetchone() is not None
+
+
 def list_meals(conn: sqlite3.Connection, user_id: int, limit: int = 20) -> list[Meal]:
     rows = conn.execute(
         "SELECT meal_id FROM Meal WHERE user_id = ? "

@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from datetime import datetime
+
 import pytest
 from google.genai import types
 
@@ -187,10 +189,12 @@ def test_meal_tool_result_includes_daily_advice(conn):
 
 
 def test_daily_tool_uses_previous_meals_of_the_day(conn):
-    earlier = items_for(conn, BREAKFAST)
+    analysis = service.analyze_meal(conn, BREAKFAST, PROFILE).analysis
+    earlier = service.meal_items(analysis)
+    meals = [service.DayMeal(analysis, datetime.now().astimezone())]
     client = FakeClient([call_response("gunluk_durum", {}), text_response("öneriler")])
     reply = NutritionAssistant(client, "m", retry_delays=()).reply(
-        conn, PROFILE, "akşam ne yemeliyim?", day_items=earlier, day_meals=1
+        conn, PROFILE, "akşam ne yemeliyim?", day_meals=meals
     )
     expected = advice_text(service.day_advice(conn, PROFILE, earlier, 1))
     assert last_tool_result(client) == {"gunluk_durum": expected}

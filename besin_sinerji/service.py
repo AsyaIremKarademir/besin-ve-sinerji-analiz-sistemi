@@ -3,8 +3,9 @@ from __future__ import annotations
 import json
 import sqlite3
 from collections.abc import Iterable
-from dataclasses import asdict, dataclass
+from dataclasses import asdict, dataclass, field
 from datetime import date, datetime, timezone
+from uuid import uuid4
 
 from besin_sinerji import __version__
 from besin_sinerji.analysis import MealAnalysis, analyze_parse, analyze_text
@@ -23,6 +24,18 @@ STATUS_LABELS = {"measured": "ölçülmüş", "estimated": "tahmini", "missing":
 class SavedAnalysis:
     analysis: MealAnalysis
     meal_id: int | None = None
+
+    @property
+    def saved(self) -> bool:
+        return self.meal_id is not None
+
+
+@dataclass(frozen=True)
+class DayMeal:
+    analysis: MealAnalysis
+    eaten_at: datetime
+    meal_id: int | None = None
+    key: str = field(default_factory=lambda: uuid4().hex)
 
     @property
     def saved(self) -> bool:
@@ -88,6 +101,36 @@ def store_analysis(
     return SavedAnalysis(analysis, meal_id)
 
 
+def store_day_meal(
+    conn: sqlite3.Connection, analysis: MealAnalysis, profile: UserProfile, save: bool, replaced: DayMeal | None = None
+) -> SavedAnalysis:
+    text = analysis.parse.raw_text
+    if replaced is None:
+        return store_analysis(conn, text, analysis, profile, save)
+    result = store_analysis(conn, text, analysis, profile, save or replaced.saved, replaced.eaten_at)
+    if replaced.saved:
+        delete_meal(conn, profile.user_id, replaced.meal_id)
+    return result
+
+
+def existing_meals(conn: sqlite3.Connection, meals: Iterable[DayMeal]) -> list[DayMeal]:
+    return [m for m in meals if not m.saved or meal_repository.meal_exists(conn, m.meal_id)]
+
+
+def update_day(meals: list[DayMeal], latest: SavedAnalysis, replaced: DayMeal | None = None) -> DayMeal:
+    eaten_at = replaced.eaten_at if replaced else datetime.now().astimezone()
+    meal = DayMeal(latest.analysis, eaten_at, latest.meal_id)
+    if replaced is not None:
+        meals[:] = [m for m in meals if m.key != replaced.key]
+    meals.append(meal)
+    return meal
+
+
+def unsaved_items(meals: Iterable[DayMeal]) -> tuple[list[MealItem], int]:
+    waiting = [m for m in meals if not m.saved]
+    return [i for m in waiting for i in meal_items(m.analysis)], len(waiting)
+
+
 def nutrient_rows(analysis: MealAnalysis) -> list[dict]:
     rows = []
     for c in analysis.comparison.nutrients.values():
@@ -130,10 +173,12 @@ def meal_items(analysis: MealAnalysis) -> list[MealItem]:
     return [i.to_meal_item() for i in analysis.parse.items if i.food_id is not None]
 
 
-def saved_items_on(conn: sqlite3.Connection, user_id: int, day: str | None = None) -> tuple[list[MealItem], int]:
+def saved_items_on(
+    conn: sqlite3.Connection, user_id: int, day: str | None = None, skip_meal: int | None = None
+) -> tuple[list[MealItem], int]:
     day = day or today()
     after = meal_repository.reset_point(conn, user_id, day)
-    meals = [m for m in meal_repository.list_meals_on(conn, user_id, day) if m.meal_id > after]
+    meals = [m for m in meal_repository.list_meals_on(conn, user_id, day) if m.meal_id > after and m.meal_id != skip_meal]
     return [i for m in meals for i in m.items], len(meals)
 
 
@@ -146,11 +191,12 @@ def day_advice(
     profile: UserProfile,
     extra_items: Iterable[MealItem] = (),
     extra_meals: int = 0,
+    skip_meal: int | None = None,
 ) -> DailyAdvice:
     items: list[MealItem] = []
     count = 0
     if profile.user_id is not None:
-        items, count = saved_items_on(conn, profile.user_id)
+        items, count = saved_items_on(conn, profile.user_id, skip_meal=skip_meal)
     return daily_advice(conn, profile, items + list(extra_items), count + extra_meals)
 
 
