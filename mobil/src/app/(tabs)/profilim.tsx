@@ -31,7 +31,7 @@ export default function ProfileTab() {
       let live = true;
       Promise.all([
         profile ? getDetails(connection, profile.id) : Promise.resolve(undefined),
-        connection.kind === 'phone' ? undefined : getStatus(connection),
+        getStatus(connection),
       ]).then(
         ([details, status]) => live && setLoaded({ key, details, status }),
         (e) => live && setLoaded({ key, error: errorText(e) }),
@@ -127,8 +127,14 @@ export default function ProfileTab() {
         {connection?.kind === 'phone' ? <PhoneData /> : null}
         {loaded?.status ? (
           <Text style={[styles.small, { color: p.mute }]}>
-            Bağlı. Bugün kalan fotoğraf okuma hakkın: {loaded.status.requests_left}/{loaded.status.daily_limit}.
+            {connection?.kind === 'phone'
+              ? `Gemini anahtarı ${loaded.status.ai_available ? 'kayıtlı' : 'eklenmemiş'}. `
+              : 'Bağlı. '}
+            Bugün kalan yapay zekâ hakkın: {loaded.status.requests_left}/{loaded.status.daily_limit}.
           </Text>
+        ) : null}
+        {connection?.kind === 'phone' ? (
+          <Button title="Gemini anahtarı" kind="secondary" onPress={() => router.push('/anahtar')} />
         ) : null}
         <Button title="Bağlantıyı değiştir" kind="secondary" onPress={() => router.push('/baglanti')} />
       </View>

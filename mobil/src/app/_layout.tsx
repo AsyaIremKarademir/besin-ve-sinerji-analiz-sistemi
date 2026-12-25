@@ -22,6 +22,7 @@ export default function RootLayout() {
             }}>
             <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
             <Stack.Screen name="baglanti" options={{ title: 'Bilgisayara bağlan' }} />
+            <Stack.Screen name="anahtar" options={{ title: 'Gemini anahtarı' }} />
             <Stack.Screen name="profil" options={{ title: 'Profil' }} />
             <Stack.Screen name="tara" options={{ title: 'Etiketi tara' }} />
             <Stack.Screen name="sonuc" options={{ title: 'Sonuç' }} />

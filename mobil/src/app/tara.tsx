@@ -118,8 +118,8 @@ export default function ScanScreen() {
               </Text>
             ) : null}
             <Text style={[styles.small, { color: p.mute }]}>
-              Fotoğraf okunması için bilgisayar üzerinden Google Gemini’ye gönderilir, saklanmaz. Konum bilgisi
-              gönderilmez.
+              Fotoğraf okunması için {connection?.kind === 'phone' ? 'doğrudan' : 'bilgisayar üzerinden'} Google
+              Gemini’ye gönderilir, uygulamada saklanmaz. Konum bilgisi gönderilmez.
             </Text>
           </>
         ) : null}

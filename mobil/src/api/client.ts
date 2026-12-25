@@ -1,10 +1,13 @@
 import { File, Paths } from 'expo-file-system';
 
 import * as phone from '@/core/api';
+import type { Gemini } from '@/core/gemini';
 import { ApiError } from '@/core/errors';
 import { databases } from '@/db/database';
 
 import type { Connection } from './connection';
+import { loadGeminiKey } from './gemini-key';
+import { photoForReading } from './photo';
 import type {
   DayData,
   FactsData,
@@ -79,11 +82,30 @@ async function onPhone<A extends unknown[], T>(
   }
 }
 
+async function phoneGemini(): Promise<Gemini> {
+  const key = await loadGeminiKey();
+  if (!key) throw new ApiError('Bunun için önce Profil sekmesinden Gemini anahtarını ekle.', 503);
+  return { key };
+}
+
+async function phoneStatus(): Promise<Status> {
+  const key = await loadGeminiKey();
+  return {
+    ok: true,
+    ai_available: key !== null,
+    requests_left: await onPhone(phone.requestsLeft),
+    daily_limit: phone.DAILY_REQUEST_LIMIT,
+    chat_ai: false,
+    save_history: false,
+  };
+}
+
 export function errorText(error: unknown): string {
   return error instanceof ApiError ? error.message : 'Beklenmeyen bir hata oldu. Tekrar dene.';
 }
 
 export function getStatus(connection: Connection): Promise<Status> {
+  if (connection.kind === 'phone') return phoneStatus();
   return call<Status>(connection, '/status');
 }
 
@@ -112,7 +134,11 @@ export function saveProfile(connection: Connection, input: ProfileInput, id?: nu
 
 const READ_TIMEOUT_MS = 120000;
 
-export function readLabel(connection: Connection, photoUri: string): Promise<ReadResult> {
+export async function readLabel(connection: Connection, photoUri: string): Promise<ReadResult> {
+  if (connection.kind === 'phone') {
+    const gemini = await phoneGemini();
+    return onPhone(phone.readLabel, await photoForReading(photoUri), gemini);
+  }
   const form = new FormData();
   form.append('photo', new File(photoUri));
   return call<ReadResult>(connection, '/label/read', { method: 'POST', body: form }, READ_TIMEOUT_MS);
@@ -127,7 +153,8 @@ export function checkLabel(connection: Connection, profileId: number, text: stri
   });
 }
 
-export function explainLabel(connection: Connection, profileId: number, text: string): Promise<LabelResult> {
+export async function explainLabel(connection: Connection, profileId: number, text: string): Promise<LabelResult> {
+  if (connection.kind === 'phone') return onPhone(phone.explainLabel, profileId, text, await phoneGemini());
   return call<LabelResult>(
     connection,
     '/label/explain',

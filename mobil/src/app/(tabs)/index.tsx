@@ -14,6 +14,7 @@ import {
 
 import { type ChatMessage, useChat } from '@/api/chat-context';
 import type { MealReply } from '@/api/types';
+import { useConnection } from '@/api/connection-context';
 import { useProfiles } from '@/api/profile-context';
 import { Expander, format } from '@/components/bits';
 import { Disclaimer } from '@/components/disclaimer';
@@ -37,6 +38,7 @@ export default function MealTab() {
   const headerHeight = useHeaderHeight();
   const { profile } = useProfiles();
   const chat = useChat();
+  const { connection } = useConnection();
   const [text, setText] = useState('');
   const scroll = useRef<ComponentRef<typeof ScrollView>>(null);
 
@@ -76,7 +78,7 @@ export default function MealTab() {
                 <Text style={[styles.body, { color: p.ink }]}>{example}</Text>
               </Pressable>
             ))}
-            {chat.status && !chat.status.chat_ai ? (
+            {connection?.kind === 'computer' && chat.status && !chat.status.chat_ai ? (
               <Text style={[styles.small, { color: p.mute }]}>
                 Sohbet asistanı kapalı: bilgisayardaki .env dosyasına GEMINI_API_KEY eklenirse doğal dilde sohbet
                 açılır.

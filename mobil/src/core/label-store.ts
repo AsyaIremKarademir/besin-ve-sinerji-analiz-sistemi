@@ -1,4 +1,5 @@
 import type { Database } from './database';
+import type { NewExplanation } from './label-ai';
 import { type LabelFunction, type LabelIngredient, LabelMatcher } from './label-text';
 import { fold, normalizeTerm } from './normalize';
 
@@ -105,6 +106,38 @@ export async function listExplanations(user: Database): Promise<Map<string, Expl
       { recognized: r.recognized === 1, description: r.description, tags: JSON.parse(r.tags) as string[] },
     ]),
   );
+}
+
+export async function saveExplanations(user: Database, explanations: NewExplanation[]): Promise<void> {
+  await user.withTransactionAsync(async () => {
+    for (const e of explanations) {
+      const key = explanationKey(e.term);
+      if (!key) continue;
+      await user.runAsync(
+        `INSERT INTO LabelExplanation (term_key, term, recognized, description, tags, model) VALUES (?, ?, ?, ?, ?, ?)
+         ON CONFLICT (term_key) DO UPDATE SET term = excluded.term, recognized = excluded.recognized,
+         description = excluded.description, tags = excluded.tags, model = excluded.model,
+         created_at = CURRENT_TIMESTAMP`,
+        [key, e.term, e.recognized ? 1 : 0, e.description, JSON.stringify(e.tags), e.model],
+      );
+    }
+  });
+}
+
+export async function requestsOn(user: Database, day: string): Promise<number> {
+  const row = await user.getFirstAsync<{ requests: number }>('SELECT requests FROM LabelRequestCount WHERE day = ?', [
+    day,
+  ]);
+  return row?.requests ?? 0;
+}
+
+export async function reserveRequest(user: Database, day: string, limit: number): Promise<boolean> {
+  const { changes } = await user.runAsync(
+    `INSERT INTO LabelRequestCount (day, requests) VALUES (?, 1)
+     ON CONFLICT (day) DO UPDATE SET requests = requests + 1 WHERE requests < ?`,
+    [day, limit],
+  );
+  return changes > 0;
 }
 
 export function listSources(catalog: Database): Promise<SourceRow[]> {

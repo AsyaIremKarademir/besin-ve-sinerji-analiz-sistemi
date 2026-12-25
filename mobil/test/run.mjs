@@ -39,6 +39,8 @@ for (const migration of USER_MIGRATIONS) user.exec(migration);
 const catalog = new DatabaseSync(new URL('../assets/data/katalog.db', import.meta.url), { readOnly: true });
 const databases = { catalog: wrap(catalog), user: wrap(user) };
 
+console.warn = () => {};
+
 const results = [];
 for (const [name, ...args] of JSON.parse(readFileSync(0, 'utf-8'))) {
   try {

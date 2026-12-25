@@ -7,6 +7,7 @@ import { useConnection } from '@/api/connection-context';
 import { useProfiles } from '@/api/profile-context';
 import { Disclaimer } from '@/components/disclaimer';
 import { NoProfile } from '@/components/no-profile';
+import { KeyHint } from '@/components/key-hint';
 import { NoteHint } from '@/components/note-hint';
 import { usePalette } from '@/theme';
 import { Button, Notice } from '@/ui';
@@ -24,7 +25,7 @@ export default function LabelTab() {
 
   useFocusEffect(
     useCallback(() => {
-      if (!connection || connection.kind === 'phone') return;
+      if (!connection) return;
       let live = true;
       getStatus(connection).then(
         (value) => {
@@ -61,10 +62,8 @@ export default function LabelTab() {
         kind="secondary"
         onPress={() => router.push({ pathname: '/sonuc', params: { text: EXAMPLE } })}
       />
-      {connection?.kind === 'phone' ? (
-        <Notice>Fotoğraf okuma telefonda henüz hazır değil; içindekiler listesini yazarak kontrol edebilirsin.</Notice>
-      ) : null}
-      {status ? (
+      {connection?.kind === 'phone' && status && !status.ai_available ? <KeyHint /> : null}
+      {status && (connection?.kind === 'computer' || status.ai_available) ? (
         <Notice>
           {status.ai_available
             ? `Bugün kalan fotoğraf okuma hakkın: ${status.requests_left}/${status.daily_limit}.`

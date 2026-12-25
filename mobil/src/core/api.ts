@@ -5,6 +5,7 @@ import type {
   Profile,
   ProfileDetails,
   ProfileInput,
+  ReadResult,
   SavedProfile,
   Warning,
 } from '@/api/types';
@@ -13,9 +14,19 @@ import { activeCodes, conditionsInNote, type HealthCondition, listConditions, PR
 import type { Databases } from './database';
 import { ApiError } from './errors';
 import { capitalize } from './format';
+import type { Gemini } from './gemini';
+import { explainTerms, prepareTerms, transcribeLabel, UNREADABLE_MARK } from './label-ai';
 import { analyzeLabel, type Reason, STATUS_LABELS, VERDICT_TEXTS } from './label-rules';
-import { citation, labelBook, listExplanations, listSources, sourceLink } from './label-store';
-import { fold, squeeze, turkishLower } from './normalize';
+import {
+  citation,
+  labelBook,
+  listExplanations,
+  listSources,
+  requestsOn,
+  reserveRequest,
+  saveExplanations,
+  sourceLink,
+} from './label-store';
 import {
   ACTIVITY_EXAMPLES,
   ACTIVITY_LABELS,
@@ -42,8 +53,7 @@ const CONDITION_NOTE =
 const SAFETY_NOTE =
   '“Sorun görünmüyor” ürünün kesin güvenli olduğu anlamına gelmez, yalnızca kayıtlarımızda uyarı çıkmadığını ' +
   'gösterir. Alerjin veya çölyağın varsa paketin üzerindeki uyarıları da mutlaka oku.';
-const MAX_TERMS = 15;
-const MAX_TERM_LENGTH = 60;
+const LABEL_MAX_LENGTH = 3000;
 
 const toOptions = (labels: Record<string, string>): Option[] =>
   Object.entries(labels).map(([code, name]) => ({ code, name }));
@@ -112,14 +122,6 @@ export async function deleteProfile({ user }: Databases, id: number): Promise<{ 
   return { ok: true };
 }
 
-export function prepareTerms(terms: string[]): string[] {
-  const usable = terms.map(squeeze).filter((term) => {
-    const length = [...term].length;
-    return length > 2 && length <= MAX_TERM_LENGTH && !fold(turkishLower(term)).includes('okunamad');
-  });
-  return [...new Set(usable)].slice(0, MAX_TERMS);
-}
-
 const toWarning = (reason: Reason): Warning => ({
   kind: reason.kind,
   severity: reason.severity,
@@ -160,4 +162,41 @@ export async function checkLabel({ catalog, user }: Databases, profileId: number
       .map((s) => ({ id: s.id, citation: citation(s), url: sourceLink(s) })),
     safety_note: SAFETY_NOTE,
   };
+}
+
+export const DAILY_REQUEST_LIMIT = 20;
+
+function today(): string {
+  const now = new Date();
+  const pad = (value: number) => String(value).padStart(2, '0');
+  return `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
+}
+
+export async function requestsLeft({ user }: Databases): Promise<number> {
+  return Math.max(0, DAILY_REQUEST_LIMIT - (await requestsOn(user, today())));
+}
+
+export async function explainLabel(
+  databases: Databases,
+  profileId: number,
+  text: string,
+  gemini: Gemini,
+): Promise<LabelResult> {
+  const { catalog, user } = databases;
+  const before = await checkLabel(databases, profileId, text);
+  if (!before.unasked.length) return { ...before, requests_left: await requestsLeft(databases) };
+  const { tagNames } = await labelBook(catalog);
+  const found = await explainTerms(gemini, before.unasked, tagNames, () =>
+    reserveRequest(user, today(), DAILY_REQUEST_LIMIT),
+  );
+  await saveExplanations(user, found);
+  return { ...(await checkLabel(databases, profileId, text)), requests_left: await requestsLeft(databases) };
+}
+
+export async function readLabel(databases: Databases, photo: string, gemini: Gemini): Promise<ReadResult> {
+  const found = await transcribeLabel(gemini, photo, () =>
+    reserveRequest(databases.user, today(), DAILY_REQUEST_LIMIT),
+  );
+  const text = [...found].slice(0, LABEL_MAX_LENGTH).join('');
+  return { text, has_unreadable: text.includes(UNREADABLE_MARK), requests_left: await requestsLeft(databases) };
 }
