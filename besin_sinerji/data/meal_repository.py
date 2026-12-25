@@ -13,10 +13,11 @@ def create_meal(
     raw_text: str,
     user_id: int | None = None,
     meal_time: str = "unknown",
+    created_at: str | None = None,
 ) -> int:
     cur = conn.execute(
-        "INSERT INTO Meal (user_id, raw_text, meal_time) VALUES (?, ?, ?)",
-        (user_id, raw_text.strip(), meal_time),
+        "INSERT INTO Meal (user_id, raw_text, meal_time, created_at) VALUES (?, ?, ?, COALESCE(?, datetime('now')))",
+        (user_id, raw_text.strip(), meal_time, created_at),
     )
     return cur.lastrowid
 

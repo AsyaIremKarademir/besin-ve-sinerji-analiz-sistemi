@@ -70,13 +70,19 @@ def analyze_parsed(conn: sqlite3.Connection, parse: MealParse, profile: UserProf
 
 
 def store_analysis(
-    conn: sqlite3.Connection, text: str, analysis: MealAnalysis, profile: UserProfile, save: bool
+    conn: sqlite3.Connection,
+    text: str,
+    analysis: MealAnalysis,
+    profile: UserProfile,
+    save: bool,
+    eaten_at: datetime | None = None,
 ) -> SavedAnalysis:
     if not save:
         return SavedAnalysis(analysis)
     if profile.user_id is None:
         raise ValueError("Geçmişe kaydetmek için önce profil kaydedilmelidir")
-    meal_id = meal_repository.create_meal(conn, text, profile.user_id, analysis.parse.meal_time)
+    created_at = None if eaten_at is None else eaten_at.astimezone(timezone.utc).strftime("%Y-%m-%d %H:%M:%S")
+    meal_id = meal_repository.create_meal(conn, text, profile.user_id, analysis.parse.meal_time, created_at)
     meal_repository.add_meal_items(conn, meal_id, meal_items(analysis))
     meal_repository.save_analysis(conn, meal_id, analysis.summary(), analysis.triggered_rules(), analysis.text)
     return SavedAnalysis(analysis, meal_id)

@@ -5,7 +5,9 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from datetime import date
+from dataclasses import dataclass
+from datetime import date, datetime
+from uuid import uuid4
 
 import streamlit as st
 
@@ -20,7 +22,7 @@ from besin_sinerji.assistant.label_reader import UNREADABLE_MARK, LabelReader
 from besin_sinerji.config import load_settings
 from besin_sinerji.data import condition_repository, label_repository, profile_repository, rule_repository
 from besin_sinerji.data.db import MEMORY_DB, connect, get_connection
-from besin_sinerji.data.models import Condition, UserProfile
+from besin_sinerji.data.models import Condition, MealItem, UserProfile
 from besin_sinerji.data.schema import ALLERGENS, HEALTH_CONTEXT_MAX_LENGTH, MEAL_TEXT_MAX_LENGTH
 from besin_sinerji.nutrition.advice import DailyAdvice
 from besin_sinerji.profile.energy import estimate_energy
@@ -57,6 +59,13 @@ LOGO = str(APP_DIR / "logo.svg")
 st.set_page_config(page_title="Besin ve Sinerji Analizi", page_icon=LOGO, layout="wide")
 
 settings = load_settings()
+
+
+@dataclass(frozen=True)
+class UnsavedMeal:
+    text: str
+    analysis: MealAnalysis
+    eaten_at: datetime
 
 
 @st.cache_resource
@@ -126,12 +135,28 @@ def llm_history_for(user_id: int) -> list:
     return st.session_state.setdefault("llm_history", {}).setdefault(user_id, [])
 
 
-def unsaved_day(user_id: int) -> dict:
+def unsaved_meals(user_id: int) -> dict[str, UnsavedMeal]:
     days = st.session_state.setdefault("unsaved_day", {})
     current = days.get(user_id)
     if current is None or current["day"] != service.today():
-        current = days[user_id] = {"day": service.today(), "items": [], "meals": 0, "logged": []}
-    return current
+        current = days[user_id] = {"day": service.today(), "meals": {}}
+    return current["meals"]
+
+
+def unsaved_items(user_id: int) -> list[MealItem]:
+    return [i for m in unsaved_meals(user_id).values() for i in service.meal_items(m.analysis)]
+
+
+def save_meal(profile: UserProfile, message: dict) -> None:
+    meals = unsaved_meals(profile.user_id)
+    meal = meals.get(message["meal_key"])
+    if meal is None:
+        return
+    with connection() as conn:
+        service.store_analysis(conn, meal.text, meal.analysis, profile, True, meal.eaten_at)
+    del meals[message["meal_key"]]
+    message["saved"] = True
+    st.toast("Öğün kaydedildi.")
 
 
 def profile_menu(profiles: list[UserProfile], profile_page) -> UserProfile | None:
@@ -149,9 +174,9 @@ def profile_menu(profiles: list[UserProfile], profile_page) -> UserProfile | Non
             format_func=lambda uid: "Yeni profil oluştur" if uid is None else labels[uid],
         )
         st.toggle(
-            "Analizleri geçmişe kaydet",
+            "Öğünleri otomatik kaydet",
             key="save_history",
-            help="Açık olduğunda yazdığın öğünler ve analiz sonuçları bu cihazdaki veri tabanında saklanır. "
+            help="Açık olduğunda kaydet düğmesine basmana gerek kalmaz: yazdığın öğünler ve analiz sonuçları bu cihazdaki veri tabanında saklanır. "
             "Geçmişini istediğin zaman dışa aktarabilir veya silebilirsin.",
         )
         if profiles and st.button("Yeni profil ekle", icon=":material/person_add:", width="stretch"):
@@ -324,7 +349,7 @@ def delete_profile_section(profile: UserProfile) -> None:
         st.rerun()
 
 
-def show_message(message: dict, index: int) -> None:
+def show_message(profile: UserProfile, message: dict, index: int) -> None:
     user = message["role"] == "user"
     with st.container(key=f"msg_{'user' if user else 'bot'}_{index}"):
         st.markdown(message["content"])
@@ -340,12 +365,21 @@ def show_message(message: dict, index: int) -> None:
             with st.expander("Notlar ve kaynaklar"):
                 st.markdown(message["details"])
         if message.get("saved"):
-            st.caption("Bu analiz geçmişine kaydedildi.")
+            st.caption("Öğün kaydedildi. Uygulamayı kapatsan da Öğünlerim listesinde ve Geçmiş sayfasında kalır.")
+        elif message.get("meal_key") in unsaved_meals(profile.user_id):
+            st.button(
+                "Öğünü kaydet",
+                key=f"save_meal_{message['meal_key']}",
+                type="primary",
+                icon=":material/save:",
+                on_click=save_meal,
+                args=(profile, message),
+            )
 
 
 def ask(profile: UserProfile, text: str, assistant: NutritionAssistant | None) -> dict:
     llm_history = llm_history_for(profile.user_id)
-    day = unsaved_day(profile.user_id)
+    waiting = unsaved_meals(profile.user_id)
     try:
         with st.spinner("Öğünün hesaplanıyor..."):
             with connection() as conn:
@@ -356,8 +390,8 @@ def ask(profile: UserProfile, text: str, assistant: NutritionAssistant | None) -
                     assistant,
                     llm_history,
                     save=st.session_state.get("save_history", False),
-                    day_items=day["items"],
-                    day_meals=day["meals"],
+                    day_items=unsaved_items(profile.user_id),
+                    day_meals=len(waiting),
                 )
     except ValueError as exc:
         return {"role": "assistant", "content": str(exc)}
@@ -366,10 +400,10 @@ def ask(profile: UserProfile, text: str, assistant: NutritionAssistant | None) -
     latest = result.latest
     if latest is None or not latest.analysis.meal.items:
         return {"role": "assistant", "content": result.text}
+    meal_key = None
     if not latest.saved:
-        day["items"].extend(service.meal_items(latest.analysis))
-        day["meals"] += 1
-        day.setdefault("logged", []).append(weekly.from_analysis(latest.analysis, text))
+        meal_key = uuid4().hex
+        waiting[meal_key] = UnsavedMeal(text, latest.analysis, datetime.now().astimezone())
     return {
         "role": "assistant",
         "content": fallback_text(result.text, latest.analysis) if result.fallback else result.text,
@@ -377,18 +411,19 @@ def ask(profile: UserProfile, text: str, assistant: NutritionAssistant | None) -
         "breakdown": service.breakdown_rows(latest.analysis),
         "rows": service.nutrient_rows(latest.analysis),
         "details": details_text(latest.analysis),
-        "saved": any(a.saved for a in result.analyses),
+        "saved": latest.saved,
+        "meal_key": meal_key,
     }
 
 
 def day_advice(profile: UserProfile) -> DailyAdvice:
-    day = unsaved_day(profile.user_id)
+    user_id = profile.user_id
     with connection() as conn:
-        return service.day_advice(conn, profile, day["items"], day["meals"])
+        return service.day_advice(conn, profile, unsaved_items(user_id), len(unsaved_meals(user_id)))
 
 
 def session_meals(profile: UserProfile) -> list[weekly.LoggedMeal]:
-    return list(unsaved_day(profile.user_id).get("logged", []))
+    return [weekly.from_analysis(m.analysis, m.text, m.eaten_at) for m in unsaved_meals(profile.user_id).values()]
 
 
 def today_meals(profile: UserProfile) -> list[weekly.LoggedMeal]:
@@ -398,9 +433,7 @@ def today_meals(profile: UserProfile) -> list[weekly.LoggedMeal]:
 
 def meal_log_note(meals: list[weekly.LoggedMeal]) -> str:
     if any(not m.saved for m in meals):
-        return "Kaydedilmeyen öğünler yalnızca bu oturumda görünür. Haftalık listede kalmaları için profil menüsünden geçmişe kaydetmeyi aç."
-    if not st.session_state.get("save_history"):
-        return "Öğünlerinin haftalık listede tutulması için profil menüsünden geçmişe kaydetmeyi aç."
+        return "Kaydetmediğin öğünler sayfa yenilenince silinir. Kalmaları için öğünün altındaki Öğünü kaydet düğmesine bas."
     return ""
 
 
@@ -441,12 +474,12 @@ def chat_tab(profile: UserProfile | None) -> None:
             if assistant is None:
                 st.caption("Sohbet asistanı kapalı: .env dosyasına GEMINI_API_KEY eklenirse doğal dilde sohbet açılır.")
         for index, message in enumerate(messages):
-            show_message(message, index)
+            show_message(profile, message, index)
         if text:
             messages.append({"role": "user", "content": text})
-            show_message(messages[-1], len(messages) - 1)
+            show_message(profile, messages[-1], len(messages) - 1)
             messages.append(ask(profile, text, assistant))
-            show_message(messages[-1], len(messages) - 1)
+            show_message(profile, messages[-1], len(messages) - 1)
         if messages and st.button("Sohbeti temizle", help="Sohbet silinince bugünkü değerler de sıfırlanır. Geçmişe kaydedilen öğünler geçmişte ve haftalık listede kalır."):
             clear_chat(profile)
             st.rerun()
@@ -474,7 +507,7 @@ def week_tab(profile: UserProfile | None) -> None:
     if start == current:
         st.caption("Hafta henüz bitmedi; liste her öğünle güncellenir. Pazar gecesi tamamlanan hafta geçmiş haftalar arasında kalır.")
     if not st.session_state.get("save_history"):
-        st.warning("Geçmişe kaydetme kapalı: yeni öğünlerin haftalık listede kalıcı olarak tutulması için profil menüsünden aç.")
+        st.warning("Otomatik kaydetme kapalı: haftalık listede kalması için her öğünün altındaki **Öğünü kaydet** düğmesine bas veya profil menüsünden otomatik kaydetmeyi aç.")
 
     st.html(ui.week_summary(report))
     file_name = f"haftalik_rapor_{start.isoformat()}"
@@ -672,8 +705,8 @@ def history_tab(profile: UserProfile | None) -> None:
 
     if not entries:
         st.info(
-            "Henüz kaydedilmiş bir analiz yok. Analizlerin saklanması için kenar çubuğundaki "
-            "**Analizleri geçmişe kaydet** seçeneğini açabilirsin."
+            "Henüz kaydedilmiş bir öğün yok. **Öğün analizi** sayfasında öğününü yazdıktan sonra altındaki "
+            "**Öğünü kaydet** düğmesine bas."
         )
         return
 
@@ -818,7 +851,7 @@ def main() -> None:
     texts = {
         "sohbet": ("Ne yedin?", "Öğününü günlük dille yaz, ardından soru sorabilirsin."),
         "etiket": ("Bu ürün sana uygun mu?", "Paketteki içindekiler listesini fotoğrafla veya yazarak ekle, neyin ne olduğunu ve sana uyup uymadığını gör."),
-        "bugun": ("Bugün", "Analiz edilen öğünlerin toplamı. Geçmişe kaydedilmeyenler yalnızca bu oturumda hesaba katılır."),
+        "bugun": ("Bugün", "Analiz edilen öğünlerin toplamı. Kaydetmediğin öğünler sayfa yenilenince silinir."),
         "profil": ("Profil", "Enerji tahmini ve sana uygun referans değerler bu bilgilere göre seçilir."),
         "hafta": ("Haftalık", "Haftanın öğünleri ve aldığın vitamin, mineral değerleri. PDF olarak indirip paylaşabilirsin."),
         "gecmis": ("Geçmiş", "Kaydettiğin öğünler ve analizleri."),

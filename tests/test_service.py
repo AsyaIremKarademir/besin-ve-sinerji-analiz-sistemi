@@ -1,10 +1,11 @@
 from __future__ import annotations
 
 import json
+from datetime import datetime
 
 import pytest
 
-from besin_sinerji import service
+from besin_sinerji import service, weekly
 from besin_sinerji.data import meal_repository, profile_repository
 from besin_sinerji.data.db import MEMORY_DB, connect
 from besin_sinerji.data.errors import NotFoundError
@@ -101,6 +102,15 @@ def test_analyze_with_consent_saves_meal_and_snapshot(conn):
     assert len(entry.meal.items) == len(result.analysis.meal.items)
     assert entry.analysis.response_text == result.analysis.text
     assert entry.analysis.nutrient_summary["total_g"] == result.analysis.meal.total_g
+
+
+def test_meal_saved_later_keeps_the_time_it_was_eaten(conn):
+    profile = service.save_profile(conn, PROFILE)
+    waiting = service.analyze_meal(conn, "1 kase mercimek çorbası", profile)
+    eaten_at = datetime(2026, 12, 1, 12, 30).astimezone()
+    service.store_analysis(conn, "1 kase mercimek çorbası", waiting.analysis, profile, True, eaten_at)
+    meal = weekly.saved_meals(conn, profile.user_id, eaten_at.date(), eaten_at.date())[0]
+    assert (meal.clock, meal.slot) == ("12:30", "lunch")
 
 
 def test_unknown_portion_item_is_saved_without_amount(conn):
