@@ -3,18 +3,27 @@ import { useState } from 'react';
 import { KeyboardAvoidingView, ScrollView, StyleSheet, Text } from 'react-native';
 
 import { errorText, getStatus } from '@/api/client';
-import { normalizeAddress } from '@/api/connection';
+import { type Connection, normalizeAddress, PHONE } from '@/api/connection';
 import { useConnection } from '@/api/connection-context';
+import { databases } from '@/db/database';
 import { usePalette } from '@/theme';
-import { Button, Field, Notice } from '@/ui';
+import { Button, Field, Notice, Section } from '@/ui';
 
 export default function ConnectScreen() {
   const p = usePalette();
   const { connection, connect, disconnect } = useConnection();
-  const [address, setAddress] = useState(connection?.address.replace(/^http:\/\//, '') ?? '');
-  const [key, setKey] = useState(connection?.key ?? '');
+  const computer = connection?.kind === 'computer' ? connection : null;
+  const [address, setAddress] = useState(computer?.address.replace(/^http:\/\//, '') ?? '');
+  const [key, setKey] = useState(computer?.key ?? '');
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const [preparing, setPreparing] = useState(false);
+
+  const enter = async (value: Connection) => {
+    await connect(value);
+    if (router.canGoBack()) router.back();
+    else router.replace('/');
+  };
 
   const submit = async () => {
     const normalized = normalizeAddress(address);
@@ -26,18 +35,30 @@ export default function ConnectScreen() {
       setError('Bağlantı anahtarını yaz.');
       return;
     }
-    const value = { address: normalized, key: key.trim() };
+    const value: Connection = { kind: 'computer', address: normalized, key: key.trim() };
     setBusy(true);
     setError(null);
     try {
       await getStatus(value);
-      await connect(value);
-      if (router.canGoBack()) router.back();
-      else router.replace('/');
+      await enter(value);
     } catch (e) {
       setError(errorText(e));
     } finally {
       setBusy(false);
+    }
+  };
+
+  const startOnPhone = async () => {
+    setPreparing(true);
+    setError(null);
+    try {
+      await databases();
+      await enter(PHONE);
+    } catch (e) {
+      console.warn('Telefon verileri hazırlanamadı', String(e));
+      setError('Telefondaki veriler hazırlanamadı. Telefonda boş yer olduğundan emin olup tekrar dene.');
+    } finally {
+      setPreparing(false);
     }
   };
 
@@ -77,8 +98,13 @@ export default function ConnectScreen() {
           hint="Anahtar yalnızca bu telefonda, şifreli olarak saklanır."
         />
         {error ? <Notice tone="error">{error}</Notice> : null}
-        <Button title="Bağlan" busy={busy} onPress={submit} />
-        {connection ? <Button title="Bu telefondaki bağlantıyı sil" kind="secondary" onPress={forget} /> : null}
+        <Button title="Bağlan" busy={busy} disabled={preparing} onPress={submit} />
+        {computer ? <Button title="Bu telefondaki bağlantıyı sil" kind="secondary" onPress={forget} /> : null}
+        <Section
+          title="Bilgisayar olmadan"
+          hint="Deneme aşamasında. Bölümler sırayla telefona taşınıyor, taşınmayanlar henüz çalışmaz.">
+          <Button title="Telefonda kullan" kind="secondary" busy={preparing} disabled={busy} onPress={startOnPhone} />
+        </Section>
       </ScrollView>
     </KeyboardAvoidingView>
   );

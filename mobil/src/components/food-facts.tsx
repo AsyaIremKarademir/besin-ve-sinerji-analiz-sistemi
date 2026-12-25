@@ -54,28 +54,29 @@ const memory: { address: string; data: FactsData | null; at: number } = { addres
 
 function useFacts(): FactsData | null {
   const { connection } = useConnection();
+  const address = connection?.kind === 'computer' ? connection.address : null;
   const [loaded, setLoaded] = useState<{ address: string; data: FactsData } | null>(
     memory.data ? { address: memory.address, data: memory.data } : null,
   );
-  const ready = loaded !== null && loaded.address === connection?.address;
+  const ready = loaded !== null && loaded.address === address;
 
   useEffect(() => {
-    if (!connection || ready) return;
+    if (!connection || !address || ready) return;
     let live = true;
     getFacts(connection).then(
       (data) => {
         if (!live || !data.slides.length) return;
-        memory.address = connection.address;
+        memory.address = address;
         memory.data = data;
         memory.at = Math.floor(Math.random() * data.slides.length);
-        setLoaded({ address: connection.address, data });
+        setLoaded({ address, data });
       },
       () => undefined,
     );
     return () => {
       live = false;
     };
-  }, [connection, ready]);
+  }, [connection, address, ready]);
 
   return ready ? loaded.data : null;
 }

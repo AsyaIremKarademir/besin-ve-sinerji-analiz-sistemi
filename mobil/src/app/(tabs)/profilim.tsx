@@ -9,6 +9,7 @@ import type { ProfileDetails } from '@/api/types';
 import { format, Panel } from '@/components/bits';
 import { Disclaimer } from '@/components/disclaimer';
 import { NoteHint } from '@/components/note-hint';
+import { PhoneData } from '@/components/phone-data';
 import { ProfileCard } from '@/profile-card';
 import { profileName } from '@/profile-form';
 import { usePalette } from '@/theme';
@@ -120,7 +121,10 @@ export default function ProfileTab() {
       {loaded?.error ? <Notice tone="error">{loaded.error}</Notice> : null}
 
       <View style={[styles.section, { borderTopColor: p.rule }]}>
-        <Text style={[styles.heading, { color: p.ink }]}>Bilgisayar bağlantısı</Text>
+        <Text style={[styles.heading, { color: p.ink }]}>
+          {connection?.kind === 'phone' ? 'Telefonda çalışıyor' : 'Bilgisayar bağlantısı'}
+        </Text>
+        {connection?.kind === 'phone' ? <PhoneData /> : null}
         {loaded?.status ? (
           <Text style={[styles.small, { color: p.mute }]}>
             Bağlı. Bugün kalan fotoğraf okuma hakkın: {loaded.status.requests_left}/{loaded.status.daily_limit}.

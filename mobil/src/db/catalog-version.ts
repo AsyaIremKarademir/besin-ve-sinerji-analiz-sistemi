@@ -1,0 +1,1 @@
+export const CATALOG_VERSION = 1152479112;

@@ -37,3 +37,6 @@ htmlcov/
 .DS_Store
 Thumbs.db
 ~$*
+
+# --- Mobil uygulamayla gelen katalog (yalnızca seed verisi, kullanıcı verisi yok) ---
+!mobil/assets/data/katalog.db

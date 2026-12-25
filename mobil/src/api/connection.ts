@@ -1,6 +1,9 @@
 import * as SecureStore from 'expo-secure-store';
 
-export type Connection = { address: string; key: string };
+export type ComputerConnection = { kind: 'computer'; address: string; key: string };
+export type Connection = ComputerConnection | { kind: 'phone' };
+
+export const PHONE: Connection = { kind: 'phone' };
 
 const STORE_KEY = 'baglanti';
 const DEFAULT_PORT = '8000';
@@ -20,8 +23,9 @@ export async function loadConnection(): Promise<Connection | null> {
   const stored = await SecureStore.getItemAsync(STORE_KEY);
   if (!stored) return null;
   try {
-    const value = JSON.parse(stored) as Partial<Connection>;
-    return value.address && value.key ? { address: value.address, key: value.key } : null;
+    const value = JSON.parse(stored) as { kind?: string; address?: string; key?: string };
+    if (value.kind === 'phone') return PHONE;
+    return value.address && value.key ? { kind: 'computer', address: value.address, key: value.key } : null;
   } catch {
     return null;
   }

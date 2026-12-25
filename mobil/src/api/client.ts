@@ -38,6 +38,8 @@ const TIMEOUT_MS = 10000;
 const UNREACHABLE =
   "Bilgisayara ulaşılamadı. API açık mı, telefonla bilgisayar aynı Wi-Fi'da mı, adres doğru mu kontrol et.";
 
+const NOT_READY = 'Bu bölüm telefonda henüz hazır değil. Şimdilik bilgisayara bağlanarak kullanabilirsin.';
+
 const SLOW = 'Bilgisayar zamanında cevap vermedi. Biraz sonra tekrar dene.';
 
 export async function call<T>(
@@ -46,6 +48,7 @@ export async function call<T>(
   init: RequestInit = {},
   timeoutMs = TIMEOUT_MS,
 ): Promise<T> {
+  if (connection.kind === 'phone') throw new ApiError(NOT_READY, 0);
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
   let response: Response;
@@ -161,6 +164,7 @@ export async function downloadWeek(
   start: string,
   kind: 'pdf' | 'csv',
 ): Promise<File> {
+  if (connection.kind === 'phone') throw new ApiError(NOT_READY, 0);
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), DOWNLOAD_TIMEOUT_MS);
   try {
