@@ -5,29 +5,37 @@ import { escapeRegExp, fold, normalizeTerm, WORD } from './normalize';
 
 export const PREGNANCY = 'pregnancy';
 
+export type ConditionRule = {
+  target_type: string;
+  targets: string[];
+  level: string;
+  message: string;
+  source_id: number;
+};
+
 export type HealthCondition = {
   code: string;
   name: string;
   kind: string;
   summary: string;
   aliases: string[];
-  source_ids: number[];
+  rules: ConditionRule[];
 };
 
 type Subject = Pick<ProfileInput, 'conditions' | 'life_stage' | 'health_context'>;
 
-function collect<T>(rows: { code: string; value: T }[]): Map<string, T[]> {
+function collect<T extends { code: string }>(rows: T[]): Map<string, T[]> {
   const groups = new Map<string, T[]>();
-  for (const { code, value } of rows) {
-    const group = groups.get(code);
-    if (group) group.push(value);
-    else groups.set(code, [value]);
+  for (const row of rows) {
+    const group = groups.get(row.code);
+    if (group) group.push(row);
+    else groups.set(row.code, [row]);
   }
   return groups;
 }
 
 export async function listConditions(catalog: Database): Promise<HealthCondition[]> {
-  const rows = await catalog.getAllAsync<Omit<HealthCondition, 'aliases' | 'source_ids'>>(
+  const rows = await catalog.getAllAsync<Omit<HealthCondition, 'aliases' | 'rules'>>(
     'SELECT code, name, kind, summary FROM HealthCondition ORDER BY rowid',
     [],
   );
@@ -37,16 +45,26 @@ export async function listConditions(catalog: Database): Promise<HealthCondition
       [],
     ),
   );
-  const sources = collect(
-    await catalog.getAllAsync<{ code: string; value: number }>(
-      'SELECT condition_code AS code, source_id AS value FROM ConditionRule ORDER BY rowid',
+  const targets = collect(
+    await catalog.getAllAsync<{ code: string; target: string }>(
+      'SELECT rule_id AS code, target FROM ConditionRuleTarget ORDER BY rowid',
+      [],
+    ),
+  );
+  const rules = collect(
+    await catalog.getAllAsync<Omit<ConditionRule, 'targets'> & { code: string; rule_id: string }>(
+      `SELECT condition_code AS code, rule_id, target_type, level, message, source_id
+       FROM ConditionRule ORDER BY rowid`,
       [],
     ),
   );
   return rows.map((row) => ({
     ...row,
-    aliases: aliases.get(row.code) ?? [],
-    source_ids: [...new Set(sources.get(row.code))],
+    aliases: (aliases.get(row.code) ?? []).map((a) => a.value),
+    rules: (rules.get(row.code) ?? []).map(({ code, rule_id, ...rule }) => ({
+      ...rule,
+      targets: (targets.get(rule_id) ?? []).map((t) => t.target),
+    })),
   }));
 }
 

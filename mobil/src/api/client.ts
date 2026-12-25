@@ -119,6 +119,7 @@ export function readLabel(connection: Connection, photoUri: string): Promise<Rea
 }
 
 export function checkLabel(connection: Connection, profileId: number, text: string): Promise<LabelResult> {
+  if (connection.kind === 'phone') return onPhone(phone.checkLabel, profileId, text);
   return call<LabelResult>(connection, '/label/check', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },

@@ -24,7 +24,7 @@ export default function LabelTab() {
 
   useFocusEffect(
     useCallback(() => {
-      if (!connection) return;
+      if (!connection || connection.kind === 'phone') return;
       let live = true;
       getStatus(connection).then(
         (value) => {
@@ -61,6 +61,9 @@ export default function LabelTab() {
         kind="secondary"
         onPress={() => router.push({ pathname: '/sonuc', params: { text: EXAMPLE } })}
       />
+      {connection?.kind === 'phone' ? (
+        <Notice>Fotoğraf okuma telefonda henüz hazır değil; içindekiler listesini yazarak kontrol edebilirsin.</Notice>
+      ) : null}
       {status ? (
         <Notice>
           {status.ai_available

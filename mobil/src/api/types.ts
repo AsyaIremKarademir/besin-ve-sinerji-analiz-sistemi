@@ -39,7 +39,7 @@ export type ReadResult = { text: string; has_unreadable: boolean; requests_left:
 
 export type Warning = {
   kind: string;
-  severity: 'high' | 'medium' | 'low' | 'info';
+  severity: 'high' | 'medium' | 'low' | 'info' | 'good';
   message: string;
   ingredients: string[];
   source_ids: number[];

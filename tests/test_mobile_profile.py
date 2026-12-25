@@ -1,21 +1,18 @@
 from __future__ import annotations
 
 import dataclasses
-import json
 import random
-import shutil
-import subprocess
 
 import pytest
 from fastapi.testclient import TestClient
 
 from besin_sinerji.api.server import KEY_HEADER, create_app
-from besin_sinerji.config import PROJECT_ROOT, load_settings
+from besin_sinerji.config import load_settings
 from besin_sinerji.data.condition_repository import list_conditions
 from besin_sinerji.data.db import get_connection
 from besin_sinerji.data.schema import ACTIVITY_LEVELS, ALLERGENS, DIET_PATTERNS, GOALS
+from tests.mobile_runner import phone
 
-RUNNER = PROJECT_ROOT / "mobil" / "test" / "run.mjs"
 KEY = "deneme"
 BASE = {
     "display_name": "Deneme",
@@ -59,21 +56,8 @@ VALID = [
 ]
 
 
-def phone(calls: list[list]) -> list[dict]:
-    result = subprocess.run(
-        ["node", "--no-warnings", str(RUNNER)],
-        input=json.dumps(calls).encode(),
-        capture_output=True,
-        timeout=60,
-    )
-    assert result.returncode == 0, result.stderr.decode(errors="replace")
-    return json.loads(result.stdout)
-
-
 @pytest.fixture(scope="module")
 def computer(tmp_path_factory):
-    if shutil.which("node") is None:
-        pytest.skip("Node.js kurulu değil")
     folder = tmp_path_factory.mktemp("mobil")
     settings = load_settings(env_file=folder / "olmayan.env")
     settings = dataclasses.replace(settings, db_path=folder / "deneme.db", gemini_api_key=None)
