@@ -1,5 +1,9 @@
 import { File, Paths } from 'expo-file-system';
 
+import * as phone from '@/core/api';
+import { ApiError } from '@/core/errors';
+import { databases } from '@/db/database';
+
 import type { Connection } from './connection';
 import type {
   DayData,
@@ -24,15 +28,6 @@ export type Status = {
   chat_ai: boolean;
   save_history: boolean;
 };
-
-export class ApiError extends Error {
-  constructor(
-    message: string,
-    readonly status: number,
-  ) {
-    super(message);
-  }
-}
 
 const TIMEOUT_MS = 10000;
 const UNREACHABLE =
@@ -72,6 +67,18 @@ export async function call<T>(
   throw new ApiError(detail, response.status);
 }
 
+async function onPhone<A extends unknown[], T>(
+  task: (dbs: Awaited<ReturnType<typeof databases>>, ...args: A) => Promise<T>,
+  ...args: A
+): Promise<T> {
+  try {
+    return await task(await databases(), ...args);
+  } catch (e) {
+    if (!(e instanceof ApiError)) console.warn('Telefonda işlem başarısız', String(e));
+    throw e;
+  }
+}
+
 export function errorText(error: unknown): string {
   return error instanceof ApiError ? error.message : 'Beklenmeyen bir hata oldu. Tekrar dene.';
 }
@@ -85,14 +92,17 @@ export function getFacts(connection: Connection): Promise<FactsData> {
 }
 
 export function getOptions(connection: Connection): Promise<Options> {
+  if (connection.kind === 'phone') return onPhone(phone.options);
   return call<Options>(connection, '/options');
 }
 
 export function getProfiles(connection: Connection): Promise<Profile[]> {
+  if (connection.kind === 'phone') return onPhone(phone.profiles);
   return call<Profile[]>(connection, '/profiles');
 }
 
 export function saveProfile(connection: Connection, input: ProfileInput, id?: number): Promise<SavedProfile> {
+  if (connection.kind === 'phone') return onPhone(phone.saveProfile, input, id);
   return call<SavedProfile>(connection, id === undefined ? '/profiles' : `/profiles/${id}`, {
     method: id === undefined ? 'POST' : 'PUT',
     headers: { 'Content-Type': 'application/json' },
@@ -175,7 +185,10 @@ export async function downloadWeek(
     );
   } catch (e) {
     console.warn(`Rapor indirilemedi: ${kind}`, String(e));
-    throw new ApiError(controller.signal.aborted ? SLOW : 'Rapor indirilemedi. Bağlantıyı kontrol edip tekrar dene.', 0);
+    throw new ApiError(
+      controller.signal.aborted ? SLOW : 'Rapor indirilemedi. Bağlantıyı kontrol edip tekrar dene.',
+      0,
+    );
   } finally {
     clearTimeout(timer);
   }
@@ -198,9 +211,11 @@ export function exportProfile(connection: Connection, profileId: number): Promis
 }
 
 export function getDetails(connection: Connection, profileId: number): Promise<ProfileDetails> {
+  if (connection.kind === 'phone') return onPhone(phone.details, profileId);
   return call<ProfileDetails>(connection, `/profiles/${profileId}/details`);
 }
 
 export function deleteProfile(connection: Connection, profileId: number): Promise<unknown> {
+  if (connection.kind === 'phone') return onPhone(phone.deleteProfile, profileId);
   return call(connection, `/profiles/${profileId}`, { method: 'DELETE' });
 }

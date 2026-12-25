@@ -31,7 +31,7 @@ export default function ProfileTab() {
       let live = true;
       Promise.all([
         profile ? getDetails(connection, profile.id) : Promise.resolve(undefined),
-        getStatus(connection),
+        connection.kind === 'phone' ? undefined : getStatus(connection),
       ]).then(
         ([details, status]) => live && setLoaded({ key, details, status }),
         (e) => live && setLoaded({ key, error: errorText(e) }),
