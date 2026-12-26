@@ -1,8 +1,11 @@
+import Constants from 'expo-constants';
 import { File, Paths } from 'expo-file-system';
 
 import * as phone from '@/core/api';
+import { today } from '@/core/day';
 import type { Gemini } from '@/core/gemini';
 import { ApiError } from '@/core/errors';
+import * as records from '@/core/history';
 import * as meals from '@/core/meals';
 import { databases } from '@/db/database';
 
@@ -96,7 +99,7 @@ async function phoneStatus(): Promise<Status> {
     ai_available: key !== null,
     requests_left: await onPhone(phone.requestsLeft),
     daily_limit: phone.DAILY_REQUEST_LIMIT,
-    chat_ai: false,
+    chat_ai: key !== null,
     save_history: false,
   };
 }
@@ -170,8 +173,16 @@ export async function explainLabel(connection: Connection, profileId: number, te
 
 const CHAT_TIMEOUT_MS = 90000;
 
-export function sendMeal(connection: Connection, profileId: number, text: string, save: boolean): Promise<MealReply> {
-  if (connection.kind === 'phone') return onPhone(meals.sendMeal, profileId, text, save);
+export async function sendMeal(
+  connection: Connection,
+  profileId: number,
+  text: string,
+  save: boolean,
+): Promise<MealReply> {
+  if (connection.kind === 'phone') {
+    const key = await loadGeminiKey();
+    return onPhone(meals.sendMeal, profileId, text, save, key ? { key } : undefined);
+  }
   return call<MealReply>(
     connection,
     '/meals/chat',
@@ -190,6 +201,7 @@ export function clearChat(connection: Connection, profileId: number): Promise<un
 }
 
 export function getToday(connection: Connection, profileId: number): Promise<DayData> {
+  if (connection.kind === 'phone') return onPhone(today, profileId);
   return call<DayData>(connection, `/profiles/${profileId}/today`);
 }
 
@@ -226,18 +238,22 @@ export async function downloadWeek(
 }
 
 export function getHistory(connection: Connection, profileId: number): Promise<HistoryEntry[]> {
+  if (connection.kind === 'phone') return onPhone(records.history, profileId);
   return call<HistoryEntry[]>(connection, `/profiles/${profileId}/history`);
 }
 
 export function deleteHistory(connection: Connection, profileId: number): Promise<{ deleted: number }> {
+  if (connection.kind === 'phone') return onPhone(records.deleteHistory, profileId);
   return call<{ deleted: number }>(connection, `/profiles/${profileId}/history`, { method: 'DELETE' });
 }
 
 export function deleteMeal(connection: Connection, profileId: number, mealId: number): Promise<unknown> {
+  if (connection.kind === 'phone') return onPhone(records.deleteMeal, profileId, mealId);
   return call(connection, `/profiles/${profileId}/history/${mealId}`, { method: 'DELETE' });
 }
 
 export function exportProfile(connection: Connection, profileId: number): Promise<unknown> {
+  if (connection.kind === 'phone') return onPhone(records.exportData, profileId, Constants.expoConfig?.version ?? '');
   return call(connection, `/profiles/${profileId}/export`);
 }
 

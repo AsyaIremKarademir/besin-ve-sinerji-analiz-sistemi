@@ -47,17 +47,30 @@ export function repeatsWholeMeal(previous: MealParse, change: MealParse, mention
   return old.length > 0 && added.length - withoutRepeats(old, added, change, mentioned).length === old.length;
 }
 
-export function mergeMeals(previous: MealParse, change: MealParse, mentioned: Set<number>): MealParse {
-  const merged = groups(previous.items);
-  for (const group of withoutRepeats(merged, groups(change.items), change, mentioned)) {
-    const spot = merged.findIndex((old) => isFilledBy(old, group));
+export function mergeMeals(
+  previous: MealParse,
+  change: MealParse,
+  mentioned: Set<number>,
+  removed: string[] = [],
+  correct = false,
+): MealParse {
+  const names = new Set(removed.filter((name) => name.trim()).map(key));
+  const isRemoved = ([lead]: Group) =>
+    [lead.label, lead.foodName, lead.written].some((name) => name && names.has(key(name)));
+  const merged = groups(previous.items).filter((group) => !isRemoved(group));
+  const added = groups(change.items);
+  for (const group of correct ? added : withoutRepeats(merged, added, change, mentioned)) {
+    const spot = merged.findIndex((old) => isFilledBy(old, group) || (correct && sameFood(old, group)));
     if (spot < 0) merged.push(group);
     else merged[spot] = group;
   }
+  const takesTime = previous.mealTime === 'unknown' || (correct && change.mealTime !== 'unknown');
   return {
     rawText: [...`${previous.rawText}, ${change.rawText}`].slice(0, MEAL_TEXT_MAX_LENGTH).join('').trim(),
-    mealTime: previous.mealTime === 'unknown' ? change.mealTime : previous.mealTime,
+    mealTime: takesTime ? change.mealTime : previous.mealTime,
     items: merged.flat(),
-    unrecognized: [...new Set([...previous.unrecognized, ...change.unrecognized])],
+    unrecognized: [
+      ...new Set([...previous.unrecognized.filter((word) => !names.has(key(word))), ...change.unrecognized]),
+    ],
   };
 }

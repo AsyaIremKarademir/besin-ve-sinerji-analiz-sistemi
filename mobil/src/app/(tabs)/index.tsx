@@ -1,5 +1,6 @@
+import { router, useFocusEffect } from 'expo-router';
 import { useHeaderHeight } from 'expo-router/react-navigation';
-import { type ComponentRef, useRef, useState } from 'react';
+import { type ComponentRef, useCallback, useRef, useState } from 'react';
 import {
   ActivityIndicator,
   KeyboardAvoidingView,
@@ -13,6 +14,7 @@ import {
 } from 'react-native';
 
 import { type ChatMessage, useChat } from '@/api/chat-context';
+import { loadGeminiKey } from '@/api/gemini-key';
 import type { MealReply } from '@/api/types';
 import { useConnection } from '@/api/connection-context';
 import { useProfiles } from '@/api/profile-context';
@@ -40,7 +42,14 @@ export default function MealTab() {
   const chat = useChat();
   const { connection } = useConnection();
   const [text, setText] = useState('');
+  const [needsKey, setNeedsKey] = useState(false);
   const scroll = useRef<ComponentRef<typeof ScrollView>>(null);
+
+  useFocusEffect(
+    useCallback(() => {
+      if (connection?.kind === 'phone') loadGeminiKey().then((key) => setNeedsKey(key === null));
+    }, [connection]),
+  );
 
   if (!profile) return <NoProfile text="Öğün analizi için önce bir profil oluştur." />;
   const messages = chat.messages(profile.id);
@@ -74,7 +83,10 @@ export default function MealTab() {
                 key={example}
                 accessibilityRole="button"
                 onPress={() => send(example)}
-                style={({ pressed }) => [styles.example, { borderColor: p.rule, backgroundColor: p.card, opacity: pressed ? 0.7 : 1 }]}>
+                style={({ pressed }) => [
+                  styles.example,
+                  { borderColor: p.rule, backgroundColor: p.card, opacity: pressed ? 0.7 : 1 },
+                ]}>
                 <Text style={[styles.body, { color: p.ink }]}>{example}</Text>
               </Pressable>
             ))}
@@ -83,6 +95,14 @@ export default function MealTab() {
                 Sohbet asistanı kapalı: bilgisayardaki .env dosyasına GEMINI_API_KEY eklenirse doğal dilde sohbet
                 açılır.
               </Text>
+            ) : null}
+            {connection?.kind === 'phone' && needsKey ? (
+              <Pressable accessibilityRole="button" onPress={() => router.push('/anahtar')} style={styles.keyHint}>
+                <Text style={[styles.small, { color: p.mute }]}>
+                  Öğünün anahtarsız da hesaplanır. Yapay zekâyla sohbet ederek anlatmak istersen{' '}
+                  <Text style={[styles.underline, { color: p.ink }]}>Gemini anahtarını ekle</Text>.
+                </Text>
+              </Pressable>
             ) : null}
             <Disclaimer />
           </>
@@ -224,6 +244,7 @@ const styles = StyleSheet.create({
   user: { alignSelf: 'flex-end', maxWidth: '85%', borderRadius: 14, padding: 12 },
   bot: { gap: 12 },
   pending: { flexDirection: 'row', alignItems: 'center', gap: 10 },
+  keyHint: { minHeight: 44, justifyContent: 'center' },
   clear: { alignSelf: 'center', minHeight: 44, justifyContent: 'center', paddingHorizontal: 12 },
   composer: { borderTopWidth: 1, paddingHorizontal: 12, paddingTop: 6, paddingBottom: 10, gap: 6 },
   saveRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },

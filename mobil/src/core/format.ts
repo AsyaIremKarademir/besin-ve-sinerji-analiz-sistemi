@@ -39,3 +39,7 @@ export function localDay(moment = new Date()): string {
   const pad = (value: number) => String(value).padStart(2, '0');
   return `${moment.getFullYear()}-${pad(moment.getMonth() + 1)}-${pad(moment.getDate())}`;
 }
+
+export function localTime(moment: Date): string {
+  return [moment.getHours(), moment.getMinutes()].map((value) => String(value).padStart(2, '0')).join(':');
+}

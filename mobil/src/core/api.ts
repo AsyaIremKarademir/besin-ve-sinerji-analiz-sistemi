@@ -10,6 +10,7 @@ import type {
   Warning,
 } from '@/api/types';
 
+import { forgetSession } from './chat-session';
 import { activeCodes, conditionsInNote, type HealthCondition, listConditions, PREGNANCY } from './conditions';
 import type { Databases } from './database';
 import { ApiError } from './errors';
@@ -27,7 +28,6 @@ import {
   saveExplanations,
   sourceLink,
 } from './label-store';
-import { forgetMeals } from './meals';
 import {
   ACTIVITY_EXAMPLES,
   ACTIVITY_LABELS,
@@ -120,7 +120,7 @@ export async function details({ catalog, user }: Databases, id: number): Promise
 
 export async function deleteProfile({ user }: Databases, id: number): Promise<{ ok: true }> {
   await removeProfile(user, id);
-  forgetMeals(id);
+  forgetSession(id);
   return { ok: true };
 }
 

@@ -9,7 +9,8 @@ registerHooks({
   },
 });
 
-const api = { ...(await import('../src/core/api.ts')), ...(await import('../src/core/meals.ts')) };
+const api = {};
+for (const name of ['api', 'meals', 'day', 'history']) Object.assign(api, await import(`../src/core/${name}.ts`));
 const { USER_MIGRATIONS } = await import('../src/db/user-schema.ts');
 
 function wrap(db) {

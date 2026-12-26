@@ -60,11 +60,10 @@ export function similarity(a: string, b: string): number {
   return ratioOf(matchingLetters(a, b, positions(b)), a.length + b.length);
 }
 
-export function closestMatch(word: string, candidates: Iterable<string>, cutoff: number): string | null {
+export function closeMatches(word: string, candidates: Iterable<string>, cutoff: number, limit: number): string[] {
   const letters = count(word);
   const inWord = positions(word);
-  let best: string | null = null;
-  let bestRatio = 0;
+  const found: { candidate: string; ratio: number }[] = [];
   for (const candidate of candidates) {
     const total = candidate.length + word.length;
     if (ratioOf(Math.min(candidate.length, word.length), total) < cutoff) continue;
@@ -72,11 +71,14 @@ export function closestMatch(word: string, candidates: Iterable<string>, cutoff:
     for (const [letter, times] of count(candidate)) shared += Math.min(times, letters.get(letter) ?? 0);
     if (ratioOf(shared, total) < cutoff) continue;
     const ratio = ratioOf(matchingLetters(candidate, word, inWord), total);
-    if (ratio < cutoff) continue;
-    if (best === null || ratio > bestRatio || (ratio === bestRatio && candidate > best)) {
-      best = candidate;
-      bestRatio = ratio;
-    }
+    if (ratio >= cutoff) found.push({ candidate, ratio });
   }
-  return best;
+  return found
+    .sort((a, b) => b.ratio - a.ratio || (a.candidate < b.candidate ? 1 : -1))
+    .slice(0, limit)
+    .map(({ candidate }) => candidate);
+}
+
+export function closestMatch(word: string, candidates: Iterable<string>, cutoff: number): string | null {
+  return closeMatches(word, candidates, cutoff, 1)[0] ?? null;
 }

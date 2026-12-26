@@ -42,7 +42,7 @@ const SUFFIXES = (
   .split(' ')
   .sort((a, b) => b.length - a.length);
 
-type Method = 'exact' | 'folded' | 'stem' | 'fuzzy' | 'unresolved' | FoodEstimate['kind'];
+type Method = 'llm' | 'exact' | 'folded' | 'stem' | 'fuzzy' | 'unresolved' | FoodEstimate['kind'];
 export type FoodMatch = {
   start: number;
   length: number;
@@ -112,7 +112,7 @@ export class FoodIndex {
   private readonly contents = new Map<number, number[]>();
   private readonly typical = new Map<string, Measures>();
   private readonly exact = new Map<string, Set<number>>();
-  private readonly folded = new Map<string, Set<number>>();
+  readonly folded = new Map<string, Set<number>>();
   private readonly unordered = new Map<string, Set<number>>();
   private readonly units = new Map<string, string>();
   private readonly families = new Map<string, Family>();
@@ -190,6 +190,19 @@ export class FoodIndex {
 
   private ingredient(id: number, root: string): string | null {
     return this.ingredientNames(id).find((name) => fold(name).split(' ').includes(root)) ?? null;
+  }
+
+  unitNamed(written: string): string {
+    return this.units.get(fold(normalizeTerm(written))) ?? written;
+  }
+
+  matchPhrase(words: string[]): FoodMatch | null {
+    const useful = words.filter((word) => !DESCRIPTORS.has(fold(word)));
+    const kept = useful.length ? useful : words;
+    const food = this.matchFood(kept, 0);
+    if (food?.length === kept.length) return this.withDefault(food, kept);
+    const estimate = this.matchEstimate(kept, 0);
+    return estimate?.foodIds.length && estimate.length === kept.length ? estimate : null;
   }
 
   matchUnit(tokens: string[], start: number): { unit: string; length: number } | null {

@@ -46,6 +46,8 @@ export function analysisSummary({ parse, meal, comparison, checks }: Analysis) {
   };
 }
 
+export type MealSummary = ReturnType<typeof analysisSummary>;
+
 export const triggeredRules = ({ pairs }: Analysis) =>
   pairs.map((match) => ({
     rule_id: match.rule.id,

@@ -10,6 +10,7 @@ import {
 } from './meal-estimate';
 import {
   parseQuantity,
+  type Portion,
   type PortionReason,
   type PortionStatus,
   resolvePortion,
@@ -47,6 +48,7 @@ export type ParsedItem = {
   candidates: { id: number; name: string }[];
   fuzzy: boolean;
   confidence: number;
+  quantity: number | null;
   unit: string | null;
   grams: number | null;
   portionStatus: PortionStatus;
@@ -216,13 +218,27 @@ function namesAKind(match: FoodMatch, words: string[]): boolean {
 }
 
 function build(index: FoodIndex, { match, words, pending, trailing }: Draft): ParsedItem[] {
-  const { estimate } = match;
-  const ambiguous = isAmbiguous(match);
-  const portionFood = estimate ? estimate.portionFoodId : ambiguous ? null : match.foodIds[0];
+  const { quantity, unit, vague, tokens } = pending;
+  const portionFood = match.estimate?.portionFoodId ?? (isAmbiguous(match) ? null : match.foodIds[0]);
   const portions = portionFood === null ? null : (index.portions.get(portionFood) ?? new Map<string, number>());
   const derived = portionFood === null ? new Map() : index.measures(portionFood);
-  const portion = resolvePortion(pending.quantity, pending.unit, portions, pending.vague, derived);
-  const parts: [number | null, number][] = ambiguous
+  return buildItems(index, match, resolvePortion(quantity, unit, portions, vague, derived), {
+    text: (trailing ? [...words, ...tokens] : [...tokens, ...words]).join(' '),
+    written: words.join(' '),
+    quantity,
+    unit,
+    knownUnits: [...(portions?.keys() ?? [])].sort(),
+  });
+}
+
+export function buildItems(
+  index: FoodIndex,
+  match: FoodMatch,
+  portion: Portion,
+  source: Pick<ParsedItem, 'text' | 'written' | 'quantity' | 'unit' | 'knownUnits'>,
+): ParsedItem[] {
+  const { estimate } = match;
+  const parts: [number | null, number][] = isAmbiguous(match)
     ? [[null, 1]]
     : estimate
       ? estimateParts(estimate)
@@ -231,19 +247,16 @@ function build(index: FoodIndex, { match, words, pending, trailing }: Draft): Pa
     const { grams, status, note, reason } = splitPortion(portion, share);
     const name = foodId === null ? null : index.names.get(foodId)!;
     return {
-      text: (trailing ? [...words, ...pending.tokens] : [...pending.tokens, ...words]).join(' '),
+      ...source,
       foodId,
       foodName: name,
       candidates: (foodId === null ? match.foodIds : [foodId]).map((id) => ({ id, name: index.names.get(id)! })),
       fuzzy: foodId !== null && match.method === 'fuzzy',
       confidence: match.confidence,
-      unit: pending.unit,
       grams,
       portionStatus: status,
       portionNote: note,
       portionReason: reason,
-      written: words.join(' '),
-      knownUnits: [...(portions?.keys() ?? [])].sort(),
       label: name === null ? '' : estimateLabel(estimate, name),
       measured: foodId === null || index.isMeasured(foodId),
       estimate,

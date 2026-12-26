@@ -67,6 +67,15 @@ async function checkAllergies(catalog: Database, foods: EatenFood[], { allergies
   );
 }
 
+export function conflictsWithDiet(diet: string, tags: string[], allergens: Map<string, Certainty>): boolean {
+  if (diet === 'omnivore') return false;
+  const contains = (...codes: string[]) => codes.some((code) => allergens.get(code) === 'contains');
+  const seafood = contains('fish', 'shellfish');
+  const meat = tags.includes('heme_iron') && !seafood;
+  if (diet === 'pescatarian') return meat;
+  return meat || seafood || (diet === 'vegan' && contains('milk', 'egg'));
+}
+
 async function checkDiet(
   catalog: Database,
   foods: EatenFood[],
@@ -76,14 +85,9 @@ async function checkDiet(
   const ids = foods.map((f) => f.foodId);
   const tags = await tagsOf(catalog, ids);
   const allergens = await allergensOf(catalog, ids);
-  const conflicts = ({ foodId }: EatenFood) => {
-    const contains = (...codes: string[]) => codes.some((c) => allergens.get(foodId)?.get(c) === 'contains');
-    const seafood = contains('fish', 'shellfish');
-    const meat = tags.get(foodId)!.includes('heme_iron') && !seafood;
-    if (diet === 'pescatarian') return meat;
-    return meat || seafood || (diet === 'vegan' && contains('milk', 'egg'));
-  };
-  const labels = unique(foods.filter(conflicts).map((f) => f.label));
+  const labels = unique(
+    foods.filter((f) => conflictsWithDiet(diet, tags.get(f.foodId)!, allergens.get(f.foodId)!)).map((f) => f.label),
+  );
   if (!labels.length) return [];
   const message =
     `Profilinde ${DIET_NAMES[diet]} beslenme seçili, ancak ${labels.join(', ')} hayvansal kaynaklı içerik ` +
@@ -112,7 +116,9 @@ function checkUpperLimits({ nutrients }: Comparison): Reason[] {
     });
 }
 
-function isHigh(target: string, { values, grams }: EatenFood, thresholds: Map<string, Threshold>): boolean {
+type Amounts = Pick<EatenFood, 'values' | 'grams'>;
+
+function isHigh(target: string, { values, grams }: Amounts, thresholds: Map<string, Threshold>): boolean {
   const code = target.replace(/_high$/, '');
   const source = target === 'fiber_source' ? 'fiber' : code === 'salt' ? 'sodium' : code;
   const value = values.get(source) ?? null;
@@ -136,6 +142,19 @@ function bestTag({ targets, level }: ConditionRule, tags: Map<string, LabelTag>)
     if (stronger) best = tag;
   }
   return best;
+}
+
+export function isRestricted(
+  rules: ConditionRule[],
+  amounts: Amounts,
+  tags: Map<string, LabelTag>,
+  thresholds: Map<string, Threshold>,
+): boolean {
+  return rules.some((rule) =>
+    rule.target_type === 'nutrient'
+      ? rule.targets.some((target) => isHigh(target, amounts, thresholds))
+      : bestTag(rule, tags) !== null,
+  );
 }
 
 async function checkConditions(

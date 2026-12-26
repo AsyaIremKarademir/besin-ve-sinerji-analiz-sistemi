@@ -44,8 +44,12 @@ export default function GeminiKeyScreen() {
     <KeyboardAvoidingView style={styles.fill} behavior="padding">
       <ScrollView contentContainerStyle={styles.page} keyboardShouldPersistTaps="handled">
         <Text style={[styles.lead, { color: p.ink }]}>
-          Fotoğraf okuma ve “Yapay zekâya sor” özellikleri Google Gemini’yi kullanır. Bunun için kendi ücretsiz
-          anahtarını bir kez gir.
+          Öğün sohbeti, fotoğraf okuma ve “Yapay zekâya sor” özellikleri Google Gemini’yi kullanır. Bunun için kendi
+          ücretsiz anahtarını bir kez gir.
+        </Text>
+        <Text style={[styles.body, { color: p.mute }]}>
+          Öğün sohbetinde yazdığın mesajlar, öğününün besin değerleri ve günlük hedeflerin Google’a gönderilir.
+          Profilindeki hastalık ve alerji bilgisi gönderilmez; bu uyarıları uygulama telefonda kendisi hesaplar.
         </Text>
         {stored ? <Notice tone="good">Bu telefonda bir anahtar kayıtlı.</Notice> : null}
         <Field
@@ -73,4 +77,5 @@ const styles = StyleSheet.create({
   fill: { flex: 1 },
   page: { padding: 20, gap: 16 },
   lead: { fontSize: 16, lineHeight: 23 },
+  body: { fontSize: 14, lineHeight: 20 },
 });

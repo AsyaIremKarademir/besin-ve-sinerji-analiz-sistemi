@@ -1,8 +1,7 @@
-import type { MealCardData, MealReply, NutrientRow, Pair } from '@/api/types';
+import type { Macro, MealCardData, MealReply, NutrientRow, Pair } from '@/api/types';
 
 import { amount, capitalize, join, number, percent, round } from './format';
-import type { Reason } from './label-rules';
-import type { Analysis } from './meal-analysis';
+import type { Analysis, MealSummary } from './meal-analysis';
 import { inDirection, type PairMatch } from './meal-pairs';
 import { isKnown } from './meal-parser';
 import {
@@ -14,7 +13,7 @@ import {
   POSITION_LABELS,
   sectionText,
 } from './meal-response';
-import { contributions, type Meal, type NutrientComparison } from './nutrition';
+import { contributions, type MacroShare, type Meal, type NutrientComparison } from './nutrition';
 
 const COMPONENT_LABELS: Record<string, string> = {
   nonheme_iron: 'bitkisel demir',
@@ -41,18 +40,36 @@ const CARD_NUTRIENTS = 8;
 const MAIN_SOURCE_SHARE = 0.25;
 const HIDDEN_TOP_NUTRIENTS = ['sodium', 'carbohydrate', 'fat'];
 
-const ruleText = ({ rule }: PairMatch) => [rule.effect_text, rule.suggestion_text].filter(Boolean).join(' ');
+const pairText = ({ rule }: PairMatch) => [rule.effect_text, rule.suggestion_text].filter(Boolean).join(' ');
 
-function nutrientView(n: NutrientComparison): NutrientRow {
-  const share = n.percent_of_target!;
+export function nutrientView(n: NutrientComparison): NutrientRow {
+  const isLimit = n.code === 'sodium' && n.percent_of_upper !== null;
+  const share = isLimit ? n.percent_of_upper : n.percent_of_target;
+  const name = isLimit ? `${n.name}, üst sınır` : n.name;
+  if (n.amount === null) return { name, value: 'veri yok', percent: null, percent_text: '–', tone: '', missing: true };
   return {
-    name: n.name,
-    value: amount(n.amount!, n.unit) + (n.is_partial ? '*' : ''),
+    name,
+    value: amount(n.amount, n.unit) + (n.is_partial ? '*' : ''),
     percent: share,
-    percent_text: percent(share),
-    tone: share >= 100 ? 'full' : '',
+    percent_text: share === null ? '–' : percent(share),
+    tone: isLimit ? 'warn' : share !== null && share >= 100 ? 'full' : '',
     missing: false,
   };
+}
+
+export const macroRows = (macros: MacroShare[]): Macro[] =>
+  macros.map((m) => ({
+    code: m.code,
+    name: MACRO_LABELS[m.code],
+    percent: m.percent_of_energy,
+    position: m.position && POSITION_LABELS[m.position],
+  }));
+
+function topNutrients(nutrients: NutrientComparison[]): Pick<MealCardData, 'top' | 'partial'> {
+  const top = byPercent(nutrients)
+    .filter((n) => n.percent_of_target !== null && !HIDDEN_TOP_NUTRIENTS.includes(n.code))
+    .slice(0, CARD_NUTRIENTS);
+  return { top: top.map(nutrientView), partial: top.some((n) => n.is_partial) };
 }
 
 function pairFoods({ tagFoods }: PairMatch, component: string, meal: Meal): string[] {
@@ -77,22 +94,21 @@ function pairOf(match: PairMatch, meal: Meal): Pair {
     link: LINK_LABELS[rule.direction],
     first: side(first, rule.component_a),
     second: side(second, rule.component_b),
-    text: ruleText(match),
+    text: pairText(match),
     evidence: capitalize(EVIDENCE_LABELS[rule.evidence_level]),
     source_ids: rule.source_ids,
   };
 }
 
-const isHint = ({ kind, severity }: Reason) => kind === 'condition' && severity === 'low';
-const warningText = ({ message, source_ids }: Reason) =>
+type SavedWarning = MealSummary['warnings'][number];
+
+const isHint = ({ kind, severity }: SavedWarning) => kind === 'condition' && severity === 'low';
+const warningText = ({ message, source_ids }: SavedWarning) =>
   capitalize(message + (source_ids.length ? ` (kaynak ${source_ids.join(', ')})` : ''));
 
 function mealCard({ parse, meal, comparison, pairs, checks }: Analysis): MealCardData {
   const statuses = new Map(parse.items.filter(isKnown).map((i) => [i.label, i.portionStatus]));
   const { kcal, percent_of_mid } = comparison.energy;
-  const top = byPercent(comparison.nutrients)
-    .filter((n) => n.percent_of_target !== null && !HIDDEN_TOP_NUTRIENTS.includes(n.code))
-    .slice(0, CARD_NUTRIENTS);
   return {
     meal_time: MEAL_TIME_LABELS[parse.mealTime],
     food_count: meal.foods.length,
@@ -111,21 +127,39 @@ function mealCard({ parse, meal, comparison, pairs, checks }: Analysis): MealCar
     }),
     alerts: [
       ...checks.warnings.filter((w) => !isHint(w)).map(warningText),
-      ...inDirection(pairs, 'caution').map((m) => capitalize(ruleText(m))),
+      ...inDirection(pairs, 'caution').map((m) => capitalize(pairText(m))),
     ],
     hints: checks.warnings.filter(isHint).map(warningText),
-    macros: comparison.macros.map((m) => ({
-      code: m.code,
-      name: MACRO_LABELS[m.code],
-      percent: m.percent_of_energy,
-      position: m.position && POSITION_LABELS[m.position],
-    })),
-    top: top.map(nutrientView),
-    partial: top.some((n) => n.is_partial),
+    macros: macroRows(comparison.macros),
+    ...topNutrients(comparison.nutrients),
     pairs: Object.keys(LINK_LABELS).flatMap((direction) =>
       inDirection(pairs, direction).map((match) => pairOf(match, meal)),
     ),
-    context: [...inDirection(pairs, 'context').map(ruleText), ...checks.favors.map((w) => w.message)],
+    context: [...inDirection(pairs, 'context').map(pairText), ...checks.favors.map((w) => w.message)],
+  };
+}
+
+export function savedCard(summary: MealSummary, mealTime: string): MealCardData | null {
+  if (!summary.items.length) return null;
+  return {
+    meal_time: MEAL_TIME_LABELS[mealTime],
+    food_count: summary.items.length,
+    total_g: summary.total_g,
+    kcal: summary.energy.kcal,
+    percent_of_need: summary.energy.percent_of_mid,
+    foods: summary.items.map((item) => ({
+      name: capitalize(item.label),
+      grams: item.amount_g,
+      estimated: false,
+      kcal: null,
+      share: null,
+    })),
+    alerts: summary.warnings.filter((w) => !isHint(w)).map(warningText),
+    hints: summary.warnings.filter(isHint).map(warningText),
+    macros: macroRows(summary.macros),
+    ...topNutrients(Object.values(summary.nutrients)),
+    pairs: [],
+    context: [],
   };
 }
 
@@ -154,14 +188,18 @@ function nutrientTable({ comparison }: Analysis): MealReply['nutrients'] {
   }));
 }
 
-export function mealReply(analysis: Analysis, saved: boolean): MealReply {
-  const { sections, citations } = analysis.response;
-  const notes = sections.find((s) => s.key === 'notes');
-  const remarks = sections
+export function ruleText({ response }: Analysis, note: string | null): string {
+  const remarks = response.sections
     .filter((s) => s.key === 'clarify' || s.key === 'estimates')
     .map(({ title, lines }) => `**${title}**\n\n${bulletList(lines)}`);
+  return [...(note ? [note] : []), ...remarks].join('\n\n') || 'Yazdıklarını şöyle hesapladım:';
+}
+
+export function mealReply(analysis: Analysis, text: string, saved: boolean): MealReply {
+  const { sections, citations } = analysis.response;
+  const notes = sections.find((s) => s.key === 'notes');
   return {
-    text: remarks.join('\n\n') || 'Yazdıklarını şöyle hesapladım:',
+    text,
     card: mealCard(analysis),
     breakdown: breakdown(analysis),
     nutrients: nutrientTable(analysis),
