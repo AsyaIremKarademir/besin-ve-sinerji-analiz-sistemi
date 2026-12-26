@@ -6,7 +6,6 @@ import { ActivityIndicator, Alert, Pressable, RefreshControl, ScrollView, StyleS
 
 import { useChat } from '@/api/chat-context';
 import { deleteHistory, deleteMeal, errorText, exportProfile, getHistory } from '@/api/client';
-import { useConnection } from '@/api/connection-context';
 import { useProfiles } from '@/api/profile-context';
 import type { HistoryEntry } from '@/api/types';
 import { Expander } from '@/components/bits';
@@ -21,7 +20,6 @@ type Loaded = { key: string; entries?: HistoryEntry[]; error?: string };
 
 export default function HistoryTab() {
   const p = usePalette();
-  const { connection } = useConnection();
   const { profile } = useProfiles();
   const { changes } = useChat();
   const [loaded, setLoaded] = useState<Loaded | null>(null);
@@ -32,19 +30,19 @@ export default function HistoryTab() {
 
   useFocusEffect(
     useCallback(() => {
-      if (!connection || !profile) return;
+      if (!profile) return;
       let live = true;
-      getHistory(connection, profile.id).then(
+      getHistory(profile.id).then(
         (entries) => live && setLoaded({ key, entries }),
         (e) => live && setLoaded({ key, error: errorText(e) }),
       );
       return () => {
         live = false;
       };
-    }, [connection, profile, key]),
+    }, [profile, key]),
   );
 
-  if (!profile || !connection) return <NoProfile text="Geçmişi görmek için bir profil oluştur." />;
+  if (!profile) return <NoProfile text="Geçmişi görmek için bir profil oluştur." />;
   const entries = loaded?.entries ?? [];
   const reload = () => setRound((r) => r + 1);
 
@@ -52,7 +50,7 @@ export default function HistoryTab() {
     setExporting(true);
     setMessage(null);
     try {
-      const data = await exportProfile(connection, profile.id);
+      const data = await exportProfile(profile.id);
       const file = new File(Paths.cache, `besin_sinerji_profil_${profile.id}.json`);
       await file.write(JSON.stringify(data, null, 2));
       if (await Sharing.isAvailableAsync()) {
@@ -75,7 +73,7 @@ export default function HistoryTab() {
         style: 'destructive',
         onPress: async () => {
           try {
-            const { deleted } = await deleteHistory(connection, profile.id);
+            const { deleted } = await deleteHistory(profile.id);
             setMessage(`${deleted} öğün silindi.`);
             reload();
           } catch (e) {
@@ -93,7 +91,7 @@ export default function HistoryTab() {
         style: 'destructive',
         onPress: async () => {
           try {
-            await deleteMeal(connection, profile.id, entry.id);
+            await deleteMeal(profile.id, entry.id);
             reload();
           } catch (e) {
             setMessage(errorText(e));

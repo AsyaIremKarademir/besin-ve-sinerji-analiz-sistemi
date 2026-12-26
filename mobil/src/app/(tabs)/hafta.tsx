@@ -5,8 +5,7 @@ import { useCallback, useState } from 'react';
 import { ActivityIndicator, Pressable, RefreshControl, ScrollView, StyleSheet, Text, View } from 'react-native';
 
 import { useChat } from '@/api/chat-context';
-import { downloadWeek, errorText, getWeek } from '@/api/client';
-import { useConnection } from '@/api/connection-context';
+import { createWeekFile, errorText, getWeek } from '@/api/client';
 import { useProfiles } from '@/api/profile-context';
 import type { WeekData } from '@/api/types';
 import { format, Meter, Panel, SubTitle, toneFill } from '@/components/bits';
@@ -23,7 +22,6 @@ const MIME: Record<Kind, string> = { pdf: 'application/pdf', csv: 'text/csv' };
 
 export default function WeekTab() {
   const p = usePalette();
-  const { connection } = useConnection();
   const { profile } = useProfiles();
   const { changes, save } = useChat();
   const [start, setStart] = useState<string | null>(null);
@@ -35,20 +33,20 @@ export default function WeekTab() {
 
   useFocusEffect(
     useCallback(() => {
-      if (!connection || !profile) return;
+      if (!profile) return;
       let live = true;
       const profileId = profile.id;
-      getWeek(connection, profileId, start).then(
+      getWeek(profileId, start).then(
         (week) => live && setLoaded({ key, profileId, week }),
         (e) => live && setLoaded({ key, profileId, error: errorText(e) }),
       );
       return () => {
         live = false;
       };
-    }, [connection, profile, start, key]),
+    }, [profile, start, key]),
   );
 
-  if (!profile || !connection) return <NoProfile text="Haftalık listeyi görmek için bir profil oluştur." />;
+  if (!profile) return <NoProfile text="Haftalık listeyi görmek için bir profil oluştur." />;
   const current = loaded?.profileId === profile.id ? loaded : null;
   const week = current?.week;
 
@@ -57,7 +55,7 @@ export default function WeekTab() {
     setSharing(kind);
     setMessage(null);
     try {
-      const file = await downloadWeek(connection, profile.id, week.start, kind);
+      const file = await createWeekFile(profile.id, week.start, kind);
       if (await Sharing.isAvailableAsync()) {
         await Sharing.shareAsync(file.uri, { mimeType: MIME[kind], dialogTitle: 'Haftalık rapor' });
       } else {
@@ -129,7 +127,11 @@ function WeekPicker({ week, onPick }: { week: WeekData; onPick: (start: string) 
   const at = week.weeks.findIndex((w) => w.start === week.start);
   const older = week.weeks[at + 1];
   const newer = week.weeks[at - 1];
-  const arrow = (target: WeekData['weeks'][number] | undefined, label: string, icon: 'chevron-back' | 'chevron-forward') => (
+  const arrow = (
+    target: WeekData['weeks'][number] | undefined,
+    label: string,
+    icon: 'chevron-back' | 'chevron-forward',
+  ) => (
     <Pressable
       accessibilityRole="button"
       accessibilityLabel={label}

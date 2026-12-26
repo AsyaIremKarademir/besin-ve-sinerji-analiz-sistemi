@@ -2,13 +2,11 @@ import * as SecureStore from 'expo-secure-store';
 import { createContext, type ReactNode, use, useEffect, useState } from 'react';
 
 import { deleteProfile, errorText, getOptions, getProfiles, saveProfile } from './client';
-import type { Connection } from './connection';
-import { useConnection } from './connection-context';
 import type { Options, Profile, ProfileInput, SavedProfile } from './types';
 
 const SELECTED_KEY = 'secili_profil';
 
-type Loaded = { connection: Connection; round: number; options?: Options; profiles?: Profile[]; error?: string };
+type Loaded = { round: number; options?: Options; profiles?: Profile[]; error?: string };
 
 type ProfileState = {
   options: Options | null;
@@ -25,7 +23,6 @@ type ProfileState = {
 const ProfileContext = createContext<ProfileState | null>(null);
 
 export function ProfileProvider({ children }: { children: ReactNode }) {
-  const { connection } = useConnection();
   const [round, setRound] = useState(0);
   const [loaded, setLoaded] = useState<Loaded | null>(null);
   const [selectedId, setSelectedId] = useState<number | null>(null);
@@ -35,19 +32,17 @@ export function ProfileProvider({ children }: { children: ReactNode }) {
   }, []);
 
   useEffect(() => {
-    if (!connection) return;
     let live = true;
-    Promise.all([getOptions(connection), getProfiles(connection)]).then(
-      ([options, profiles]) => live && setLoaded({ connection, round, options, profiles }),
-      (e) => live && setLoaded({ connection, round, error: errorText(e) }),
+    Promise.all([getOptions(), getProfiles()]).then(
+      ([options, profiles]) => live && setLoaded({ round, options, profiles }),
+      (e) => live && setLoaded({ round, error: errorText(e) }),
     );
     return () => {
       live = false;
     };
-  }, [connection, round]);
+  }, [round]);
 
-  const current = loaded && loaded.connection === connection ? loaded : null;
-  const profiles = current?.profiles ?? [];
+  const profiles = loaded?.profiles ?? [];
   const profile = profiles.find((p) => p.id === selectedId) ?? profiles[0] ?? null;
 
   const select = (id: number) => {
@@ -56,8 +51,7 @@ export function ProfileProvider({ children }: { children: ReactNode }) {
   };
 
   const save = async (input: ProfileInput, id?: number) => {
-    if (!connection) throw new Error('Bağlantı yok');
-    const saved = await saveProfile(connection, input, id);
+    const saved = await saveProfile(input, id);
     setLoaded((old) =>
       old?.profiles
         ? {
@@ -74,19 +68,18 @@ export function ProfileProvider({ children }: { children: ReactNode }) {
   };
 
   const remove = async (id: number) => {
-    if (!connection) throw new Error('Bağlantı yok');
-    await deleteProfile(connection, id);
+    await deleteProfile(id);
     setLoaded((old) => (old?.profiles ? { ...old, profiles: old.profiles.filter((p) => p.id !== id) } : old));
   };
 
   return (
     <ProfileContext
       value={{
-        options: current?.options ?? null,
+        options: loaded?.options ?? null,
         profiles,
         profile,
-        loading: !!connection && (!current || current.round !== round),
-        error: current?.error ?? null,
+        loading: loaded?.round !== round,
+        error: loaded?.error ?? null,
         reload: () => setRound((r) => r + 1),
         select,
         save,

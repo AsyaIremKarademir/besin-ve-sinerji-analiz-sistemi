@@ -2,7 +2,7 @@ import Constants from 'expo-constants';
 import { File, Paths } from 'expo-file-system';
 import { printToFileAsync } from 'expo-print';
 
-import * as phone from '@/core/api';
+import * as core from '@/core/api';
 import { today } from '@/core/day';
 import type { Gemini } from '@/core/gemini';
 import { ApiError } from '@/core/errors';
@@ -11,7 +11,6 @@ import * as meals from '@/core/meals';
 import { week, weekCsv, weekHtml } from '@/core/week';
 import { databases } from '@/db/database';
 
-import type { Connection } from './connection';
 import { loadGeminiKey } from './gemini-key';
 import { photoForReading } from './photo';
 import type {
@@ -29,200 +28,93 @@ import type {
   WeekData,
 } from './types';
 
-export type Status = {
-  ok: boolean;
-  ai_available: boolean;
-  requests_left: number;
-  daily_limit: number;
-  chat_ai: boolean;
-  save_history: boolean;
-};
+export type Status = { ai_available: boolean; requests_left: number; daily_limit: number };
 
-const TIMEOUT_MS = 10000;
-const UNREACHABLE =
-  "Bilgisayara ulaşılamadı. API açık mı, telefonla bilgisayar aynı Wi-Fi'da mı, adres doğru mu kontrol et.";
+const NO_DATA = 'Telefondaki veriler hazırlanamadı. Telefonda boş yer olduğundan emin olup tekrar dene.';
 
-const NOT_READY = 'Bu bölüm telefonda henüz hazır değil. Şimdilik bilgisayara bağlanarak kullanabilirsin.';
-
-const SLOW = 'Bilgisayar zamanında cevap vermedi. Biraz sonra tekrar dene.';
-
-export async function call<T>(
-  connection: Connection,
-  path: string,
-  init: RequestInit = {},
-  timeoutMs = TIMEOUT_MS,
-): Promise<T> {
-  if (connection.kind === 'phone') throw new ApiError(NOT_READY, 0);
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), timeoutMs);
-  let response: Response;
+async function openData(): ReturnType<typeof databases> {
   try {
-    response = await fetch(connection.address + path, {
-      ...init,
-      signal: controller.signal,
-      headers: { ...init.headers, 'X-Api-Key': connection.key },
-    });
+    return await databases();
   } catch (e) {
-    console.warn(`İstek başarısız: ${init.method ?? 'GET'} ${path}`, String(e));
-    if (controller.signal.aborted) throw new ApiError(SLOW, 0);
-    throw new ApiError(UNREACHABLE, 0);
-  } finally {
-    clearTimeout(timer);
+    console.warn('Telefon verileri hazırlanamadı', String(e));
+    throw new ApiError(NO_DATA, 0);
   }
-  const body = await response.json().catch(() => null);
-  if (response.ok) return body as T;
-  if (response.status === 401) throw new ApiError('Bağlantı anahtarı yanlış. Bilgisayardaki anahtarı tekrar yaz.', 401);
-  const detail = body && typeof body.detail === 'string' ? body.detail : 'Bilgisayardaki uygulama bir hata verdi.';
-  throw new ApiError(detail, response.status);
 }
 
-async function onPhone<A extends unknown[], T>(
+async function run<A extends unknown[], T>(
   task: (dbs: Awaited<ReturnType<typeof databases>>, ...args: A) => Promise<T>,
   ...args: A
 ): Promise<T> {
   try {
-    return await task(await databases(), ...args);
+    return await task(await openData(), ...args);
   } catch (e) {
-    if (!(e instanceof ApiError)) console.warn('Telefonda işlem başarısız', String(e));
+    if (!(e instanceof ApiError)) console.warn('İşlem başarısız', String(e));
     throw e;
   }
 }
 
-async function phoneGemini(): Promise<Gemini> {
+async function requireGemini(): Promise<Gemini> {
   const key = await loadGeminiKey();
   if (!key) throw new ApiError('Bunun için önce Profil sekmesinden Gemini anahtarını ekle.', 503);
   return { key };
-}
-
-async function phoneStatus(): Promise<Status> {
-  const key = await loadGeminiKey();
-  return {
-    ok: true,
-    ai_available: key !== null,
-    requests_left: await onPhone(phone.requestsLeft),
-    daily_limit: phone.DAILY_REQUEST_LIMIT,
-    chat_ai: key !== null,
-    save_history: false,
-  };
 }
 
 export function errorText(error: unknown): string {
   return error instanceof ApiError ? error.message : 'Beklenmeyen bir hata oldu. Tekrar dene.';
 }
 
-export function getStatus(connection: Connection): Promise<Status> {
-  if (connection.kind === 'phone') return phoneStatus();
-  return call<Status>(connection, '/status');
+export async function getStatus(): Promise<Status> {
+  return {
+    ai_available: (await loadGeminiKey()) !== null,
+    requests_left: await run(core.requestsLeft),
+    daily_limit: core.DAILY_REQUEST_LIMIT,
+  };
 }
 
-async function phoneFacts(): Promise<FactsData> {
+export async function getFacts(): Promise<FactsData> {
   const { default: facts } = await import('@/assets/data/gida-bilgileri.json');
   return facts as FactsData;
 }
 
-export function getFacts(connection: Connection): Promise<FactsData> {
-  if (connection.kind === 'phone') return phoneFacts();
-  return call<FactsData>(connection, '/facts');
+export const getOptions = (): Promise<Options> => run(core.options);
+
+export const getProfiles = (): Promise<Profile[]> => run(core.profiles);
+
+export const saveProfile = (input: ProfileInput, id?: number): Promise<SavedProfile> =>
+  run(core.saveProfile, input, id);
+
+export const getDetails = (profileId: number): Promise<ProfileDetails> => run(core.details, profileId);
+
+export const deleteProfile = (profileId: number): Promise<unknown> => run(core.deleteProfile, profileId);
+
+export async function readLabel(photoUri: string): Promise<ReadResult> {
+  const gemini = await requireGemini();
+  return run(core.readLabel, await photoForReading(photoUri), gemini);
 }
 
-export function getOptions(connection: Connection): Promise<Options> {
-  if (connection.kind === 'phone') return onPhone(phone.options);
-  return call<Options>(connection, '/options');
+export const checkLabel = (profileId: number, text: string): Promise<LabelResult> =>
+  run(core.checkLabel, profileId, text);
+
+export const explainLabel = async (profileId: number, text: string): Promise<LabelResult> =>
+  run(core.explainLabel, profileId, text, await requireGemini());
+
+export async function sendMeal(profileId: number, text: string, save: boolean): Promise<MealReply> {
+  const key = await loadGeminiKey();
+  return run(meals.sendMeal, profileId, text, save, key ? { key } : undefined);
 }
 
-export function getProfiles(connection: Connection): Promise<Profile[]> {
-  if (connection.kind === 'phone') return onPhone(phone.profiles);
-  return call<Profile[]>(connection, '/profiles');
-}
+export const clearChat = (profileId: number): Promise<unknown> => run(meals.clearChat, profileId);
 
-export function saveProfile(connection: Connection, input: ProfileInput, id?: number): Promise<SavedProfile> {
-  if (connection.kind === 'phone') return onPhone(phone.saveProfile, input, id);
-  return call<SavedProfile>(connection, id === undefined ? '/profiles' : `/profiles/${id}`, {
-    method: id === undefined ? 'POST' : 'PUT',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(input),
-  });
-}
+export const getToday = (profileId: number): Promise<DayData> => run(today, profileId);
 
-const READ_TIMEOUT_MS = 120000;
+export const getWeek = (profileId: number, start: string | null): Promise<WeekData> =>
+  run(week, profileId, start ?? undefined);
 
-export async function readLabel(connection: Connection, photoUri: string): Promise<ReadResult> {
-  if (connection.kind === 'phone') {
-    const gemini = await phoneGemini();
-    return onPhone(phone.readLabel, await photoForReading(photoUri), gemini);
-  }
-  const form = new FormData();
-  form.append('photo', new File(photoUri));
-  return call<ReadResult>(connection, '/label/read', { method: 'POST', body: form }, READ_TIMEOUT_MS);
-}
-
-export function checkLabel(connection: Connection, profileId: number, text: string): Promise<LabelResult> {
-  if (connection.kind === 'phone') return onPhone(phone.checkLabel, profileId, text);
-  return call<LabelResult>(connection, '/label/check', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ profile_id: profileId, text }),
-  });
-}
-
-export async function explainLabel(connection: Connection, profileId: number, text: string): Promise<LabelResult> {
-  if (connection.kind === 'phone') return onPhone(phone.explainLabel, profileId, text, await phoneGemini());
-  return call<LabelResult>(
-    connection,
-    '/label/explain',
-    {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ profile_id: profileId, text }),
-    },
-    READ_TIMEOUT_MS,
-  );
-}
-
-const CHAT_TIMEOUT_MS = 90000;
-
-export async function sendMeal(
-  connection: Connection,
-  profileId: number,
-  text: string,
-  save: boolean,
-): Promise<MealReply> {
-  if (connection.kind === 'phone') {
-    const key = await loadGeminiKey();
-    return onPhone(meals.sendMeal, profileId, text, save, key ? { key } : undefined);
-  }
-  return call<MealReply>(
-    connection,
-    '/meals/chat',
-    {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ profile_id: profileId, text, save }),
-    },
-    CHAT_TIMEOUT_MS,
-  );
-}
-
-export function clearChat(connection: Connection, profileId: number): Promise<unknown> {
-  if (connection.kind === 'phone') return onPhone(meals.clearChat, profileId);
-  return call(connection, `/meals/chat/${profileId}`, { method: 'DELETE' });
-}
-
-export function getToday(connection: Connection, profileId: number): Promise<DayData> {
-  if (connection.kind === 'phone') return onPhone(today, profileId);
-  return call<DayData>(connection, `/profiles/${profileId}/today`);
-}
-
-export function getWeek(connection: Connection, profileId: number, start: string | null): Promise<WeekData> {
-  if (connection.kind === 'phone') return onPhone(week, profileId, start ?? undefined);
-  return call<WeekData>(connection, `/profiles/${profileId}/week${start ? `?start=${start}` : ''}`);
-}
-
-const DOWNLOAD_TIMEOUT_MS = 30000;
 const A4_LANDSCAPE = { width: 842, height: 595 };
 
-async function createWeekFile(profileId: number, start: string, kind: 'pdf' | 'csv', target: File): Promise<File> {
-  const content = await onPhone(kind === 'pdf' ? weekHtml : weekCsv, profileId, start);
+export async function createWeekFile(profileId: number, start: string, kind: 'pdf' | 'csv'): Promise<File> {
+  const target = new File(Paths.cache, `haftalik_rapor_${start}.${kind}`);
+  const content = await run(kind === 'pdf' ? weekHtml : weekCsv, profileId, start);
   try {
     if (kind === 'csv') await target.write(content);
     else {
@@ -236,59 +128,12 @@ async function createWeekFile(profileId: number, start: string, kind: 'pdf' | 'c
   }
 }
 
-export async function downloadWeek(
-  connection: Connection,
-  profileId: number,
-  start: string,
-  kind: 'pdf' | 'csv',
-): Promise<File> {
-  const target = new File(Paths.cache, `haftalik_rapor_${start}.${kind}`);
-  if (connection.kind === 'phone') return createWeekFile(profileId, start, kind, target);
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), DOWNLOAD_TIMEOUT_MS);
-  try {
-    return await File.downloadFileAsync(
-      `${connection.address}/profiles/${profileId}/week/${kind}?start=${start}`,
-      target,
-      { headers: { 'X-Api-Key': connection.key }, idempotent: true, signal: controller.signal },
-    );
-  } catch (e) {
-    console.warn(`Rapor indirilemedi: ${kind}`, String(e));
-    throw new ApiError(
-      controller.signal.aborted ? SLOW : 'Rapor indirilemedi. Bağlantıyı kontrol edip tekrar dene.',
-      0,
-    );
-  } finally {
-    clearTimeout(timer);
-  }
-}
+export const getHistory = (profileId: number): Promise<HistoryEntry[]> => run(records.history, profileId);
 
-export function getHistory(connection: Connection, profileId: number): Promise<HistoryEntry[]> {
-  if (connection.kind === 'phone') return onPhone(records.history, profileId);
-  return call<HistoryEntry[]>(connection, `/profiles/${profileId}/history`);
-}
+export const deleteHistory = (profileId: number): Promise<{ deleted: number }> => run(records.deleteHistory, profileId);
 
-export function deleteHistory(connection: Connection, profileId: number): Promise<{ deleted: number }> {
-  if (connection.kind === 'phone') return onPhone(records.deleteHistory, profileId);
-  return call<{ deleted: number }>(connection, `/profiles/${profileId}/history`, { method: 'DELETE' });
-}
+export const deleteMeal = (profileId: number, mealId: number): Promise<unknown> =>
+  run(records.deleteMeal, profileId, mealId);
 
-export function deleteMeal(connection: Connection, profileId: number, mealId: number): Promise<unknown> {
-  if (connection.kind === 'phone') return onPhone(records.deleteMeal, profileId, mealId);
-  return call(connection, `/profiles/${profileId}/history/${mealId}`, { method: 'DELETE' });
-}
-
-export function exportProfile(connection: Connection, profileId: number): Promise<unknown> {
-  if (connection.kind === 'phone') return onPhone(records.exportData, profileId, Constants.expoConfig?.version ?? '');
-  return call(connection, `/profiles/${profileId}/export`);
-}
-
-export function getDetails(connection: Connection, profileId: number): Promise<ProfileDetails> {
-  if (connection.kind === 'phone') return onPhone(phone.details, profileId);
-  return call<ProfileDetails>(connection, `/profiles/${profileId}/details`);
-}
-
-export function deleteProfile(connection: Connection, profileId: number): Promise<unknown> {
-  if (connection.kind === 'phone') return onPhone(phone.deleteProfile, profileId);
-  return call(connection, `/profiles/${profileId}`, { method: 'DELETE' });
-}
+export const exportProfile = (profileId: number): Promise<unknown> =>
+  run(records.exportData, profileId, Constants.expoConfig?.version ?? '');

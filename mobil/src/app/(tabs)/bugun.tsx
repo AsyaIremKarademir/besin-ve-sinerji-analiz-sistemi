@@ -4,7 +4,6 @@ import { ActivityIndicator, RefreshControl, ScrollView, StyleSheet, Text, View }
 
 import { useChat } from '@/api/chat-context';
 import { errorText, getToday } from '@/api/client';
-import { useConnection } from '@/api/connection-context';
 import { useProfiles } from '@/api/profile-context';
 import type { DayData } from '@/api/types';
 import { format, MacroBar, Meter, NutrientLine, Panel, Ring } from '@/components/bits';
@@ -18,7 +17,6 @@ type Loaded = { key: string; day?: DayData; error?: string };
 
 export default function TodayTab() {
   const p = usePalette();
-  const { connection } = useConnection();
   const { profile } = useProfiles();
   const { changes } = useChat();
   const [loaded, setLoaded] = useState<Loaded | null>(null);
@@ -27,16 +25,16 @@ export default function TodayTab() {
 
   useFocusEffect(
     useCallback(() => {
-      if (!connection || !profile) return;
+      if (!profile) return;
       let live = true;
-      getToday(connection, profile.id).then(
+      getToday(profile.id).then(
         (day) => live && setLoaded({ key, day }),
         (e) => live && setLoaded({ key, error: errorText(e) }),
       );
       return () => {
         live = false;
       };
-    }, [connection, profile, key]),
+    }, [profile, key]),
   );
 
   if (!profile) return <NoProfile text="Günlük durumunu görmek için bir profil oluştur." />;
@@ -72,10 +70,7 @@ function Day({ day }: { day: DayData }) {
 
       <MealLog log={day.log} />
 
-      <Panel
-        title="Besin değerleri"
-        left="Bugün"
-        right={day.meal_count ? `${day.meal_count} öğün` : 'Henüz öğün yok'}>
+      <Panel title="Besin değerleri" left="Bugün" right={day.meal_count ? `${day.meal_count} öğün` : 'Henüz öğün yok'}>
         {!day.gauge ? (
           <View style={styles.energy}>
             <View>
@@ -103,7 +98,9 @@ function Day({ day }: { day: DayData }) {
             En çok eksik kalan besin ögeleri ve birer porsiyonunun katkısı
           </Text>
           {day.gaps.map((gap) => (
-            <View key={gap.name} style={[styles.gap, { borderColor: p.rule, backgroundColor: p.card, backgroundImage: FILL.card }]}>
+            <View
+              key={gap.name}
+              style={[styles.gap, { borderColor: p.rule, backgroundColor: p.card, backgroundImage: FILL.card }]}>
               <View style={styles.gapTop}>
                 <View style={styles.fill}>
                   <Text style={[styles.gapName, { color: p.ink }]}>{gap.name}</Text>

@@ -3,7 +3,6 @@ import { useState } from 'react';
 import { ActivityIndicator, Alert, KeyboardAvoidingView, ScrollView, StyleSheet, Text, View } from 'react-native';
 
 import { errorText } from '@/api/client';
-import { useConnection } from '@/api/connection-context';
 import { useProfiles } from '@/api/profile-context';
 import type { Options } from '@/api/types';
 import { emptyForm, type FormState, formFrom, toInput, toggle } from '@/profile-form';
@@ -38,7 +37,6 @@ export default function ProfileScreen() {
 function ProfileForm({ options, initial, id }: { options: Options; initial: FormState; id?: number }) {
   const p = usePalette();
   const { save } = useProfiles();
-  const { connection } = useConnection();
   const [form, setForm] = useState(initial);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
@@ -190,9 +188,7 @@ function ProfileForm({ options, initial, id }: { options: Options; initial: Form
 
         {error ? <Notice tone="error">{error}</Notice> : null}
         <Button title="Profili kaydet" busy={busy} onPress={submit} />
-        <Text style={[styles.footnote, { color: p.mute }]}>
-          Profil bilgilerin yalnızca {connection?.kind === 'phone' ? 'bu telefonda' : 'senin bilgisayarında'} saklanır.
-        </Text>
+        <Text style={[styles.footnote, { color: p.mute }]}>Profil bilgilerin yalnızca bu telefonda saklanır.</Text>
       </ScrollView>
     </KeyboardAvoidingView>
   );

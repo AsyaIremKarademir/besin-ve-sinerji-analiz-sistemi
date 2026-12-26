@@ -18,7 +18,6 @@ import Svg, { Circle, SvgXml } from 'react-native-svg';
 import { scheduleOnRN } from 'react-native-worklets';
 
 import { getFacts } from '@/api/client';
-import { useConnection } from '@/api/connection-context';
 import type { Fact, FactsData, FactTone } from '@/api/types';
 import { FILL } from '@/theme';
 
@@ -59,35 +58,29 @@ const TONES: Record<FactTone, Tone> = {
 };
 
 const AnimatedCircle = Animated.createAnimatedComponent(Circle);
-const memory: { address: string; data: FactsData | null; at: number } = { address: '', data: null, at: 0 };
+const memory: { data: FactsData | null; at: number } = { data: null, at: 0 };
 
 function useFacts(): FactsData | null {
-  const { connection } = useConnection();
-  const address = connection?.kind === 'computer' ? connection.address : (connection?.kind ?? null);
-  const [loaded, setLoaded] = useState<{ address: string; data: FactsData } | null>(
-    memory.data ? { address: memory.address, data: memory.data } : null,
-  );
-  const ready = loaded !== null && loaded.address === address;
+  const [data, setData] = useState(memory.data);
 
   useEffect(() => {
-    if (!connection || !address || ready) return;
+    if (data) return;
     let live = true;
-    getFacts(connection).then(
-      (data) => {
-        if (!live || !data.slides.length) return;
-        memory.address = address;
-        memory.data = data;
-        memory.at = Math.floor(Math.random() * data.slides.length);
-        setLoaded({ address, data });
+    getFacts().then(
+      (facts) => {
+        if (!live || !facts.slides.length) return;
+        memory.data = facts;
+        memory.at = Math.floor(Math.random() * facts.slides.length);
+        setData(facts);
       },
       () => undefined,
     );
     return () => {
       live = false;
     };
-  }, [connection, address, ready]);
+  }, [data]);
 
-  return ready ? loaded.data : null;
+  return data;
 }
 
 export function FoodFacts() {

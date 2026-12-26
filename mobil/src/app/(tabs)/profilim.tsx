@@ -3,7 +3,6 @@ import { useCallback, useState } from 'react';
 import { Alert, Linking, ScrollView, StyleSheet, Text, View } from 'react-native';
 
 import { errorText, getDetails, getStatus, type Status } from '@/api/client';
-import { useConnection } from '@/api/connection-context';
 import { useProfiles } from '@/api/profile-context';
 import type { ProfileDetails } from '@/api/types';
 import { format, Panel } from '@/components/bits';
@@ -19,7 +18,6 @@ type Loaded = { key: string; details?: ProfileDetails; status?: Status; error?: 
 
 export default function ProfileTab() {
   const p = usePalette();
-  const { connection } = useConnection();
   const { profile, profiles, remove } = useProfiles();
   const [loaded, setLoaded] = useState<Loaded | null>(null);
   const [message, setMessage] = useState<string | null>(null);
@@ -27,19 +25,15 @@ export default function ProfileTab() {
 
   useFocusEffect(
     useCallback(() => {
-      if (!connection) return;
       let live = true;
-      Promise.all([
-        profile ? getDetails(connection, profile.id) : Promise.resolve(undefined),
-        getStatus(connection),
-      ]).then(
+      Promise.all([profile ? getDetails(profile.id) : Promise.resolve(undefined), getStatus()]).then(
         ([details, status]) => live && setLoaded({ key, details, status }),
         (e) => live && setLoaded({ key, error: errorText(e) }),
       );
       return () => {
         live = false;
       };
-    }, [connection, profile, key]),
+    }, [profile, key]),
   );
 
   const details = loaded?.key === key ? loaded.details : undefined;
@@ -121,22 +115,15 @@ export default function ProfileTab() {
       {loaded?.error ? <Notice tone="error">{loaded.error}</Notice> : null}
 
       <View style={[styles.section, { borderTopColor: p.rule }]}>
-        <Text style={[styles.heading, { color: p.ink }]}>
-          {connection?.kind === 'phone' ? 'Telefonda çalışıyor' : 'Bilgisayar bağlantısı'}
-        </Text>
-        {connection?.kind === 'phone' ? <PhoneData /> : null}
+        <Text style={[styles.heading, { color: p.ink }]}>Telefonda çalışıyor</Text>
+        <PhoneData />
         {loaded?.status ? (
           <Text style={[styles.small, { color: p.mute }]}>
-            {connection?.kind === 'phone'
-              ? `Gemini anahtarı ${loaded.status.ai_available ? 'kayıtlı' : 'eklenmemiş'}. `
-              : 'Bağlı. '}
-            Bugün kalan yapay zekâ hakkın: {loaded.status.requests_left}/{loaded.status.daily_limit}.
+            Gemini anahtarı {loaded.status.ai_available ? 'kayıtlı' : 'eklenmemiş'}. Bugün kalan yapay zekâ hakkın:{' '}
+            {loaded.status.requests_left}/{loaded.status.daily_limit}.
           </Text>
         ) : null}
-        {connection?.kind === 'phone' ? (
-          <Button title="Gemini anahtarı" kind="secondary" onPress={() => router.push('/anahtar')} />
-        ) : null}
-        <Button title="Bağlantıyı değiştir" kind="secondary" onPress={() => router.push('/baglanti')} />
+        <Button title="Gemini anahtarı" kind="secondary" onPress={() => router.push('/anahtar')} />
       </View>
 
       {profile ? (

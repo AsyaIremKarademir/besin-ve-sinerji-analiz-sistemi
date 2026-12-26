@@ -1,11 +1,10 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
-import { Redirect, router } from 'expo-router';
+import { router } from 'expo-router';
 import { Tabs } from 'expo-router/js-tabs';
 import type { ComponentProps } from 'react';
 import { ActivityIndicator, type ColorValue, Pressable, Text } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { useConnection } from '@/api/connection-context';
 import { useProfiles } from '@/api/profile-context';
 import { profileName } from '@/profile-form';
 import { FILL, usePalette } from '@/theme';
@@ -39,9 +38,8 @@ function ProfileButton() {
 export default function TabsLayout() {
   const p = usePalette();
   const insets = useSafeAreaInsets();
-  const { connection, loading } = useConnection();
-  if (loading) return <ActivityIndicator style={{ flex: 1 }} color={p.ink} />;
-  if (!connection) return <Redirect href="/baglanti" />;
+  const { options, loading } = useProfiles();
+  if (loading && !options) return <ActivityIndicator style={{ flex: 1 }} color={p.ink} />;
   return (
     <Tabs
       screenOptions={{

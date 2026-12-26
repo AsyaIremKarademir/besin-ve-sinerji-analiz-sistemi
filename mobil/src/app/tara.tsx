@@ -4,7 +4,6 @@ import { useEffect, useState } from 'react';
 import { Alert, Image, KeyboardAvoidingView, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 
 import { errorText, readLabel } from '@/api/client';
-import { useConnection } from '@/api/connection-context';
 import { usePalette } from '@/theme';
 import { Button, Notice } from '@/ui';
 
@@ -21,7 +20,6 @@ type Photo = { uri: string; width: number; height: number };
 
 export default function ScanScreen() {
   const p = usePalette();
-  const { connection } = useConnection();
   const [photo, setPhoto] = useState<Photo | null>(null);
   const [text, setText] = useState('');
   const [reading, setReading] = useState(false);
@@ -57,12 +55,12 @@ export default function ScanScreen() {
   const pickPhoto = async () => takePicked(await ImagePicker.launchImageLibraryAsync(PICKER_OPTIONS));
 
   const read = async () => {
-    if (!connection || !photo) return;
+    if (!photo) return;
     setReading(true);
     setError(null);
     setNote(null);
     try {
-      const result = await readLabel(connection, photo.uri);
+      const result = await readLabel(photo.uri);
       setText(result.text);
       setNote(
         (result.has_unreadable
@@ -118,8 +116,8 @@ export default function ScanScreen() {
               </Text>
             ) : null}
             <Text style={[styles.small, { color: p.mute }]}>
-              Fotoğraf okunması için {connection?.kind === 'phone' ? 'doğrudan' : 'bilgisayar üzerinden'} Google
-              Gemini’ye gönderilir, uygulamada saklanmaz. Konum bilgisi gönderilmez.
+              Fotoğraf okunması için doğrudan Google Gemini’ye gönderilir, uygulamada saklanmaz. Konum bilgisi
+              gönderilmez.
             </Text>
           </>
         ) : null}

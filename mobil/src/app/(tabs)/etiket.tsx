@@ -3,7 +3,6 @@ import { useCallback, useState } from 'react';
 import { ScrollView, StyleSheet, Text } from 'react-native';
 
 import { errorText, getStatus, type Status } from '@/api/client';
-import { useConnection } from '@/api/connection-context';
 import { useProfiles } from '@/api/profile-context';
 import { Disclaimer } from '@/components/disclaimer';
 import { NoProfile } from '@/components/no-profile';
@@ -18,16 +17,14 @@ const EXAMPLE =
 
 export default function LabelTab() {
   const p = usePalette();
-  const { connection } = useConnection();
   const { profile } = useProfiles();
   const [status, setStatus] = useState<Status | null>(null);
   const [error, setError] = useState<string | null>(null);
 
   useFocusEffect(
     useCallback(() => {
-      if (!connection) return;
       let live = true;
-      getStatus(connection).then(
+      getStatus().then(
         (value) => {
           if (!live) return;
           setStatus(value);
@@ -38,7 +35,7 @@ export default function LabelTab() {
       return () => {
         live = false;
       };
-    }, [connection]),
+    }, []),
   );
 
   if (!profile) return <NoProfile text="Etiket kontrolünde sana özel uyarı çıkması için önce bir profil oluştur." />;
@@ -62,12 +59,10 @@ export default function LabelTab() {
         kind="secondary"
         onPress={() => router.push({ pathname: '/sonuc', params: { text: EXAMPLE } })}
       />
-      {connection?.kind === 'phone' && status && !status.ai_available ? <KeyHint /> : null}
-      {status && (connection?.kind === 'computer' || status.ai_available) ? (
+      {status && !status.ai_available ? <KeyHint /> : null}
+      {status?.ai_available ? (
         <Notice>
-          {status.ai_available
-            ? `Bugün kalan fotoğraf okuma hakkın: ${status.requests_left}/${status.daily_limit}.`
-            : 'Bilgisayarda Gemini anahtarı tanımlı değil, fotoğraf okunamaz; listeyi yazarak kontrol edebilirsin.'}
+          Bugün kalan fotoğraf okuma hakkın: {status.requests_left}/{status.daily_limit}.
         </Notice>
       ) : null}
       {error ? <Notice tone="error">{error}</Notice> : null}

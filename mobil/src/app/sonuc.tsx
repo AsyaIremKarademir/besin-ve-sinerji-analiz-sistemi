@@ -3,7 +3,6 @@ import { useEffect, useState } from 'react';
 import { ActivityIndicator, Linking, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 
 import { checkLabel, errorText, explainLabel } from '@/api/client';
-import { useConnection } from '@/api/connection-context';
 import { useProfiles } from '@/api/profile-context';
 import type { Finding, LabelResult } from '@/api/types';
 import { profileName } from '@/profile-form';
@@ -26,23 +25,22 @@ type Loaded = { key: string; result?: LabelResult; error?: string };
 
 export default function ResultScreen() {
   const p = usePalette();
-  const { connection } = useConnection();
   const { profile } = useProfiles();
   const { text } = useLocalSearchParams<{ text: string }>();
   const [loaded, setLoaded] = useState<Loaded | null>(null);
   const key = `${profile?.id}:${text}`;
 
   useEffect(() => {
-    if (!connection || !profile || !text) return;
+    if (!profile || !text) return;
     let live = true;
-    checkLabel(connection, profile.id, text).then(
+    checkLabel(profile.id, text).then(
       (result) => live && setLoaded({ key, result }),
       (e) => live && setLoaded({ key, error: errorText(e) }),
     );
     return () => {
       live = false;
     };
-  }, [connection, profile, text, key]);
+  }, [profile, text, key]);
 
   if (!profile) {
     return (
@@ -65,7 +63,7 @@ export default function ResultScreen() {
       result={loaded.result}
       name={profileName(profile)}
       onExplained={(result) => setLoaded({ key, result })}
-      explain={() => explainLabel(connection!, profile.id, text)}
+      explain={() => explainLabel(profile.id, text)}
     />
   );
 }

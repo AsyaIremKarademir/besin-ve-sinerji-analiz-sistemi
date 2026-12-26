@@ -16,7 +16,6 @@ import {
 import { type ChatMessage, useChat } from '@/api/chat-context';
 import { loadGeminiKey } from '@/api/gemini-key';
 import type { MealReply } from '@/api/types';
-import { useConnection } from '@/api/connection-context';
 import { useProfiles } from '@/api/profile-context';
 import { Expander, format } from '@/components/bits';
 import { Disclaimer } from '@/components/disclaimer';
@@ -40,15 +39,14 @@ export default function MealTab() {
   const headerHeight = useHeaderHeight();
   const { profile } = useProfiles();
   const chat = useChat();
-  const { connection } = useConnection();
   const [text, setText] = useState('');
   const [needsKey, setNeedsKey] = useState(false);
   const scroll = useRef<ComponentRef<typeof ScrollView>>(null);
 
   useFocusEffect(
     useCallback(() => {
-      if (connection?.kind === 'phone') loadGeminiKey().then((key) => setNeedsKey(key === null));
-    }, [connection]),
+      loadGeminiKey().then((key) => setNeedsKey(key === null));
+    }, []),
   );
 
   if (!profile) return <NoProfile text="Öğün analizi için önce bir profil oluştur." />;
@@ -90,13 +88,7 @@ export default function MealTab() {
                 <Text style={[styles.body, { color: p.ink }]}>{example}</Text>
               </Pressable>
             ))}
-            {connection?.kind === 'computer' && chat.status && !chat.status.chat_ai ? (
-              <Text style={[styles.small, { color: p.mute }]}>
-                Sohbet asistanı kapalı: bilgisayardaki .env dosyasına GEMINI_API_KEY eklenirse doğal dilde sohbet
-                açılır.
-              </Text>
-            ) : null}
-            {connection?.kind === 'phone' && needsKey ? (
+            {needsKey ? (
               <Pressable accessibilityRole="button" onPress={() => router.push('/anahtar')} style={styles.keyHint}>
                 <Text style={[styles.small, { color: p.mute }]}>
                   Öğünün anahtarsız da hesaplanır. Yapay zekâyla sohbet ederek anlatmak istersen{' '}
