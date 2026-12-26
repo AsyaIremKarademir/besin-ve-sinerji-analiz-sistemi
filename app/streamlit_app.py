@@ -41,10 +41,6 @@ from besin_sinerji.rules.label import analyze_label
 from besin_sinerji.text.matching import FoodIndex
 from besin_sinerji.text.normalize import turkish_lower
 
-LABEL_EXAMPLE = (
-    "Buğday unu, şeker, bitkisel yağ (palm, ayçiçek), yağsız süt tozu, emülgatör (soya lesitini, E471), "
-    "kabartıcı (sodyum bikarbonat), tuz, aroma verici. Eser miktarda fındık ve yer fıstığı içerebilir."
-)
 LABEL_MAX_LENGTH = 3000
 APP_DIR = Path(__file__).resolve().parent
 LOGO = str(APP_DIR / "logo.svg")
@@ -520,11 +516,6 @@ def week_tab(profile: UserProfile | None) -> None:
     st.html(ui.week_nutrients(report))
 
 
-def fill_label_example() -> None:
-    st.session_state["label_text"] = LABEL_EXAMPLE
-    st.session_state["checked_label"] = LABEL_EXAMPLE
-
-
 def check_label_text() -> None:
     st.session_state["checked_label"] = st.session_state.get("label_text", "").strip()
 
@@ -615,9 +606,7 @@ def label_tab(profile: UserProfile | None) -> None:
         max_chars=LABEL_MAX_LENGTH,
         placeholder="Paketin arkasındaki içindekiler yazısını buraya yaz veya yapıştır",
     )
-    actions = st.container(horizontal=True)
-    actions.button("Kontrol et", type="primary", on_click=check_label_text)
-    actions.button("Örnek bir ürünle dene", on_click=fill_label_example)
+    st.button("Kontrol et", type="primary", on_click=check_label_text)
     text = st.session_state.get("checked_label")
     if text is None:
         return

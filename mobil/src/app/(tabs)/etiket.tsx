@@ -11,10 +11,6 @@ import { NoteHint } from '@/components/note-hint';
 import { usePalette } from '@/theme';
 import { Button, Notice } from '@/ui';
 
-const EXAMPLE =
-  'Buğday unu, şeker, bitkisel yağ (palm, ayçiçek), yağsız süt tozu, emülgatör (soya lesitini, E471), ' +
-  'kabartıcı (sodyum bikarbonat), tuz, aroma verici. Eser miktarda fındık ve yer fıstığı içerebilir.';
-
 export default function LabelTab() {
   const p = usePalette();
   const { profile } = useProfiles();
@@ -54,11 +50,6 @@ export default function LabelTab() {
         </Notice>
       ) : null}
       <Button title="Etiketi tara" onPress={() => router.push('/tara')} />
-      <Button
-        title="Örnek bir ürünle dene"
-        kind="secondary"
-        onPress={() => router.push({ pathname: '/sonuc', params: { text: EXAMPLE } })}
-      />
       {status && !status.ai_available ? <KeyHint /> : null}
       {status?.ai_available ? (
         <Notice>
