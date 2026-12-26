@@ -27,11 +27,6 @@ import { NoteHint } from '@/components/note-hint';
 import { FILL, usePalette } from '@/theme';
 import { Notice } from '@/ui';
 
-const EXAMPLES = [
-  'Öğlen 1 kase mercimek çorbası, yarım limon ve 1 dilim tam buğday ekmeği',
-  'Sabah 1 haşlanmış yumurta, 4 zeytin, 1 dilim beyaz peynir ve 1 çay bardağı çay',
-  'Akşam 1 porsiyon kuru fasulye, 1 porsiyon pirinç pilavı ve 1 kase yoğurt',
-];
 const MAX_LENGTH = 1000;
 
 export default function MealTab() {
@@ -72,22 +67,6 @@ export default function MealTab() {
         {!messages.length ? (
           <>
             <FoodFacts />
-            <Text style={[styles.sectionTitle, { color: p.ink }]}>Bir örnekle dene</Text>
-            <Text style={[styles.small, { color: p.mute }]}>
-              Miktarı yazman yeterli: kase, dilim, adet, bardak ya da gram.
-            </Text>
-            {EXAMPLES.map((example) => (
-              <Pressable
-                key={example}
-                accessibilityRole="button"
-                onPress={() => send(example)}
-                style={({ pressed }) => [
-                  styles.example,
-                  { borderColor: p.rule, backgroundColor: p.card, opacity: pressed ? 0.7 : 1 },
-                ]}>
-                <Text style={[styles.body, { color: p.ink }]}>{example}</Text>
-              </Pressable>
-            ))}
             {needsKey ? (
               <Pressable accessibilityRole="button" onPress={() => router.push('/anahtar')} style={styles.keyHint}>
                 <Text style={[styles.small, { color: p.mute }]}>
@@ -226,13 +205,11 @@ function ReplyExtras({ reply }: { reply: MealReply }) {
 const styles = StyleSheet.create({
   fill: { flex: 1 },
   page: { padding: 16, gap: 14, paddingBottom: 24 },
-  sectionTitle: { fontSize: 18, fontWeight: '800' },
   body: { fontSize: 16, lineHeight: 23 },
   small: { fontSize: 13, lineHeight: 18 },
   bold: { fontWeight: '700' },
   center: { textAlign: 'center' },
   underline: { textDecorationLine: 'underline' },
-  example: { borderWidth: 1, borderRadius: 14, padding: 12, minHeight: 44 },
   user: { alignSelf: 'flex-end', maxWidth: '85%', borderRadius: 14, padding: 12 },
   bot: { gap: 12 },
   pending: { flexDirection: 'row', alignItems: 'center', gap: 10 },

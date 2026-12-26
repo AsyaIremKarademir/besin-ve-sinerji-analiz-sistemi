@@ -41,11 +41,6 @@ from besin_sinerji.rules.label import analyze_label
 from besin_sinerji.text.matching import FoodIndex
 from besin_sinerji.text.normalize import turkish_lower
 
-EXAMPLES = (
-    "Öğlen 1 kase mercimek çorbası, yarım limon ve 1 dilim tam buğday ekmeği",
-    "Sabah 1 haşlanmış yumurta, 4 zeytin, 1 dilim beyaz peynir ve 1 çay bardağı çay",
-    "Akşam 1 porsiyon kuru fasulye, 1 porsiyon pirinç pilavı ve 1 kase yoğurt",
-)
 LABEL_EXAMPLE = (
     "Buğday unu, şeker, bitkisel yağ (palm, ayçiçek), yağsız süt tozu, emülgatör (soya lesitini, E471), "
     "kabartıcı (sodyum bikarbonat), tuz, aroma verici. Eser miktarda fındık ve yer fıstığı içerebilir."
@@ -453,10 +448,6 @@ def chat_tab(profile: UserProfile | None) -> None:
         if not messages and not text:
             facts.show()
             first = st.chat_input("Örneğin: 1 kase mercimek çorbası ve 1 dilim ekmek", max_chars=MEAL_TEXT_MAX_LENGTH, key="first_meal")
-            st.html(ui.heading("Bir örnekle dene", "Miktarı yazman yeterli: kase, dilim, adet, bardak ya da gram."))
-            for index, example in enumerate(EXAMPLES):
-                if st.button(example, key=f"example_{index}"):
-                    first = example
             if first:
                 st.session_state["pending"] = first
                 st.rerun()
