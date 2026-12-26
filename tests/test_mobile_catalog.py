@@ -7,7 +7,15 @@ import pytest
 from besin_sinerji.data.db import connect
 from besin_sinerji.data.schema import table_names
 from besin_sinerji.data.seed import seed_version
-from scripts.build_mobile_catalog import CATALOG_PATH, USER_TABLES, VERSION_PATH, build_catalog, version_source
+from scripts.build_mobile_catalog import (
+    CATALOG_PATH,
+    FACTS_PATH,
+    USER_TABLES,
+    VERSION_PATH,
+    build_catalog,
+    facts_source,
+    version_source,
+)
 
 REBUILD = "Seed verisi değişti: python scripts/build_mobile_catalog.py çalıştırılmalı"
 
@@ -23,6 +31,10 @@ def shipped():
 def test_catalog_has_current_seed_version(shipped):
     assert shipped.execute("PRAGMA user_version").fetchone()[0] == seed_version(), REBUILD
     assert VERSION_PATH.read_text(encoding="utf-8") == version_source(), REBUILD
+
+
+def test_food_facts_are_current():
+    assert FACTS_PATH.read_text(encoding="utf-8") == facts_source(), REBUILD
 
 
 def test_catalog_has_no_user_tables(shipped):

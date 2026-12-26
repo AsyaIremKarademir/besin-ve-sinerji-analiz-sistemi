@@ -7,10 +7,8 @@ import { dayData } from './day-text';
 import { foodIndex } from './food-index';
 import { localDay } from './format';
 import type { Analysis } from './meal-analysis';
-import { logData, logSaved, logUnsaved } from './meal-log';
-import { isKnown } from './meal-parser';
+import { eatenIn, eatenInSaved, logData, logSaved, logUnsaved } from './meal-log';
 import { mealsBetween, resetPoint, type StoredMeal } from './meal-store';
-import type { Eaten } from './nutrition';
 import { getProfile, type StoredProfile } from './profile-store';
 
 async function savedToday(user: Database, profileId: number): Promise<StoredMeal[]> {
@@ -21,9 +19,6 @@ async function savedToday(user: Database, profileId: number): Promise<StoredMeal
   return meals.filter((m) => m.meal_id > after);
 }
 
-const eatenIn = ({ parse }: Analysis): Eaten[] =>
-  parse.items.filter(isKnown).map(({ foodId, label, grams }) => ({ foodId, label, grams }));
-
 async function adviseWith(
   catalog: Database,
   profile: StoredProfile,
@@ -31,13 +26,8 @@ async function adviseWith(
   unsaved: Analysis[],
 ): Promise<DayAdvice> {
   const index = await foodIndex(catalog);
-  const items = saved.flatMap((meal) =>
-    meal.items.flatMap(({ food_name, amount_g }) => {
-      const foodId = index.idOf(food_name);
-      return foodId === null ? [] : [{ foodId, label: food_name, grams: amount_g }];
-    }),
-  );
-  return adviseDay(catalog, profile, [...items, ...unsaved.flatMap(eatenIn)], saved.length + unsaved.length);
+  const items = [...eatenInSaved(index, saved), ...unsaved.flatMap(eatenIn)];
+  return adviseDay(catalog, profile, items, saved.length + unsaved.length);
 }
 
 export async function adviceAfter(

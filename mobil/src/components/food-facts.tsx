@@ -28,7 +28,16 @@ const SWIPE = 45;
 const MAX_FONT_SCALE = 1.3;
 const RING = 2 * Math.PI * 21;
 
-type Tone = { from: string; to: string; ink: string; blob: string; shade: string; soft: string; track: string; bar: string };
+type Tone = {
+  from: string;
+  to: string;
+  ink: string;
+  blob: string;
+  shade: string;
+  soft: string;
+  track: string;
+  bar: string;
+};
 
 const NIGHT = {
   from: '#1f2352',
@@ -54,7 +63,7 @@ const memory: { address: string; data: FactsData | null; at: number } = { addres
 
 function useFacts(): FactsData | null {
   const { connection } = useConnection();
-  const address = connection?.kind === 'computer' ? connection.address : null;
+  const address = connection?.kind === 'computer' ? connection.address : (connection?.kind ?? null);
   const [loaded, setLoaded] = useState<{ address: string; data: FactsData } | null>(
     memory.data ? { address: memory.address, data: memory.data } : null,
   );

@@ -1,5 +1,6 @@
 import Constants from 'expo-constants';
 import { File, Paths } from 'expo-file-system';
+import { printToFileAsync } from 'expo-print';
 
 import * as phone from '@/core/api';
 import { today } from '@/core/day';
@@ -7,6 +8,7 @@ import type { Gemini } from '@/core/gemini';
 import { ApiError } from '@/core/errors';
 import * as records from '@/core/history';
 import * as meals from '@/core/meals';
+import { week, weekCsv, weekHtml } from '@/core/week';
 import { databases } from '@/db/database';
 
 import type { Connection } from './connection';
@@ -113,7 +115,13 @@ export function getStatus(connection: Connection): Promise<Status> {
   return call<Status>(connection, '/status');
 }
 
+async function phoneFacts(): Promise<FactsData> {
+  const { default: facts } = await import('@/assets/data/gida-bilgileri.json');
+  return facts as FactsData;
+}
+
 export function getFacts(connection: Connection): Promise<FactsData> {
+  if (connection.kind === 'phone') return phoneFacts();
   return call<FactsData>(connection, '/facts');
 }
 
@@ -206,10 +214,27 @@ export function getToday(connection: Connection, profileId: number): Promise<Day
 }
 
 export function getWeek(connection: Connection, profileId: number, start: string | null): Promise<WeekData> {
+  if (connection.kind === 'phone') return onPhone(week, profileId, start ?? undefined);
   return call<WeekData>(connection, `/profiles/${profileId}/week${start ? `?start=${start}` : ''}`);
 }
 
 const DOWNLOAD_TIMEOUT_MS = 30000;
+const A4_LANDSCAPE = { width: 842, height: 595 };
+
+async function createWeekFile(profileId: number, start: string, kind: 'pdf' | 'csv', target: File): Promise<File> {
+  const content = await onPhone(kind === 'pdf' ? weekHtml : weekCsv, profileId, start);
+  try {
+    if (kind === 'csv') await target.write(content);
+    else {
+      const { uri } = await printToFileAsync({ html: content, ...A4_LANDSCAPE, textZoom: 100 });
+      await new File(uri).move(target, { overwrite: true });
+    }
+    return target;
+  } catch (e) {
+    console.warn(`Rapor hazırlanamadı: ${kind}`, String(e));
+    throw new ApiError('Rapor hazırlanamadı. Tekrar dene.', 0);
+  }
+}
 
 export async function downloadWeek(
   connection: Connection,
@@ -217,13 +242,14 @@ export async function downloadWeek(
   start: string,
   kind: 'pdf' | 'csv',
 ): Promise<File> {
-  if (connection.kind === 'phone') throw new ApiError(NOT_READY, 0);
+  const target = new File(Paths.cache, `haftalik_rapor_${start}.${kind}`);
+  if (connection.kind === 'phone') return createWeekFile(profileId, start, kind, target);
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), DOWNLOAD_TIMEOUT_MS);
   try {
     return await File.downloadFileAsync(
       `${connection.address}/profiles/${profileId}/week/${kind}?start=${start}`,
-      new File(Paths.cache, `haftalik_rapor_${start}.${kind}`),
+      target,
       { headers: { 'X-Api-Key': connection.key }, idempotent: true, signal: controller.signal },
     );
   } catch (e) {

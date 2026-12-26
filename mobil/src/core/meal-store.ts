@@ -76,6 +76,13 @@ export async function mealsBetween(user: Database, profileId: number, from: Date
   return complete(user, rows);
 }
 
+export async function mealTimes(user: Database, profileId: number): Promise<Date[]> {
+  const rows = await user.getAllAsync<{ created_at: string }>('SELECT created_at FROM Meal WHERE user_id = ?', [
+    profileId,
+  ]);
+  return rows.map((row) => momentOf(row.created_at));
+}
+
 export async function storeMeal(
   user: Database,
   profileId: number,
