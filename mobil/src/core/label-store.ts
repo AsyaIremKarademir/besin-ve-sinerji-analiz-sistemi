@@ -1,4 +1,4 @@
-import type { Database } from './database';
+import { type Database, loadOnce } from './database';
 import type { NewExplanation } from './label-ai';
 import { type LabelFunction, type LabelIngredient, LabelMatcher } from './label-text';
 import { fold, normalizeTerm } from './normalize';
@@ -19,8 +19,6 @@ export type SourceRow = {
   url: string | null;
   doi: string | null;
 };
-
-const books = new WeakMap<Database, Promise<LabelBook>>();
 
 async function grouped<K>(db: Database, source: string): Promise<(key: K) => string[]> {
   const groups = new Map<K, string[]>();
@@ -83,15 +81,7 @@ async function loadBook(db: Database): Promise<LabelBook> {
   };
 }
 
-export function labelBook(catalog: Database): Promise<LabelBook> {
-  let book = books.get(catalog);
-  if (!book) {
-    book = loadBook(catalog);
-    book.catch(() => books.delete(catalog));
-    books.set(catalog, book);
-  }
-  return book;
-}
+export const labelBook = loadOnce(loadBook);
 
 export const explanationKey = (term: string) => fold(normalizeTerm(term));
 

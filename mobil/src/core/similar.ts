@@ -56,6 +56,10 @@ function matchingLetters(a: string, b: string, inB: Map<string, number[]>): numb
   return total;
 }
 
+export function similarity(a: string, b: string): number {
+  return ratioOf(matchingLetters(a, b, positions(b)), a.length + b.length);
+}
+
 export function closestMatch(word: string, candidates: Iterable<string>, cutoff: number): string | null {
   const letters = count(word);
   const inWord = positions(word);

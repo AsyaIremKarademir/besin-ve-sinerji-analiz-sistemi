@@ -13,7 +13,7 @@ import type {
 import { activeCodes, conditionsInNote, type HealthCondition, listConditions, PREGNANCY } from './conditions';
 import type { Databases } from './database';
 import { ApiError } from './errors';
-import { capitalize } from './format';
+import { capitalize, localDay } from './format';
 import type { Gemini } from './gemini';
 import { explainTerms, prepareTerms, transcribeLabel, UNREADABLE_MARK } from './label-ai';
 import { analyzeLabel, type Reason, STATUS_LABELS, VERDICT_TEXTS } from './label-rules';
@@ -27,6 +27,7 @@ import {
   saveExplanations,
   sourceLink,
 } from './label-store';
+import { forgetMeals } from './meals';
 import {
   ACTIVITY_EXAMPLES,
   ACTIVITY_LABELS,
@@ -119,6 +120,7 @@ export async function details({ catalog, user }: Databases, id: number): Promise
 
 export async function deleteProfile({ user }: Databases, id: number): Promise<{ ok: true }> {
   await removeProfile(user, id);
+  forgetMeals(id);
   return { ok: true };
 }
 
@@ -166,14 +168,8 @@ export async function checkLabel({ catalog, user }: Databases, profileId: number
 
 export const DAILY_REQUEST_LIMIT = 20;
 
-function today(): string {
-  const now = new Date();
-  const pad = (value: number) => String(value).padStart(2, '0');
-  return `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
-}
-
 export async function requestsLeft({ user }: Databases): Promise<number> {
-  return Math.max(0, DAILY_REQUEST_LIMIT - (await requestsOn(user, today())));
+  return Math.max(0, DAILY_REQUEST_LIMIT - (await requestsOn(user, localDay())));
 }
 
 export async function explainLabel(
@@ -187,7 +183,7 @@ export async function explainLabel(
   if (!before.unasked.length) return { ...before, requests_left: await requestsLeft(databases) };
   const { tagNames } = await labelBook(catalog);
   const found = await explainTerms(gemini, before.unasked, tagNames, () =>
-    reserveRequest(user, today(), DAILY_REQUEST_LIMIT),
+    reserveRequest(user, localDay(), DAILY_REQUEST_LIMIT),
   );
   await saveExplanations(user, found);
   return { ...(await checkLabel(databases, profileId, text)), requests_left: await requestsLeft(databases) };
@@ -195,7 +191,7 @@ export async function explainLabel(
 
 export async function readLabel(databases: Databases, photo: string, gemini: Gemini): Promise<ReadResult> {
   const found = await transcribeLabel(gemini, photo, () =>
-    reserveRequest(databases.user, today(), DAILY_REQUEST_LIMIT),
+    reserveRequest(databases.user, localDay(), DAILY_REQUEST_LIMIT),
   );
   const text = [...found].slice(0, LABEL_MAX_LENGTH).join('');
   return { text, has_unreadable: text.includes(UNREADABLE_MARK), requests_left: await requestsLeft(databases) };

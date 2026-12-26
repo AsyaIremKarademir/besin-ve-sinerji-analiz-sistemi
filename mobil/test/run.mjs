@@ -9,7 +9,7 @@ registerHooks({
   },
 });
 
-const api = await import('../src/core/api.ts');
+const api = { ...(await import('../src/core/api.ts')), ...(await import('../src/core/meals.ts')) };
 const { USER_MIGRATIONS } = await import('../src/db/user-schema.ts');
 
 function wrap(db) {
@@ -40,6 +40,8 @@ const catalog = new DatabaseSync(new URL('../assets/data/katalog.db', import.met
 const databases = { catalog: wrap(catalog), user: wrap(user) };
 
 console.warn = () => {};
+
+api.rows = ({ user }, source) => user.getAllAsync(source, []);
 
 const results = [];
 for (const [name, ...args] of JSON.parse(readFileSync(0, 'utf-8'))) {

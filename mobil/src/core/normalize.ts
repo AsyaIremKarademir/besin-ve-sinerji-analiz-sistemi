@@ -48,3 +48,21 @@ export function normalizeTerm(text: string): string {
 export function escapeRegExp(text: string): string {
   return text.replace(/[\\^$.*+?()[\]{}|/]/g, '\\$&');
 }
+
+const SEPARATORS = new RegExp(
+  `(?<!\\p{Nd}),|,(?!\\p{Nd})|[;+&\\n!?]|\\.(?!\\p{Nd})|(?<!${WORD})(?:ve|ile|veya)(?!${WORD})`,
+  'u',
+);
+
+export function splitSegments(text: string): string[] {
+  return turkishLower(text.normalize('NFC'))
+    .split(SEPARATORS)
+    .map((part) =>
+      normalize(part)
+        .replace(/^[ .,]+|[ .,]+$/g, '')
+        .split(' ')
+        .filter((token) => token && token !== '.' && token !== ',')
+        .join(' '),
+    )
+    .filter(Boolean);
+}

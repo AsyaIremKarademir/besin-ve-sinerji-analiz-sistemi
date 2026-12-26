@@ -3,6 +3,7 @@ import { File, Paths } from 'expo-file-system';
 import * as phone from '@/core/api';
 import type { Gemini } from '@/core/gemini';
 import { ApiError } from '@/core/errors';
+import * as meals from '@/core/meals';
 import { databases } from '@/db/database';
 
 import type { Connection } from './connection';
@@ -170,6 +171,7 @@ export async function explainLabel(connection: Connection, profileId: number, te
 const CHAT_TIMEOUT_MS = 90000;
 
 export function sendMeal(connection: Connection, profileId: number, text: string, save: boolean): Promise<MealReply> {
+  if (connection.kind === 'phone') return onPhone(meals.sendMeal, profileId, text, save);
   return call<MealReply>(
     connection,
     '/meals/chat',
@@ -183,6 +185,7 @@ export function sendMeal(connection: Connection, profileId: number, text: string
 }
 
 export function clearChat(connection: Connection, profileId: number): Promise<unknown> {
+  if (connection.kind === 'phone') return onPhone(meals.clearChat, profileId);
   return call(connection, `/meals/chat/${profileId}`, { method: 'DELETE' });
 }
 
