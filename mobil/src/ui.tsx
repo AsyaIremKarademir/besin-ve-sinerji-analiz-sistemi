@@ -66,50 +66,13 @@ export function Notice({ children, tone = 'info' }: { children: ReactNode; tone?
   );
 }
 
-export type ChipOption = { code: string; name: string; detail?: string };
-
-export function Chips({
-  options,
-  selected,
-  onToggle,
-  label,
-}: {
-  options: ChipOption[];
-  selected: string[];
-  onToggle: (code: string) => void;
-  label: string;
-}) {
-  const p = usePalette();
-  return (
-    <View accessibilityLabel={label} style={styles.chips}>
-      {options.map((o) => {
-        const on = selected.includes(o.code);
-        return (
-          <Pressable
-            key={o.code}
-            accessibilityRole="checkbox"
-            accessibilityState={{ checked: on }}
-            accessibilityHint={o.detail}
-            onPress={() => onToggle(o.code)}
-            style={[styles.chip, { borderColor: on ? p.violet : p.rule, backgroundColor: on ? p.accent : p.card }]}>
-            <Text style={[styles.chipText, { color: on ? p.onAccent : p.ink }]}>
-              {on ? '✓ ' : ''}
-              {o.name}
-            </Text>
-          </Pressable>
-        );
-      })}
-    </View>
-  );
-}
-
 export function Choice({
   options,
   value,
   onChange,
   label,
 }: {
-  options: ChipOption[];
+  options: { code: string; name: string }[];
   value: string;
   onChange: (code: string) => void;
   label: string;
@@ -125,13 +88,8 @@ export function Choice({
             accessibilityRole="radio"
             accessibilityState={{ checked: on }}
             onPress={() => onChange(o.code)}
-            style={[
-              styles.chip,
-              o.detail ? styles.wideChip : null,
-              { borderColor: on ? p.violet : p.rule, backgroundColor: on ? p.accent : p.card },
-            ]}>
+            style={[styles.chip, { borderColor: on ? p.violet : p.rule, backgroundColor: on ? p.accent : p.card }]}>
             <Text style={[styles.chipText, { color: on ? p.onAccent : p.ink }]}>{o.name}</Text>
-            {o.detail ? <Text style={[styles.chipDetail, { color: on ? p.onAccent : p.mute }]}>{o.detail}</Text> : null}
           </Pressable>
         );
       })}
@@ -162,9 +120,7 @@ const styles = StyleSheet.create({
     paddingVertical: 10,
     justifyContent: 'center',
   },
-  wideChip: { width: '100%', borderRadius: 10 },
   chipText: { fontSize: 15, fontWeight: '600' },
-  chipDetail: { fontSize: 13, marginTop: 2 },
   section: { gap: 10 },
   sectionTitle: { fontSize: 18, fontWeight: '800' },
   button: { minHeight: 48, borderRadius: 14, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 18 },

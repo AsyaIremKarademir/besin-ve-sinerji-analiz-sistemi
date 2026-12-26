@@ -5,9 +5,10 @@ import { ActivityIndicator, Alert, KeyboardAvoidingView, ScrollView, StyleSheet,
 import { errorText } from '@/api/client';
 import { useProfiles } from '@/api/profile-context';
 import type { Options } from '@/api/types';
+import { Select } from '@/components/select';
 import { emptyForm, type FormState, formFrom, toInput, toggle } from '@/profile-form';
 import { usePalette } from '@/theme';
-import { Button, Chips, Choice, Field, Notice, Section } from '@/ui';
+import { Button, Field, Notice, Section } from '@/ui';
 
 const KIND_TITLES: Record<string, string> = { disease: 'Hastalıklar', medication: 'Düzenli kullandığın ilaçlar' };
 
@@ -73,63 +74,50 @@ function ProfileForm({ options, initial, id }: { options: Options; initial: Form
         />
 
         {kinds.map((kind) => (
-          <Section
+          <Select
             key={kind}
-            title={KIND_TITLES[kind] ?? 'Diğer durumlar'}
+            label={KIND_TITLES[kind] ?? 'Diğer durumlar'}
             hint={
               kind === 'disease'
                 ? 'Seçtiklerine göre etiketlerde sana özel uyarı gösterilir. Listede yoksa o konuda kontrol yapılamaz.'
                 : undefined
-            }>
-            <Chips
-              label={KIND_TITLES[kind] ?? 'Diğer durumlar'}
-              options={options.conditions
-                .filter((c) => c.kind === kind)
-                .map((c) => ({ code: c.code, name: c.name, detail: c.summary }))}
-              selected={form.conditions}
-              onToggle={(code) => set('conditions', toggle(form.conditions, code))}
-            />
-          </Section>
+            }
+            multiple
+            options={options.conditions.filter((c) => c.kind === kind).map(({ code, name }) => ({ code, name }))}
+            selected={form.conditions}
+            onPick={(code) => set('conditions', toggle(form.conditions, code))}
+          />
         ))}
-
-        <Section title="Alerjiler">
-          <Chips
-            label="Alerjiler"
-            options={options.allergens}
-            selected={form.allergies}
-            onToggle={(c) => set('allergies', toggle(form.allergies, c))}
-          />
-        </Section>
-        <Section title="İntoleranslar" hint="Alerji değil ama sana dokunan içerikler, örneğin laktoz.">
-          <Chips
-            label="İntoleranslar"
-            options={options.allergens.filter((a) => !form.allergies.includes(a.code))}
-            selected={form.intolerances}
-            onToggle={(c) => set('intolerances', toggle(form.intolerances, c))}
-          />
-        </Section>
-
-        <Section title="Beslenme biçimi">
-          <Choice
-            label="Beslenme biçimi"
-            options={options.diet_patterns}
-            value={form.diet_pattern}
-            onChange={(v) => set('diet_pattern', v)}
-          />
-        </Section>
-
-        <Section title="Cinsiyet">
-          <Choice label="Cinsiyet" options={options.sexes} value={form.sex} onChange={(v) => set('sex', v)} />
-        </Section>
+        <Select
+          label="Alerjiler"
+          multiple
+          options={options.allergens}
+          selected={form.allergies}
+          onPick={(code) => set('allergies', toggle(form.allergies, code))}
+        />
+        <Select
+          label="İntoleranslar"
+          hint="Alerji değil ama sana dokunan içerikler, örneğin laktoz."
+          multiple
+          options={options.allergens.filter((a) => !form.allergies.includes(a.code))}
+          selected={form.intolerances}
+          onPick={(code) => set('intolerances', toggle(form.intolerances, code))}
+        />
+        <Select
+          label="Beslenme biçimi"
+          options={options.diet_patterns}
+          selected={[form.diet_pattern]}
+          onPick={(code) => set('diet_pattern', code)}
+        />
+        <Select label="Cinsiyet" options={options.sexes} selected={[form.sex]} onPick={(code) => set('sex', code)} />
         {form.sex === 'female' ? (
-          <Section title="Gebelik / emzirme" hint="Gebelikte kaçınılması gereken içerikler için uyarı eklenir.">
-            <Choice
-              label="Gebelik / emzirme"
-              options={options.life_stages}
-              value={form.life_stage}
-              onChange={(v) => set('life_stage', v)}
-            />
-          </Section>
+          <Select
+            label="Gebelik / emzirme"
+            hint="Gebelikte kaçınılması gereken içerikler için uyarı eklenir."
+            options={options.life_stages}
+            selected={[form.life_stage]}
+            onPick={(code) => set('life_stage', code)}
+          />
         ) : null}
 
         <Section title="Vücut bilgileri" hint="Günlük enerji ve besin ihtiyacını hesaplamak için kullanılır.">
@@ -164,17 +152,13 @@ function ProfileForm({ options, initial, id }: { options: Options; initial: Form
           </View>
         </Section>
 
-        <Section title="Aktivite düzeyi">
-          <Choice
-            label="Aktivite düzeyi"
-            options={options.activity_levels.map((a) => ({ code: a.code, name: a.name, detail: a.example }))}
-            value={form.activity_level}
-            onChange={(v) => set('activity_level', v)}
-          />
-        </Section>
-        <Section title="Hedef">
-          <Choice label="Hedef" options={options.goals} value={form.goal} onChange={(v) => set('goal', v)} />
-        </Section>
+        <Select
+          label="Aktivite düzeyi"
+          options={options.activity_levels.map(({ code, name, example }) => ({ code, name, detail: example }))}
+          selected={[form.activity_level]}
+          onPick={(code) => set('activity_level', code)}
+        />
+        <Select label="Hedef" options={options.goals} selected={[form.goal]} onPick={(code) => set('goal', code)} />
 
         <Field
           label="Sağlık notu (isteğe bağlı)"
