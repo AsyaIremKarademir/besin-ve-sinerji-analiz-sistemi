@@ -105,6 +105,7 @@ def store_day_meal(
     conn: sqlite3.Connection, analysis: MealAnalysis, profile: UserProfile, save: bool, replaced: DayMeal | None = None
 ) -> SavedAnalysis:
     text = analysis.parse.raw_text
+    save = save and bool(analysis.meal.items)
     if replaced is None:
         return store_analysis(conn, text, analysis, profile, save)
     result = store_analysis(conn, text, analysis, profile, save or replaced.saved, replaced.eaten_at)
@@ -184,6 +185,13 @@ def saved_items_on(
 
 def reset_day(conn: sqlite3.Connection, user_id: int) -> None:
     meal_repository.reset_day(conn, user_id, today())
+
+
+def clear_chat(conn: sqlite3.Connection, user_id: int, meals: Iterable[DayMeal]) -> None:
+    for meal in existing_meals(conn, meals):
+        if meal.saved:
+            delete_meal(conn, user_id, meal.meal_id)
+    reset_day(conn, user_id)
 
 
 def day_advice(

@@ -46,10 +46,9 @@ def _chat(client, profile_id, text, save=False):
     return answer.json()
 
 
-def test_status_tells_chat_and_history_settings(client):
+def test_status_tells_chat_setting(client):
     body = client.get("/status").json()
     assert body["chat_ai"] is False
-    assert body["save_history"] is False
 
 
 def test_meal_card_matches_the_analysis(client, settings, profile_id):
@@ -156,13 +155,28 @@ def test_chat_adds_meals_until_cleared(client, profile_id):
     assert client.get(f"/profiles/{profile_id}/today").json()["meal_count"] == 1
 
 
-def test_clear_chat_resets_saved_meals_but_keeps_history(client, profile_id):
+def test_clear_chat_deletes_only_the_meals_of_that_chat(client, settings, profile_id):
+    _chat(client, profile_id, "Sabah 1 haşlanmış yumurta", save=True)
+    restarted = TestClient(create_app(settings, KEY), headers={KEY_HEADER: KEY})
+    _chat(restarted, profile_id, LENTIL, save=True)
+    restarted.delete(f"/meals/chat/{profile_id}")
+    assert restarted.get(f"/profiles/{profile_id}/today").json()["meal_count"] == 0
+    entries = restarted.get(f"/profiles/{profile_id}/history").json()
+    assert [e["text"] for e in entries] == ["Sabah 1 haşlanmış yumurta"]
+    _chat(restarted, profile_id, LENTIL, save=True)
+    assert restarted.get(f"/profiles/{profile_id}/today").json()["meal_count"] == 1
+
+
+def test_clear_chat_works_after_a_meal_was_deleted_from_history(client, profile_id):
     _chat(client, profile_id, LENTIL, save=True)
-    client.delete(f"/meals/chat/{profile_id}")
-    assert client.get(f"/profiles/{profile_id}/today").json()["meal_count"] == 0
-    assert len(client.get(f"/profiles/{profile_id}/history").json()) == 1
-    _chat(client, profile_id, LENTIL, save=True)
-    assert client.get(f"/profiles/{profile_id}/today").json()["meal_count"] == 1
+    meal_id = client.get(f"/profiles/{profile_id}/history").json()[0]["id"]
+    client.delete(f"/profiles/{profile_id}/history/{meal_id}")
+    assert client.delete(f"/meals/chat/{profile_id}").json() == {"ok": True}
+
+
+def test_message_without_food_is_not_saved(client, profile_id):
+    assert _chat(client, profile_id, "merhaba", save=True)["saved"] is False
+    assert client.get(f"/profiles/{profile_id}/history").json() == []
 
 
 def test_today_lists_saved_and_unsaved_meals_by_slot(client, profile_id):
@@ -184,7 +198,7 @@ def test_clear_chat_empties_the_meal_log(client, profile_id):
     _chat(client, profile_id, LENTIL)
     client.delete(f"/meals/chat/{profile_id}")
     assert client.get(f"/profiles/{profile_id}/today").json()["log"]["meal_count"] == 0
-    assert client.get(f"/profiles/{profile_id}/week").json()["meal_count"] == 1
+    assert client.get(f"/profiles/{profile_id}/week").json()["meal_count"] == 0
 
 
 def test_empty_week(client, profile_id):

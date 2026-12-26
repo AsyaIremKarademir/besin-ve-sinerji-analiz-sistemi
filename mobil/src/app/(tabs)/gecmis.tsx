@@ -110,8 +110,7 @@ export default function HistoryTab() {
       {loaded?.error ? <Notice tone="error">{loaded.error}</Notice> : null}
       {loaded?.entries && !entries.length ? (
         <Notice>
-          Henüz kaydedilmiş bir analiz yok. Analizlerin saklanması için Öğün sekmesindeki “Analizleri geçmişe kaydet”
-          seçeneğini açabilirsin.
+          Henüz kaydedilmiş bir öğün yok. Öğün sekmesinde yazdığın öğünler kendiliğinden buraya kaydedilir.
         </Notice>
       ) : null}
       {entries.map((entry, i) => {

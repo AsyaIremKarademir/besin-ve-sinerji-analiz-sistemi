@@ -134,13 +134,16 @@ export async function removeMeals(user: Database, profileId: number): Promise<nu
   return (await user.runAsync('DELETE FROM Meal WHERE user_id = ?', [profileId])).changes;
 }
 
-export async function resetDay(user: Database, profileId: number, day: string): Promise<void> {
-  await user.runAsync(
-    `INSERT INTO DayReset (user_id, day, last_meal_id)
-     VALUES (?, ?, (SELECT COALESCE(MAX(meal_id), 0) FROM Meal WHERE user_id = ?))
-     ON CONFLICT (user_id) DO UPDATE SET day = excluded.day, last_meal_id = excluded.last_meal_id`,
-    [profileId, day, profileId],
-  );
+export async function clearDay(user: Database, profileId: number, day: string, mealIds: number[]): Promise<void> {
+  await user.withTransactionAsync(async () => {
+    for (const mealId of mealIds) await removeMeal(user, profileId, mealId);
+    await user.runAsync(
+      `INSERT INTO DayReset (user_id, day, last_meal_id)
+       VALUES (?, ?, (SELECT COALESCE(MAX(meal_id), 0) FROM Meal WHERE user_id = ?))
+       ON CONFLICT (user_id) DO UPDATE SET day = excluded.day, last_meal_id = excluded.last_meal_id`,
+      [profileId, day, profileId],
+    );
+  });
 }
 
 export async function resetPoint(user: Database, profileId: number, day: string): Promise<number> {

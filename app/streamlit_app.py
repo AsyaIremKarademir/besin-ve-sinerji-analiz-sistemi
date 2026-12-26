@@ -5,7 +5,6 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from dataclasses import replace
 from datetime import date
 
 import streamlit as st
@@ -125,37 +124,18 @@ def chat_meals(user_id: int) -> list[service.DayMeal]:
     return current["meals"]
 
 
-def save_meal(profile: UserProfile, message: dict) -> None:
-    meals = chat_meals(profile.user_id)
-    meal = next((m for m in meals if m.key == message["meal_key"]), None)
-    if meal is None or meal.saved:
-        return
-    with connection() as conn:
-        saved = service.store_analysis(conn, meal.analysis.parse.raw_text, meal.analysis, profile, True, meal.eaten_at)
-    meals[meals.index(meal)] = replace(meal, meal_id=saved.meal_id)
-    message["saved"] = True
-    st.toast("Öğün kaydedildi.")
-
-
 def profile_menu(profiles: list[UserProfile], profile_page) -> UserProfile | None:
     options = [None] + [p.user_id for p in profiles]
     labels = {p.user_id: profile_label(p) for p in profiles}
     if "user_id" not in st.session_state and profiles:
         st.session_state["user_id"] = profiles[0].user_id
     current = st.session_state.get("user_id")
-    st.session_state.setdefault("save_history", settings.save_history)
     with st.popover(labels.get(current, "Profil seç"), width="stretch"):
         choice = st.selectbox(
             "Profil",
             options,
             index=options.index(current) if current in options else 0,
             format_func=lambda uid: "Yeni profil oluştur" if uid is None else labels[uid],
-        )
-        st.toggle(
-            "Öğünleri otomatik kaydet",
-            key="save_history",
-            help="Açık olduğunda kaydet düğmesine basmana gerek kalmaz: yazdığın öğünler ve analiz sonuçları bu cihazdaki veri tabanında saklanır. "
-            "Geçmişini istediğin zaman dışa aktarabilir veya silebilirsin.",
         )
         if profiles and st.button("Yeni profil ekle", icon=":material/person_add:", width="stretch"):
             choice = None
@@ -345,16 +325,7 @@ def show_message(profile: UserProfile, message: dict, index: int) -> None:
         if message.get("updated"):
             st.caption("Bu öğün sonraki mesajında güncellendi; güncel hali aşağıda.")
         elif message.get("saved"):
-            st.caption("Öğün kaydedildi. Uygulamayı kapatsan da Öğünlerim listesinde ve Geçmiş sayfasında kalır.")
-        elif any(m.key == message.get("meal_key") and not m.saved for m in chat_meals(profile.user_id)):
-            st.button(
-                "Öğünü kaydet",
-                key=f"save_meal_{message['meal_key']}",
-                type="primary",
-                icon=":material/save:",
-                on_click=save_meal,
-                args=(profile, message),
-            )
+            st.caption("Öğün otomatik kaydedildi. Uygulamayı kapatsan da Öğünlerim listesinde ve Geçmiş sayfasında kalır.")
 
 
 def ask(profile: UserProfile, text: str, assistant: NutritionAssistant | None) -> dict:
@@ -369,7 +340,7 @@ def ask(profile: UserProfile, text: str, assistant: NutritionAssistant | None) -
                     text,
                     assistant,
                     llm_history,
-                    save=st.session_state.get("save_history", False),
+                    save=True,
                     day_meals=meals,
                 )
     except ValueError as exc:
@@ -399,30 +370,20 @@ def ask(profile: UserProfile, text: str, assistant: NutritionAssistant | None) -
 
 def day_advice(profile: UserProfile) -> DailyAdvice:
     with connection() as conn:
-        return service.day_advice(conn, profile, *service.unsaved_items(chat_meals(profile.user_id)))
-
-
-def session_meals(profile: UserProfile) -> list[weekly.LoggedMeal]:
-    return weekly.unsaved_log(chat_meals(profile.user_id))
+        return service.day_advice(conn, profile)
 
 
 def today_meals(profile: UserProfile) -> list[weekly.LoggedMeal]:
     with connection() as conn:
-        return weekly.day_meals(conn, profile.user_id, date.today(), session_meals(profile))
-
-
-def meal_log_note(meals: list[weekly.LoggedMeal]) -> str:
-    if any(not m.saved for m in meals):
-        return "Kaydetmediğin öğünler sayfa yenilenince silinir. Kalmaları için öğünün altındaki Öğünü kaydet düğmesine bas."
-    return ""
+        return weekly.day_meals(conn, profile.user_id, date.today())
 
 
 def clear_chat(profile: UserProfile) -> None:
+    with connection() as conn:
+        service.clear_chat(conn, profile.user_id, chat_meals(profile.user_id))
     messages_for(profile.user_id).clear()
     llm_history_for(profile.user_id).clear()
     st.session_state.get("chat_day", {}).pop(profile.user_id, None)
-    with connection() as conn:
-        service.reset_day(conn, profile.user_id)
 
 
 def chat_tab(profile: UserProfile | None) -> None:
@@ -458,12 +419,14 @@ def chat_tab(profile: UserProfile | None) -> None:
             if messages[-1].get("replaces"):
                 st.rerun()
             show_message(profile, messages[-1], len(messages) - 1)
-        if messages and st.button("Sohbeti temizle", help="Sohbet silinince bugünkü değerler de sıfırlanır. Geçmişe kaydedilen öğünler geçmişte ve haftalık listede kalır."):
-            clear_chat(profile)
-            st.rerun()
+        if messages:
+            with st.popover("Sohbeti temizle"):
+                st.write("Bugün bu sohbette yazdığın öğünler kayıtlardan kalıcı olarak silinir ve bugünkü değerler sıfırlanır.")
+                if st.button("Evet, temizle", type="primary"):
+                    clear_chat(profile)
+                    st.rerun()
     with log, st.container(key="meal_log"):
-        meals = today_meals(profile)
-        st.html(ui.meal_log(weekly.by_slot(meals), meal_log_note(meals)))
+        st.html(ui.meal_log(weekly.by_slot(today_meals(profile))))
     with side, st.container(key="day_label"):
         st.html(ui.day_label(day_advice(profile)))
 
@@ -479,13 +442,11 @@ def week_tab(profile: UserProfile | None) -> None:
     start = pick.selectbox("Hafta", options, format_func=lambda start: weekly.week_label(start, date.today()))
     end = date.fromordinal(start.toordinal() + 6)
     with connection() as conn:
-        meals = weekly.saved_meals(conn, profile.user_id, start, end) + session_meals(profile)
+        meals = weekly.saved_meals(conn, profile.user_id, start, end)
         report = weekly.week_report(conn, profile, start, meals)
 
     if start == current:
         st.caption("Hafta henüz bitmedi; liste her öğünle güncellenir. Pazar gecesi tamamlanan hafta geçmiş haftalar arasında kalır.")
-    if not st.session_state.get("save_history"):
-        st.warning("Otomatik kaydetme kapalı: haftalık listede kalması için her öğünün altındaki **Öğünü kaydet** düğmesine bas veya profil menüsünden otomatik kaydetmeyi aç.")
 
     st.html(ui.week_summary(report))
     file_name = f"haftalik_rapor_{start.isoformat()}"
@@ -676,8 +637,7 @@ def history_tab(profile: UserProfile | None) -> None:
 
     if not entries:
         st.info(
-            "Henüz kaydedilmiş bir öğün yok. **Öğün analizi** sayfasında öğününü yazdıktan sonra altındaki "
-            "**Öğünü kaydet** düğmesine bas."
+            "Henüz kaydedilmiş bir öğün yok. **Öğün analizi** sayfasında yazdığın öğünler kendiliğinden buraya kaydedilir."
         )
         return
 
@@ -822,10 +782,10 @@ def main() -> None:
     texts = {
         "sohbet": ("Ne yedin?", "Öğününü günlük dille yaz, ardından soru sorabilirsin."),
         "etiket": ("Bu ürün sana uygun mu?", "Paketteki içindekiler listesini fotoğrafla veya yazarak ekle, neyin ne olduğunu ve sana uyup uymadığını gör."),
-        "bugun": ("Bugün", "Analiz edilen öğünlerin toplamı. Kaydetmediğin öğünler sayfa yenilenince silinir."),
+        "bugun": ("Bugün", "Analiz edilen öğünlerin toplamı."),
         "profil": ("Profil", "Enerji tahmini ve sana uygun referans değerler bu bilgilere göre seçilir."),
         "hafta": ("Haftalık", "Haftanın öğünleri ve aldığın vitamin, mineral değerleri. PDF olarak indirip paylaşabilirsin."),
-        "gecmis": ("Geçmiş", "Kaydettiğin öğünler ve analizleri."),
+        "gecmis": ("Geçmiş", "Yazdığın öğünler ve analizleri."),
         "performans": ("Sistem performansı", ""),
     }
     page = st.navigation([chat, label, today, week, profile, history, performance], position="top")

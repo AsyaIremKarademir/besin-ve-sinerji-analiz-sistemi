@@ -12,7 +12,7 @@ import { mealReply, ruleText } from './meal-card';
 import { actionInText, applyChange } from './meal-change';
 import { isKnown, MEAL_TEXT_MAX_LENGTH, parseMeal } from './meal-parser';
 import { responseText } from './meal-response';
-import { resetDay, storeMeal } from './meal-store';
+import { clearDay, storeMeal } from './meal-store';
 import { getProfile } from './profile-store';
 
 const FALLBACK_NOTE = 'Sohbet asistanına şu an ulaşılamadı; öğünü kural tabanlı ayrıştırıcıyla analiz ettim.';
@@ -68,9 +68,9 @@ export async function sendMeal(
 
   const eatenAt = replaced?.eatenAt ?? new Date();
   const replacedId = replaced?.mealId ?? null;
-  const saves = save || replacedId !== null;
-  const mealId = saves ? await storeMeal(user, profileId, analysis, eatenAt, replacedId) : null;
   const hasFood = analysis.meal.foods.length > 0;
+  const saves = (save && hasFood) || replacedId !== null;
+  const mealId = saves ? await storeMeal(user, profileId, analysis, eatenAt, replacedId) : null;
   if (hasFood || replacedId !== null) session.meals = session.meals.filter((m) => m !== replaced);
   if (!hasFood) {
     const full = [...(note ? [note] : []), responseText(analysis.response)].join('\n\n');
@@ -82,7 +82,8 @@ export async function sendMeal(
 
 export async function clearChat({ user }: Databases, profileId: number): Promise<{ ok: true }> {
   await getProfile(user, profileId);
-  await resetDay(user, profileId, localDay());
+  const mealIds = sessionOf(profileId).meals.flatMap(({ mealId }) => mealId ?? []);
+  await clearDay(user, profileId, localDay(), mealIds);
   forgetSession(profileId);
   return { ok: true };
 }

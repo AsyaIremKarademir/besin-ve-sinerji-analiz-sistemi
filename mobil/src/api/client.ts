@@ -98,9 +98,9 @@ export const checkLabel = (profileId: number, text: string): Promise<LabelResult
 export const explainLabel = async (profileId: number, text: string): Promise<LabelResult> =>
   run(core.explainLabel, profileId, text, await requireGemini());
 
-export async function sendMeal(profileId: number, text: string, save: boolean): Promise<MealReply> {
+export async function sendMeal(profileId: number, text: string): Promise<MealReply> {
   const key = await loadGeminiKey();
-  return run(meals.sendMeal, profileId, text, save, key ? { key } : undefined);
+  return run(meals.sendMeal, profileId, text, true, key ? { key } : undefined);
 }
 
 export const clearChat = (profileId: number): Promise<unknown> => run(meals.clearChat, profileId);

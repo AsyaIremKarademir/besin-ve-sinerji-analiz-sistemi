@@ -190,7 +190,6 @@ def create_app(
             "requests_left": requests_left(),
             "daily_limit": DAILY_REQUEST_LIMIT,
             "chat_ai": assistant is not None,
-            "save_history": settings.save_history,
         }
 
     @app.get("/options")
@@ -287,7 +286,7 @@ def create_app(
         with session.lock:
             with get_connection(settings.db_path) as conn:
                 profile_repository.get_profile(conn, profile_id)
-                service.reset_day(conn, profile_id)
+                service.clear_chat(conn, profile_id, session.meals)
             chats.clear_chat(profile_id)
         return {"ok": True}
 

@@ -375,7 +375,7 @@ def _food_line(food: LoggedFood) -> str:
     return f'<div class="bs-row plain"><b>{escape(capitalize(food.label))}</b>{grams}</div>'
 
 
-def meal_log(slots: Mapping[str, Sequence[LoggedMeal]], note: str = "") -> str:
+def meal_log(slots: Mapping[str, Sequence[LoggedMeal]]) -> str:
     count = sum(len(m) for m in slots.values())
     kcal = sum(m.kcal or 0 for meals in slots.values() for m in meals)
     body = ""
@@ -385,12 +385,11 @@ def meal_log(slots: Mapping[str, Sequence[LoggedMeal]], note: str = "") -> str:
         figure = f"<em>{number(total, 0)} kcal</em>" if meals else "<em></em>"
         foods = "".join(_food_line(f) for m in meals for f in m.foods) or '<p class="empty">Henüz eklenmedi</p>'
         body += f'<section class="slot"><h4><span>{SLOT_LABELS[slot]}</span>{figure}</h4>{foods}</section>'
-    extra = f'<p class="fine">{escape(note)}</p>' if note else ""
     meals_text = f"{count} öğün" if count else "Henüz öğün yok"
     return (
         f'<aside class="bs-label bs-log"><h3>Öğünlerim</h3><p class="serving"><span>Bugün</span><span>{meals_text}</span></p>'
         f'<div class="energy"><div><b>Toplam</b><small>bütün öğünler</small></div><strong>{number(kcal, 0)}</strong></div>'
-        f"{body}{extra}</aside>"
+        f"{body}</aside>"
     )
 
 

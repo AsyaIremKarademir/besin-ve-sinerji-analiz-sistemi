@@ -99,7 +99,7 @@ def compare(seeded, index, profiles, monkeypatch):
                     service.update_day(meals, reply.latest, reply.replaced)
                 calls.append(["sendMeal", number + 1, text, save])
                 expected.append(json.loads(json.dumps(reply_message(reply))))
-            calls.append(["clearChat", number + 1])
+            calls.append(["newChat", number + 1])
             expected.append({"ok": True})
         names = {"name": "f.name", "join": "JOIN Food f USING (food_id)"}
         queries = [(ITEMS.format(**names), ITEMS.format(name="food_name", join="")), (MEALS, MEALS), (ANALYSES, ANALYSES)]

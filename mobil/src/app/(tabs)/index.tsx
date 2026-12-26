@@ -3,17 +3,18 @@ import { useHeaderHeight } from 'expo-router/react-navigation';
 import { type ComponentRef, useCallback, useRef, useState } from 'react';
 import {
   ActivityIndicator,
+  Alert,
   KeyboardAvoidingView,
   Pressable,
   ScrollView,
   StyleSheet,
-  Switch,
   Text,
   TextInput,
   View,
 } from 'react-native';
 
 import { type ChatMessage, useChat } from '@/api/chat-context';
+import { errorText } from '@/api/client';
 import { loadGeminiKey } from '@/api/gemini-key';
 import type { MealReply } from '@/api/types';
 import { useProfiles } from '@/api/profile-context';
@@ -56,6 +57,20 @@ export default function MealTab() {
     if (!ok) setText(clean);
   };
 
+  const clear = () =>
+    Alert.alert(
+      'Sohbet temizlensin mi?',
+      'Bugün bu sohbette yazdığın öğünler kayıtlardan kalıcı olarak silinir ve bugünkü değerler sıfırlanır.',
+      [
+        { text: 'Vazgeç', style: 'cancel' },
+        {
+          text: 'Evet, temizle',
+          style: 'destructive',
+          onPress: () => chat.clear(profile.id).catch((e) => Alert.alert('Sohbet temizlenemedi', errorText(e))),
+        },
+      ],
+    );
+
   return (
     <KeyboardAvoidingView style={styles.fill} behavior="padding" keyboardVerticalOffset={headerHeight}>
       <ScrollView
@@ -90,26 +105,17 @@ export default function MealTab() {
         ) : null}
         {messages.length && !busy ? (
           <View>
-            <Pressable accessibilityRole="button" onPress={() => chat.clear(profile.id)} style={styles.clear}>
+            <Pressable accessibilityRole="button" onPress={clear} style={styles.clear}>
               <Text style={[styles.small, styles.underline, { color: p.ink }]}>Sohbeti temizle</Text>
             </Pressable>
             <Text style={[styles.small, styles.center, { color: p.mute }]}>
-              Bugünkü değerler de sıfırlanır. Geçmişe kaydedilen öğünler geçmişte ve haftalık listede kalır.
+              Öğünlerin otomatik kaydedilir. Sohbeti temizlersen bu sohbetteki öğünler kayıtlardan da silinir.
             </Text>
           </View>
         ) : null}
       </ScrollView>
 
       <View style={[styles.composer, { borderTopColor: p.rule, backgroundColor: p.ground }]}>
-        <View style={styles.saveRow}>
-          <Text style={[styles.small, { color: p.ink }]}>Analizleri geçmişe kaydet</Text>
-          <Switch
-            accessibilityLabel="Analizleri geçmişe kaydet"
-            value={chat.save}
-            onValueChange={chat.setSave}
-            trackColor={{ true: p.accent, false: p.rule }}
-          />
-        </View>
         <View style={styles.inputRow}>
           <TextInput
             value={text}
@@ -197,7 +203,9 @@ function ReplyExtras({ reply }: { reply: MealReply }) {
           <Markdown text={reply.details} size={14} />
         </Expander>
       ) : null}
-      {reply.saved ? <Text style={[styles.small, { color: p.mute }]}>Bu analiz geçmişine kaydedildi.</Text> : null}
+      {reply.saved ? (
+        <Text style={[styles.small, { color: p.mute }]}>Bu öğün geçmişine otomatik kaydedildi.</Text>
+      ) : null}
     </>
   );
 }
@@ -215,8 +223,7 @@ const styles = StyleSheet.create({
   pending: { flexDirection: 'row', alignItems: 'center', gap: 10 },
   keyHint: { minHeight: 44, justifyContent: 'center' },
   clear: { alignSelf: 'center', minHeight: 44, justifyContent: 'center', paddingHorizontal: 12 },
-  composer: { borderTopWidth: 1, paddingHorizontal: 12, paddingTop: 6, paddingBottom: 10, gap: 6 },
-  saveRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
+  composer: { borderTopWidth: 1, paddingHorizontal: 12, paddingTop: 10, paddingBottom: 10, gap: 6 },
   inputRow: { flexDirection: 'row', alignItems: 'flex-end', gap: 8 },
   input: {
     flex: 1,

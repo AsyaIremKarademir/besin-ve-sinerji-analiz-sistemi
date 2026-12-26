@@ -33,7 +33,6 @@ def test_default_settings(clean_env):
 
     assert settings.db_path == PROJECT_ROOT / "data" / "besin_sinerji.db"
     assert settings.usda_api_key is None
-    assert settings.save_history is False
     assert settings.log_level == "INFO"
 
 
@@ -51,17 +50,7 @@ def test_api_key_is_hidden_in_repr(clean_env, monkeypatch):
     assert "gizli-anahtar-123" not in repr(settings)
 
 
-@pytest.mark.parametrize(
-    ("raw", "expected"),
-    [("true", True), ("Evet", True), ("1", True), ("false", False), ("hayır", False), ("", False)],
-)
-def test_save_history_parsing(clean_env, monkeypatch, raw, expected):
-    monkeypatch.setenv("SAVE_HISTORY", raw)
-
-    assert load_settings(env_file=clean_env).save_history is expected
-
-
-@pytest.mark.parametrize(("name", "value"), [("SAVE_HISTORY", "belki"), ("LOG_LEVEL", "xyz")])
+@pytest.mark.parametrize(("name", "value"), [("LOG_LEVEL", "xyz")])
 def test_invalid_values_raise(clean_env, monkeypatch, name, value):
     monkeypatch.setenv(name, value)
 

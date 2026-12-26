@@ -1,6 +1,5 @@
 import { StyleSheet, Text, View } from 'react-native';
 
-import { useChat } from '@/api/chat-context';
 import type { MealLogData, MealSlot } from '@/api/types';
 import { usePalette } from '@/theme';
 
@@ -20,9 +19,7 @@ export function SlotFoods({ slot }: { slot: MealSlot }) {
         slot.foods.map((food, i) => (
           <View key={`${food.name}-${i}`} style={styles.line}>
             <Text style={[styles.food, { color: p.ink }]}>{food.name}</Text>
-            {food.grams !== null ? (
-              <Text style={[styles.small, { color: p.mute }]}>{format(food.grams)} g</Text>
-            ) : null}
+            {food.grams !== null ? <Text style={[styles.small, { color: p.mute }]}>{format(food.grams)} g</Text> : null}
           </View>
         ))
       ) : (
@@ -34,7 +31,6 @@ export function SlotFoods({ slot }: { slot: MealSlot }) {
 
 export function MealLog({ log }: { log: MealLogData }) {
   const p = usePalette();
-  const { save } = useChat();
   return (
     <Panel title="Öğünlerim" left="Bugün" right={log.meal_count ? `${log.meal_count} öğün` : 'Henüz öğün yok'}>
       <View style={styles.line}>
@@ -49,13 +45,6 @@ export function MealLog({ log }: { log: MealLogData }) {
           <SlotFoods slot={slot} />
         </View>
       ))}
-      {log.has_unsaved || !save ? (
-        <Text style={[styles.small, { color: p.mute }]}>
-          {log.has_unsaved ? 'Kaydedilmeyen öğünler yalnızca geçici olarak burada görünür. ' : ''}
-          Öğünlerinin haftalık listede kalması için Öğün sekmesindeki “Analizleri geçmişe kaydet” seçeneği açık
-          olmalı.
-        </Text>
-      ) : null}
     </Panel>
   );
 }

@@ -23,7 +23,7 @@ const MIME: Record<Kind, string> = { pdf: 'application/pdf', csv: 'text/csv' };
 export default function WeekTab() {
   const p = usePalette();
   const { profile } = useProfiles();
-  const { changes, save } = useChat();
+  const { changes } = useChat();
   const [start, setStart] = useState<string | null>(null);
   const [loaded, setLoaded] = useState<Loaded | null>(null);
   const [round, setRound] = useState(0);
@@ -88,12 +88,6 @@ export default function WeekTab() {
             <Text style={[styles.small, { color: p.mute }]}>
               Hafta henüz bitmedi; liste her öğünle güncellenir. Tamamlanan hafta geçmiş haftalar arasında kalır.
             </Text>
-          ) : null}
-          {!save ? (
-            <Notice>
-              Geçmişe kaydetme kapalı: yeni öğünlerin haftalık listede kalıcı olması için Öğün sekmesindeki “Analizleri
-              geçmişe kaydet” seçeneğini aç.
-            </Notice>
           ) : null}
           <Stats week={week} />
           <Button

@@ -12,6 +12,7 @@ registerHooks({
 const api = {};
 for (const name of ['api', 'meals', 'day', 'history', 'week'])
   Object.assign(api, await import(`../src/core/${name}.ts`));
+const { forgetSession } = await import('../src/core/chat-session.ts');
 const { USER_MIGRATIONS } = await import('../src/db/user-schema.ts');
 
 function wrap(db) {
@@ -43,6 +44,10 @@ const databases = { catalog: wrap(catalog), user: wrap(user) };
 
 console.warn = () => {};
 
+api.newChat = async (_, profileId) => {
+  forgetSession(profileId);
+  return { ok: true };
+};
 api.rows = ({ user }, source, params = []) => user.getAllAsync(source, params);
 
 const results = [];
