@@ -15,7 +15,7 @@ import { responseText } from './meal-response';
 import { clearDay, storeMeal } from './meal-store';
 import { getProfile } from './profile-store';
 
-const FALLBACK_NOTE = 'Sohbet asistanına şu an ulaşılamadı; öğünü kural tabanlı ayrıştırıcıyla analiz ettim.';
+const FALLBACK_NOTE = '_Şu an ayrıntılı yanıt hazırlayamadım; öğünü yalnızca tanıdığım yiyeceklerle hesapladım._';
 
 async function parseByRules(
   { databases, profile, index, text, meals }: Turn,
@@ -31,10 +31,10 @@ async function parseByRules(
 function failureNote(error: unknown): string {
   if (!(error instanceof GeminiFailure)) {
     console.warn('Sohbet asistanı hata verdi', String(error));
-    return `_${FALLBACK_NOTE}_`;
+    return FALLBACK_NOTE;
   }
-  if (error.isRejected) return `_${REJECTED_KEY} Bu öğünü kural tabanlı ayrıştırıcıyla analiz ettim._`;
-  return `_${FALLBACK_NOTE}${error.reason ? ` (Gemini: ${error.reason})` : ''}_`;
+  if (error.isRejected) return `_${REJECTED_KEY} Öğünü yalnızca tanıdığım yiyeceklerle hesapladım._`;
+  return FALLBACK_NOTE;
 }
 
 async function answer(turn: Turn, gemini: Gemini | undefined, history: Content[]): Promise<ChatResult> {

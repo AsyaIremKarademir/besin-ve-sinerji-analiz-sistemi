@@ -88,21 +88,11 @@ export async function askGemini(
 }
 
 export class GeminiFailure extends Error {
-  readonly reason: string | null;
   readonly isRejected: boolean;
 
   constructor(reply: Reply | null) {
     super('Gemini cevap vermedi');
     this.isRejected = reply !== null && isRejected(reply);
-    this.reason = reply && reply.status !== 200 ? `${reply.status} ${errorStatus(reply.text)}`.trim() : null;
-  }
-}
-
-function errorStatus(body: string): string {
-  try {
-    return (JSON.parse(body) as { error?: { status?: string } }).error?.status ?? '';
-  } catch {
-    return '';
   }
 }
 

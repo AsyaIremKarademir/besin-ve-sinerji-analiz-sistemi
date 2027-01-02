@@ -12,7 +12,7 @@ from google import genai
 from google.genai import types
 
 from besin_sinerji.api.server import KEY_HEADER, create_app
-from besin_sinerji.assistant.agent import NutritionAssistant
+from besin_sinerji.assistant.agent import FALLBACK_NOTE, PARTIAL_NOTE, NutritionAssistant
 from besin_sinerji.config import load_settings
 from besin_sinerji.rules.checks import ALLERGEN_LABELS
 from tests.mobile_runner import phone
@@ -20,6 +20,14 @@ from tests.test_mobile_day import MAN, PLAIN, PREGNANT, PROFILES, VEGAN, ready_d
 from tests.test_mobile_gemini import MODELS, PROFILE, _camel, _error, google  # noqa: F401
 from tests.test_mobile_meals import _difference as difference
 
+PHONE_NOTES = {
+    rf"_{re.escape(FALLBACK_NOTE)}( \(Gemini: [^)]*\))?_": (
+        "_Şu an ayrıntılı yanıt hazırlayamadım; öğünü yalnızca tanıdığım yiyeceklerle hesapladım._"
+    ),
+    rf"_{re.escape(PARTIAL_NOTE)}_": (
+        "_Açıklamayı zamanında hazırlayamadım; hesaplanan sonuçları doğrudan gösteriyorum._"
+    ),
+}
 REPORTS = ("rapor", "gunlukDurum")
 FOODS = (
     "yumurta", "zeytin", "çay", "mercimek çorbası", "kokoreç", "su", "çikolatalı poğaça", "peynirli omlet", "süt",
@@ -66,7 +74,7 @@ def both(google, tmp_path, ready_db):  # noqa: F811
         expected = []
         for number, text in messages:
             body = {"profile_id": number, "text": text, "save": number % 2 == 0}
-            expected.append(computer.post("/meals/chat", json=body).json())
+            expected.append(_with_phone_notes(computer.post("/meals/chat", json=body).json()))
             expected.append(computer.get(f"/profiles/{number}/today").json())
         asked, left = google.calls, len(google.replies)
         google.calls, google.replies = [], list(replies)
@@ -89,6 +97,13 @@ def both(google, tmp_path, ready_db):  # noqa: F811
         return [a["ok"] for a in actual], [body for _, _, body in google.calls]
 
     return run
+
+
+def _with_phone_notes(reply):
+    for note, phone_note in PHONE_NOTES.items():
+        if reply.get("text"):
+            reply["text"] = re.sub(note, phone_note, reply["text"])
+    return reply
 
 
 def _comparable(body):
@@ -231,3 +246,20 @@ def test_uncounted_food_still_warns(google):  # noqa: F811
     assert reply["card"] is None
     assert reply["text"].startswith("Miktarını yazar mısın?")
     assert "süt proteini" in reply["text"]
+
+
+def test_unknown_food_is_answered_by_gemini(google):  # noqa: F811
+    answer = "- **Zırtapoz:** yaklaşık 300 kcal. Günlük toplamına eklenmedi."
+    google.calls, google.replies = [], [_meal(bilinmeyenler=["zırtapoz"]), _say(answer)]
+    gemini = {"key": "deneme", "baseUrl": google.url}
+    reply = phone([["saveProfile", PLAIN], ["sendMeal", 1, "1 zırtapoz", True, gemini]])[1]["ok"]
+    assert reply == {"text": answer, "card": None, "saved": False}
+    assert "4. maddedeki" in json.dumps(google.calls[0][2], ensure_ascii=False)
+
+
+def test_failure_note_does_not_mention_gemini(google):  # noqa: F811
+    google.calls, google.replies = [], [_error(429), _error(429)]
+    gemini = {"key": "deneme", "baseUrl": google.url, "retryDelaysMs": [0, 0]}
+    reply = phone([["saveProfile", PLAIN], ["sendMeal", 1, "2 yumurta", False, gemini]])[1]["ok"]
+    assert reply["card"]["food_count"] == 1
+    assert not re.search("gemini|sohbet asistan", reply["text"], re.IGNORECASE)

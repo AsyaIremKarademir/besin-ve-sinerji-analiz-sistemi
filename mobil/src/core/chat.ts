@@ -30,7 +30,7 @@ type Progress = Pick<ChatResult, 'analysis' | 'replaced'>;
 const MAX_STEPS = 6;
 const EMPTY_REPLY = 'Bunu tam anlayamadım. Ne yediğini biraz daha açık yazabilir misin?';
 const STEP_LIMIT_REPLY = 'Bu mesajı işlerken çok fazla adım gerekti. Öğünü biraz daha sade yazıp tekrar dener misin?';
-const PARTIAL_NOTE = '_Sohbet asistanı açıklamayı zamanında yazamadı; hesaplanan sonuçları doğrudan gösteriyorum._';
+const PARTIAL_NOTE = '_Açıklamayı zamanında hazırlayamadım; hesaplanan sonuçları doğrudan gösteriyorum._';
 const EMPTY_MEAL =
   'Bu değişiklikle öğünde hiç gıda kalmıyor; öğün değiştirilmedi. Kullanıcıya öğünü Geçmiş sayfasından ' +
   'silebileceğini söyle.';
