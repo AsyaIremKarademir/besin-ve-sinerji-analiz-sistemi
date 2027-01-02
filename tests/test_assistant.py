@@ -205,7 +205,8 @@ def test_answer_falls_back_when_api_fails(conn):
     failing = FakeClient([errors.APIError(503, {"error": {"message": "unavailable", "status": "UNAVAILABLE"}})])
     reply = answer(conn, PROFILE, "1 bardak çay", NutritionAssistant(failing, "test-model", retry_delays=()))
     assert reply.fallback
-    assert reply.text.startswith(f"_{agent.FALLBACK_NOTE} (Gemini: 503 UNAVAILABLE)_")
+    assert reply.text.startswith(f"_{agent.FALLBACK_NOTE}_")
+    assert "gemini" not in reply.text.lower()
 
 
 def test_assistant_saves_analysis_when_requested(conn, index):
@@ -445,3 +446,17 @@ def test_unclear_amount_is_still_asked(index, name, item):
     parse = build_parse(index, "x", "lunch", [{"food_id": food_id(index, name), **item}])
     assert parse.items[0].amount_g is None
     assert parse.needs_clarification
+
+
+def test_unknown_food_is_answered_by_assistant(conn):
+    answer_text = "- **Zırtapoz:** yaklaşık 300 kcal. Günlük toplamına eklenmedi."
+    client = FakeClient(
+        [
+            call_response(("ogun_analiz_et", {"islem": "yeni_ogun", "ogun_zamani": "snack", "kalemler": [], "bilinmeyenler": ["zırtapoz"]})),
+            text_response(answer_text),
+        ]
+    )
+    reply = answer(conn, PROFILE, "1 zırtapoz", NutritionAssistant(client, "test-model"))
+    assert reply.text == answer_text
+    assert not reply.fallback
+    assert not reply.latest.analysis.meal.items

@@ -12,7 +12,7 @@ from google import genai
 from google.genai import types
 
 from besin_sinerji.api.server import KEY_HEADER, create_app
-from besin_sinerji.assistant.agent import FALLBACK_NOTE, PARTIAL_NOTE, NutritionAssistant
+from besin_sinerji.assistant.agent import NutritionAssistant
 from besin_sinerji.config import load_settings
 from besin_sinerji.rules.checks import ALLERGEN_LABELS
 from tests.mobile_runner import phone
@@ -20,14 +20,6 @@ from tests.test_mobile_day import MAN, PLAIN, PREGNANT, PROFILES, VEGAN, ready_d
 from tests.test_mobile_gemini import MODELS, PROFILE, _camel, _error, google  # noqa: F401
 from tests.test_mobile_meals import _difference as difference
 
-PHONE_NOTES = {
-    rf"_{re.escape(FALLBACK_NOTE)}( \(Gemini: [^)]*\))?_": (
-        "_Şu an ayrıntılı yanıt hazırlayamadım; öğünü yalnızca tanıdığım yiyeceklerle hesapladım._"
-    ),
-    rf"_{re.escape(PARTIAL_NOTE)}_": (
-        "_Açıklamayı zamanında hazırlayamadım; hesaplanan sonuçları doğrudan gösteriyorum._"
-    ),
-}
 REPORTS = ("rapor", "gunlukDurum")
 FOODS = (
     "yumurta", "zeytin", "çay", "mercimek çorbası", "kokoreç", "su", "çikolatalı poğaça", "peynirli omlet", "süt",
@@ -74,7 +66,7 @@ def both(google, tmp_path, ready_db):  # noqa: F811
         expected = []
         for number, text in messages:
             body = {"profile_id": number, "text": text, "save": number % 2 == 0}
-            expected.append(_with_phone_notes(computer.post("/meals/chat", json=body).json()))
+            expected.append(computer.post("/meals/chat", json=body).json())
             expected.append(computer.get(f"/profiles/{number}/today").json())
         asked, left = google.calls, len(google.replies)
         google.calls, google.replies = [], list(replies)
@@ -97,13 +89,6 @@ def both(google, tmp_path, ready_db):  # noqa: F811
         return [a["ok"] for a in actual], [body for _, _, body in google.calls]
 
     return run
-
-
-def _with_phone_notes(reply):
-    for note, phone_note in PHONE_NOTES.items():
-        if reply.get("text"):
-            reply["text"] = re.sub(note, phone_note, reply["text"])
-    return reply
 
 
 def _comparable(body):
