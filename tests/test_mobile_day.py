@@ -19,7 +19,7 @@ from tests.mobile_runner import phone
 from tests.test_mobile_gemini import PROFILE
 from tests.test_mobile_meals import _difference as difference
 
-VEGAN = {**PROFILE, "diet_pattern": "vegan", "conditions": ["ckd", "diabetes", "warfarin"], "allergies": []}
+VEGAN = {**PROFILE, "goal": "gain", "diet_pattern": "vegan", "conditions": ["ckd", "diabetes", "warfarin"], "allergies": []}
 PREGNANT = {**PROFILE, "life_stage": "pregnant", "conditions": ["hemochromatosis"], "diet_pattern": "vegetarian"}
 MAN = {
     **PROFILE,
@@ -27,6 +27,7 @@ MAN = {
     "age": 72,
     "weight_kg": 93.0,
     "activity_level": "active",
+    "goal": "lose",
     "conditions": [],
     "allergies": [{"allergen": a, "kind": "intolerance", "note": None} for a in ("gluten", "fish")],
 }

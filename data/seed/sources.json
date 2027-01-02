@@ -486,5 +486,25 @@
     "url": "https://assets.publishing.service.gov.uk/media/5a80cd03ed915d74e33fc7c5/FoP_Nutrition_labelling_UK_guidance.pdf",
     "source_type": "guideline",
     "accessed_at": "2026-12-16"
+  },
+  {
+    "source_id": 54,
+    "ref_key": "aha_acc_tos_2013",
+    "title": "2013 AHA/ACC/TOS Guideline for the Management of Overweight and Obesity in Adults",
+    "authors": "Jensen, M. D.; Ryan, D. H.; Apovian, C. M.; Ard, J. D. et al.",
+    "publisher": "Circulation, 129(25 Suppl 2), S102–S138",
+    "year": 2014,
+    "url": "https://doi.org/10.1161/01.cir.0000437739.71477.ee",
+    "doi": "10.1161/01.cir.0000437739.71477.ee",
+    "source_type": "guideline"
+  },
+  {
+    "source_id": 55,
+    "ref_key": "nhs_gain_weight",
+    "title": "Healthy ways to gain weight",
+    "publisher": "NHS",
+    "url": "https://www.nhs.uk/live-well/healthy-weight/managing-your-weight/healthy-ways-to-gain-weight/",
+    "source_type": "guideline",
+    "accessed_at": "2027-01-02"
   }
 ]

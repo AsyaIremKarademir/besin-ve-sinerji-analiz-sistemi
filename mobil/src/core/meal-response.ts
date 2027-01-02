@@ -44,7 +44,6 @@ export const MEAL_TIME_LABELS: Record<string, string> = {
 const SEVERITY_MARKS = { high: 'Önemli', medium: 'Dikkat', low: 'Bilgi', good: 'İyi' };
 const GOOD_SOURCE_PERCENT = 20;
 const EXCLUDED_NOTE_PREFIX = 'Miktarını yazmadığın için';
-const ENERGY_SOURCE_IDS = [3, 16];
 
 const ascending = (ids: Iterable<number>) => [...new Set(ids)].sort((a, b) => a - b);
 const cite = (ids: number[]) => (ids.length ? ` [${ascending(ids).join(', ')}]` : '');
@@ -86,7 +85,7 @@ function estimateLines(parse: MealParse): string[] {
   return lines;
 }
 
-function summaryLines({ energy, macros, nutrients }: Comparison): string[] {
+function summaryLines({ energy, energySourceIds, macros, nutrients }: Comparison): string[] {
   const lines: string[] = [];
   if (energy.kcal !== null)
     lines.push(
@@ -94,7 +93,7 @@ function summaryLines({ energy, macros, nutrients }: Comparison): string[] {
         `${number(energy.kcal_min, 0)}–${number(energy.kcal_max, 0)} kcal, bu öğün orta noktaya göre ` +
         `${percent(energy.percent_of_mid!)}.` +
         (energy.is_partial ? ' Bazı gıdalarda enerji verisi eksik olduğundan gerçek değer daha yüksek olabilir.' : '') +
-        cite(ENERGY_SOURCE_IDS),
+        cite(energySourceIds),
     );
   const good = nutrients.filter((n) => n.code !== 'sodium' && (n.percent_of_target ?? 0) >= GOOD_SOURCE_PERCENT);
   if (good.length)
@@ -175,7 +174,7 @@ export async function buildResponse(
       },
     );
   const used = new Set([
-    ...ENERGY_SOURCE_IDS,
+    ...comparison.energySourceIds,
     ...comparison.nutrients.filter((n) => n.amount !== null).flatMap((n) => n.source_ids),
     ...[...warnings, ...favors].flatMap((w) => w.source_ids),
     ...pairs.flatMap((m) => m.rule.source_ids),

@@ -66,8 +66,51 @@ def test_more_activity_means_more_energy():
     assert all(a.kcal_max == b.kcal_min for a, b in zip(estimates, estimates[1:]))
 
 
-def test_goal_does_not_change_estimate():
-    assert estimate_energy(_profile(goal="lose")) == estimate_energy(_profile(goal="gain"))
+def _range(**changes):
+    estimate = estimate_energy(_profile(**changes))
+    return estimate.kcal_min, estimate.kcal_max
+
+
+def test_goal_changes_estimate():
+    low, high = _range(activity_level="very_active")
+
+    assert _range(activity_level="very_active", goal="maintain") == (low, high)
+    assert _range(activity_level="very_active", goal="gain") == (low + 300, high + 500)
+    assert _range(activity_level="very_active", goal="lose") == (low - 500, high - 500)
+    assert estimate_energy(_profile(goal="lose")).source_ids == (3, 16, 54)
+    assert estimate_energy(_profile(goal="gain")).source_ids == (3, 16, 55)
+
+
+@pytest.mark.parametrize("sex, floor", [("female", (1200, 1500)), ("male", (1500, 1800))])
+def test_losing_weight_stays_above_floor(sex, floor):
+    for weight in range(50, 140, 10):
+        for level in ACTIVITY_LEVELS:
+            profile = {"sex": sex, "weight_kg": float(weight), "activity_level": level, "height_cm": 160.0}
+            kept, lowered = _range(**profile), _range(**profile, goal="lose")
+            assert lowered[0] < lowered[1]
+            for before, after, limit in zip(kept, lowered, floor):
+                assert min(before, limit) <= after <= before
+
+
+@pytest.mark.parametrize("goal", ["lose", "gain"])
+@pytest.mark.parametrize("life_stage", ["pregnant", "lactating"])
+def test_goal_is_ignored_in_pregnancy_and_lactation(goal, life_stage):
+    assert _range(goal=goal, life_stage=life_stage) == _range(life_stage=life_stage)
+
+
+def test_underweight_profile_is_not_told_to_eat_less():
+    estimate = estimate_energy(_profile(weight_kg=48.0, goal="lose"))
+
+    assert (estimate.kcal_min, estimate.kcal_max) == _range(weight_kg=48.0)
+    assert any("kalori azaltılmadı" in n for n in estimate.notes)
+
+
+def test_health_condition_adds_note_when_goal_changes_energy():
+    with_goal = estimate_energy(_profile(goal="gain", conditions=("diabetes",))).notes
+    without_goal = estimate_energy(_profile(conditions=("diabetes",))).notes
+
+    assert any("sağlık durumu" in n for n in with_goal)
+    assert not any("sağlık durumu" in n for n in without_goal)
 
 
 def test_estimate_notes_explain_limits():
@@ -92,3 +135,5 @@ def test_cited_sources_exist(db):
 
     assert rule_repository.get_source(db, 3).ref_key == "mifflin_1990"
     assert rule_repository.get_source(db, 16).ref_key == "health_canada_dri"
+    assert rule_repository.get_source(db, 54).ref_key == "aha_acc_tos_2013"
+    assert rule_repository.get_source(db, 55).ref_key == "nhs_gain_weight"

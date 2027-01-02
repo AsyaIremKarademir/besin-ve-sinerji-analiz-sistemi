@@ -10,7 +10,7 @@ import {
   referencesFor,
 } from './food-store';
 import { compact, round } from './format';
-import { estimateEnergy } from './profile';
+import { energySourceIds, estimateEnergy } from './profile';
 
 export type Eaten = { foodId: number; label: string; grams: number | null };
 export type EatenFood = { foodId: number; label: string; grams: number; values: Map<string, number | null> };
@@ -62,6 +62,7 @@ export type Comparison = {
   nutrients: NutrientComparison[];
   macros: MacroShare[];
   energy: EnergyComparison;
+  energySourceIds: number[];
   notes: string[];
 };
 
@@ -235,6 +236,7 @@ export async function compareMeal(catalog: Database, meal: Meal, profile: Profil
       kcal_max,
       percent_of_mid: percentOf(energy.amount, round((kcal_min + kcal_max) / 2)),
     },
+    energySourceIds: energySourceIds(profile),
     notes,
   };
 }

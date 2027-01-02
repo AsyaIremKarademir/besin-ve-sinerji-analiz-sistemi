@@ -1,6 +1,6 @@
 import type { Allergy, ProfileInput } from '@/api/types';
 
-import { round } from './format';
+import { number, round } from './format';
 import { squeeze } from './normalize';
 
 export const AGE_RANGE: [number, number] = [18, 120];
@@ -162,19 +162,63 @@ const PAL_RANGES: Record<string, [number, number]> = {
   very_active: [1.85, 2.5],
 };
 
-export type EnergyEstimate = { kcal_min: number; kcal_max: number; bmr: number; notes: string[] };
+const ENERGY_SOURCE_IDS = [3, 16];
+const LOSE_SOURCE_ID = 54;
+const GAIN_SOURCE_ID = 55;
+const LOSE_KCAL = 500;
+const GAIN_KCAL = [300, 500];
+const LOSE_FLOORS: Record<string, [number, number]> = { female: [1200, 1500], male: [1500, 1800] };
+const UNDERWEIGHT_BMI = 18.5;
 
-export function estimateEnergy(profile: ProfileInput): EnergyEstimate {
+export type EnergyEstimate = { kcal_min: number; kcal_max: number; bmr: number; notes: string[] };
+type GoalRange = { low: number; high: number; note: string; sourceIds: number[] };
+
+function goalRange(profile: ProfileInput, low: number, high: number): GoalRange {
+  const need = `Kilonu korumak için tahmini ihtiyacın ${number(low, 0)}–${number(high, 0)} kcal`;
+  const same = (note: string) => ({ low, high, note, sourceIds: [] });
+  if (profile.goal !== 'lose' && profile.goal !== 'gain')
+    return same('Bu aralık şu anki kilonu korumak için gereken tahmini enerjidir.');
+  if (profile.life_stage !== 'none')
+    return same('Gebelik ve emzirme döneminde kilo hedefine göre kalori değiştirilmedi; hekimine danış.');
+  if (profile.goal === 'gain') {
+    const [less, more] = GAIN_KCAL;
+    const note = `${need}; kilo alma hedefin için günde ${less}–${more} kcal eklendi [${GAIN_SOURCE_ID}].`;
+    return { low: low + less, high: high + more, note, sourceIds: [GAIN_SOURCE_ID] };
+  }
+  if (bmi(profile.weight_kg, profile.height_cm) < UNDERWEIGHT_BMI)
+    return same('Boyuna göre kilon düşük olduğu için kalori azaltılmadı; kilo vermeden önce diyetisyene danış.');
+  const [floorLow, floorHigh] = LOSE_FLOORS[profile.sex];
+  return {
+    low: Math.max(low - LOSE_KCAL, Math.min(low, floorLow)),
+    high: Math.max(high - LOSE_KCAL, Math.min(high, floorHigh)),
+    note:
+      `${need}; kilo verme hedefin için günde ${LOSE_KCAL} kcal'ye kadar azaltıldı, ` +
+      `${number(floorLow, 0)}–${number(floorHigh, 0)} kcal aralığının altına inilmedi [${LOSE_SOURCE_ID}].`,
+    sourceIds: [LOSE_SOURCE_ID],
+  };
+}
+
+function energyRange(profile: ProfileInput): GoalRange & { bmr: number } {
   const bmr = 10 * profile.weight_kg + 6.25 * profile.height_cm - 5 * profile.age + SEX_CONSTANTS[profile.sex];
   const [palMin, palMax] = PAL_RANGES[profile.activity_level];
+  return { bmr, ...goalRange(profile, round(bmr * palMin), round(bmr * palMax)) };
+}
+
+export const energySourceIds = (profile: ProfileInput) => [...ENERGY_SOURCE_IDS, ...energyRange(profile).sourceIds];
+
+export function estimateEnergy(profile: ProfileInput): EnergyEstimate {
+  const { bmr, low, high, note, sourceIds } = energyRange(profile);
   const notes = [
     'Bazal metabolizma Mifflin–St Jeor denklemiyle tahmin edildi; ölçülmüş bir değer değildir.',
     'Aktivite aralığı Health Canada/NASEM fiziksel aktivite düzeyi (PAL) kategorilerinden alındı.',
-    'Hedefe göre kalori artırma veya azaltma yapılmadı; bunun için diyetisyene danışılmalıdır.',
+    note,
+    'Kişisel bir beslenme planı için diyetisyene danışılmalıdır.',
   ];
+  if (sourceIds.length && profile.conditions.length)
+    notes.push('Seçtiğin sağlık durumu varken kalorini değiştirmeden önce hekimine veya diyetisyenine danış.');
   if (profile.life_stage === 'pregnant')
     notes.push('Gebeliğin 2. ve 3. trimesterinde gereksinim bu aralığın üzerindedir; değer eksik tahmin edilebilir.');
   if (profile.life_stage === 'lactating')
     notes.push('Emzirme döneminde gereksinim bu aralığın üzerindedir; değer eksik tahmin edilebilir.');
-  return { kcal_min: round(bmr * palMin), kcal_max: round(bmr * palMax), bmr: round(bmr, 1), notes };
+  return { kcal_min: low, kcal_max: high, bmr: round(bmr, 1), notes };
 }

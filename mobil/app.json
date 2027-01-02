@@ -9,6 +9,7 @@
     "userInterfaceStyle": "dark",
     "backgroundColor": "#080b18",
     "android": {
+      "package": "com.besinsinerji.app",
       "adaptiveIcon": {
         "backgroundColor": "#e9e4ff",
         "foregroundImage": "./assets/images/android-icon-foreground.png",
@@ -43,6 +44,12 @@
     "experiments": {
       "typedRoutes": true,
       "reactCompiler": true
-    }
+    },
+    "extra": {
+      "eas": {
+        "projectId": "b12960f3-01fc-48d6-b255-c38b15a9317b"
+      }
+    },
+    "owner": "asyairem"
   }
 }
