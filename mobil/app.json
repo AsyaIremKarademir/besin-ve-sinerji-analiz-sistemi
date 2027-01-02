@@ -11,7 +11,7 @@
     "android": {
       "package": "com.besinsinerji.app",
       "adaptiveIcon": {
-        "backgroundColor": "#e9e4ff",
+        "backgroundColor": "#16264A",
         "foregroundImage": "./assets/images/android-icon-foreground.png",
         "backgroundImage": "./assets/images/android-icon-background.png",
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
